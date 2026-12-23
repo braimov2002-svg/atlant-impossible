@@ -3,6 +3,7 @@ import { commonProof, sameProof } from '../../shared/catalog';
 import { matchNeeds, needsOf, placeOf, progress, type Item } from '../../shared/checklist';
 import type { Found } from '../../shared/find';
 import type { Profile } from '../../shared/profile';
+import { senderOf } from '../../shared/status';
 import type { DocInfo } from '../../shared/types';
 import { useApp, useFmt, useT } from '../context';
 import { program as words } from '../i18n/program';
@@ -31,15 +32,16 @@ export function Papers({ x, profile, docs, today }: { x: Found; profile: Profile
   // Most of the list is from one page and one day: then that is said once, below it.
   const most = commonProof(p.docs.map((d) => d.proof));
   const nth = (i: Item, list: Item[]) => list.filter((y) => y.type === i.type && y.part === 'main').indexOf(i);
+  const own = senderOf(u.submit) === 'student';
 
   /** `said`: the words beside it tell already that it comes later. */
   const state = (i: Item, said: boolean) => {
     const later = i.later && !said;
     // That it is not there yet is plain from the count above and from what stands at the others.
-    if (student && !i.direct) return i.state === 'missing' && !later ? null : <DocState state={i.state} later={later} />;
+    if (student && !i.direct) return i.state === 'missing' && !later ? null : <DocState state={i.state} {...{ later, own }} />;
     if (i.part === 'main' && profile.extra.ready?.includes(i.type)) return <span className="doc-state ok"><Icon name="check-circle" size={18} />{t('has')}</span>;
     // What there is to say to anybody: that it is optional, comes later, or is not theirs to bring.
-    return i.state === 'optional' || i.state === 'staff' || later ? <DocState state={i.state} later={later} direct={i.direct} /> : null;
+    return i.state === 'optional' || i.state === 'staff' || later ? <DocState state={i.state} direct={i.direct} {...{ later, own }} /> : null;
   };
   return (
     <Part id="papers" title={t('papers')} brief={!p.docs.length ? t('undetermined') : student && total > 0 ? t('papers_have', { done, total }) : t('b_papers', { n: papers.size })}>
@@ -51,7 +53,7 @@ export function Papers({ x, profile, docs, today }: { x: Found; profile: Profile
         <ul className="pg-papers">
           {[...papers].map(([key, parts]) => {
             const main = parts[0];
-            const own = p.docs.filter((d) => d.type === main.type)[nth(main, items)];
+            const listed = p.docs.filter((d) => d.type === main.type)[nth(main, items)];
             // A paper of no usual kind is called what the university calls it, here as in the student's own list.
             const [title, note] = main.type === 'other' && main.note ? split(f.text(main.note)) : [undefined, f.text(main.note)];
             return (
@@ -59,7 +61,7 @@ export function Papers({ x, profile, docs, today }: { x: Found; profile: Profile
                 <Icon name={DOC_ICON[main.type]} size={24} />
                 <div className="pg-paper">
                   {parts.map((i) => {
-                    const after = i.part === 'apostille' && own?.apostille === 'after';
+                    const after = i.part === 'apostille' && listed?.apostille === 'after';
                     return (
                       <p key={i.key} className="pg-part">
                         <span>{i.part === 'main' ? <b>{name({ ...i, title })}</b> : name(i, true)}{after && `, ${t('apostille_after')}`}</span>
@@ -72,7 +74,7 @@ export function Papers({ x, profile, docs, today }: { x: Found; profile: Profile
                   {main.usual && p.docs.length > 0 && <p className="small muted">{t('usual')}</p>}
                   {main.ends && <p className="small pg-old">{t('ends', { day: f.day(main.ends) })}</p>}
                   {note && <p className="small">{note}</p>}
-                  {own?.proof && !sameProof(own.proof, most) && <Origin proof={own.proof} sources={u.sources} term={own.term} />}
+                  {listed?.proof && !sameProof(listed.proof, most) && <Origin proof={listed.proof} sources={u.sources} term={listed.term} />}
                 </div>
               </li>
             );

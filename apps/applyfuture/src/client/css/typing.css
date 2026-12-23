@@ -1,0 +1,20 @@
+/* Details to copy into a university's form (applications/typing.tsx): in the student's guide and at the desk of our staff. */
+.ty-hint { margin: -4px 0 14px; }
+/* Read like a page of a book: down the first column, then the second. */
+.ty-forms { columns: 320px 2; column-gap: 36px; }
+.ty-forms > section { break-inside: avoid; padding-bottom: 26px; }
+.ty-lines { margin-top: 6px; }
+.ty-lines > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; align-items: center; border-top: 1px solid var(--line); }
+.ty-lines dt { padding: 9px 0; color: var(--muted); font-size: 0.9375rem; line-height: 1.35; }
+.ty-lines dd { display: flex; flex-wrap: wrap; gap: 0 4px; min-width: 0; }
+.ty-lines dd > span { max-width: calc(100% + 8px); margin-left: -8px; }
+.ty-lines dd > .ty-blank { margin: 0; }
+.ty-lines .btn { justify-content: flex-start; max-width: 100%; min-height: 48px; padding: 6px 8px; font-weight: 600; text-align: left; overflow-wrap: anywhere; color: var(--ink); }
+.ty-lines .btn > .icon:first-child { flex: none; color: var(--muted); }
+.ty-lines .btn > .icon:not(:first-child) { flex: none; color: var(--ok); }
+/* In a narrow place the name of a detail stands over it. */
+@media (max-width: 599px) {
+  .ty-bare .ty-lines > div { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 10px; }
+  .ty-bare .ty-lines dt { padding: 0; }
+}
+.ty-blank { padding: 9px 0 9px 29px; /* under the words that can be copied, not under their icons */ color: var(--warn); font-weight: 600; }

@@ -19,12 +19,13 @@ import { sectionOf, SECTIONS, type Section } from '../../sections';
 import { DOC_ICON, useDocName } from '../../ui/docs';
 import { toast, useUnsaved } from '../../ui/float';
 import { Btn, ErrorLine, Icon, Row, Rows, Section as Part, TextArea } from '../../ui/kit';
+import { isTheirs } from '../desk/words';
 import { useFieldName } from './facts';
 import { renewal, unchecked } from './papers';
 import { dayOf } from './when';
 import { useShowWrong } from './wrong';
 
-/** Something only the student can do. */
+/** Something only the student can do, and we need. What they settle with a university themselves is not among it. */
 export type Want =
   | { kind: 'app'; a: AppRow }
   | { kind: 'wrong'; path: string; code: ProblemCode }
@@ -36,7 +37,7 @@ const NEAR = 30;
 export const isNear = (a: AppRow, today: string) => a.status === 'draft' && !a.shut && !!a.send_by && daysBetween(today, a.send_by) <= NEAR;
 export function wantsOf(s: StudentDetail, today: string): Want[] {
   return [
-    ...s.apps.filter((a) => a.status === 'fix' || a.status === 'accepted').map((a) => ({ kind: 'app' as const, a })),
+    ...s.apps.filter((a) => (a.status === 'fix' || a.status === 'accepted') && !isTheirs(a)).map((a) => ({ kind: 'app' as const, a })),
     ...s.documents.flatMap((d): Want[] => {
       const is = stateOf(d, today);
       const state = is === 'rejected' || is === 'expired' ? is : renewal(d, s.apps, today);
@@ -56,7 +57,7 @@ export const oursFirst = (apps: AppRow[], me: number) =>
 
 /** A place that is lost unless the student confirms it within two weeks. */
 const offerOf = (s: StudentDetail, today: string, me: number) =>
-  s.apps.find((a) => a.status === 'accepted' && !isOthers(a, me) && !!a.offer_until && a.offer_until >= today && daysBetween(today, a.offer_until) <= 14);
+  s.apps.find((a) => a.status === 'accepted' && !isTheirs(a) && !isOthers(a, me) && !!a.offer_until && a.offer_until >= today && daysBetween(today, a.offer_until) <= 14);
 
 export type Step = 'app' | 'papers' | 'answer' | 'ask' | 'calm';
 /** The one thing for me to do now. `beside`: the conversation is in view, so an unread message needs no step of its own. */
@@ -115,7 +116,7 @@ export function Next({ step, s, wants, thread, today, onAsk, onTalk }: {
           {a ? t('calm_other', { uni: a.university.name, name: a.staff!.name })
             : wants.length ? t('calm_asked', { when: f.ago(thread!.last.at) })
             : at.length ? t('calm_uni', { uni: at.map((x) => x.university.name).join(', ') })
-            : t(!s.apps.length ? 'calm_none' : s.apps.some((x) => x.status === 'draft') ? 'calm_draft' : 'calm_done')}
+            : t(!s.apps.length ? 'calm_none' : s.apps.some((x) => x.status === 'draft') ? 'calm_draft' : s.apps.some((x) => x.turn === 'student') ? 'calm_turn' : 'calm_done')}
         </span>
       </p>
     </div>

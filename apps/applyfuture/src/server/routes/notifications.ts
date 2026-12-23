@@ -3,6 +3,7 @@ import { Hono } from 'hono';
 import { noticeText, type NoticeKind, type NoticeParams } from '../../shared/notify';
 import type { Notice, Pulse } from '../../shared/types';
 import { openable, visible } from '../access';
+import { withUs } from '../apps';
 import { sha256 } from '../crypto';
 import { bad, body, first, parse, run, stmt, type Ctx, type Env, type P, type User } from '../db';
 import { pushEndpoint } from '../push';
@@ -113,7 +114,7 @@ export function pulseSql(me: User): { sql: string; params: P[] } {
   return {
     sql: `SELECT ${own},
                  (${WAITING} SELECT count(*) FROM users u WHERE u.id IN (SELECT id FROM w) AND ${see.sql}) AS messages,
-                 ${some(`applications a JOIN users u ON u.id = a.user_id WHERE a.status IN ('submitted', 'preparing') AND ${may.sql}`)} AS queue,
+                 ${some(`applications a JOIN users u ON u.id = a.user_id WHERE ${withUs('a')} AND ${may.sql}`)} AS queue,
                  ${some(`requests WHERE status = 'open'`)} AS requests,
                  json_array(
                    (SELECT max(id) FROM events),

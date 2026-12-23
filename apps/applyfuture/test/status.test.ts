@@ -1,10 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { lastWord } from '../src/client/ui/history';
-import { canMove, stations, STATUSES, TRANSITIONS, turnOf, type Status } from '../src/shared/status';
+import { canMove, MARKS, marksFrom, senderOf, stations, STATUSES, TRANSITIONS, turnOf, type Status } from '../src/shared/status';
 import type { AppDetail, AppEvent } from '../src/shared/types';
 
 const at = (status: Status, over = {}) =>
-  stations({ status, dates: {}, originals: true, interview: 'no', check_due: '2026-12-24', send_due: '2026-12-29', expected: '2027-01-29', interview_at: null, ...over });
+  stations({
+    status, sender: 'us', dates: {}, originals: true, interview: 'no', close_on: '2027-01-08', close_sure: true, check_due: '2026-12-24', send_due: '2026-12-29', expected: '2027-01-29', interview_at: null, ...over,
+  });
+/** The same to a university that takes applications only from the student. */
+const own = (status: Status, over = {}) => at(status, { sender: 'student', send_due: null, ...over });
 const row = (l: ReturnType<typeof stations>) => l.map((s) => `${s.key}:${s.state}`).join(' ');
 
 describe('statuses', () => {
@@ -14,10 +18,26 @@ describe('statuses', () => {
     expect(canMove('submitted', 'accepted')).toBe(false);
   });
 
+  it('says who sends it: we only to a partner', () => {
+    expect((['portal', 'cabinet', 'api'] as const).map(senderOf)).toEqual(['student', 'us', 'us']);
+    // An application from before anybody wrote that down.
+    expect(senderOf(undefined)).toBe('student');
+  });
+
   it('says whose turn it is', () => {
-    expect((['draft', 'fix', 'submitted', 'preparing', 'sent', 'review', 'interview', 'accepted', 'rejected'] as Status[]).map(turnOf)).toEqual([
-      'student', 'student', 'staff', 'staff', 'university', 'university', 'student', 'student', 'nobody',
-    ]);
+    const all: Status[] = ['draft', 'fix', 'submitted', 'preparing', 'sent', 'review', 'interview', 'accepted', 'rejected'];
+    const turns = ['student', 'student', 'staff', 'staff', 'university', 'university', 'student', 'student', 'nobody'];
+    expect(all.map((s) => turnOf(s, 'us'))).toEqual(turns);
+    // What we have checked the student sends.
+    expect(all.map((s) => turnOf(s, 'student'))).toEqual(turns.map((x, i) => (i === 3 ? 'student' : x)));
+  });
+
+  it('the student can write down only that it is sent, then everything the university may answer', () => {
+    for (const s of ['draft', 'submitted', 'fix', 'preparing'] as const) expect(marksFrom(s, false)).toEqual(['sent']);
+    // «Something more is asked for» comes from the university once it has the application.
+    for (const s of ['fix', ...MARKS] as const) expect(marksFrom(s, true)).toEqual(MARKS);
+    expect(marksFrom('review', false)).toEqual(MARKS);
+    for (const s of ['enrolled', 'declined', 'withdrawn'] as const) expect(marksFrom(s, true)).toEqual([]);
   });
 
   it('shows the way and where we are', () => {
@@ -28,6 +48,60 @@ describe('statuses', () => {
     expect(row(at('accepted', posted))).toBe('draft:done submitted:done sent:done mailed:done review:done decision:now enrolled:next');
     expect(row(at('enrolled', posted))).toBe('draft:done submitted:done sent:done mailed:done review:done decision:done enrolled:now');
     expect(row(at('rejected', posted))).toBe('draft:done submitted:done sent:done mailed:done review:done decision:now');
+  });
+
+  it('to a university of its own hand the way leads over «ready to submit»', () => {
+    expect(row(own('draft'))).toBe('draft:now submitted:next preparing:next sent:next mailed:next review:next decision:next');
+    const checked = { dates: { submitted: '2026-12-22 10:00:00', preparing: '2026-12-23 10:00:00' } };
+    expect(row(own('preparing', checked))).toBe('draft:done submitted:done preparing:now sent:next mailed:next review:next decision:next');
+    expect(row(own('review', { dates: { ...checked.dates, sent: '2026-12-24 10:00:00' } }))).toBe('draft:done submitted:done preparing:done sent:done review:now decision:next');
+    // Sent without waiting for us: we have checked nothing.
+    expect(row(own('sent', { dates: { sent: '2026-12-24 10:00:00' } }))).toBe('draft:done sent:now mailed:next review:next decision:next');
+    // Nor when we had it and were not done.
+    expect(row(own('sent', { dates: { submitted: '2026-12-22 10:00:00', sent: '2026-12-24 10:00:00' } }))).toBe('draft:done sent:now mailed:next review:next decision:next');
+    expect(row(own('withdrawn', { dates: { submitted: '2026-12-22 10:00:00', withdrawn: '2026-12-24 10:00:00' } }))).toBe('draft:done submitted:done decision:now');
+  });
+
+  it('what is behind bears the day on which it was over, not the one on which it began', () => {
+    const days = (l: ReturnType<typeof stations>) => l.filter((x) => x.state === 'done').map((x) => `${x.key} ${x.at?.slice(5, 10) ?? '–'}`).join(', ');
+    const dates = {
+      draft: '2026-12-01 09:00:00', submitted: '2026-12-16 09:00:00', preparing: '2026-12-22 09:00:00', sent: '2026-12-23 09:00:00',
+      review: '2027-01-08 09:00:00', interview: '2027-01-12 09:00:00', accepted: '2027-01-30 09:00:00',
+    };
+    expect(days(own('accepted', { dates, interview_at: '2027-01-19 05:00:00' }))).toBe('draft 12-16, submitted 12-22, preparing 12-22, sent 12-23, review 01-12, interview 01-19');
+    expect(days(at('enrolled', { dates: { ...dates, interview: undefined } }))).toBe('draft 12-16, submitted 12-22, sent 12-23, review 01-30, decision 01-30');
+    // Nobody has written down when the interview was.
+    expect(days(own('accepted', { dates }))).toContain('interview –');
+    // Our staff may go on from the check to the university in one step.
+    expect(days(at('sent', { dates: { submitted: dates.submitted, sent: dates.sent } }))).toBe('draft 12-16, submitted 12-23');
+    // Taken back in the middle of the review: that is not over.
+    expect(days(at('withdrawn', { dates: { ...dates, interview: undefined, withdrawn: '2027-01-10 09:00:00' } }))).toBe('draft 12-16, submitted 12-22, sent 12-23, review 01-08');
+  });
+
+  it('only days that follow one another are told', () => {
+    const days = (l: ReturnType<typeof stations>) => l.map((x) => `${x.key} ${x.at?.slice(5, 10) ?? '–'}`).join(', ');
+    // It came back from the university and is with us again.
+    expect(days(at('submitted', { originals: false, dates: { submitted: '2027-01-12 09:00:00', preparing: '2026-12-22 09:00:00', sent: '2026-12-23 09:00:00' } })))
+      .toBe('draft –, submitted 12-22, sent 12-23, review 01-12, decision –');
+    // Submitted before we had checked it, and marked only afterwards; on the day of the check itself nothing is wrong.
+    const late = (sent: string) => days(own('sent', { originals: false, dates: { submitted: '2026-12-16 09:00:00', preparing: '2026-12-22 09:00:00', sent } }));
+    expect(late('2026-12-20 07:00:00')).toBe('draft 12-16, submitted –, preparing –, sent 12-20, review –, decision –');
+    expect(late('2026-12-22 07:00:00')).toBe('draft 12-16, submitted 12-22, preparing 12-22, sent 12-22, review –, decision –');
+    // The originals may have gone first: the day it was sent is needed elsewhere and stays.
+    expect(days(own('review', { dates: { submitted: '2026-12-16 09:00:00', preparing: '2026-12-22 09:00:00', mailed: '2026-12-24 09:00:00', sent: '2026-12-26 07:00:00', review: '2027-01-08 09:00:00' } })))
+      .toBe('draft 12-16, submitted 12-22, preparing 12-22, sent 12-26, mailed 12-24, review 01-08, decision –');
+  });
+
+  it('its day there is the last day of the university, not one of ours', () => {
+    const dues = (l: ReturnType<typeof stations>) => Object.fromEntries(l.filter((x) => x.due).map((x) => [x.key, x.due]));
+    expect(dues(own('submitted'))).toEqual({ submitted: '2026-12-24', preparing: '2027-01-08', decision: '2027-01-29' });
+    expect(dues(own('preparing'))).toEqual({ preparing: '2027-01-08', decision: '2027-01-29' });
+    // It does not move while something has to be corrected.
+    expect(dues(own('fix'))).toEqual({ preparing: '2027-01-08', decision: '2027-01-29' });
+    expect(dues(own('preparing', { close_on: null }))).toEqual({ decision: '2027-01-29' });
+    const about = (over = {}) => own('preparing', over).filter((x) => x.about).map((x) => x.key);
+    expect(about()).toEqual([]);
+    expect(about({ close_sure: false })).toEqual(['preparing']);
   });
 
   it('what was passed over is not shown as done', () => {
@@ -66,6 +140,9 @@ describe('statuses', () => {
     expect(now('preparing')).toMatchObject({ key: 'review', status: 'preparing', due: '2026-12-29' });
     expect(now('submitted')).toMatchObject({ key: 'review', status: 'submitted', due: '2026-12-24' });
     expect(now('fix').due).toBeUndefined();
+    // The student passes it on by themselves; the closing day has nothing to do with it.
+    expect(own('fix', was).find((x) => x.state === 'now')).toMatchObject({ key: 'review', status: 'fix' });
+    expect(own('fix', was).filter((x) => x.due).map((x) => x.key)).toEqual(['decision']);
   });
 
   it('a wrong «accepted» that was taken back leaves no word at the decision still to come', () => {

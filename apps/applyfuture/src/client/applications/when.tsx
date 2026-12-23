@@ -1,11 +1,14 @@
 // The day that matters to an application now, in the same words in the list and on its own page.
 import { daysBetween, tashkentToday } from '../../shared/dates';
+import { cannotWait } from '../../shared/next';
 import type { AppDetail, AppRow } from '../../shared/types';
-import { useFmt, useT } from '../context';
-import { applications } from '../i18n/applications';
+import { useFmt } from '../context';
+import type { applications } from '../i18n/applications';
+import type { own } from '../i18n/own';
 import { Icon } from '../ui/kit';
+import { isOwn, useWords } from './words';
 
-type Key = keyof typeof applications;
+type Key = keyof typeof applications | keyof typeof own;
 export interface When {
   /** Null while nobody knows it. */
   day: string | null;
@@ -26,16 +29,25 @@ export const msOf = (at: string) => Date.parse(`${at.replace(' ', 'T')}Z`);
 export const isOver = (a: Pick<AppRow, 'interview_at'>) => !!a.interview_at && msOf(a.interview_at) + 3 * HOUR < Date.now();
 /** The university had it before it came back: our own last day means nothing any more. */
 export const wasSent = (a: Pick<AppRow, 'line'>) => a.line.some((s) => s.key === 'sent' && s.state === 'done');
+/** They have submitted it themselves: from then on it is between them and the university, and they write down here what comes of it. */
+export const isOut = (a: Pick<AppDetail, 'marks'>) => a.marks.includes('review');
 /** The day by which we do our part. */
 export const dueOf = (a: Pick<AppRow, 'line'>) => a.line.find((s) => s.state === 'now')?.due?.slice(0, 10) ?? null;
-/** After an interview everybody waits for the university's word. */
-export const turnOf = (a: AppRow) => (a.status === 'interview' && isOver(a) ? 'university' : a.turn);
+/** They submit it themselves, and may not want to wait for our check: we are late, or the last day is near. */
+export function isPressing(a: AppDetail) {
+  const today = tashkentToday();
+  const ours = a.status === 'submitted' ? dueOf(a) : a.send_by;
+  return a.marks.includes('sent') && !isOut(a) && !a.shut && ((!!ours && ours < today) || (!!a.close_on && daysBetween(today, a.close_on) <= 7));
+}
+/** After an interview everybody waits for the university's word; what the university takes only for some days more, or no longer, does not wait for our check. */
+export const turnOf = (a: AppRow) => (a.status === 'interview' && isOver(a) ? 'university' : cannotWait(a, tashkentToday()) ? 'student' : a.turn);
 
 export function useWhen() {
-  const t = useT(applications);
+  const words = useWords();
   const f = useFmt();
   const today = tashkentToday();
   return (a: AppRow & Partial<Pick<AppDetail, 'blocks'>>): When | null => {
+    const t = words(a);
     const mine = turnOf(a) === 'student';
     const say = (day: string | null, late: Key, { ahead = 'until', none = 'd_none', short = ahead }: { ahead?: Key; none?: Key; short?: Key } = {}): When => {
       const past = !!day && day < today;
@@ -48,9 +60,16 @@ export function useWhen() {
         // The last day of a start that is not theirs says nothing.
         if (a.shut || a.blocks?.includes('too_early')) return null;
         if (wasSent(a)) return { day: null, text: t('d_soon'), short: t('d_soon'), left: '', tone: 'soon' };
+        // Our own last day has passed, but whoever submits it themselves may still do so until the university's.
+        if (isOwn(a) && a.send_by && a.send_by < today && a.close_on && a.close_on >= today) return say(a.close_on, 'd_send_late', { ahead: a.close_sure ? 'd_close' : 'd_close_about', short: a.close_sure ? 'until' : 'until_about' });
         return say(a.send_by, 'd_send_late', { ahead: a.close_sure ? 'until' : 'until_about' });
-      case 'submitted': return say(dueOf(a), 'd_check_late', { ahead: 'd_check', short: 'until' });
-      case 'preparing': return say(dueOf(a), 'd_submit_late', { ahead: 'd_submit', short: 'until' });
+      case 'submitted':
+        if (!mine) return say(dueOf(a), 'd_check_late', { ahead: 'd_check', short: 'until' });
+        return say(a.close_on, 'd_send_late', { ahead: a.close_sure ? 'until' : 'until_about' });
+      case 'preparing':
+        if (!mine) return say(dueOf(a), 'd_submit_late', { ahead: 'd_submit', short: 'until' });
+        // A day that is only expected and has passed says nothing any more.
+        return say(a.close_sure || (a.close_on ?? '') >= today ? a.close_on : null, 'd_send_late', { ahead: a.close_sure ? 'until' : 'until_about' });
       case 'interview': {
         if (!a.interview_at) return say(null, 'd_interview_was', { none: 'd_interview_none' });
         const at = msOf(a.interview_at);
@@ -76,10 +95,13 @@ const GROUPS = ['student', 'won', 'staff', 'university', 'shut', 'nobody'] as co
 export type Group = (typeof GROUPS)[number];
 /** A draft for a closed intake is moved to the next one by itself; what came back waits for the student's choice. */
 export const groupOf = (a: AppRow): Group => (a.shut === 'closed' && a.status === 'draft' ? 'shut' : a.status === 'enrolled' ? 'won' : turnOf(a));
-/** The order in which applications matter: by those groups, and in each an offer before everything else, then the nearest day. */
+/** The order in which applications matter: by those groups, and in each an offer before everything else, then what is wanted at once, then the nearest day. */
 export function useOrder() {
   const when = useWhen();
-  const rank = (a: AppRow) => `${GROUPS.indexOf(groupOf(a))}${a.status === 'accepted' ? 0 : 1}${when(a)?.day ?? '9'}`;
+  const rank = (a: AppRow) => {
+    const w = when(a);
+    return `${GROUPS.indexOf(groupOf(a))}${a.status === 'accepted' ? 0 : 1}${w?.day ?? (w?.tone ? '' : '9')}`;
+  };
   return (list: AppRow[]) => [...list].sort((a, b) => rank(a).localeCompare(rank(b)));
 }
 

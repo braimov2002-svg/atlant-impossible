@@ -38,9 +38,9 @@ beforeEach(async () => {
 afterEach(() => vi.unstubAllGlobals());
 
 let n = 0;
-async function addApp(user: number, o: { status?: string; staff?: number | null } = {}) {
+async function addApp(user: number, o: { status?: string; staff?: number | null; submit?: string } = {}) {
   const uni = await addUniversity({ slug: `uni-${++n}` });
-  const res = await sql(`INSERT INTO applications (user_id, university_id, program_code, status, staff_id, uni, program) VALUES (?, ?, 'x', ?, ?, '{"name":"Sejong"}', '{}')`, user, uni, o.status ?? 'sent', o.staff === undefined ? keeper.id : o.staff);
+  const res = await sql(`INSERT INTO applications (user_id, university_id, program_code, status, staff_id, uni, program) VALUES (?, ?, 'x', ?, ?, ?, '{}')`, user, uni, o.status ?? 'sent', o.staff === undefined ? keeper.id : o.staff, JSON.stringify({ name: 'Sejong', submit: o.submit ?? 'cabinet' }));
   return res.meta.last_row_id;
 }
 const say = (who: Someone, body: string, more: object = {}) => who.c('POST', '/messages', { body, ...more });
@@ -391,6 +391,8 @@ describe('the pulse', () => {
     const free = await addApp(managed.id, { status: 'submitted', staff: null });
     await addApp(managed.id, { status: 'submitted' });
     await addApp(managed.id, { status: 'preparing' });
+    // Checked, and theirs to submit.
+    await addApp(managed.id, { status: 'preparing', submit: 'portal' });
     for (const status of ['draft', 'review'] as const) await addApp(managed.id, { status });
     await sql(`INSERT INTO requests (user_id, name) VALUES (?, 'Yonsei')`, student.id);
     await sql(`INSERT INTO requests (user_id, name, status) VALUES (?, 'Korea', 'done')`, student.id);

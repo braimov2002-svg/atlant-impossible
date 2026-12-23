@@ -12,3 +12,6 @@ export function useMedia(query: string) {
   }, [query]);
   return useSyncExternalStore(watch, () => window.matchMedia(query).matches);
 }
+
+/** How the page moves to another place: at once for those who want no motion. */
+export const smooth = () => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');

@@ -5,10 +5,10 @@ import { api } from '../../api';
 import { useFmt, useMe, useT } from '../../context';
 import { invalidate, useAction } from '../../data';
 import { people } from '../../i18n/people';
+import { address } from '../../ui/address';
 import { confirm, toast } from '../../ui/float';
 import { Btn, CopyBtn, ErrorLine, Icon } from '../../ui/kit';
 import type { IconName } from '../../ui/icons';
-import { address } from '../address';
 import { HandOver } from './admin';
 
 export function Head({ s, talk }: { s: StudentDetail; /** The button to the conversation, where that does not stand beside the page. */ talk?: ReactNode }) {

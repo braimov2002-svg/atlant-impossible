@@ -209,7 +209,7 @@ const DOORS: Record<string, Line[]> = {
   'POST /applications/:id/submit': [['hers', async () => ({ path: `/${await application('draft')}/submit`, body: {}, gets: 'blocked' })]],
   'POST /applications/:id/withdraw': [['hers', async () => ({ path: `/${await application('submitted')}/withdraw`, body: {} })]],
   'POST /applications/:id/offer': [['hers', async () => ({ path: `/${await application('accepted')}/offer`, body: { accept: false } })]],
-  'GET /applications/:id/portal': [['ours', () => ({ path: `/${sent}/portal` })]],
+  'POST /applications/:id/mark': [['hers', async () => ({ path: `/${await application('preparing')}/mark`, body: { from: 'preparing', to: 'sent' } })]],
   'POST /applications/:id/status': [['itsStaff', async () => ({ path: `/${await application('submitted')}/status`, body: { status: 'preparing' } })]],
   'PATCH /applications/:id/work': [['itsStaff', () => ({ path: `/${sent}/work`, body: { number: `A-${++n}` } })]],
   'POST /applications/:id/notes': [['itsStaff', () => ({ path: `/${sent}/notes`, body: { note: 'Seen' } })]],
@@ -445,6 +445,8 @@ describe('a form', () => {
     his = (await does(other.c, 'POST', '/applications', { ...wishes, university_id: uni, program_code: 'bachelor-en', term: '2027-09' })).id;
     expect(await row('applications', his)).toMatchObject({ user_id: other.id, status: 'draft', staff_id: null, app_number: '', snapshot: null, needs: null, submitted_at: null, sent_at: null, decided_at: null, offer_until: null });
     expect(await changes('applications', his, () => does(other.c, 'PATCH', `/applications/${his}`, { ...wishes, student_note: 'Please' }))).toEqual({ student_note: 'Please' });
+    await does(other.c, 'POST', `/applications/${his}/mark`, { ...wishes, offer_until: null, from: 'draft', to: 'sent' });
+    expect(await row('applications', his)).toMatchObject({ user_id: other.id, status: 'sent', sent_at: expect.not.stringContaining('2026-01-01'), staff_id: colleague.id, app_number: '', submitted_at: null, decided_at: null, offer_until: null });
 
     const doc = (await does(other.c, 'POST', '/documents', { ...wishes, type: 'other', file: await file(other) })).id;
     expect(await row('documents', doc)).toMatchObject({ user_id: other.id, status: 'uploaded', reviewed_by: null, reviewed_at: null });

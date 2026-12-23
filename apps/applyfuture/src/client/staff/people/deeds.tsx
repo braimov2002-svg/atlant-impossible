@@ -13,7 +13,7 @@ import { dayOf } from './when';
 /** `n` equal ones on one day, the first of them at `from`. */
 export interface Deed extends LogRow { n: number; from: string; /** The student was erased later, and what was done went with them. */ gone: boolean }
 
-const ABOUT_STUDENT = ['file', 'doc_add', 'doc_delete', 'profile', 'portal_password', 'review', 'status', 'take'];
+const ABOUT_STUDENT = ['file', 'doc_add', 'doc_delete', 'profile', 'review', 'status', 'take'];
 /** Newest first, by day; whoever opened the same page ten times takes one line. */
 export function byDay(rows: LogRow[]) {
   const days = new Map<string, Deed[]>();
@@ -46,8 +46,6 @@ export function useDeed() {
       }
       case 'profile':
         return { text: ref ? t('profile_edit', { what: list(ref.split(',').map((x) => part(sectionOf(x)))) }) : t('profile') };
-      case 'portal_password':
-        return { text: app(ref, t('portal')) };
       case 'status': {
         const [, id, from, to] = /^(\d+): (\w+) > (\w+)$/.exec(ref) ?? [];
         return { text: <>{t('status')} {app(id, f.status(to as Status))}</>, note: t('was', { from: f.status(from as Status) }) };

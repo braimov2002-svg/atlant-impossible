@@ -181,6 +181,7 @@ describe('what is wrong with a row', () => {
     expect(wrong('tuition_fees', { kind: 'tuition', currency: 'KRW', per: 'year' })).toEqual(['Price, from: Enter the price, or 0 if it is free.']);
     expect(wrong('admission_requirements', { kind: 'years', min: 40 })).toEqual(['Fewest years of schooling: A number from 1 to 25.']);
     expect(wrong('programs', { code: 'Bachelor Business', level: 'bachelor', name: T('B'), teach: ['en'], fields: ['it'] })).toEqual(['Code of the programme: Small Latin letters, digits and hyphens only.']);
+    expect(words.en.problem('institutions', 'submit:later')).toEqual({ key: 'submit', label: 'Who submits the application', text: 'We cannot do that yet, it comes later. Choose one of the other two.' });
   });
   it('what is missing is asked for by its own name', () => {
     expect(wrong('admission_requirements', { kind: 'age' })).toEqual(['Youngest age: Give at least one of the two ages.']);
@@ -194,7 +195,7 @@ describe('what is wrong with a row', () => {
     const rules: [AnyTable, string][] = [
       ['accreditations', 'valid_until:order'], ['programs', 'code:invalid'], ['programs', 'code:fixed'], ['intakes', 'closes:order'], ['intakes', 'closes:required'], ['intakes', 'result_on:order'], ['intakes', 'starts_on:order'], ['intakes', 'term:required'],
       ['admission_requirements', 'note:required'], ['admission_requirements', 'on:invalid'], ['language_routes', 'kind:invalid'], ['language_routes', 'min_total:required'], ['language_routes', 'min_total:score'], ['language_routes', 'sections:invalid'],
-      ['tuition_fees', 'amount_min:required'], ['tuition_fees', 'amount_max:order'], ['country_visa_rules', 'currency:required'], ['sources', 'url:invalid'], ['sources', 'title:required'], ['institutions', 'slug:invalid'], ['programs', 'source_id:required'],
+      ['tuition_fees', 'amount_min:required'], ['tuition_fees', 'amount_max:order'], ['country_visa_rules', 'currency:required'], ['sources', 'url:invalid'], ['sources', 'title:required'], ['institutions', 'slug:invalid'], ['institutions', 'submit:later'], ['programs', 'source_id:required'],
     ];
     for (const [table, code] of rules) for (const lang of LANGS) {
       const p = words[lang].problem(table, code, { kind: table === 'language_routes' ? 'certificate' : undefined, test: 'ielts' });

@@ -9,15 +9,15 @@ import { useFmt, useT } from '../../context';
 import { desk } from '../../i18n/desk';
 import { MomentField } from '../../ui/fields';
 import { useUnsaved } from '../../ui/float';
-import { DateField, Input, Password, stopAtWrong } from '../../ui/kit';
+import { DateField, Input, stopAtWrong } from '../../ui/kit';
 
-export type FieldKey = 'number' | 'portal_url' | 'portal_login' | 'portal_password' | 'expected_on' | 'courier' | 'tracking' | 'interview_at' | 'interview_place' | 'offer_until';
+export type FieldKey = 'number' | 'expected_on' | 'courier' | 'tracking' | 'interview_at' | 'interview_place' | 'offer_until';
 export type Form = Record<FieldKey, string>;
 export type Bad = Partial<Record<FieldKey, string | false>>;
 
-/** What the server knows; a password is never shown here. */
+/** What the server knows. */
 export const known = (a: AppDetail): Form => ({
-  number: a.portal?.number ?? '', portal_url: a.portal?.url ?? '', portal_login: a.portal?.login ?? '', portal_password: '', expected_on: a.expected_on ?? '',
+  number: a.number, expected_on: a.expected_on ?? '',
   courier: a.post?.courier ?? '', tracking: a.post?.tracking ?? '', interview_at: a.interview_at ?? '', interview_place: a.interview_place, offer_until: a.offer_until ?? '',
 });
 /** What differs from any of `before`: from what the server knows, or from what we had put in for the person. */
@@ -42,8 +42,7 @@ export function Fields({ names, form, set, bad = {}, hint = {} }: { names: Field
     const o = { label: t(`f_${k}`), hint: hint[k], error: bad[k] || undefined, value: form[k], onChange: (v: string) => set({ ...form, [k]: v }) };
     if (k === 'interview_at') return <MomentField key={k} {...o} />;
     if (k === 'expected_on' || k === 'offer_until') return <DateField key={k} {...o} />;
-    if (k === 'portal_password') return <Password key={k} {...o} autoComplete="new-password" />;
-    return <Input key={k} {...o} autoComplete="off" spellCheck={false} {...(k === 'portal_url' && { type: 'url', inputMode: 'url' as const, placeholder: 'https://' })} />;
+    return <Input key={k} {...o} autoComplete="off" spellCheck={false} />;
   });
 }
 

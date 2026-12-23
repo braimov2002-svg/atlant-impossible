@@ -99,5 +99,3 @@ export async function open(env: Bindings, sealed: Bytes, about: string): Promise
 
 export const sealText = async (env: Bindings, s: string, about: string) => toBase64(await seal(env, enc.encode(s), about));
 export const openText = async (env: Bindings, s: string, about: string) => dec.decode(await open(env, fromBase64(s), about));
-/** The sealed text, or '' when there is none. */
-export const openMaybe = async (env: Bindings, s: string | null | undefined, about: string) => (s ? openText(env, s, about) : '');

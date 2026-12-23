@@ -24,6 +24,8 @@ export interface Start {
   can: boolean;
   to?: string;
   press?: () => void;
+  /** No round is left to begin with, but they may have submitted it at the university while one was open, and go on from there. */
+  already?: () => void;
   busy: boolean;
   error: unknown;
 }
@@ -34,16 +36,16 @@ export function useStart(x: Found, catalog: Catalog): Start {
   const open = openIntakes(x.program, tashkentToday(), catalog.rules);
   const term = open.find((i) => i.term === x.intake?.term)?.term;
   if (!user) return { can: open.length > 0, to: `/register?next=${encodeURIComponent(programPath(x))}`, busy: false, error: null };
-  const press = () => void run(async () => {
+  const begin = (then = '') => () => void run(async () => {
     const id = await api<{ id: number }>('POST', '/applications', { university_id: x.university.id, program_code: x.base.code, term }).then(
       (r) => r.id,
       // Begun on another device in the meantime: then that one opens.
       (e) => (e instanceof ApiError && e.code === 'duplicate' && e.data.id ? (e.data.id as number) : Promise.reject(e)),
     );
     invalidate('/applications', '/documents');
-    await go(`/apps/${id}`);
+    await go(`/apps/${id}${then}`);
   });
-  return { can: open.length > 0, press, busy, error };
+  return { can: open.length > 0, press: begin(), already: open.length || x.university.submit !== 'portal' ? undefined : begin('?sent=1'), busy, error };
 }
 const StartBtn = ({ start, kind, children }: { start: Start; kind?: 'line'; children: ReactNode }) =>
   <Btn kind={kind} size={kind && 's'} to={start.to} onClick={start.press} busy={start.busy}>{children}</Btn>;
@@ -118,6 +120,9 @@ export function Answer(p: AnswerProps) {
   const fits = say.fits(x, ['window']);
   const lines: [string, string[]][] = x.group === 'no' ? [[s('why_not'), say.lacks(x)]] : [[s('why_fits'), fits], [s('what_lacks'), near ? [] : say.lacks(x)]];
   const note = <span className="check-have">{t(user ? 'start_note' : 'start_guest')}</span>;
+  const already = start.already && !staff && !apps.length && (
+    <div className="pg-quiet"><Btn kind="line" size="s" onClick={start.already} busy={start.busy}>{t('already_btn')}</Btn><ErrorLine error={start.error} /></div>
+  );
 
   return (
     <aside className="pg-side" aria-label={t('yours')}>
@@ -154,6 +159,7 @@ export function Answer(p: AnswerProps) {
           {blank && !staff && !apps.length && start.can && (
             <div className="pg-quiet"><StartBtn start={start} kind="line">{t('start_btn')}</StartBtn>{note}<ErrorLine error={start.error} /></div>
           )}
+          {blank && already}
         </div>
         {told && !apps.length && (
           <div className="pg-next">
@@ -167,6 +173,7 @@ export function Answer(p: AnswerProps) {
                 <ErrorLine error={start.error} />
               </div>
             )}
+            {already}
           </div>
         )}
       </div>

@@ -12,6 +12,8 @@ const MORE = {
   'demo-lindental': [['Eichenfurt', 'Eichenfurt'], ['Rosenau', 'Rosenau'], ['Birkenbrück', 'Birkenbrück'], ['Ahornstadt', 'Ahornstadt']],
   'demo-valfiorita': [['Montesole', 'Montesole'], ['Portoluna', 'Portoluna'], ['Collechiaro', 'Collechiaro'], ['Rivabella', 'Rivabella']],
 };
+/** Partners, as Haedong is: they get the application from our team (`senderOf`), by e-mail. Everywhere else the student submits it. */
+const PARTNERS = ['baekdu', 'eichenfurt', 'montesole'];
 /** Twenty more, each a little cheaper or dearer, stricter or milder than the one it is made after. */
 export function manyFiles() {
   const files = demoFiles();
@@ -21,10 +23,12 @@ export function manyFiles() {
     return names.map(([name, city], n) => {
       const own = name.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '');
       const text = JSON.stringify(like).replaceAll(word, name).replaceAll(slug, `demo-${own}`);
-      const file = { ...JSON.parse(text), name_local: `DEMO ${name}`, city, kind: n % 3 ? 'private' : 'public', aliases: [] };
+      const partner = PARTNERS.includes(own);
+      const file = { ...JSON.parse(text), name_local: `DEMO ${name}`, city, kind: n % 3 ? 'private' : 'public', submit: partner ? 'cabinet' : 'portal', aliases: [] };
       if (n % 2) delete file.qs_rank, delete file.qs_url;
       else file.qs_rank = 300 + n * 90, file.qs_url = `https://demo-ranking.example/${own}`;
       for (const p of file.programs) {
+        if (partner) p.method = 'email';
         for (const f of p.tuition_fees ?? []) if (f.kind === 'tuition') for (const k of ['amount_min', 'amount_max']) if (f[k]) f[k] = Math.round((f[k] * (70 + n * 11)) / 100 / 1000) * 1000;
         for (const r of p.language_routes ?? []) if (r.test === 'ielts' && r.min_total) r.min_total = Math.min(9, r.min_total + ((n % 3) - 1) * 0.5), delete r.sections;
       }

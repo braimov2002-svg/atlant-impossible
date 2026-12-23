@@ -127,10 +127,10 @@ export default {
     const moves = (status, more) => m.api('POST', `/applications/${id}/status`, { status, ...more });
     await moves('preparing');
     await m.open(at);
-    await m.sees('Arizani universitetga topshiring');
+    await m.sees('Arizani hamkor universitetga topshiring');
     await a.open(at);
     await a.sees(`${name} arizasini Jasur Toshmatov olib boryapti.`);
-    await a.seesNot('Arizani universitetga topshiring');
+    await a.seesNot('Arizani hamkor universitetga topshiring');
 
     // A place that is lost in nine days goes before papers nobody has looked through.
     await moves('sent', { number: 'HS-27-0091' });
@@ -148,6 +148,24 @@ export default {
     await m.sees('Xabar yuborildi');
     await m.press('Tekshirishni boshlash');
     await sheet(m).getByText('Tekshirish kerak').waitFor();
+  },
+
+  'what the student settles with a university themselves is nothing we remind them of': async (t) => {
+    const s = await t.student({ name: named('Ozoda'), profile: true });
+    const { id } = await t.application(s, { sent: true, by: 'student' });
+    const at = await pageOf(s);
+    const m = await t.member('staff');
+    const { items } = await m.api('GET', `/applications/${id}`);
+    for (const doc of new Set(items.filter((i) => i.state === 'uploaded').map((i) => i.doc_id))) await m.api('POST', `/documents/${doc}/review`, { status: 'verified' });
+    await m.api('POST', `/applications/${id}/status`, { status: 'preparing' });
+    await m.open(at);
+    await m.sees(/^Talaba .*o‘zi topshiradi$/);
+    const mark = (from, to, more) => s.api('POST', `/applications/${id}/mark`, { from, to, ...more });
+    await mark('preparing', 'sent');
+    await mark('sent', 'accepted', { offer_until: day(9) });
+    await m.page.reload();
+    await m.sees(/^Talaba o‘rinni .*gacha tasdiqlashi kerak$/);
+    await m.seesNot(/: talaba o‘rinni .*gacha tasdiqlashi yoki rad etishi kerak/);
   },
 
   'staff put a profile right, and the student finds it so': async (t) => {

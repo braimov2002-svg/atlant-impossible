@@ -7,7 +7,7 @@ import { saveFile } from '../src/server/files';
 import { addLetter } from '../src/server/letters';
 import { profileStmt } from '../src/server/profiles';
 import { putSetting } from '../src/server/settings';
-import type { Intake, Program } from '../src/shared/catalog';
+import type { Intake, Program, University } from '../src/shared/catalog';
 import { addDays, tashkentToday } from '../src/shared/dates';
 import type { DocType } from '../src/shared/names';
 import { nextStep } from '../src/shared/next';
@@ -43,13 +43,13 @@ async function addDoc(user: number, type: DocType, part = 'main', lang = '', sta
 }
 
 let n = 0;
-/** A student with a full profile and every paper, and a draft for a university of its own. */
-async function story(p: Program = live(), profile = {}) {
+/** A student with a full profile and every paper, and a draft for a university of its own: a partner, unless `submit` says that they apply there themselves. */
+async function story(p: Program = live(), profile = {}, submit: University['submit'] = 'cabinet') {
   const s = await person({ email: `s${++n}@example.com`, name: 'Malika Karimova', manager: staff.id });
   await (await profileStmt(env, s.id, sampleStudent(profile))).run();
   const docs: Record<string, number> = {};
   for (const [type, part, lang] of NEEDED) docs[`${type}:${part}`] = await addDoc(s.id, type, part, lang);
-  const uni = await addUniversity({ slug: `u${++n}`, name: `University ${n}`, programs: [p] });
+  const uni = await addUniversity({ slug: `u${++n}`, name: `University ${n}`, submit, programs: [p] });
   const id: number = (await s.c('POST', '/applications', { university_id: uni, program_code: p.code })).body.id;
   const page = async (c: Client): Promise<AppDetail> => (await c('GET', `/applications/${id}`)).body;
   return {
@@ -391,7 +391,7 @@ describe('papers after the first sending', () => {
     const w = await story();
     await w.submit();
     await w.step('preparing');
-    const uni = await addUniversity({ slug: `u${++n}`, name: `University ${n}`, programs: [live()] });
+    const uni = await addUniversity({ slug: `u${++n}`, name: `University ${n}`, submit: 'cabinet', programs: [live()] });
     const other: number = (await w.c('POST', '/applications', { university_id: uni, program_code: live().code })).body.id;
     expect((await w.c('POST', `/applications/${other}/submit`)).status).toBe(200);
     await env.DB.prepare('UPDATE applications SET staff_id = ? WHERE id = ?').bind(admin.id, other).run();
@@ -652,6 +652,76 @@ describe('steps of our staff', () => {
     await addLetter(env, { studentId: w.me, applicationId: w.id, from: 'a@example.edu', subject: 'x', body: 'y', source: 'mail', suggested: 'rejected', files: [] });
     expect((await w.page(w.c)).letters.map((l) => l.suggested)).toEqual([null]);
     expect((await w.page(staff.c)).letters.map((l) => l.suggested)).toEqual(['rejected']);
+  });
+});
+
+describe('an application of the student\'s own hand', () => {
+  beforeAll(() => putSetting(env.DB, 'rates_auto', false));
+  const morning = () => dailyJobs(env, tashkentToday(), new Date());
+
+  it('is reminded of until it is marked as submitted, also when the university closes sooner than it had said', async () => {
+    const w = await story(live([at(200, 20)]), {}, 'portal');
+    await w.submit();
+    // Nobody of us has it in their hands after the check.
+    expect(await w.step('preparing')).toBe(200);
+    expect(await w.row()).toMatchObject({ send_due: null, close_on: day(20) });
+    const days = async () => (await w.told('submit')).map((x) => [x.params.days, x.params.date]);
+    await later(5, morning);
+    expect(await days()).toEqual([]);
+    await later(6, morning);
+    expect(await days()).toEqual([[14, day(20)]]);
+    await later(7, async () => {
+      expect(await w.catalog(live([at(200, 10)]))).toEqual([]);
+      await morning();
+    });
+    expect(await days()).toEqual([[14, day(20)], [3, day(10)]]);
+    await later(8, async () => {
+      expect((await w.c('POST', `/applications/${w.id}/mark`, { from: 'preparing', to: 'sent', day: day(8), number: 'KR-7' })).status).toBe(200);
+      expect(await w.row()).toMatchObject({ status: 'sent', app_number: 'KR-7' });
+    });
+    for (const d of [9, 10, 11]) await later(d, morning);
+    expect(await days()).toHaveLength(2);
+    expect(await w.told('closed')).toEqual([]);
+    // Of all this our staff have heard only what the student did.
+    expect((await many('SELECT DISTINCT kind FROM notifications WHERE user_id = ? AND link = ? ORDER BY kind', staff.id, `/staff/queue/${w.id}`)).map((x) => x.kind)).toEqual(['new_application', 'student_step']);
+  });
+
+  it('does not wait for us when the university closes: they hear of its last day while we are still checking, and after it', async () => {
+    const w = await story(live([at(200, 5)]), {}, 'portal');
+    await w.submit();
+    for (const d of [1, 2, 3, 4, 5]) await later(d, morning);
+    expect((await w.told('submit')).map((x) => [x.params.days, x.params.status])).toEqual([[3, 'submitted'], [1, 'submitted'], [0, 'submitted']]);
+    for (const d of [6, 7]) await later(d, morning);
+    expect((await w.told('closed')).map((x) => [x.params.status, x.params.own, x.params.date])).toEqual([['submitted', 2, day(5)]]);
+    // Our check comes too late: nobody is told to submit it now.
+    await later(7, async () => expect(await w.step('preparing')).toBe(200));
+    expect((await w.told('status')).at(-1)?.params).toMatchObject({ status: 'preparing', own: 2, date: day(5), late: 1 });
+  });
+
+  it('is still theirs to mark after the door has closed: they may have been there in time and forgotten to say so', async () => {
+    const w = await story(live([at(200, 10)]), {}, 'portal');
+    await w.submit();
+    await w.step('preparing');
+    await later(11, async () => {
+      await morning();
+      expect((await w.told('closed')).map((x) => [x.params.status, x.params.own])).toEqual([['preparing', 2]]);
+      expect((await w.page(w.c)).marks).toEqual(['sent']);
+      expect((await w.c('POST', `/applications/${w.id}/mark`, { from: 'preparing', to: 'sent', day: day(9) })).status).toBe(200);
+      expect((await w.row()).sent_at.slice(0, 10)).toBe(day(9));
+    });
+  });
+
+  it('goes back to the student and on again like any other while we check', async () => {
+    const w = await story(live([at(200, 40)]), {}, 'portal');
+    await w.submit();
+    await w.step('preparing');
+    const review = async (body: object) => expect((await staff.c('POST', `/documents/${w.docs['passport:main']}/review`, body)).status).toBe(200);
+    await review({ status: 'rejected', reason: 'Boshqa odamniki' });
+    expect((await w.row()).status).toBe('fix');
+    await review({ status: 'verified' });
+    // Put right: it is theirs to submit again, and no day of ours has come back with it.
+    expect(await w.row()).toMatchObject({ status: 'preparing', send_due: null });
+    expect((await w.told('status')).at(-1)?.params).toMatchObject({ status: 'preparing', own: 2, date: day(40) });
   });
 });
 

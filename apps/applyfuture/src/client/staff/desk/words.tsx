@@ -1,5 +1,6 @@
 // One application in a line: whose it is, where it goes, what is to be done with it and by when.
 import { daysBetween, tashkentToday } from '../../../shared/dates';
+import { senderOf } from '../../../shared/status';
 import type { AppRow, Person } from '../../../shared/types';
 import { isOver, msOf, wasSent } from '../../applications/when';
 import { useFmt, useMe, useT } from '../../context';
@@ -17,28 +18,36 @@ export interface Todo {
   icon: IconName;
 }
 
-/** The originals of this one still have to go to the post office. */
-export const mustPost = (a: AppRow) => a.status === 'sent' && a.line.some((s) => s.key === 'mailed' && s.state === 'next');
+/** We still have to take the originals of this one to the post office. */
+export const mustPost = (a: AppRow) => a.status === 'sent' && senderOf(a.university.submit) === 'us' && a.line.some((s) => s.key === 'mailed' && s.state === 'next');
 /** Up to here everything depends on us and the student. */
 export const isOurs = (a: AppRow) => ['draft', 'submitted', 'fix', 'preparing'].includes(a.status) && !wasSent(a);
+/** Checked by us, and the rest is the student's: they submit it, the university answers them, and nothing of it is a task of ours. */
+export const isTheirs = (a: AppRow) => senderOf(a.university.submit) === 'student' && a.turn !== 'staff' && (a.status === 'preparing' || !isOurs(a));
+/** The list of the queue it stands in, as the server's FILTERS have it. */
+export const listOf = (a: AppRow) => (a.turn === 'staff' ? 'work' : a.turn === 'nobody' ? 'done' : a.turn === 'student' && a.status !== 'interview' ? 'student' : 'university');
 
 export function useTodo() {
   const t = useT(desk);
   const f = useFmt();
   const today = tashkentToday();
-  return (a: AppRow): Todo => {
-    const by = (day: string | null | undefined, key: 'check' | 'send' | 'fix' | 'draft' | 'answer' | 'offer'): Todo => {
+  const todo = (a: AppRow): Todo => {
+    const theirs = isTheirs(a);
+    const by = (day: string | null | undefined, key: 'check' | 'send' | 'fix' | 'draft' | 'own' | 'answer' | 'offer'): Todo => {
       if (!day) return { text: t(`${key}_none`), tone: '', icon: 'hourglass-medium' };
       const left = daysBetween(today, day);
       const ours = key === 'check' || key === 'send';
       if (left < 0) return { text: t(`${key}_late`, { day: f.day(day), n: -left }), tone: ours ? 'late' : 'soon', icon: 'warning-circle/fill' };
-      const text = ours && left < 2 ? t(`${key}_${left ? 'tomorrow' : 'today'}` as Key) : t(`${key}_by`, { day: f.day(day) });
+      const text = ours && left < 2 ? t(`${key}_${left ? 'tomorrow' : 'today'}` as Key) : t(key === 'own' && !a.close_sure ? 'own_about' : `${key}_by`, { day: f.day(day) });
       return left < 2 && key !== 'answer' ? { text, tone: 'soon', icon: 'clock-countdown' } : { text, tone: '', icon: 'calendar-blank' };
     };
+    const stands: Todo = { text: `${f.status(a.status)}, ${f.day(a.updated_at)}`, tone: '', icon: a.turn !== 'nobody' ? 'hourglass-medium' : a.status === 'enrolled' ? 'check-circle/fill' : 'x-circle' };
+    // The student asks the university themselves: we have nothing to find out.
+    if (theirs && (a.status === 'interview' ? !a.interview_at || isOver(a) : a.turn === 'university' && (!a.expected_on || a.expected_on < today))) return stands;
     switch (a.status) {
       case 'draft': return a.shut ? { text: t(`draft_${a.shut}`), tone: '', icon: 'hourglass-medium' } : by(a.send_by, 'draft');
       case 'submitted': return by(a.due?.on, 'check');
-      case 'preparing': return by(a.due?.on, 'send');
+      case 'preparing': return theirs ? by(a.close_on, 'own') : by(a.due?.on, 'send');
       case 'fix': return by(wasSent(a) ? null : a.send_by, 'fix');
       case 'interview': {
         if (!a.interview_at) return { text: t('interview_none'), tone: 'soon', icon: 'warning-circle/fill' };
@@ -51,8 +60,13 @@ export function useTodo() {
       case 'mailed':
       case 'review':
       case 'waitlist': return by(a.expected_on, 'answer');
-      default: return { text: `${f.status(a.status)}, ${f.day(a.updated_at)}`, tone: '', icon: a.status === 'enrolled' ? 'check-circle/fill' : 'x-circle' };
+      default: return stands;
     }
+  };
+  return (a: AppRow): Todo => {
+    const { text, tone, icon } = todo(a);
+    // No day of theirs is one that we have to keep.
+    return isTheirs(a) ? { text, tone: '', icon: tone ? 'calendar-blank' : icon } : { text, tone, icon };
   };
 }
 

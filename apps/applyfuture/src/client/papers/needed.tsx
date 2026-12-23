@@ -1,5 +1,6 @@
 // What is still needed: every open application is a station with the papers nobody before it asks for.
 import { daysBetween } from '../../shared/dates';
+import { senderOf, type Sender } from '../../shared/status';
 import type { AppRow, Needed } from '../../shared/types';
 import { useFmt, useT } from '../context';
 import { papers } from '../i18n/papers';
@@ -51,7 +52,6 @@ export function useDue(apps: AppRow[], today: string) {
 /** `bare`: a tab above it bears its name already. */
 export function NeededList({ plan, bare, ...acts }: { plan: Plan; bare?: boolean } & Acts) {
   const t = useT(papers);
-  const name = useNeedName();
   const { fix, loose, stops, later, extra, staff, direct } = plan;
   const canWait = later.some((i) => i.for.some(({ from }) => acts.apps.some((a) => a.id === from.id && isUnsent(a))));
   return (
@@ -73,9 +73,27 @@ export function NeededList({ plan, bare, ...acts }: { plan: Plan; bare?: boolean
       {(extra.length > 0 || staff.length > 0) && (
         <div>
           {extra.length > 0 && <Fold title={t('extra', { n: extra.length })}><p className="muted">{t('extra_text')}</p><Lines items={extra} {...acts} /></Fold>}
-          {staff.length > 0 && <p className="small muted">{t('staff_fill', { docs: staff.map((i) => small(name(i))).join(', ') })}</p>}
+          <Blanks items={staff} />
         </div>
       )}
+    </>
+  );
+}
+
+/** Who fills in the universities' own forms. Where both do, each says for whom. */
+function Blanks({ items }: { items: Needed[] }) {
+  const t = useT(papers);
+  const name = useNeedName();
+  const by = (sender: Sender) => items.flatMap((i) => {
+    const unis = unisOf(i.for.filter((x) => senderOf(x.from.university.submit) === sender));
+    return unis.length ? [{ doc: small(name(i)), unis: unis.map((u) => u.name).join(', ') }] : [];
+  });
+  const [staff, own] = [by('us'), by('student')];
+  const list = (some: typeof staff) => some.map((x) => x.doc + (staff.length && own.length ? ` (${x.unis})` : '')).join(', ');
+  return (
+    <>
+      {staff.length > 0 && <p className="small muted">{t('staff_fill', { docs: list(staff) })}</p>}
+      {own.length > 0 && <p className="small muted">{t('own_fill', { docs: list(own) })}</p>}
     </>
   );
 }

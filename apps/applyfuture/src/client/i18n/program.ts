@@ -177,6 +177,11 @@ export const program = dict({
     'сверяем ваши документы с официальным списком и говорим, чего не хватает',
     'compare your documents with the official list and tell you what is missing',
   ],
+  we_pack: [
+    "qadamlar, ma'lumotlaringiz va hujjatlaringizni bitta sahifaga yig'amiz",
+    'собираем на одной странице шаги, ваши данные и документы',
+    'put the steps, your details and your documents on one page',
+  ],
   we_watch: ['oxirgi kunni kuzatib, oldindan eslatamiz', 'следим за последним днём и напоминаем заранее', 'watch the closing day and remind you in time'],
   you_do: ['Siz', 'Вы', 'You'],
   you_send_portal: [
@@ -307,6 +312,7 @@ export const program = dict({
     'Сначала регистрация, потом вы вернётесь сюда. Ваши ответы сохранятся.',
     'You create an account first and come back to this page. Your answers are kept.',
   ],
+  already_btn: ['Arizani allaqachon topshirganman', 'Заявка уже подана', 'I have already submitted my application'],
   anyway: ['Baribir ariza boshlash', 'Всё равно начать заявку', 'Start an application anyway'],
   anyway_c: [
     "Topshirishni hech kim taqiqlamaydi. Lekin rasmiy sahifa yuqoridagilarni so'raydi, universitet arizani rad etishi mumkin.",

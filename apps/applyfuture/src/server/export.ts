@@ -3,7 +3,7 @@
 import type { Lang } from '../shared/names';
 import { noticeText, type NoticeKind } from '../shared/notify';
 import type { Export } from '../shared/types';
-import { snapshotOf } from './apps';
+import { byStudent, snapshotOf } from './apps';
 import { openText } from './crypto';
 import { parse, stmt, type Bindings } from './db';
 import { readLetters } from './letters';
@@ -13,8 +13,8 @@ const PARTS = {
   account: 'SELECT email, name, lang, google_sub IS NOT NULL AS google, mail_on, inbox, consent_at, consent_version, seen_at, created_at FROM users WHERE id = ?',
   documents: `SELECT d.id, d.type, d.part, d.lang, d.about, d.title, d.status, d.reason, d.expires_on, d.reviewed_at, d.replaced_by, d.created_at, f.name, f.mime, f.size
                 FROM documents d JOIN files f ON f.id = d.file_id WHERE d.user_id = ? ORDER BY d.id`,
-  applications: `SELECT id, json_extract(uni, '$.name') AS university, program_code AS program, term, major, status, student_note, app_number, courier, tracking,
-                        interview_at, interview_place, offer_until, snapshot, created_at, submitted_at, sent_at, decided_at FROM applications WHERE user_id = ? ORDER BY id`,
+  applications: `SELECT id, json_extract(uni, '$.name') AS university, program_code AS program, term, major, status, student_note, iif(${byStudent('a')}, 'student', 'us') AS sender, app_number,
+                        courier, tracking, interview_at, interview_place, offer_until, snapshot, created_at, submitted_at, sent_at, decided_at FROM applications a WHERE user_id = ? ORDER BY id`,
   papers: `SELECT x.application_id, x.key, x.document_id, x.added_at, x.replaced_at
              FROM application_docs x JOIN applications a ON a.id = x.application_id WHERE a.user_id = ? ORDER BY x.id`,
   // Every step is theirs to see; a private note under it is not (apps.ts).

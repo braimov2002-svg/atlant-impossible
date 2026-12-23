@@ -92,7 +92,7 @@ export const people = dict({
 
   // one student: the next step
   do_check: ['Arizani tekshiring', 'Проверьте заявку', 'Check the application'],
-  do_send: ['Arizani universitetga topshiring', 'Подайте заявку в университет', 'Submit the application'],
+  do_send: ['Arizani hamkor universitetga topshiring', 'Подайте заявку в университет-партнёр', 'Submit the application to our partner university'],
   do_go_on: ['Arizani davom ettiring', 'Продолжите работу с заявкой', 'Go on with the application'],
   do_day: ['{uni}. {day}gacha ulgurish kerak.', '{uni}. Нужно успеть до {day}.', '{uni}. It has to be done by {day}.'],
   do_late: ['{uni}. Muddati {day} edi, kechikyapmiz.', '{uni}. Срок был {day}, мы опаздываем.', '{uni}. It was due on {day}, we are late.'],
@@ -115,8 +115,9 @@ export const people = dict({
   calm: ['Hozir sizdan hech narsa kerak emas', 'Сейчас от вас ничего не нужно', 'Nothing is needed from you now'],
   calm_asked: ['Talabaga {when} yozganmiz. Endi javobini kutamiz.', 'Мы писали студенту {when}. Теперь ждём ответа.', 'We wrote to the student {when}. Now we wait for an answer.'],
   calm_other: ['{uni} arizasini {name} olib boryapti.', 'Заявку в {uni} ведёт {name}.', '{name} is handling the application to {uni}.'],
-  calm_uni: ['Universitet javobini kutyapmiz: {uni}.', 'Ждём ответа университета: {uni}.', 'We are waiting for the university: {uni}.'],
+  calm_uni: ['Universitet hali javob bermagan: {uni}.', 'Университет ещё не ответил: {uni}.', 'No answer from the university yet: {uni}.'],
   calm_draft: ['Talaba qoralamani hali yubormagan.', 'Студент ещё не отправил черновик.', 'The student has not sent the draft yet.'],
+  calm_turn: ['Endi navbat talabada.', 'Теперь очередь студента.', "It is the student's turn now."],
   calm_none: ['Talaba hali ariza boshlamagan.', 'Студент ещё не начал ни одной заявки.', 'The student has not started an application yet.'],
   calm_done: ['Hamma arizalari yakunlangan.', 'Все заявки завершены.', 'All applications are finished.'],
 
@@ -309,9 +310,9 @@ export const people = dict({
     'The account, the profile, documents and files, letters from universities, the conversation. Applications not submitted yet are cancelled.',
   ],
   erase_apps: [
-    "Universitetda turgan arizalari: {list}. Bu yerdan o'chirish ularni to'xtatmaydi. Kerak bo'lmasa, avval universitetdan qaytarib oling.",
-    'Заявки, которые уже в университете: {list}. Удаление здесь их не отзывает. Если они больше не нужны, сначала отзовите их.',
-    'Already at the university: {list}. Erasing the student here does not withdraw them. If they are no longer wanted, withdraw them first.',
+    "Universitetda turgan arizalari: {list}. Bu yerdan o'chirish ularni to'xtatmaydi. Kerak bo'lmasa, avval ularni universitetdan qaytarib olish kerak.",
+    'Заявки, которые уже в университете: {list}. Удаление здесь их не отзывает. Если они больше не нужны, сначала их нужно отозвать в университете.',
+    'Already at the university: {list}. Erasing the student here does not withdraw them. If they are no longer wanted, they have to be withdrawn there first.',
   ],
   erase_stays: ['Qoladi', 'Останется', 'Stays'],
   erase_stays_text: [
@@ -353,7 +354,6 @@ export const deeds = dict({
   rejected: ['Natija: talabaga qaytarilgan', 'Результат: возвращён студенту', 'Result: sent back to the student'],
   profile: ['Talabaning sahifasini ochgan', 'Открыта страница студента', 'Opened the page of the student'],
   profile_edit: ["Profilni o'zgartirgan: {what}", 'Изменён профиль: {what}', 'Changed the profile: {what}'],
-  portal: ["Universitet portalining parolini ko'rgan", 'Показан пароль от портала университета', 'Saw the password of the university portal'],
   status: ['Ariza holati:', 'Новый статус заявки:', 'Application moved to:'],
   was: ['Oldin: {from}', 'Было: {from}', 'Before: {from}'],
   take: ["Mas'ul xodim qilib belgilagan: {name}", 'Назначен ответственный: {name}', 'Handed over to {name}'],

@@ -232,10 +232,13 @@ function tools(size, trouble) {
       });
       return p;
     },
-    /** An application of this student at the first open university; `sent`: with all papers, handed in. */
-    async application(student, { sent = false, papers = sent, nth = 0 } = {}) {
-      const place = openPlaces((await catalog(student)).universities)[nth];
-      const { id } = await student.api('POST', '/applications', { university_id: place.university_id, program_code: place.program_code });
+    /**
+     * An application of this student at the first open university where our team submits it; `by`: 'student' – where they do it
+     * themselves, '' – at any; `term`: for this start and not the next one; `sent`: with all papers, handed in.
+     */
+    async application(student, { sent = false, papers = sent, nth = 0, by = 'us', term } = {}) {
+      const place = openPlaces((await catalog(student)).universities, 'bachelor', by)[nth];
+      const { id } = await student.api('POST', '/applications', { university_id: place.university_id, program_code: place.program_code, term });
       if (papers) await hands(student.api, id, student.person);
       if (sent) await student.api('POST', `/applications/${id}/submit`);
       return { id, ...place };

@@ -5,9 +5,10 @@ import { applications } from '../i18n/applications';
 import { Chat } from '../ui/chat';
 import { Sheet } from '../ui/float';
 import { Avatar, Btn, Section } from '../ui/kit';
+import { useWords } from './words';
 
 export function People({ a, ask }: { a: AppDetail; ask: () => void }) {
-  const t = useT(applications);
+  const t = useWords()(a);
   return (
     <Section title={t('people')}>
       <div className="stack g12">

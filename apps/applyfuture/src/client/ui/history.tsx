@@ -1,7 +1,7 @@
 // What has happened with an application, and the letters the university has sent.
 import { useState, type ReactNode } from 'react';
 import type { AppDetail, AppEvent, Letter } from '../../shared/types';
-import { STATUSES } from '../../shared/status';
+import { MARKS, STATUSES } from '../../shared/status';
 import { useApp, useFmt, useT } from '../context';
 import { dict } from '../i18n';
 import { Sheet } from './float';
@@ -17,12 +17,12 @@ const texts = dict({
   only_staff: ["Faqat xodimlar ko'radi", 'Видят только сотрудники', 'Only staff can see this'],
   unusual: ['Odatdagi tartibdan tashqari', 'Вне обычного порядка', 'Out of the usual order'],
   system: ['Tizim', 'Система', 'The system'],
+  by_student: ['Talaba belgilagan', 'Отметка студента', 'Marked by the student'],
+  by_you: ['Siz belgilagansiz', 'Ваша отметка', 'Marked by you'],
   earlier: ["Oldingilarini ko'rsatish ({n})", 'Показать более ранние ({n})', 'Show earlier ones ({n})'],
   f_staff_id: ["mas'ul xodim", 'ответственный', 'staff member in charge'],
   f_app_number: ['ariza raqami', 'номер заявки', 'application number'],
-  f_portal_url: ['kabinet havolasi', 'ссылка на кабинет', 'portal link'],
-  f_portal_login: ['kabinet logini', 'логин кабинета', 'portal login'],
-  f_portal_secret: ['kabinet paroli', 'пароль кабинета', 'portal password'],
+  f_sent_at: ['topshirilgan kun', 'день подачи', 'day of submission'],
   f_courier: ['yetkazib berish xizmati', 'служба доставки', 'courier'],
   f_tracking: ['trek raqami', 'трек-номер', 'tracking number'],
   f_expected_on: ['kutilayotgan javob kuni', 'ожидаемый день ответа', 'expected answer day'],
@@ -46,12 +46,23 @@ export function lastWord(a: AppDetail): AppEvent | undefined {
   return last && now.length && !now.includes(last.note) ? { ...last, note: now[0] } : last;
 }
 
+/** Who did it. What the university has answered, a student writes down themselves: that is their mark and not our word. `student`: whose application it is, for our staff. */
+export function useWho(student?: number) {
+  const t = useT(texts);
+  const { user } = useApp();
+  const staff = user!.role !== 'student';
+  const theirs = staff ? student : user!.id;
+  return (e: AppEvent) =>
+    e.by && e.by.id === theirs && e.kind === 'status' && (MARKS as readonly string[]).includes(e.status!) ? t(staff ? 'by_student' : 'by_you') : e.by?.name ?? (staff ? t('system') : '');
+}
+
 /** Newest first. The student sees no private notes: the server leaves them out. */
-export function History({ events, first = 5 }: { events: AppEvent[]; first?: number }) {
+export function History({ events, student, first = 5 }: { events: AppEvent[]; student?: number; first?: number }) {
   const t = useT(texts);
   const f = useFmt();
   const { user } = useApp();
   const staff = user!.role !== 'student';
+  const whose = useWho(student);
   const [all, setAll] = useState(false);
   const list = [...events].reverse();
   const look = (e: AppEvent): { icon: IconName; tone: string; title: string } => {
@@ -67,14 +78,13 @@ export function History({ events, first = 5 }: { events: AppEvent[]; first?: num
       <ol className="history">
         {list.slice(0, all ? undefined : first).map((e) => {
           const { icon, tone, title } = look(e);
-          const who = e.by?.name ?? (staff ? t('system') : '');
           return (
             <li key={e.id} className={tone}>
               <Icon name={icon} size={20} />
               <div>
                 {title && <b>{title}</b>}
                 {e.note && e.kind !== 'edit' && <p>{e.note}</p>}
-                <small>{[who, f.moment(e.at)].filter(Boolean).join(', ')}</small>
+                <small>{[whose(e), f.moment(e.at)].filter(Boolean).join(', ')}</small>
                 {staff && (!e.public || e.unusual) && (
                   <span className="cluster g8">{!e.public && e.kind !== 'edit' && <Tag><Icon name="lock-simple" size={14} />{t('only_staff')}</Tag>}{e.unusual && <Tag tone="warn">{t('unusual')}</Tag>}</span>
                 )}

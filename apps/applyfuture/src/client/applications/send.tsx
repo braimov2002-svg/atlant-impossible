@@ -2,8 +2,7 @@
 import type { AppDetail } from '../../shared/types';
 import type { Status } from '../../shared/status';
 import { api, ApiError } from '../api';
-import { useT } from '../context';
-import { applications } from '../i18n/applications';
+import { useApp } from '../context';
 import { useProfile } from '../matches';
 import { isBroken } from '../papers/plan';
 import { Link } from '../router';
@@ -14,9 +13,11 @@ import { useChange } from './change';
 import { fillIn } from './fields';
 import { Programme } from './panel';
 import { groupsOf, useItemName } from './papers';
+import { useWords, whereOf } from './words';
 
 export function SendSheet({ a, onClose, onSent, onRefused }: { a: AppDetail; onClose: () => void; onSent: (to: Status) => Promise<void>; /** Something is missing after all, or it has gone already: the page now says what. */ onRefused: () => Promise<void> }) {
-  const t = useT(applications);
+  const t = useWords()(a);
+  const { online } = useApp();
   const name = useItemName();
   const { busy, error, change } = useChange();
   const person = useProfile().data?.profile.person;
@@ -37,7 +38,7 @@ export function SendSheet({ a, onClose, onSent, onRefused }: { a: AppDetail; onC
   return (
     <Sheet
       title={t(again ? 'resend_q' : 'send_q')} onClose={onClose}
-      foot={<><Btn kind="line" onClick={onClose}>{t('cancel')}</Btn><Btn icon="paper-plane-tilt" busy={busy} onClick={() => void send()}>{t(again ? 'resend' : 'send_btn')}</Btn></>}
+      foot={<><Btn kind="line" onClick={onClose}>{t('cancel')}</Btn><Btn icon="paper-plane-tilt" busy={busy} disabled={!online} onClick={() => void send()}>{t(again ? 'resend' : 'send_btn')}</Btn></>}
     >
       <div className="stack g20">
         <div className="ap-head"><Programme a={a} uni /></div>
@@ -54,8 +55,9 @@ export function SendSheet({ a, onClose, onSent, onRefused }: { a: AppDetail; onC
           </ul>
           {later.length > 0 && <p className="small muted">{t('send_later', { docs: later.map((i) => name(i)).join(', ') })}</p>}
         </section>
-        <p>{t('send_how')}</p>
+        <p>{t('send_how', { where: whereOf(t, a) })}</p>
         <ErrorLine error={error} />
+        {!online && <p className="muted">{t('send_online')}</p>}
       </div>
     </Sheet>
   );

@@ -153,6 +153,7 @@ b, strong { font-weight: 650; }
 .tile.plain { --t-ground: var(--tint-2); --t-ink: var(--muted); }
 /* The sign, large, behind the words of a blue panel. */
 .summit { position: absolute; right: -28px; bottom: -56px; width: min(300px, 62%); height: auto; pointer-events: none; }
+@media (max-width: 599px) { .summit { right: -66px; bottom: -44px; width: 176px; } }
 .summit-way { fill: none; stroke: #ffffff; stroke-width: 8; stroke-linecap: round; stroke-dasharray: 1; opacity: 0.9; }
 .summit-top { fill: var(--brand); stroke: #ffffff; stroke-width: 9; }
 .summit.first > .summit-way { animation: climb 1.1s 0.2s cubic-bezier(0.45, 0, 0.2, 1) backwards; }

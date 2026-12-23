@@ -44,6 +44,9 @@ it('is all that we have of them, with what was sent as it was sent', async () =>
   await does(staff.c, 'POST', `/applications/${id}/notes`, { note: 'We are on it', public: true });
   await does(staff.c, 'POST', `/applications/${id}/notes`, { note: 'Only between us' });
   await does(staff.c, 'POST', `/applications/${id}/letters`, upload({ from: 'Office', subject: 'Received', body: 'We have your papers', file: pdf(300, 'receipt.pdf') }));
+  // The university answers her and not us: she writes it down herself.
+  await does(her.c, 'POST', `/applications/${id}/mark`, { from: 'submitted', to: 'sent', number: 'A-77' });
+  await does(her.c, 'POST', `/applications/${id}/mark`, { from: 'sent', to: 'fix', note: 'A newer photo' });
   await sql(`INSERT INTO push_subs (endpoint, user_id) VALUES ('https://push.example/1', ?)`, her.id);
 
   const { status, body } = await her.c('GET', '/auth/export');
@@ -54,7 +57,7 @@ it('is all that we have of them, with what was sent as it was sent', async () =>
     profile: { person: { surname: 'KARIMOVA', passport_no: 'FA1234567', address: 'Samarqand, Registon 1' }, family: { father_name: 'KARIMOV ALISHER' }, school: { grade: 4.5 }, certs: [{ test: 'ielts' }] },
     documents: [{ id: first, type: 'passport', name: 'first.pdf', replaced_by: second }, { type: 'photo' }, { type: 'school_diploma' }, { type: 'school_transcript' }, { id: second, type: 'passport', name: 'second.pdf', replaced_by: null }],
     applications: [{
-      id, university: 'Seoul Sample', program: 'bachelor-en', term, major: 'Design', status: 'submitted', student_note: 'Evening classes, please',
+      id, university: 'Seoul Sample', program: 'bachelor-en', term, major: 'Design', status: 'fix', student_note: 'Evening classes, please', sender: 'student', app_number: 'A-77', sent_at: expect.any(String),
       sent: { at: expect.any(String), profile: { person: { address: 'Tashkent, Chilonzor 5' } } },
     }],
     letters: [{ application_id: id, from: 'Office', subject: 'Received', body: 'We have your papers', files: [{ name: 'receipt.pdf' }] }],
@@ -65,7 +68,7 @@ it('is all that we have of them, with what was sent as it was sent', async () =>
     reports: [{ university: 'Seoul Sample', program: 'bachelor-en', part: 'price', text: 'It is dearer', state: 'right', answer: 'It is right' }],
     devices: [{ endpoint: 'https://push.example/1' }],
   });
-  expect(all.applications[0].steps).toMatchObject([{ status: 'submitted' }, { kind: 'edit', doc: 'passport' }, { note: 'We are on it' }, { note: 'Received' }]);
+  expect(all.applications[0].steps).toMatchObject([{ status: 'submitted' }, { kind: 'edit', doc: 'passport' }, { note: 'We are on it' }, { note: 'Received' }, { status: 'sent' }, { status: 'fix', note: 'A newer photo' }]);
   expect(all.applications[0].papers.filter((x) => x.key.startsWith('passport'))).toEqual([
     { document_id: first, key: 'passport:main', added_at: expect.any(String), replaced_at: expect.any(String) },
     { document_id: second, key: 'passport:main', added_at: expect.any(String), replaced_at: null },

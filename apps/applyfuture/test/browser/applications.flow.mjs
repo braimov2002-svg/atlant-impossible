@@ -22,7 +22,7 @@ const uploads = async (p, title, file) => {
 const moves = async (staff, id, ...steps) => {
   for (const [status, more] of steps) await staff.api('POST', `/applications/${id}/status`, { status, ...more });
 };
-const atUni = [['preparing'], ['sent', { number: 'HS-27-0091', portal_url: 'https://example.edu/apply', portal_login: 'malika', portal_password: 'maxfiy-parol' }]];
+const atUni = [['preparing'], ['sent', { number: 'HS-27-0091' }]];
 /** What the page asks of the server from now on. */
 const asked = (p, what) => {
   const seen = [];
@@ -112,13 +112,14 @@ export default {
     await says(s, 'Arizangizni tekshiryapmiz');
     await s.seesNot('Ariza yuborilmadi');
 
-    const b = await t.application(s, { papers: true, nth: 1 });
+    const b = await t.application(s, { papers: true, by: 'student' });
     await s.page.route('**/submit', async (r) => (await r.fetch(), await r.abort()));
     await s.open(`/apps/${b.id}`);
-    await s.press('Arizani yuborish');
-    await inside(s, 'Arizani yuborasizmi?', 'Arizani yuborish');
+    // Only for a check: at this university they submit it themselves.
+    await s.press('Tekshiruvga yuborish');
+    await inside(s, 'Arizani tekshiruvga yuborasizmi?', 'Tekshiruvga yuborish');
     await says(s, 'Arizangizni tekshiryapmiz');
-    await dialog(s, 'Arizani yuborasizmi?').waitFor({ state: 'detached' });
+    await dialog(s, 'Arizani tekshiruvga yuborasizmi?').waitFor({ state: 'detached' });
   },
 
   'without a connection nothing is lost, and the second press sends it': async (t) => {
@@ -126,10 +127,16 @@ export default {
     const a = await t.application(s, { papers: true });
     await s.open(`/apps/${a.id}`);
     await s.press('Arizani yuborish');
+    const sheet = dialog(s, 'Arizani yuborasizmi?');
     await s.ctx.setOffline(true);
-    await inside(s, 'Arizani yuborasizmi?', 'Arizani yuborish');
-    await dialog(s, 'Arizani yuborasizmi?').getByText(/Internetga ulanib bo‘lmadi/).waitFor();
+    await sheet.getByText('Yuborish uchun internetga ulaning.').waitFor();
+    t.check(await sheet.getByRole('button', { name: 'Arizani yuborish' }).isDisabled(), 'it can be sent without the internet');
     await s.ctx.setOffline(false);
+    // The line is dead, and the device does not know it.
+    await s.page.route('**/submit', (r) => r.abort());
+    await inside(s, 'Arizani yuborasizmi?', 'Arizani yuborish');
+    await sheet.getByText(/Internetga ulanib bo‘lmadi/).waitFor();
+    await s.page.unroute('**/submit');
     await inside(s, 'Arizani yuborasizmi?', 'Arizani yuborish');
     await says(s, 'Arizangiz yuborildi');
   },
@@ -206,6 +213,27 @@ export default {
     await dialog(s, 'Savol berish').waitFor();
   },
 
+  'a programme that is no longer listed leads to others, at its university only while that is listed': async (t) => {
+    const s = await t.student({ profile: true });
+    const a = await t.application(s);
+    const gone = { shut: 'gone', blocks: ['program_gone'] };
+    await stands(s, a.id, gone);
+    await s.open(`/apps/${a.id}`);
+    await says(s, 'Bu dastur endi yo‘q');
+    await s.sees('Boshqa universitetlarni ko‘rish');
+    await s.sees('Shu universitetning dasturlari');
+    await s.page.unrouteAll();
+    const { university } = await s.api('GET', `/applications/${a.id}`);
+    await stands(s, a.id, { ...gone, university: { ...university, id: 0 } });
+    await s.open(`/apps/${a.id}`);
+    await says(s, 'Bu dastur endi yo‘q');
+    // The programmes that can be had stand below as soon as the catalog has come.
+    await s.page.getByRole('link', { name: 'Hammasini ko‘rish' }).waitFor();
+    await s.seesNot('Shu universitetning dasturlari');
+    await s.press('Boshqa universitetlarni ko‘rish');
+    await s.at('/study');
+  },
+
   'a place is offered and accepted': async (t) => {
     const [s, staff] = [await t.student({ profile: true }), await t.member()];
     const a = await t.application(s, { sent: true });
@@ -237,7 +265,7 @@ export default {
     await s.press('Yangi ariza boshlash');
     await s.at(`/u/${a.slug}`);
     // Beside an open one it lies folded away, and stays unfolded for whoever comes back from it.
-    await t.application(s, { nth: 1 });
+    await t.application(s, { by: 'student' });
     await s.open('/apps');
     await s.seesNot(a.name);
     await s.page.getByText('Yakunlangan arizalar: 1 ta').click();
@@ -248,7 +276,7 @@ export default {
     await s.sees(a.name);
   },
 
-  'an interview goes into the calendar, and the portal shows its password only on a press': async (t) => {
+  'an interview goes into the calendar': async (t) => {
     const [s, staff] = [await t.student({ profile: true }), await t.member()];
     const a = await t.application(s, { sent: true });
     await moves(staff, a.id, ...atUni, ['interview', { interview_at: `${day(4)} 05:00:00`, interview_place: 'https://example.com/zoom' }]);
@@ -258,11 +286,6 @@ export default {
     const file = await s.file(() => s.press('Taqvimga qo‘shish'));
     const text = file.bytes.toString('utf8');
     t.check(file.name.endsWith('.ics') && text.includes(`DTSTART:${day(4).replaceAll('-', '')}T050000Z\r\n`) && text.includes('LOCATION:https://example.com/zoom'), `the calendar file is ${file.name}:\n${text}`);
-    await s.seesNot('maxfiy-parol');
-    await s.press('Parol: Ko‘rsatish');
-    await s.sees('maxfiy-parol');
-    await s.press('Parolni yashirish');
-    await s.seesNot('maxfiy-parol');
   },
 
   'a draft is changed, kept and at last deleted': async (t) => {

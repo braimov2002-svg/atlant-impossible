@@ -26,7 +26,7 @@ import { UploadSheet, type UploadWhat } from './ui/upload';
 import './styles.css';
 
 const line = (over: Partial<LineInput>) =>
-  stations({ status: 'preparing', dates: { draft: '2026-12-01 09:00:00', submitted: '2026-12-10 09:00:00' }, originals: true, interview: 'yes', check_due: '2026-12-12', send_due: '2026-12-28', expected: '2027-02-20', interview_at: null, ...over });
+  stations({ status: 'preparing', sender: 'us', dates: { draft: '2026-12-01 09:00:00', submitted: '2026-12-10 09:00:00' }, originals: true, interview: 'yes', close_on: '2027-01-15', close_sure: true, check_due: '2026-12-12', send_due: '2026-12-28', expected: '2027-02-20', interview_at: null, ...over });
 const SLUGS = ['sejong', 'woosong', 'yonsei', 'inha', 'gachon', 'latvia', 'debrecen', 'masaryk', 'passau', 'tum', 'asu', 'webster', 'coventry', 'snu', 'kyungpook', 'pusan', 'ajou', 'incheon', 'vistula', 'sapienza', 'greenwich', 'ucw', 'gisma', 'constructor'];
 
 /** The seven people of the module's description and the demo's institutions: the first programme of each group. */
@@ -80,7 +80,7 @@ function Parts() {
           <History events={[
             { id: 1, at: '2026-12-01 09:00:00', kind: 'status', status: 'submitted', unusual: false, doc: null, note: '', public: true, by: { id: 4, name: 'Malika Karimova' } },
             { id: 2, at: '2026-12-03 09:00:00', kind: 'status', status: 'fix', unusual: false, doc: 'passport', note: 'Rasm xira, pastki qatorni o‘qib bo‘lmayapti.', public: true, by: { id: 2, name: 'Nodira Aliyeva' } },
-            { id: 3, at: '2026-12-04 10:00:00', kind: 'edit', status: null, unusual: false, doc: null, note: 'portal_login,portal_secret', public: false, by: { id: 2, name: 'Nodira Aliyeva' } },
+            { id: 3, at: '2026-12-04 10:00:00', kind: 'edit', status: null, unusual: false, doc: null, note: 'app_number,tracking', public: false, by: { id: 2, name: 'Nodira Aliyeva' } },
             { id: 4, at: '2026-12-05 10:00:00', kind: 'note', status: null, unusual: false, doc: null, note: 'Universitetga qo‘ng‘iroq qildim, javob dushanba kuni.', public: false, by: { id: 2, name: 'Nodira Aliyeva' } },
             { id: 5, at: '2026-12-20 10:00:00', kind: 'letter', status: null, unusual: false, doc: null, note: 'Admission result', public: true, by: null },
             { id: 6, at: '2026-12-21 10:00:00', kind: 'status', status: 'accepted', unusual: true, doc: null, note: '', public: true, by: { id: 2, name: 'Nodira Aliyeva' } },
@@ -128,6 +128,7 @@ function Gallery() {
       <Section title="Yo‘l" action={<a href="#x" className="link">Hammasi</a>}>
         <div className="stack g32">
           <Route line={line({})} shape="auto" />
+          <Route line={line({ sender: 'student', send_due: null })} shape="auto" />
           <Route line={line({ status: 'accepted', dates: { draft: '2026-10-01 09:00:00', submitted: '2026-10-10 09:00:00', sent: '2026-10-15 09:00:00', review: '2026-10-20 09:00:00', accepted: '2026-12-20 09:00:00' }, interview: 'no', originals: false })} shape="auto" />
           <Route line={line({ status: 'fix' })} shape="mini" />
           <Route line={line({ status: 'rejected', dates: { draft: '2026-10-01 09:00:00', submitted: '2026-10-10 09:00:00', sent: '2026-10-15 09:00:00', rejected: '2026-12-20 09:00:00' } })} shape="mini" />

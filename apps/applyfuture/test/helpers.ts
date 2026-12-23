@@ -20,12 +20,16 @@ let stop: () => Promise<void>;
 export const FILE_KEY = btoa('0123456789abcdef0123456789abcdef');
 export const PASSWORD = 'sinov-parol';
 
-/** A fresh, empty database. `more` switches features on: { RESEND_API_KEY, MAIL_FROM, … }. */
-export async function startDb(more: Partial<Bindings> = {}) {
+/** A fresh, empty database. `more` switches features on: { RESEND_API_KEY, MAIL_FROM, … }. `upTo`: as it was after that migration. */
+export async function startDb(more: Partial<Bindings> = {}, upTo?: string) {
   const proxy = await getPlatformProxy<Bindings>({ configPath: `${root}wrangler.jsonc`, persist: false });
   env = { ...proxy.env, FILE_KEY, SETUP_CODE: 'birinchi-admin', ...more };
   stop = proxy.dispose;
-  const files = readdirSync(`${root}migrations`).filter((f) => f.endsWith('.sql')).sort();
+  await migrate('0001', upTo);
+}
+/** From one migration to another, both included: '0004'. */
+export async function migrate(from: string, to = '9999') {
+  const files = readdirSync(`${root}migrations`).filter((f) => f.endsWith('.sql') && f.slice(0, 4) >= from && f.slice(0, 4) <= to).sort();
   const sql = files.map((f) => readFileSync(`${root}migrations/${f}`, 'utf8').replace(/--.*$/gm, '')).join('\n');
   const list = sql.split(/;[ \t]*(?:\n|$)/).map((s) => s.trim()).filter(Boolean);
   await env.DB.batch(list.map((s) => env.DB.prepare(s)));
@@ -137,9 +141,9 @@ export async function addUniversity(over: Partial<University> = {}): Promise<num
   const u = university(over);
   const [{ meta }] = await env.DB.batch([
     env.DB.prepare(
-      `INSERT INTO institutions (slug, country, name, name_local, city, kind, type, website, aliases, data, checked_at, state, active, data_rev)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, date('now', '+5 hours'), 'published', 1, 1)`,
-    ).bind(u.slug, u.country, u.name, u.name_local ?? '', u.city, u.kind, u.type, u.website, JSON.stringify(u.aliases), JSON.stringify(u)),
+      `INSERT INTO institutions (slug, country, name, name_local, city, kind, type, website, submit, aliases, data, checked_at, state, active, data_rev)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, date('now', '+5 hours'), 'published', 1, 1)`,
+    ).bind(u.slug, u.country, u.name, u.name_local ?? '', u.city, u.kind, u.type, u.website, u.submit, JSON.stringify(u.aliases), JSON.stringify(u)),
     env.DB.prepare(`UPDATE countries SET state = 'open' WHERE code = ?`).bind(u.country),
     env.DB.prepare(`INSERT INTO accreditations (institution_id, body, state, checked_at) SELECT id, 'Ministry', 'confirmed', date('now', '+5 hours') FROM institutions WHERE slug = ?`).bind(u.slug),
     env.DB.prepare(`INSERT INTO programs (institution_id, code, state, checked_at) SELECT id, 'only-to-be-seen', 'confirmed', date('now', '+5 hours') FROM institutions WHERE slug = ?`).bind(u.slug),

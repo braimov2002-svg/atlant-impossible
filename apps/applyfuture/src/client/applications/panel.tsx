@@ -1,13 +1,14 @@
 // The frame of the page's one answer: what is happening, what to do, whose turn it is, how much time there is.
 import type { ReactNode, RefObject } from 'react';
 import type { AppDetail } from '../../shared/types';
-import { useFmt, useT } from '../context';
-import { applications } from '../i18n/applications';
+import { useFmt } from '../context';
 import { CopyBtn } from '../ui/kit';
 import { Route } from '../ui/line';
 import { Tile } from '../ui/tile';
+import type { Tell } from './mark';
 import type { Step } from './sure';
-import { turnOf, useWhen } from './when';
+import { isOut, turnOf, useWhen } from './when';
+import { useWords } from './words';
 
 /** What every state of the answer needs. */
 export interface Frame {
@@ -18,19 +19,23 @@ export interface Frame {
   ask: () => void;
   /** Asks before a step that cannot be taken back. */
   sure: (step: Step) => void;
+  /** Where the student deals with the university: opens the sheet in which they write down what has happened. */
+  tell: (what: Tell) => void;
 }
 
-export function Panel({ a, heading, line, title, text, quiet, className = '', cover, children }: Omit<Frame, 'ask' | 'sure'> & {
+export function Panel({ a, heading, line, tell, title, text, quiet, bare, className = '', cover, children }: Omit<Frame, 'ask' | 'sure'> & {
   title: ReactNode;
   text?: ReactNode;
   /** An application that is over: no longer glazed. */
   quiet?: boolean;
+  /** Its words say already whose turn it is and how much time there is. */
+  bare?: boolean;
   className?: string;
   /** Lies over the panel. */
   cover?: ReactNode;
   children?: ReactNode;
 }) {
-  const t = useT(applications);
+  const t = useWords()(a);
   const f = useFmt();
   const when = useWhen()(a);
   return (
@@ -40,11 +45,14 @@ export function Panel({ a, heading, line, title, text, quiet, className = '', co
         <h2 className="answer" ref={heading} tabIndex={-1}>{title}</h2>
         {text && <p className="lead">{text}</p>}
         {children}
-        <ul className="ap-strip">
-          <li><b>{t(a.shut === 'closed' && !a.intakes.length ? 'w_closed' : `turn_${turnOf(a)}`)}</b><span>{f.status(a.status)}</span></li>
-          {when && <li><b>{when.left || when.short}</b>{when.left && <span>{when.short}</span>}</li>}
-          {a.portal?.number && <li><b className="ap-number"><span className="tab-num">{a.portal.number}</span><CopyBtn text={a.portal.number} label={`${t('app_number')}: ${t('copy')}`} /></b><span>{t('app_number')}</span></li>}
-        </ul>
+        {!bare && (
+          <ul className="ap-strip">
+            <li><b>{t(a.shut === 'closed' && !a.intakes.length ? 'w_closed' : `turn_${turnOf(a)}`)}</b><span>{f.status(a.status)}</span></li>
+            {when && <li><b>{when.left || when.short}</b>{when.left && <span>{when.short}</span>}</li>}
+            {a.number ? <li><b className="ap-number"><span className="tab-num">{a.number}</span><CopyBtn text={a.number} label={`${t('app_number')}: ${t('copy')}`} /></b><span>{t('app_number')}</span></li>
+              : isOut(a) && a.status !== 'accepted' && a.status !== 'rejected' && <li><button type="button" className="link" onClick={() => tell('sent')}>{t('number_add')}</button></li>}
+          </ul>
+        )}
       </div>
       {cover}
     </section>

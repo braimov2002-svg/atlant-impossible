@@ -32,6 +32,7 @@ const texts = dict({
   s_expired: ["Muddati o'tgan", 'Срок истёк', 'Expired'],
   s_optional: ['Shart emas', 'Необязательно', 'Optional'],
   s_staff: ["Xodimimiz to'ldiradi", 'Заполнит наш сотрудник', 'Our staff fill it in'],
+  s_own: ["O'zingiz to'ldirasiz", 'Заполняете сами', 'You fill it in yourself'],
   s_later: ['Keyinroq kerak bo\'ladi', 'Понадобится позже', 'Needed later'],
   s_direct: ['Boshqa odam yuboradi', 'Отправит другой человек', 'Sent by somebody else'],
   write: ['Xodimga yozish', 'Написать сотруднику', 'Write to our staff'],
@@ -84,12 +85,13 @@ const STATE: Record<ItemState, { icon: IconName; tone: string }> = {
 /**
  * «Tasdiqlangan», «Almashtirish kerak» … with its own shape. `later`: a required paper that may come
  * after sending. `direct`: somebody else sends it. `quiet`: among uploaded papers, where «uploaded» is nothing special.
+ * `own`: the student submits the application, and so fills in the forms that our staff fill in for a partner.
  */
-export function DocState({ state, later, direct, quiet }: { state: ItemState; later?: boolean; direct?: boolean; quiet?: boolean }) {
+export function DocState({ state, later, direct, quiet, own }: { state: ItemState; later?: boolean; direct?: boolean; quiet?: boolean; own?: boolean }) {
   const t = useT(texts);
   const as = direct ? 'direct' : later && state === 'missing' ? 'later' : state;
   const { icon, tone } = as === 'direct' ? { icon: 'paper-plane-tilt' as IconName, tone: 'off' } : as === 'later' ? { icon: 'clock' as IconName, tone: 'off' } : STATE[as];
-  return <span className={`doc-state ${quiet && state === 'uploaded' ? 'off' : tone}`}><Icon name={icon} size={18} />{t(`s_${as}`)}</span>;
+  return <span className={`doc-state ${quiet && state === 'uploaded' ? 'off' : tone}`}><Icon name={icon} size={18} />{t(as === 'staff' && own ? 's_own' : `s_${as}`)}</span>;
 }
 /** What somebody else sends to the university, such as a letter by a teacher: nothing to upload, and the note says who does it and what we have to know. */
 export function OthersSend({ items, ask }: { items: { key: string; type: DocType; uni?: string; note?: Text3 | null }[]; /** Opens the talk about one application; otherwise the page of messages. */ ask?: () => void }) {

@@ -1,6 +1,6 @@
 // The contract between the server and the screens: every answer of /api, by name.
 // Dates are 'YYYY-MM-DD', moments are UTC 'YYYY-MM-DD HH:MM:SS' as SQLite writes them.
-import type { CountryInfo, INSTITUTION_TYPES, Program, Source, SUBMITS, University } from './catalog.ts';
+import type { applicationFee, CountryInfo, INSTITUTION_TYPES, Program, Source, SUBMITS, University } from './catalog.ts';
 import type { DocLike, DocStatus, Item, Part } from './checklist.ts';
 import type { FactRow, FactTable } from './facts.ts';
 import type { FactState } from './publish.ts';
@@ -8,13 +8,13 @@ import type { Rates, Rules } from './rounds.ts';
 import type { Country, Currency, DocType, Lang, Level, Text3 } from './names.ts';
 import type { NoticeKind, NoticeParams } from './notify.ts';
 import type { ProblemCode, Profile } from './profile.ts';
-import type { Station, Status, Turn } from './status.ts';
+import type { Mark, Station, Status, Turn } from './status.ts';
 
 export const ROLES = ['student', 'staff', 'admin'] as const;
 export type Role = (typeof ROLES)[number];
 
 /** The version of the privacy text a student agrees to; a new text means asking again. */
-export const CONSENT_VERSION = '2026-12-22';
+export const CONSENT_VERSION = '2026-12-23';
 
 // --- account -------------------------------------------------------------
 
@@ -416,13 +416,15 @@ export interface UniBrief {
   name_local: string;
   country: Country;
   city: string;
+  /** How an application gets there, see `senderOf` in shared/status.ts: live for a draft, as of the sending for the rest. */
+  submit: University['submit'];
 }
 export interface AppRow {
   id: number;
   status: Status;
   turn: Turn;
   university: UniBrief;
-  program: { code: string; level: Level; name: Text3 };
+  program: { code: string; level: Level; name: Text3; /** How one applies: on a site, by e-mail or by post. '': nobody has found out yet. */ method: Program['method'] };
   term: string;
   major: string;
   /** Closing day at the university, whether it is officially announced, and our own last day. */
@@ -448,7 +450,7 @@ export interface AppRow {
   shut?: 'gone' | 'closed' | 'early';
   /** Staff only. */
   student?: Person;
-  /** Staff only: what must be done by when, and whether that day has passed. */
+  /** Staff only: what we have to do by when, and whether that day has passed. Null where nothing is left to us. */
   due?: { what: 'check' | 'send'; on: string; late: boolean } | null;
 }
 
@@ -497,13 +499,24 @@ export interface AppDetail extends AppRow {
   missing: string[];
   /** For our staff: fields the student has changed since they pressed «Yuborish». The university may have the old ones. */
   changed: string[];
-  /** Empty: the student may press «Yuborish». Only for draft and fix. */
+  /** Empty: the student may press «Yuborish». Only for draft and fix; not for what the student sends on to the university by themselves. */
   blocks: SendBlock[];
   /** Other intakes this draft could move to. */
   intakes: { term: string; close: string | null; sure: boolean }[];
   student_note: string;
-  /** Only once there is something in it. The password: GET /applications/:id/portal. */
-  portal: { url: string; login: string; number: string; has_password: boolean } | null;
+  /** The number the university knows it by; '' – nobody has written it down. */
+  number: string;
+  /** How one applies there, for whoever does it. The closing day: `close_on`, `close_sure`. */
+  apply: {
+    /** The page for applying; where none is known, the institution's own site. */
+    url: string;
+    /** What applying costs; an amount of 0: nothing. null: not determined. */
+    fee: ReturnType<typeof applicationFee>;
+    /** The papers themselves go to the university by post, with the application. */
+    originals: boolean;
+  };
+  /** What the student can write down now by POST /applications/:id/mark. Empty: an application to a partner, or an ended one. */
+  marks: Mark[];
   post: { courier: string; tracking: string } | null;
   interview_place: string;
   events: AppEvent[];
@@ -547,9 +560,6 @@ export interface StatusChange {
   /** With `fix`: documents to add to this application's list. */
   ask?: { type: DocType; note?: string }[];
   number?: string;
-  portal_url?: string;
-  portal_login?: string;
-  portal_password?: string;
   courier?: string;
   tracking?: string;
   expected_on?: string;
@@ -560,6 +570,20 @@ export interface StatusChange {
 }
 /** PATCH /applications/:id/work (staff): the same fields without a step, and who keeps it. */
 export type WorkChange = Omit<StatusChange, 'status' | 'from' | 'note' | 'public' | 'ask'> & { staff_id?: number | null };
+/**
+ * POST /applications/:id/mark → { ok: true, status }: the student writes down what they have done at the university
+ * themselves, or what it has answered. Only where they submit it (`senderOf`); what is allowed now stands in `marks`.
+ */
+export interface MarkChange extends Pick<StatusChange, 'number' | 'courier' | 'tracking' | 'interview_at' | 'interview_place' | 'offer_until'> {
+  /** The status the page showed. When it is another one by now, nothing happens: 409 `changed`. */
+  from: Status;
+  /** The same as `from`: only what is written with it is added or put right. */
+  to: Mark;
+  /** With `sent`: when it was submitted, 'YYYY-MM-DD'. Left out: today, or as it was. */
+  day?: string;
+  /** Their own words; with `fix` they are needed: what the university asks for. */
+  note?: string;
+}
 
 // --- messages and notifications ------------------------------------------
 
@@ -598,13 +622,14 @@ export interface Notice {
 export interface Dashboard {
   /** Applications waiting for our hands, the most urgent first. */
   urgent: AppRow[];
-  counts: { waiting: number; late: number; fix: number; at_university: number; accepted: number; requests: number; threads: number; letters: number };
+  /** `waiting`, `student` and `at_university` are the lists of the queue. */
+  counts: { waiting: number; late: number; student: number; at_university: number; requests: number; threads: number; letters: number };
   /** Told to an admin only, who sets everything up. */
   students?: number;
   /** What waits at the data desk. */
   data: DataDesk['queue'];
-  /** Closing days in the next 30 days of applications not sent yet, drafts included. */
-  closing: { id: number; university: string; slug: string; student: string; status: Status; send_by: string | null; close_on: string; close_sure: boolean }[];
+  /** Closing days in the next 30 days of applications not sent yet, drafts included. `ours`: it is our turn, not the student's. */
+  closing: { id: number; university: string; slug: string; student: string; status: Status; ours: boolean; send_by: string | null; close_on: string; close_sure: boolean }[];
   /** Last twelve months. */
   results: { month: string; sent: number; accepted: number; rejected: number }[];
 }
@@ -651,7 +676,7 @@ export interface LogRow {
   ref: string;
 }
 export const LOG_ACTIONS = [
-  'file', 'doc_add', 'doc_delete', 'profile', 'portal_password', 'review', 'status', 'take', 'reset_link', 'role', 'settings', 'catalog', 'erase', 'login_failed', 'export',
+  'file', 'doc_add', 'doc_delete', 'profile', 'review', 'status', 'take', 'reset_link', 'role', 'settings', 'catalog', 'erase', 'login_failed', 'export',
 ] as const;
 export type LogAction = (typeof LOG_ACTIONS)[number];
 

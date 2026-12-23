@@ -5,7 +5,7 @@ import { pushEndpoint, wake } from '../src/server/push';
 import { toBase64Url } from '../src/server/crypto';
 import { LANGS, type DocType } from '../src/shared/names';
 import { NOTICE_KINDS, dayText, hoursText, noticeText, type NoticeKind } from '../src/shared/notify';
-import type { Status } from '../src/shared/status';
+import { STATUSES, type Status } from '../src/shared/status';
 import { addUser, env, many, one, startDb, stopDb } from './helpers';
 
 beforeAll(() => startDb({ RESEND_API_KEY: 'test', MAIL_FROM: 'ApplyFuture <xabar@example.org>' }), 60_000);
@@ -22,11 +22,12 @@ describe('texts', () => {
   it('every kind has words in every language', () => {
     for (const kind of NOTICE_KINDS) {
       for (const lang of LANGS) {
-        for (const about of [0, 1]) {
-          const t = noticeText(kind, { uni: 'Sejong', status: 'accepted', doc: 'passport', reason: 'r', date: '2027-05-21', days: 3, at: '2027-01-10 09:00:00', subject: 's', name: 'n', student: 'st', text: 'tx', note: 'nt', count: 2, about }, lang);
+        for (const own of [undefined, 1, 2]) for (const student of ['', 'st']) for (const about of [0, 1]) for (const status of Object.keys(STATUSES) as Status[]) {
+          if (kind === 'status' && status === 'draft') continue;
+          const t = noticeText(kind, { uni: 'Sejong', status, doc: 'passport', reason: 'r', date: '2027-05-21', days: 3, at: '2027-01-10 09:00:00', subject: 's', name: 'n', student: student || (/^(new_|fixed|student_step)/.test(kind) ? 'st' : ''), text: 'tx', note: 'nt', count: 2, term: '2027-09', about, own }, lang);
           expect(t.title, `${kind} ${lang}`).toBeTruthy();
           expect(t.body, `${kind} ${lang}`).toBeTruthy();
-          expect(t.title + t.body, `${kind} ${lang}`).not.toMatch(/undefined|null|NaN|'/);
+          expect(t.title + t.body, `${kind} ${lang}`).not.toMatch(/undefined|null|NaN|'| {2}/);
         }
       }
     }
@@ -48,7 +49,7 @@ describe('texts', () => {
     expect(dayText('2027-03', 'uz')).toBe('2027-yil mart');
     expect(noticeText('deadline', { uni: 'Sejong', days: 3, date: '2027-05-21' }, 'ru').title).toBe('Sejong: на отправку 3 дня');
     // The last day itself is no '0 days left'.
-    for (const kind of ['deadline', 'offer'] as const) for (const lang of LANGS) expect(noticeText(kind, { uni: 'Sejong', days: 0, date: '2027-05-21' }, lang).title).not.toContain('0');
+    for (const kind of ['deadline', 'submit', 'offer'] as const) for (const lang of LANGS) expect(noticeText(kind, { uni: 'Sejong', days: 0, date: '2027-05-21' }, lang).title).not.toContain('0');
     expect(noticeText('interview', { uni: 'Sejong', at: '2027-01-10 09:00:00' }, 'uz').body).toBe('2027-yil 10-yanvar, 14:00 (Toshkent vaqti).');
   });
 
@@ -58,6 +59,44 @@ describe('texts', () => {
     expect(say('accepted')).toBe('Tabriklaymiz, siz qabul qilindingiz! Endi o‘rinni ilovada tasdiqlang.');
     expect(say('sent', '2027-01-15')).toBe('Arizangiz universitetga topshirildi. Endi javobini kutamiz. Javob 2027-yil 15-yanvar atrofida kutiladi.');
     expect(say('sent')).toBe('Arizangiz universitetga topshirildi. Endi javobini kutamiz.');
+  });
+
+  it('our staff hear that it is the student who has marked it', () => {
+    const step = { uni: 'Sejong', status: 'sent' as const, student: 'Malika Karimova' };
+    expect(noticeText('student_step', { ...step, own: 1 }, 'en')).toEqual({ title: 'Sejong: submitted to the university', body: 'Marked by the student: Malika Karimova' });
+    expect(noticeText('student_step', { ...step, status: 'withdrawn' }, 'en').body).toBe('Malika Karimova');
+  });
+
+  it('where the student submits it themselves, they are told so, and nobody says that we do', () => {
+    const day = { uni: 'Sejong', own: 2, date: '2027-01-15' };
+    const step = (status: Status, more: object = {}) => noticeText('status', { ...day, status, ...more }, 'en').body;
+    const ready = 'Your documents are checked. Now submit the application yourself on the university website by 15 January 2027, then mark it in the app.';
+    expect(step('preparing')).toBe(ready);
+    expect(step('preparing', { own: 1, date: undefined })).toBe('Your documents are checked. Now submit the application yourself, then mark it in the app.');
+    // Our check came too late: nobody is told to submit it to a closed door.
+    const late = 'The last day was 15 January 2027. If you did not make it, write to us in Messages and we will choose the next intake together. If you have already submitted it yourself, mark that in the app.';
+    expect(step('preparing', { late: 1 })).toBe(`Your documents are checked. ${late}`);
+    expect(noticeText('closed', { ...day, status: 'submitted' }, 'en').body).toBe(late);
+    expect(noticeText('submit', { ...day, days: 3 }, 'en')).toEqual({ title: 'Sejong: 3 days left to submit', body: ready });
+    expect(noticeText('submit', { ...day, days: 0 }, 'en').title).toBe('Sejong: today is the last day to submit');
+    expect(noticeText('submit', { ...day, about: 1 }, 'ru').body).toMatch(/^Документы проверены\. Теперь подайте заявку сами на сайте университета примерно до 15 января 2027 и /);
+    expect(noticeText('submit', { ...day, days: 0, about: 1 }, 'en')).toEqual({ title: 'Sejong: time to submit', body: `${ready.replace('15', 'about 15')} The university has not announced the exact day yet.` });
+    // The university writes to them and not to us, and there they confirm their place.
+    expect(step('submitted')).toBe('We have your documents and are checking them. After that you submit the application yourself.');
+    expect(step('sent')).toBe('Your application is with the university. It will answer you: mark the answer in the app. It is expected around 15 January 2027.');
+    expect(step('waitlist')).toBe('You are on the waiting list. The university will write to you if a place opens.');
+    expect(step('accepted')).toBe('Congratulations, you are admitted! Confirm your place with the university by 15 January 2027, or it may go to someone else. Then mark that in the app.');
+    for (const kind of ['deadline', 'offer', 'unanswered', 'no_answer', 'waiting', 'closed'] as const) {
+      for (const lang of LANGS) {
+        const own = noticeText(kind, { ...day, status: 'fix', days: 3 }, lang).body;
+        expect(own, `${kind} ${lang}`).not.toBe(noticeText(kind, { ...day, own: undefined, status: 'fix', days: 3 }, lang).body);
+      }
+    }
+    // Whoever has applied by e-mail or by post has no account there to look into.
+    expect(noticeText('no_answer', day, 'en').body).toBe('The answer was expected by 15 January 2027. Look into your account on the university website or ask the university, then mark the answer in the app.');
+    expect(noticeText('no_answer', { ...day, own: 1 }, 'en').body).toBe('The answer was expected by 15 January 2027. Ask the university, then mark the answer in the app.');
+    // A colleague hears what is left to do for us, and that is to check it.
+    expect(noticeText('closing', { ...day, student: 'Malika' }, 'en').body).toBe('Malika: check it soon, the student has to submit it by 15 January 2027.');
   });
 });
 

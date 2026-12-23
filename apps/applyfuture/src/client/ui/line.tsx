@@ -46,13 +46,14 @@ export function Route({ line, shape }: { line: Station[]; /** mini: without word
     const words = s.state === 'now' ? undefined : s.state === 'done' && happened(line, i) ? PASSED : AHEAD;
     return f.name(words?.[s.key] ?? STATUSES[s.status]);
   };
+  const by = (s: Station, last: boolean) => t(last && !s.about ? 'until' : 'expected', { day: f.day(s.due!) });
   const when = (s: Station) => {
     // The day the answer is expected stands at the answer.
     if (s.key === 'review' && line.some((x) => x.key === 'decision' && x.due === s.due)) return s.at ? f.day(s.at) : '';
-    if (s.state === 'now' && s.due) return s.key === 'interview' ? f.moment(s.due) : t(s.status === 'submitted' || s.status === 'preparing' ? 'until' : 'expected', { day: f.day(s.due) });
+    if (s.state === 'now' && s.due) return s.key === 'interview' ? f.moment(s.due) : by(s, s.status === 'submitted' || s.status === 'preparing');
     if (s.at) return f.day(s.at);
     if (!s.due) return '';
-    return s.key === 'interview' ? f.moment(s.due) : s.key === 'sent' ? t('until', { day: f.day(s.due) }) : t('expected', { day: f.day(s.due) });
+    return s.key === 'interview' ? f.moment(s.due) : by(s, s.key === 'sent' || s.key === 'preparing');
   };
   const now = line.findIndex((s) => s.state === 'now');
   if (shape === 'mini') {

@@ -110,10 +110,12 @@ export function FactField({ k, control }: { k: string; control: Control }) {
       return <Choice {...p} many value={(v as string[] | null) ?? []} onChange={put} options={of.map((x) => ({ value: x, label: w.option(table, k, x) }))} />;
     default: {
       const choose = (x: string) => (k === 'kind' ? set(withKind(table, raw, x)) : k === 'test' ? set({ test: x || null, [raw.kind === 'exam' ? 'min' : 'min_total']: null, sections: null }) : put(x || null));
-      const options = arrange(k, of.filter((x) => x && (x !== 'any' || raw.said === false)), near).map((x) => ({ value: x, label: f.upper(w.option(table, k, x)) }));
+      // What cannot be entered (yet) is offered only where it stands already.
+      const options = arrange(k, of.filter((x) => x && (x !== 'any' || raw.said === false) && (x !== 'api' || x === text)), near).map((x) => ({ value: x, label: f.upper(w.option(table, k, x)) }));
       // A few short ones are seen at once; many, and long ones, are quicker to find in a list.
       if (options.length > 6 || options.map((o) => o.label).join('').length > 130 || k === 'level' || k === 'currency' || k === 'language' || k === 'test') return <Select {...p} empty={s.must ? undefined : t('v_unsaid')} value={text} onChange={choose} options={options} />;
-      const none = s.must ? [] : [{ value: '', label: w.value(table, k, { ...raw, [k]: null }) || t('v_unsaid') }];
+      // Who submits is never open: where nobody has said, it is the student.
+      const none = s.must || k === 'submit' ? [] : [{ value: '', label: w.value(table, k, { ...raw, [k]: null }) || t('v_unsaid') }];
       return <Choice {...base} value={text} onChange={choose} options={k === 'covers' || k === 'place' || k === 'method' ? [...options, ...none] : [...none, ...options]} />;
     }
   }

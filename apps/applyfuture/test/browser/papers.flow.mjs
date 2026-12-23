@@ -78,8 +78,8 @@ export default {
     await s.sees('Hamma hujjatlar tayyor');
     // Some ask for nothing that is not here already: go on to one that does.
     let second, docs;
-    for (let nth = 1; !docs || docs.done === docs.total; nth++) {
-      second = await t.application(s, { nth });
+    for (let nth = 0; !docs || docs.done === docs.total; nth++) {
+      second = await t.application(s, { nth, by: 'student' });
       ({ docs } = (await rows(s)).find((x) => x.id === second.id));
     }
     await s.open('/docs');
@@ -178,7 +178,7 @@ export default {
     const { universities } = await t.catalog(s);
     const twice = universities.map((u) => u.programs.flatMap((x) => t.openPlaces([{ ...u, programs: [x] }]).map((place) => ({ ...place, says: x.name.uz })))).find((x) => x.length > 1).slice(0, 2);
     for (const x of twice) await s.api('POST', '/applications', { university_id: x.university_id, program_code: x.program_code });
-    for (let nth = 0; (await rows(s)).length < 9; nth++) await t.application(s, { nth }).catch(() => {});
+    for (let nth = 0; (await rows(s)).length < 9; nth++) await t.application(s, { nth, by: '' }).catch(() => {});
     await s.open('/docs');
     const fold = s.page.locator('.pa-line .fold');
     if (await fold.count()) await fold.locator('summary').click();
@@ -398,7 +398,7 @@ export default {
     await s.sees('Keyinroq kerak bo‘ladi');
     await s.seesNot('Arizani ularsiz ham yuborsa bo‘ladi.');
     // The next one has all it needs; the one that was sent is not among those to be sent.
-    await t.application(s, { nth: 1, papers: true });
+    await t.application(s, { by: 'student', papers: true });
     await s.open('/docs');
     await s.sees('Hamma hujjatlar tayyor');
     await s.sees('Arizani ularsiz ham yuborsa bo‘ladi.');

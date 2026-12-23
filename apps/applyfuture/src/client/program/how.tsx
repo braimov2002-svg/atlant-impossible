@@ -1,5 +1,5 @@
 // How the application gets there, and who does what. An institution that is no partner takes it at its own
-// door: there the student sends it themselves, and we never go into anybody's account.
+// door: there the student submits it themselves, and we never go into anybody's account.
 import { applicationFee, type Program, type University } from '../../shared/catalog';
 import { useT } from '../context';
 import { program as words } from '../i18n/program';
@@ -29,9 +29,9 @@ export function How({ u, p }: { u: University; p: Program }) {
               ['paper-plane-tilt', t(p.method === 'portal' || p.method === 'national' ? `you_send_${p.method}` : 'you_send')],
               // Free of charge is worth saying; that nobody knows it, not here.
               ...(fee?.amount === 0 ? [] : [['coins', t('you_pay')] as [IconName, string]]),
-              ['chat-circle-text', t('you_tell')],
+              ['check-circle', t('you_tell')],
             ]} />
-            <Side title={t('we_do')} does={[['clipboard-text', t('we_check')], ['clock-countdown', t('we_watch')]]} />
+            <Side title={t('we_do')} does={[['clipboard-text', t('we_check')], ['package', t('we_pack')], ['clock-countdown', t('we_watch')]]} />
           </div>
         )}
         <Facts items={[

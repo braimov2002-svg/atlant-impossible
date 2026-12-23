@@ -424,7 +424,7 @@ export default {
     await has(t, s, 'requirements', 'IELTS 5.5', 'Now IELTS 4.5');
   },
 
-  'three ways to apply: into the system, through the cabinet, by yourself': async (t) => {
+  'three ways to apply: into the system, handed over by us, by yourself': async (t) => {
     const s = await t.student({ profile: true, lang: 'en' });
     let change;
     await alter(s, (u) => change(u, programOf(u, ENGLISH)));

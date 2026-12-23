@@ -2,6 +2,8 @@
 // (UTC+5, no summer time) for everyone, on the server and on the screens.
 
 export const tashkentToday = (now = new Date()) => new Date(now.getTime() + 5 * 3600_000).toISOString().slice(0, 10);
+/** The day in Tashkent of a server timestamp. */
+export const dayOf = (at: string) => tashkentToday(new Date(`${at.replace(' ', 'T')}Z`));
 
 const ms = (day: string) => Date.parse(`${day.slice(0, 10)}T00:00:00Z`);
 const iso = (t: number) => new Date(t).toISOString().slice(0, 10);

@@ -49,7 +49,8 @@ its own quote does not show: look at those again, and quote the place they come 
 
 `slug` never changes once it is used. `aliases`: other ways people type the name, also in Uzbek and Russian letters.
 `qs_rank` only together with `qs_url`, the page of the ranking itself; else leave both out.
-`submit` is `portal` unless the institution takes applications from us.
+`submit` says who submits an application: `portal`, the student on the institution's own site; `cabinet`, our team, only where the
+institution is a partner of ours. `api`, straight into a partner's system, comes later: a file with it is refused.
 
 **A programme** is one *way in*, not one major: `bachelor-ko` (taught in Korean), `bachelor-en`, `master`, `language`. Split where
 requirements, prices or dates really differ for a group of majors, and only there. Its own `quote` says that it exists and in which

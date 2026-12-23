@@ -1,7 +1,9 @@
 // One application: who and where, the next step, and everything one needs for it.
 import { useEffect, useRef, useState } from 'react';
 import { daysBetween, tashkentToday } from '../../../shared/dates';
+import { senderOf } from '../../../shared/status';
 import type { AppDetail, Letter, StudentDetail } from '../../../shared/types';
+import { TypingPart } from '../../applications/typing';
 import { useFmt, useT } from '../../context';
 import { useGet } from '../../data';
 import { desk } from '../../i18n/desk';
@@ -19,8 +21,8 @@ import { PapersPart } from './papers';
 import { KeeperPart, KeeperSheet, StudentPart, useThread } from './people';
 import { StandPart, useStand } from './stand';
 import { StepSheet } from './step';
-import { HowPart, TypingPart } from './typing';
-import { isOurs, mustPost } from './words';
+import { HowPart } from './typing';
+import { isOurs, isTheirs, mustPost } from './words';
 import { WorkPart, WorkSheet } from './work';
 
 /** What is open over the case. */
@@ -46,7 +48,7 @@ export function Case({ a, split }: { a: AppDetail; split?: boolean }) {
     last.current = null;
     next.current?.focus({ preventScroll: true });
   });
-  const preparing = a.status === 'preparing';
+  const preparing = a.status === 'preparing' && a.turn === 'staff';
   /** It is with the university: how one applies is over, and what it writes comes first. */
   const out = !isOurs(a) && a.status !== 'fix';
   const answered = out && a.letters.length > 0;
@@ -72,7 +74,7 @@ export function Case({ a, split }: { a: AppDetail; split?: boolean }) {
       )}
       <div className="dk-parts">
         <div className="dk-main">
-          {!preparing && who && <ChangedPart a={a} who={who} />}
+          {!preparing && who && !isTheirs(a) && <ChangedPart a={a} who={who} />}
           {answered && <LettersPart a={a} open={open} />}
           <PapersPart a={a} who={who} />
         </div>
@@ -127,7 +129,7 @@ function useDays() {
   const t = useT(desk);
   const f = useFmt();
   const today = tashkentToday();
-  /** `ours`: a day that somebody of us or the student has to keep. */
+  /** `ours`: a day that we have to keep, or the student with our help. */
   const day = (label: string, on: string | null | undefined, ours = false, about = false): Day => {
     if (!on) return { label, day: t('unknown'), left: '', tone: '' };
     const left = daysBetween(today, on.slice(0, 10));
@@ -138,10 +140,10 @@ function useDays() {
     const sent = at('sent')?.at;
     // The next step names the day of the answer, except where something else has to be done first.
     if (sent) return [{ ...day(t('w_sent'), sent), left: '' }, ...(mustPost(a) || a.status === 'fix' ? [day(t('w_answer'), a.expected_on, false, true)] : [])];
-    const closes = day(t(a.full_program.intakes.find((x) => x.term === a.term)?.soft ? 'w_soft' : 'w_closes'), a.close_on, true, !a.close_sure);
+    const closes = day(t(a.full_program.intakes.find((x) => x.term === a.term)?.soft ? 'w_soft' : 'w_closes'), a.close_on, !isTheirs(a), !a.close_sure);
     switch (a.status) {
       case 'draft': return a.shut || a.blocks.includes('too_early') ? [] : [closes];
-      case 'submitted': return [day(t('w_send'), at('sent')?.due), closes];
+      case 'submitted': return [...(senderOf(a.university.submit) === 'us' ? [day(t('w_send'), at('sent')?.due)] : []), closes];
       case 'fix':
       case 'preparing': return [closes];
       default: return [];

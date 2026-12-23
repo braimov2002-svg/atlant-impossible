@@ -286,18 +286,20 @@ export const levelName = (n: number) => CEFR[n] ?? '';
 const isCefr = (test: TestKey) => test.startsWith('cefr_');
 /** 'nemis tili', 'немецкий', 'German' */
 const cefrLang = (test: TestKey, lang: Lang) => `${nameOf(TEACH_LANGS[TESTS[test].lang as TeachLang], lang)}${lang === 'uz' ? ' tili' : ''}`;
-const capital = (s: string) => s[0].toUpperCase() + s.slice(1);
 /** 'IELTS', 'CEFR (nemis tili)' */
 export const testName = (test: TestKey, lang: Lang) => (isCefr(test) ? `CEFR (${cefrLang(test, lang)})` : TESTS[test].names ? nameOf(TESTS[test].names, lang) : TESTS[test].name);
 /** '6.5', '4', 'B2', 'N3', 'Intermediate 1' */
 export const scoreText = (test: TestKey, score: number, lang: Lang = 'en') => {
   const { levels, min, step } = TESTS[test];
   const level = levels?.[score - min];
-  return level ? nameOf(level, lang) : isCefr(test) ? (CEFR[score] ?? String(score)) : test === 'jlpt' ? `N${6 - score}` : test === 'dsh' ? `DSH-${score}` : step < 1 ? score.toFixed(1) : String(score);
+  return level ? (lang === 'uz' ? uzText(nameOf(level, lang)) : nameOf(level, lang)) : isCefr(test) ? (CEFR[score] ?? String(score)) : test === 'jlpt' ? `N${6 - score}` : test === 'dsh' ? `DSH-${score}` : step < 1 ? score.toFixed(1) : String(score);
 };
-/** 'IELTS 6.5', 'TOPIK 4', 'Nemis tili B2', 'DSH-2', 'King Sejong Institute, Intermediate 1' — how a result is written. */
-export const testLabel = (test: TestKey, score: number, lang: Lang) =>
-  test === 'dsh' ? scoreText(test, score) : `${isCefr(test) ? capital(cefrLang(test, lang)) : testName(test, lang)}${TESTS[test].levels ? ',' : ''} ${scoreText(test, score, lang)}`;
+/** 'IELTS 6.5', 'CEFR B2 (nemis tili)', 'DSH-2', 'King Sejong Institute (Intermediate 1)' — how a result is written, in the middle of a sentence too. */
+export const testLabel = (test: TestKey, score: number, lang: Lang) => {
+  const got = scoreText(test, score, lang);
+  if (test === 'dsh') return got;
+  return isCefr(test) ? `CEFR ${got} (${cefrLang(test, lang)})` : `${testName(test, lang)} ${TESTS[test].levels ? `(${got})` : got}`;
+};
 /** The exam has to be taken, and that is all: the lowest score of its scale is enough. Of levels the first one is a level like the others. */
 export const anyScore = (test: TestKey, min: number) => min <= TESTS[test].min && (TESTS[test].step < 1 || TESTS[test].max > 9);
 
@@ -309,9 +311,9 @@ export const DOC_TYPES = {
   passport: { by: 'student', parts: false, names: ["Xorijga chiqish pasporti", 'Загранпаспорт', 'Passport'] },
   photo: { by: 'student', parts: false, names: ['Foto', 'Фотография', 'Photo'] },
   school_diploma: { by: 'student', parts: true, names: ['Attestat yoki kollej diplomi', 'Аттестат или диплом колледжа', 'School leaving certificate'] },
-  school_transcript: { by: 'student', parts: true, names: ['Maktab baholari ilovasi', 'Приложение с оценками (школа)', 'School transcript'] },
+  school_transcript: { by: 'student', parts: true, names: ['Attestat ilovasi (baholar)', 'Приложение к аттестату', 'School transcript'] },
   uni_diploma: { by: 'student', parts: true, names: ['Universitet diplomi', 'Диплом университета', 'University diploma'] },
-  uni_transcript: { by: 'student', parts: true, names: ['Universitet baholari ilovasi', 'Приложение к диплому', 'University transcript'] },
+  uni_transcript: { by: 'student', parts: true, names: ['Diplom ilovasi (baholar)', 'Приложение к диплому', 'University transcript'] },
   enrollment: { by: 'student', parts: true, names: ["O'qish joyidan ma'lumotnoma", 'Справка с места учёбы', 'Enrolment certificate'] },
   language_cert: { by: 'student', parts: false, names: ['Til sertifikati', 'Языковой сертификат', 'Language certificate'] },
   moi: { by: 'student', parts: false, names: ["O'qish qaysi tilda bo'lgani haqida ma'lumotnoma (MOI)", 'Справка о языке обучения (MOI)', 'Medium of instruction letter (MOI)'] },
@@ -321,7 +323,7 @@ export const DOC_TYPES = {
   bank_statement: { by: 'student', parts: false, names: ["Bankdagi pul haqida ma'lumotnoma", 'Банковская справка об остатке', 'Bank balance certificate'] },
   sponsor_letter: { by: 'student', parts: true, names: ['Homiylik xati', 'Спонсорское письмо', 'Letter of financial support'] },
   parents_income: { by: 'student', parts: true, names: ["Ota-ona ish joyi yoki daromadi ma'lumotnomasi", 'Справка о работе или доходе родителей', "Parents' employment or income certificate"] },
-  birth_certificate: { by: 'student', parts: true, names: ["Tug'ilganlik guvohnomasi", 'Свидетельство о рождении', 'Birth certificate'] },
+  birth_certificate: { by: 'student', parts: true, names: ["Tug'ilganlik haqida guvohnoma", 'Свидетельство о рождении', 'Birth certificate'] },
   family_certificate: { by: 'student', parts: true, names: ["Oila tarkibi haqida ma'lumotnoma", 'Справка о составе семьи', 'Family relation certificate'] },
   parents_passport: { by: 'student', parts: false, names: ['Ota-ona pasporti nusxasi', 'Копия паспортов родителей', "Copy of parents' passports"] },
   medical: { by: 'student', parts: true, names: ["Tibbiy ma'lumotnoma", 'Медицинская справка', 'Medical certificate'] },

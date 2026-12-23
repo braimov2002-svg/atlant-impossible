@@ -70,6 +70,7 @@ jobs:
       # The program that students get opens the real address. This one is built for the
       # invented people on this computer, so that nothing here touches the real site.
       - name: Build the installer for the server of this computer
+        if: '!cancelled()'
         shell: bash
         run: |
           sed -i 's|https://applyfuture.braimov2002.workers.dev|http://127.0.0.1:5173|' apps/applyfuture-desktop/main.cjs
@@ -77,6 +78,7 @@ jobs:
           ! grep -q 'workers.dev' apps/applyfuture-desktop/main.cjs
           npm run dist -w @applyfuture/desktop -- --win
       - name: Install it, use it, remove it
+        if: '!cancelled()'
         shell: pwsh
         run: |
           $demo = Start-Process npm.cmd -ArgumentList 'run', 'demo', '-w', '@applyfuture/app' -RedirectStandardOutput demo.log -RedirectStandardError demo.err -NoNewWindow -PassThru

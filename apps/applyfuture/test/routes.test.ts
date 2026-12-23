@@ -264,7 +264,10 @@ const DOORS: Record<string, Line[]> = {
   'DELETE /data/institutions/:id': [['admin', async () => ({ path: `/${(await brings(admin.c, draft(`gone-${++n}`))).id}` })]],
   'POST /data/import': [['staff', () => ({ body: { file: draft(`file-${++n}`), by: 'staff' } })]],
   'POST /data/sources': [['staff', () => ({ body: page(desk) })]],
-  'PATCH /data/sources/:id': [['staff', async () => ({ path: `/${(await does(admin.c, 'POST', '/data/sources', page(desk))).id}`, body: { title: 'Another title' } })]],
+  'PATCH /data/sources/:id': [['staff', async () => {
+    const was = page(desk);
+    return { path: `/${(await does(admin.c, 'POST', '/data/sources', was)).id}`, body: { was, title: 'Another title' } };
+  }]],
   'DELETE /data/sources/:id': [['staff', async () => ({ path: `/${(await does(admin.c, 'POST', '/data/sources', page(desk))).id}`, body: {} })]],
   'POST /data/sources/:id/open': [['staff', async () => ({ path: `/${(await fact()).source}/open` })]],
   'POST /data/facts/:table': [['staff', async () => ({ path: '/scholarships', body: { parent: ofTable(await detailOf(admin.c, desk), 'programs')[0].id, row: { ...(await fact()).row, note: null } } })]],

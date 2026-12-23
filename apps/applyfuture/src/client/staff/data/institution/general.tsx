@@ -121,7 +121,7 @@ function EditGeneral({ onClose }: { onClose: () => void }) {
         flushSync(() => setTold(listed));
         return void stopAtWrong(body.current!);
       }
-      settle();
+      await settle();
       toast(t('saved'), { tone: 'ok' });
       onClose();
     });

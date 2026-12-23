@@ -56,19 +56,25 @@ function read(path: string): Promise<void> {
 
 /** Told after every change made here: the numbers in the menu follow it (app.tsx). */
 export const CHANGED = 'apply:changed';
-/** Marks answers as out of date after a change; open pages read them again right away. */
-export function invalidate(...prefixes: string[]) {
-  outdate(...prefixes);
+/**
+ * Marks answers as out of date after a change; open pages read them again right away. Whoever waits for it gets on once the
+ * new ones are there: a button that says what it has seen must not be pressed again before that.
+ */
+export function invalidate(...prefixes: string[]): Promise<void> {
+  const again = outdate(...prefixes);
   window.dispatchEvent(new Event(CHANGED));
+  return again;
 }
 /** The same when something has changed on the server without us. */
-export function outdate(...prefixes: string[]) {
+export async function outdate(...prefixes: string[]): Promise<void> {
+  const again: Promise<void>[] = [];
   for (const [path, e] of store) {
     if (path[0] !== '/') continue; // useKept
     if (prefixes.length && !prefixes.some((p) => path === p || path.startsWith(`${p}/`) || path.startsWith(`${p}?`))) continue;
     e.at = 0;
-    if (e.watchers.size) void (e.busy ?? Promise.resolve()).then(() => read(path));
+    if (e.watchers.size) again.push((e.busy ?? Promise.resolve()).then(() => read(path)));
   }
+  await Promise.all(again);
 }
 /** What could not be read for want of a connection is read as soon as there is one again. */
 export function mend() {

@@ -62,7 +62,7 @@ export default function Import() {
           set(name, { error });
         }
       }
-      settle();
+      await settle();
     });
     first?.focus();
   };

@@ -87,7 +87,7 @@ function OfficialList({ country }: { country: DataCountry }) {
       } catch (e) {
         toast(errorText(e), { tone: 'bad' });
       }
-      settle();
+      await settle();
     });
   return (
     <section className="panel dl-box" aria-labelledby="dl-list">
@@ -128,7 +128,7 @@ function ListSheet({ country, onClose }: { country: DataCountry; onClose: () => 
   const save = () =>
     send(async () => {
       await api('PATCH', `/data/countries/${country.code}`, { was: country.updated_at, list_name: value.name.trim(), list_url: value.url.trim(), list_count: value.count });
-      settle();
+      await settle();
       toast(t('saved'), { tone: 'ok' });
       onClose();
     });
@@ -166,7 +166,7 @@ function Seen({ country }: { country: DataCountry }) {
       } catch (e) {
         toast(errorText(e), { tone: 'bad' });
       }
-      settle();
+      await settle();
     });
   };
   return (

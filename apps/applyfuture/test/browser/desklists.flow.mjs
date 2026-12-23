@@ -128,6 +128,11 @@ export default {
     await s.api('PUT', `/catalog/notify/${code}`);
     await a.open(`/staff/data/${code}`);
     await a.sees(/asked to be told when it opens/);
+    // Over a slow line what is read again comes late. Whoever presses on at once must not be told that a colleague was quicker.
+    await a.page.route(`**/api/data/countries/${code}`, async (route) => {
+      if (route.request().method() === 'GET') await new Promise((ok) => setTimeout(ok, 1200));
+      await route.continue().catch(() => {}); // the walk has gone on, and the line is quick again
+    });
     await a.press('Open the country');
     await dialog(a).getByText(`Open ${name}?`).waitFor();
     await dialog(a).getByText(/^None of its institutions is published yet.*who asked/).waitFor();
@@ -136,6 +141,7 @@ export default {
     await a.press('Hide');
     await button(dialog(a), 'Hide').click();
     await a.sees(`${name} is hidden`);
+    await a.page.unroute(`**/api/data/countries/${code}`);
     await a.api('DELETE', `/data/institutions/${id}`);
 
     // Another name for it holds wherever the desk speaks of it.

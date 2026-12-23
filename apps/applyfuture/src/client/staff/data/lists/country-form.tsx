@@ -10,7 +10,7 @@ import { Btn, ErrorLine, Input, Select } from '../../../ui/kit';
 import { useWords } from '../facts';
 import { useForm } from './form';
 
-/** What the desk and the students read has changed. */
+/** What the desk and the students read has changed. Waited for, the desk shows it: a second change then knows of the first. */
 export const settle = () => invalidate('/data', '/staff/dashboard', '/catalog');
 
 /** The time zones of a country, as the browser knows them. */
@@ -67,7 +67,7 @@ export function CountrySheet({ all, country, code = '', onClose }: { /** Those t
       const row = { ...rest, wave: Number(wave) };
       if (country) await api('PATCH', `/data/countries/${chosen}`, { was: country.updated_at, ...row });
       else await api('POST', '/data/countries', { code: chosen, ...row });
-      settle();
+      await settle();
       onClose();
       if (country) return toast(t('saved'));
       toast(t('dl_country_added', { x: value[NAMES[lang]].trim() }));

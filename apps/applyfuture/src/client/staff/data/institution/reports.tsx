@@ -85,7 +85,7 @@ function Answer({ report }: { report: DataReport }) {
       }
       setText('');
       setState('');
-      settle();
+      await settle();
     });
   return (
     <form

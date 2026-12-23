@@ -339,8 +339,8 @@
 }
 /* Links between lines of text get as much room for the thumb as a button. */
 @media (pointer: coarse) {
-  .dl-wish .link { position: relative; }
-  .dl-wish .link::after { content: ''; position: absolute; inset: 50% -10px auto; height: 44px; translate: 0 -50%; }
+  .dl-wish .link, .dl-box .link, .dl-wave .dl-name, .dl-answered .dl-page, .dl-reports .split > .link { position: relative; }
+  :is(.dl-wish .link, .dl-box .link, .dl-wave .dl-name, .dl-answered .dl-page, .dl-reports .split > .link)::after { content: ''; position: absolute; inset: 50% -10px auto; height: 44px; translate: 0 -50%; }
 }
 .dl-which { gap: 12px; }
 .dl-picked { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; column-gap: 14px; padding: 12px 14px; border-radius: 12px; background: var(--tint); }

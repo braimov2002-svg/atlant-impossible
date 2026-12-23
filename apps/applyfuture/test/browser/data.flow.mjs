@@ -1,5 +1,5 @@
 // One institution on the desk, from its draft file to the visitor who finds it: /staff/data/import and /staff/data/u/:id.
-// Each walk brings in an institution of its own and deletes it at the end.
+// Each walk brings in something of its own and takes it away again at the end.
 import { readFileSync } from 'node:fs';
 import { demoFiles } from '../../scripts/invent.mjs';
 

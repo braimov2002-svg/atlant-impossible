@@ -11,6 +11,7 @@ import { Btn, Empty, ErrorLine, Flag, Page, Select, Show } from '../../ui/kit';
 import { hourOf } from '../people/when';
 import { useInstitution, useWords } from './facts';
 import { deskOf } from './institution/way';
+import { useLand } from './lists/country';
 import { byDay, Details, isGone, tellOf, type Deed } from './lists/deeds';
 
 export default function Log() {
@@ -89,7 +90,8 @@ function List({ country, institution }: { country: string; institution: number |
 /** Which institution, or which country: it stands once above what was done there. `alone`: the lines are all of one country. */
 function Where({ line: x, alone }: { line: DataLine; alone: boolean }) {
   const { t, f } = useWords();
-  const country = x.country && <><Flag country={x.country} />{f.country(x.country)}</>;
+  const land = useLand();
+  const country = x.country && <><Flag country={x.country} />{land(x.country)}</>;
   if (!x.institution && !isGone(x)) return x.country ? <Link className="dl-name" to={`/staff/data/${x.country}`}>{country}</Link> : null;
   return (
     <span className="dl-at">

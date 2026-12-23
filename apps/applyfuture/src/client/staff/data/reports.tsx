@@ -59,8 +59,8 @@ function OfPlace({ reports }: { reports: DataReport[] }) {
   const { institution } = reports[0];
   const q = useInstitution(institution.id);
   return (
-    <section className="stack g12" aria-label={institution.name}>
-      <div className="split"><h2 className="h2">{institution.name}</h2><Link className="link" to={deskOf(institution.id)}>{t('dl_w_open')}</Link></div>
+    <section className="stack g12 dl-reports" aria-label={institution.name}>
+      <div className="split"><h2 className="h2">{institution.name}</h2><Link className="link nowrap" to={deskOf(institution.id)}>{t('dl_w_open')}</Link></div>
       <Show q={q} lines={6}>{(x) => <FactsDesk of={x}><div className="stack g20">{reports.map((r) => <OneReport key={r.id} report={r} />)}</div></FactsDesk>}</Show>
     </section>
   );

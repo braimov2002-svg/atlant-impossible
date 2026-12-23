@@ -85,7 +85,8 @@ describe('once a day', () => {
     const stored = (a: number) => one('SELECT term, close_on, close_sure FROM applications WHERE id = ?', a);
     expect(await stored(app)).toEqual({ term: TERM, close_on: day(15), close_sure: 1 });
 
-    await sql(`UPDATE intakes SET checked_at = ${LONGER}`);
+    // Three days more than half a year: at the end of August the database counts from the first days of March.
+    await sql(`UPDATE intakes SET checked_at = date(${HALF}, '-3 days')`);
     await sql('UPDATE institutions SET rev = rev + 1 WHERE id = ?', id);
     await renew(env.DB, id);
     await morning();

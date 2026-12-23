@@ -10,6 +10,7 @@ import { Btn, Empty, Flag, Page, Row, Rows, Select, Show, Tabs } from '../../ui/
 import { useMedia } from '../../ui/media';
 import { hostOf, useWords } from './facts';
 import { deskOf, NOWHERE } from './institution/way';
+import { useLand } from './lists/country';
 import { press } from './lists/table';
 
 type Kind = 'drafts' | 'old';
@@ -75,9 +76,10 @@ function placesOf(groups: DataGroup[], visa: string): Place[] {
 
 function Groups({ groups, kind }: { groups: DataGroup[]; kind: Kind }) {
   const { t, f } = useWords();
+  const land = useLand();
   const table = useMedia('(min-width: 1024px)');
   const places = useMemo(() => placesOf(groups, t('all_country_visa_rules')), [groups, t]);
-  const head = (p: Place) => <span className="dl-at"><Link className="dl-name" to={p.to}>{p.name}</Link><span className="dl-land"><Flag country={p.country} />{f.country(p.country)}</span></span>;
+  const head = (p: Place) => <span className="dl-at"><Link className="dl-name" to={p.to}>{p.name}</Link><span className="dl-land"><Flag country={p.country} />{land(p.country)}</span></span>;
   const title = ({ source }: DataGroup) => source?.title ?? t('no_source');
   const compared = (g: DataGroup) => (g.checked_at ? f.day(g.checked_at) : t('dl_never'));
   return (

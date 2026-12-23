@@ -1,6 +1,7 @@
 // How far a country has come, for every list it stands in: its state, how much of its official list is entered, what it still lacks.
 import { tashkentToday } from '../../../../shared/dates';
-import type { DataCountry } from '../../../../shared/types';
+import type { DataCountry, DataDesk } from '../../../../shared/types';
+import { useGet } from '../../../data';
 import { line } from '../../../places/words';
 import { Mark } from '../../../ui/kit';
 import { useWords, type RowWords } from '../facts';
@@ -9,6 +10,13 @@ const ICON = { open: 'check-circle', soon: 'clock', hidden: 'eye-slash' } as con
 export function StateMark({ state }: { state: DataCountry['state'] }) {
   const { t } = useWords();
   return <Mark tone={state === 'open' ? 'ok' : 'off'} icon={ICON[state]}>{t(`v_state.${state}`)}</Mark>;
+}
+
+/** What the catalog calls a country: administrators may have given it another name than the one we know it by. */
+export function useLand() {
+  const { f } = useWords();
+  const all = useGet<DataDesk>('/data').data?.countries;
+  return (code: string) => f.text(all?.find((c) => c.code === code)?.name) || f.country(code);
 }
 
 /** Institutions of the official list that are not entered, as far as anybody can tell. */
@@ -62,7 +70,7 @@ export function allLack(list: DataCountry[], { t, f }: RowWords): string[] {
   ].filter((x) => x !== false);
 }
 
-/** The state of the catalog as a text to send on. */
+/** The state of the catalog as a text to send on, with plain spaces: other apps search in it. */
 export function reportOf(list: DataCountry[], words: RowWords): string {
   const { t, f } = words;
   const all = sumOf(list);
@@ -78,5 +86,5 @@ export function reportOf(list: DataCountry[], words: RowWords): string {
     '',
     ...begun.map((c) => `${f.text(c.name)} (${t(`v_state.${c.state}`).toLowerCase()}): ${line([coverOf(c, words), c.institutions > 0 && t('dl_published_n', { n: c.published }), c.institutions > 0 && t('dl_programs_n', { n: c.programs, m: c.confirmed })])}.${lacksOf(c, words).length ? ` ${t('dl_lacks')}: ${lacksOf(c, words).join(', ')}.` : ''}`),
     ...(rest.length ? [`${t('dl_not_begun')}: ${rest.map((c) => f.text(c.name)).join(', ')}.`] : []),
-  ].join('\n');
+  ].join('\n').replaceAll('\u00a0', ' ');
 }

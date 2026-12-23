@@ -48,7 +48,7 @@ export default function CountryPage({ params }: PageProps) {
       actions={wide || !admin ? (
         <><Btn kind="line" size="s" icon="clipboard-text" to={log}>{t('log')}</Btn>{admin && <Btn kind="line" size="s" icon="pencil-simple" disabled={!country || !all} onClick={() => setEditing(true)}>{t('edit')}</Btn>}</>
       ) : (
-        <Menu label={t('more')} items={[{ label: t('log'), icon: 'clipboard-text', run: () => void go(log) }, ...(country && all ? [{ label: t('edit'), icon: 'pencil-simple' as const, run: () => setEditing(true) }] : [])]} />
+        <Menu label={t('more_actions')} items={[{ label: t('log'), icon: 'clipboard-text', run: () => void go(log) }, ...(country && all ? [{ label: t('edit'), icon: 'pencil-simple' as const, run: () => setEditing(true) }] : [])]} />
       )}
     >
       <Show q={q} lines={10}>
@@ -224,7 +224,7 @@ function Places({ list, country }: { list: DataPlace[]; country: DataCountry }) 
             <tbody>
               {part.map((x) => (
                 <tr key={x.id} onClick={press(`/staff/data/u/${x.id}`)}>
-                  <td><Link className="dl-name" to={`/staff/data/u/${x.id}`}>{x.name}</Link>{x.demo && <> <Tag tone="warn">{t('f_demo')}</Tag></>}<span className="dl-under">{x.city}</span></td>
+                  <td><Link className="dl-name" to={`/staff/data/u/${x.id}`}>{x.name}</Link><span className="dl-under">{x.city}{x.demo && <> <Tag tone="warn">DEMO</Tag></>}</span></td>
                   <td><PlaceMark state={stateOf(x, open)} /></td>
                   <td className="right">{f.num(x.programs)}</td>
                   <td className="right">{f.num(x.confirmed)}</td>
@@ -240,7 +240,7 @@ function Places({ list, country }: { list: DataPlace[]; country: DataCountry }) 
           {part.map((x) => (
             <Row
               key={x.id} to={`/staff/data/u/${x.id}`} title={<span className="dl-title"><span>{x.name}</span><PlaceMark state={stateOf(x, open)} /></span>}
-              sub={line([x.city, x.programs > 0 && t('dl_programs_n', { n: x.programs, m: x.confirmed })])}
+              sub={<>{line([x.city, x.programs > 0 && t('dl_programs_n', { n: x.programs, m: x.confirmed })])}{x.demo && <> <Tag tone="warn">DEMO</Tag></>}</>}
             >
               {todoOf(x, open, words).length > 0 && <span className="row-sub">{t('dl_h_todo')}: {todoOf(x, open, words).join(', ')}</span>}
             </Row>

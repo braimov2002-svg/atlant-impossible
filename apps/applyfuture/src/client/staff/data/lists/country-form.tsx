@@ -36,13 +36,8 @@ function moneyName(code: string, lang: Lang) {
 }
 
 const NAMES = { en: 'name_en', uz: 'name_uz', ru: 'name_ru' } as const;
-/** What a browser has no name for in a language it gives in English: that is left for a person to write. */
-const nameIn = (code: string, lang: Lang) => {
-  const name = code && countryName(code, lang);
-  return lang !== 'en' && name === countryName(code, 'en') ? '' : name;
-};
 const named = (code: string) => ({
-  code, ...(Object.fromEntries(LANGS.map((l) => [NAMES[l], nameIn(code, l)])) as Record<(typeof NAMES)[Lang], string>),
+  code, ...(Object.fromEntries(LANGS.map((l) => [NAMES[l], code && countryName(code, l)])) as Record<(typeof NAMES)[Lang], string>),
   zone: eastOf(zonesOf(code)),
 });
 

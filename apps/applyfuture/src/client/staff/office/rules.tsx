@@ -73,7 +73,7 @@ export function RulesPart({ kept }: { kept: Rules }) {
       <div className="of-rules">
         <Group title={t('r_days')} text={t('r_days_text')}>
           <Rule eg={<p>{by('r_check_ex', r.check_days, addWorkDays(today, r.check_days))}</p>}>{field('check_days', t('r_check'), t('u_work', { n: r.check_days }))}</Rule>
-          <Rule eg={<p>{by('r_portal_ex', r.portal_days, addWorkDays(today, r.portal_days))} {t('r_portal_who')}</p>}>{field('portal_days', t('r_portal'), t('u_work', { n: r.portal_days }))}</Rule>
+          <Rule eg={<p>{by('r_portal_ex', r.portal_days, addWorkDays(today, r.portal_days))}</p>}>{field('portal_days', t('r_portal'), t('u_work', { n: r.portal_days }))}</Rule>
           <Rule eg={<p>{by('r_post_ex', r.post_days, addDays(today, r.post_days))}</p>}>{field('post_days', t('r_post'), t('u_days', { n: r.post_days }))}</Rule>
           <div className="stack g12 of-line">
             <h3 className="h3">{t('r_line', { day: f.day(close) })}</h3>

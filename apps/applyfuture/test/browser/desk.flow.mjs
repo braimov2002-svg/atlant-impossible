@@ -137,7 +137,8 @@ export default {
   },
 
   'what the student submits goes back to them after the check, and nothing more of it waits for us': async (t) => {
-    const s = await t.student({ name: named('Nilufar'), profile: true });
+    const name = named('Nilufar');
+    const s = await t.student({ name, profile: true });
     const a = await t.application(s, { sent: true, by: 'student' });
     const m = await t.member();
     await check(m, a);
@@ -150,7 +151,7 @@ export default {
     await m.seesNot('Topshirildi');
     const now = await read(m, a);
     t.check(now.status === 'preparing' && now.turn === 'student' && !now.due && !now.send_due, `it stands as ${now.status}, turn ${now.turn}, due ${JSON.stringify(now.due)}`);
-    const has = async (filter) => (await m.api('GET', `/staff/queue?filter=${filter}`)).applications.some((x) => x.id === a.id);
+    const has = async (filter) => (await m.api('GET', `/staff/queue?filter=${filter}&q=${encodeURIComponent(name)}`)).applications.some((x) => x.id === a.id);
     t.check(!(await has('work')) && (await has('mine')) && (await has('all')), 'it should not be a task of ours, and still be found');
     await s.open('/notifications');
     await s.sees(promised);

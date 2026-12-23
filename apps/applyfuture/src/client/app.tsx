@@ -386,7 +386,7 @@ class Guarded extends Component<{ children: ReactNode }, { error: unknown }> {
     if (!error) return this.props.children;
     return (
       <Ctx.Consumer>
-        {({ lang }) => <div className="page" style={{ paddingTop: 32 }}><Empty icon="warning-circle" title={errorText(isGone(error) ? new ApiError('network', 0) : error, lang)} action={<Btn icon="arrow-clockwise" onClick={() => location.reload()}>{translator<typeof common>(lang, common)('retry')}</Btn>} /></div>}
+        {({ lang }) => <div className="page" style={{ paddingTop: 32 }}><Empty icon={isGone(error) ? 'wifi-slash' : 'warning-circle'} title={errorText(isGone(error) ? new ApiError('network', 0) : error, lang)} action={<Btn icon="arrow-clockwise" onClick={() => location.reload()}>{translator<typeof common>(lang, common)('retry')}</Btn>} /></div>}
       </Ctx.Consumer>
     );
   }

@@ -150,6 +150,24 @@ export default {
     await sheet(m).getByText('Tekshirish kerak').waitFor();
   },
 
+  'what the student settles with a university themselves is nothing we remind them of': async (t) => {
+    const s = await t.student({ name: named('Ozoda'), profile: true });
+    const { id } = await t.application(s, { sent: true, by: 'student' });
+    const at = await pageOf(s);
+    const m = await t.member('staff');
+    const { items } = await m.api('GET', `/applications/${id}`);
+    for (const doc of new Set(items.filter((i) => i.state === 'uploaded').map((i) => i.doc_id))) await m.api('POST', `/documents/${doc}/review`, { status: 'verified' });
+    await m.api('POST', `/applications/${id}/status`, { status: 'preparing' });
+    await m.open(at);
+    await m.sees(/^Talaba .*o‘zi topshiradi$/);
+    const mark = (from, to, more) => s.api('POST', `/applications/${id}/mark`, { from, to, ...more });
+    await mark('preparing', 'sent');
+    await mark('sent', 'accepted', { offer_until: day(9) });
+    await m.page.reload();
+    await m.sees(/^Talaba o‘rinni .*gacha tasdiqlashi kerak$/);
+    await m.seesNot(/: talaba o‘rinni .*gacha tasdiqlashi yoki rad etishi kerak/);
+  },
+
   'staff put a profile right, and the student finds it so': async (t) => {
     const s = await t.student({ name: named('Nargiza'), profile: { family: { father_name: '', mother_name: '', sponsor: 'parents' } } });
     const a = await t.member('admin');

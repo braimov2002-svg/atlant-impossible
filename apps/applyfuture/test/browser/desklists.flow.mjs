@@ -224,6 +224,8 @@ export default {
     await place.getByText('Zilola Yusupova').first().waitFor();
     await place.locator('.da-card').filter({ hasText: /156/ }).first().waitFor();
     const one = place.locator('article').filter({ hasText: said });
+    // Who is right only the page itself can tell.
+    await one.getByRole('link', { name: /^Open the page: Call for applications/ }).waitFor();
     await button(one, 'Send the answer').click();
     await one.getByText('Choose one.').waitFor();
     await one.getByText('We have corrected it', { exact: true }).click();

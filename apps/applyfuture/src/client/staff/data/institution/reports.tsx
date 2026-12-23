@@ -11,7 +11,7 @@ import { program as reported } from '../../../i18n/program';
 import { Link } from '../../../router';
 import { toast } from '../../../ui/float';
 import { Btn, Choice, Empty, ErrorLine, stopAtWrong, TextArea } from '../../../ui/kit';
-import { AddFact, byPage, FactCard, isOpen, keyOf, sameRows, useDesk, useWords } from '../facts';
+import { AddFact, byPage, FactCard, isOpen, keyOf, OpenedLine, OpenPage, sameRows, useDesk, useWords } from '../facts';
 import { settle } from './publish';
 import { deskOf } from './way';
 
@@ -41,6 +41,8 @@ export function OneReport({ report }: { report: DataReport }) {
   const program = programs.find((p) => p.row.code === report.program);
   const tables = ABOUT[report.part];
   const rows = program ? sameRows(byPage(desk, facts.filter((x) => desk.program(x) === program && tables.includes(x.table))).flatMap((g) => g.facts)).sort(([a], [b]) => Number(isOpen(b)) - Number(isOpen(a))) : [];
+  /** Only they can tell who is right. */
+  const pages = [...new Set(rows.flatMap(([x]) => desk.source(x) ?? []))];
   const id = `di-report-${report.id}`;
   return (
     <article className="panel di-report" aria-labelledby={id}>
@@ -55,6 +57,7 @@ export function OneReport({ report }: { report: DataReport }) {
             <h3 className="h3">{t('i_report_facts')}</h3>
             <Link className="link" to={deskOf(institution!.place.id, { view: 'programs', program: String(program.id) })}>{t('i_all_of_program')}</Link>
           </div>
+          {pages.length > 0 && <ul className="di-open">{pages.map((s) => <li key={s.id}><div><b>{s.title}</b><OpenedLine source={s} /></div><OpenPage source={s} label={s.title} /></li>)}</ul>}
           {rows.length ? rows.map((set) => <FactCard key={keyOf(set[0])} facts={set} />) : tables.length > 0 && <p className="muted">{t('i_none')}</p>}
           {!rows.length && tables.length > 0 && <div><AddFact tables={tables} parent={program.id} /></div>}
         </div>

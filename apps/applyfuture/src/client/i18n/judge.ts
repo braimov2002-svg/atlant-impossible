@@ -124,6 +124,7 @@ export const judge = dict({
   online: ['onlayn', 'онлайн', 'online'],
   onsite: ['joyida', 'на месте', 'on site'],
   or_ways: ["Shulardan bittasi yetarli", 'Достаточно одного из этих вариантов', 'Any one of these is enough'],
+  more_ways: ["Yana {n} ta yo'l", 'Ещё {n} {n:вариант|варианта|вариантов}', '{n} other {n:way|ways}'],
 
   // how it stands
   h_done: ['Bor', 'Есть', 'Done'],
@@ -181,10 +182,19 @@ export const judge = dict({
   h_lang_none: ["Bu til hali o'rganilmagan", 'Этот язык ещё не изучали', 'This language is still to be learnt'],
   h_course: ["Shu yerdagi til kursi hozir qabul qilyapti", 'Языковой курс здесь же сейчас набирает', 'The language course here takes applications now'],
   h_year: ["Shu yerdagi tayyorlov yili hozir qabul qilyapti", 'Подготовительный год здесь же сейчас набирает', 'The foundation year here takes applications now'],
-  h_read: ["O'qib chiqing: bu sizga to'g'ri keladimi?", 'Прочитайте: подходит ли это?', 'Read it: does this hold?'],
+  h_read: ["To'g'ri kelishi hali aytilmagan", 'Пока не сказано, подходит ли это', 'Not said yet whether this suits'],
+  h_agreed: ["Javobga ko'ra to'g'ri keladi", 'По ответу подходит', 'Suits, by the answer given'],
+  h_refused: ["Javobga ko'ra to'g'ri kelmaydi", 'По ответу не подходит', 'Does not suit, by the answer given'],
+  // a condition in words is put to the person themselves
+  fit_ask: ["Bu sizga to'g'ri keladimi?", 'Вам это подходит?', 'Does this suit you?'],
+  fit_yes: ["Ha, to'g'ri keladi", 'Да, подходит', 'Yes, it does'],
+  fit_no: ["Yo'q", 'Нет', 'No'],
+  fit_change: ["Javobni o'zgartirish", 'Изменить ответ', 'Change the answer'],
 
   // in a few words, for lists
   s_cert: ['{x} yetarli', '{x} подходит', '{x} is enough'],
+  s_fit: ['shartlarga javob', 'ответ на условия', 'an answer to the conditions'],
+  s_unfit: ["to'g'ri kelmaydigan shart bor", 'есть условие, которое не подходит', 'a condition that does not suit'],
   s_interview: ['{in} suhbat', 'собеседование {in}', 'an interview {in}'],
   s_own_exam: ["universitet imtihoni ({lang} tili)", 'экзамен университета ({lang} язык)', "the university's own {lang} test"],
   s_conditional: ['avval til kursi', 'сначала языковой курс', 'a language course first'],
@@ -232,7 +242,8 @@ export const judge = dict({
   t_work: ["{n} yillik ish tajribasi to'plang", 'Наберите {n} {n:год|года|лет} опыта работы', 'Get {n} {n:year|years} of work experience'],
   t_ask: ["Universitetdan so'rang", 'Спросите университет', 'Ask the university'],
   t_ask_text: ["Quyidagini bilib oling: {list}.", 'Уточните: {list}.', 'Find out {list}.'],
-  t_read: ["Shartni o'qib chiqing", 'Прочитайте условие', 'Read the condition'],
+  t_read: ["Shart sizga to'g'ri kelishini ayting", 'Скажите, подходит ли вам условие', 'Say whether the condition suits you'],
+  t_read_n: ["{n} ta shart sizga to'g'ri kelishini ayting", 'Скажите, подходят ли вам {n} {n:условие|условия|условий}', 'Say whether {n} conditions suit you'],
   t_wait: ['Qabul ochilishini kuting', 'Дождитесь начала приёма', 'Wait until applications open'],
   t_next_round: ['Keyingi qabulni kuting', 'Дождитесь следующего набора', 'Wait for the next intake'],
   t_next_round_text: [

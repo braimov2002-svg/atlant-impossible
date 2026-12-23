@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Intake, Program, Proof, Requirement, Route } from '../src/shared/catalog';
 import { addDays } from '../src/shared/dates';
-import { doubtOf, judge, judgeAll, type Check, type CheckKey, type Setting } from '../src/shared/judge';
+import { doubtOf, judge, judgeAll, sealOf, type Check, type CheckKey, type Setting } from '../src/shared/judge';
 import { cleanProfile, type Profile } from '../src/shared/profile';
 import { certEnds, DEFAULT_RULES } from '../src/shared/rounds';
 import { cert, intake, program, RATES, student, sure, TODAY, university } from './sample';
@@ -59,6 +59,50 @@ describe('group a', () => {
     expect(j.group).toBe('c');
     expect(check(j, key)).toMatchObject({ state: 'ask', doubt });
     expect(j.steps.some((s) => s.kind === 'ask_them' && s.checks.some((c) => c.key === key))).toBe(true);
+  });
+
+  describe('a condition in words, that nobody but the person can judge', () => {
+    const LEAVE = { en: 'Whoever studies at another university has to leave it first.', uz: 'Boshqa joyda oʻqiyotgan boʻlsangiz, avval undan chiqasiz.', ru: 'Кто учится в другом вузе, сначала уходит оттуда.' };
+    const words = (over: Partial<Requirement> = {}) => ({ needs: [EDU, need({ kind: 'other', note: LEAVE, ...over })] });
+    const said = (fits: boolean, seal = sealOf('sample', LEAVE)) => me({ extra: { conditions: { [seal]: fits } } });
+
+    it('waits for their answer, and the answer decides', () => {
+      const open = go(words());
+      expect([open.group, check(open, 'other').state, check(open, 'other').why, open.steps.map((s) => s.kind)]).toEqual(['c', 'ask', 'note', ['read']]);
+      expect(check(open, 'other').seal).toBe(sealOf('sample', LEAVE));
+
+      const yes = go(words(), said(true));
+      expect([yes.group, check(yes, 'other').state, check(yes, 'other').why, yes.steps.map((s) => s.kind)]).toEqual(['a', 'met', 'agreed', ['apply']]);
+      expect(check(yes, 'other').note).toEqual(LEAVE);
+
+      const no = go(words(), said(false));
+      expect([no.group, check(no, 'other').state, check(no, 'other').why, no.steps.map((s) => s.kind)]).toEqual(['c', 'lack', 'refused', ['ask_them']]);
+    });
+    it('is asked again once it says something else, and one place does not answer for another', () => {
+      const now = { ...LEAVE, en: 'Whoever studies at another university has to leave it before 1 March.' };
+      expect(go(words({ note: now }), said(true)).group).toBe('c');
+      // A better translation is no other condition.
+      expect(go(words({ note: { ...LEAVE, uz: 'Avval oldingi universitetdan chiqish kerak.' } }), said(true)).group).toBe('a');
+      expect(go(words(), said(true, sealOf('another', LEAVE))).group).toBe('c');
+    });
+    it('their word is no help where nobody has compared the condition with the page, or long ago', () => {
+      for (const proof of [off('unknown', ''), off('outdated'), off('confirmed', '2026-05-20')]) {
+        const j = go(words({ proof }), said(true));
+        expect([j.group, check(j, 'other').state, check(j, 'other').why]).toEqual(['c', 'ask', 'doubt']);
+      }
+    });
+    it('what is only recommended decides nothing, answered or not', () => {
+      for (const who of [me(), said(true), said(false)]) expect(go(words({ soft: true }), who).group).toBe('a');
+    });
+    it('a language course whose terms are in words is theirs to judge too', () => {
+      const routes = [cert('ko_course', 4, { note: { en: 'Only the course of our own institute counts.', uz: 'x', ru: 'x' } })];
+      const own = { certs: [{ test: 'ko_course', score: 4, date: '2026-11-01' }] };
+      const seal = sealOf('sample', routes[0].note);
+      const [open, yes, no] = [{}, { [seal]: true }, { [seal]: false }].map((conditions) => check(go({ routes }, me({ ...own, extra: { conditions } })), 'language'));
+      expect([open.state, open.why, open.seal]).toEqual(['ask', 'cert_course', seal]);
+      expect([yes.state, yes.why, yes.seal]).toEqual(['met', 'cert', seal]);
+      expect([no.state, no.why, no.seal]).toEqual(['lack', 'cert_none', seal]);
+    });
   });
 
   it('six months hold exactly', () => {

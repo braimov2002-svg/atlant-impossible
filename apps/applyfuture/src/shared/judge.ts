@@ -51,7 +51,8 @@ export type Why =
   | 'cert' | 'cert_low' | 'cert_part_low' | 'cert_parts_untold' | 'cert_day_untold' | 'cert_ended' | 'cert_ends' | 'cert_other' | 'cert_course' | 'cert_none'
   | 'own_exam' | 'interview' | 'interview_no' | 'moi' | 'moi_no' | 'conditional' | 'not_asked' | 'lang_none' | 'course'
   | 'citizen' | 'parents'
-  | 'note';
+  // a condition in words: not answered yet, or as the person says
+  | 'note' | 'agreed' | 'refused';
 
 /** One requirement and how it stands with this person. Only the numbers its sentence needs are there. */
 export interface Check {
@@ -93,6 +94,8 @@ export interface Check {
   parents?: true;
   /** Of the language: every way there is, the best first. */
   ways?: Check[];
+  /** Only the person can say whether this suits them: what their answer is kept by (Extra.conditions). */
+  seal?: string;
 }
 
 export type StepKind =
@@ -129,6 +132,24 @@ export interface Setting {
   today: string;
   /** Papers that are here already, whatever the questionnaire was told. */
   here?: DocType[];
+}
+/** The setting for the programmes of one institution, known by its slug. */
+interface At extends Setting { slug: string }
+
+/**
+ * What the answer to a condition in words is kept by: the institution and the wording. When the wording changes the
+ * person is asked again, and what they said of one institution is no answer for another.
+ */
+export function sealOf(slug: string, note: Text3 | undefined): string {
+  let [a, b] = [0xdeadbeef, 0x41c6ce57];
+  for (const letter of `${slug}\n${note?.en || note?.uz || note?.ru || ''}`) {
+    const n = letter.codePointAt(0)!;
+    a = Math.imul(a ^ n, 2654435761);
+    b = Math.imul(b ^ n, 1597334677);
+  }
+  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+  b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+  return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36).padStart(4, '0');
 }
 
 const NEED: Record<Program['level'], 'school' | 'bachelor' | 'master'> = { language: 'school', foundation: 'school', college: 'school', bachelor: 'school', master: 'bachelor', phd: 'master' };
@@ -276,7 +297,7 @@ export function knows(p: Profile, lang: TeachLang): number | null {
 }
 
 /** `listed`: the exams the page names. */
-function certificate(r: Route, listed: (TestKey | undefined)[], i: Intake | null, p: Profile, s: Setting): Check {
+function certificate(r: Route, listed: (TestKey | undefined)[], i: Intake | null, p: Profile, s: At): Check {
   const test = r.test!;
   const min = r.min!;
   const base: Check = { key: 'language', state: 'lack', why: 'cert_none', route: r.kind, proof: r.proof, test, need: min, lang: TESTS[test].lang || undefined, ...(r.sections ? { parts: r.sections } : {}) };
@@ -297,9 +318,12 @@ function certificate(r: Route, listed: (TestKey | undefined)[], i: Intake | null
     if (parts.some(([k]) => cert.sections?.[k] === undefined)) return { ...x, state: 'ask', why: 'cert_parts_untold', question: 'certs' };
     // Most institutions look at it on the closing day: whether an earlier end matters, only they can say.
     if (ends && close && ends < close) return { ...x, state: 'ask', why: 'cert_ends', day: ends };
+    const good: Check = { ...x, state: 'met', why: 'cert', ...(ends ? { day: ends } : {}) };
+    if (!TESTS[test].course || !r.note) return good;
     // «Only our own course», «not the ones held online»: whether theirs is meant, they have to read.
-    if (TESTS[test].course && r.note) return { ...x, state: 'ask', why: 'cert_course' };
-    return { ...x, state: 'met', why: 'cert', ...(ends ? { day: ends } : {}) };
+    const seal = sealOf(s.slug, r.note);
+    const said = p.extra.conditions[seal];
+    return { ...(said ? good : said === undefined ? { ...x, state: 'ask', why: 'cert_course' } : x), seal };
   });
   const best = each.sort((a, b) => RANK[a.state] - RANK[b.state] || b.have! - a.have!)[0];
   if (best && best.state !== 'lack') return best;
@@ -310,7 +334,7 @@ function certificate(r: Route, listed: (TestKey | undefined)[], i: Intake | null
   return best ?? base;
 }
 
-function wayOf(r: Route, i: Intake | null, program: Program, p: Profile, s: Setting): Check {
+function wayOf(r: Route, i: Intake | null, program: Program, p: Profile, s: At): Check {
   const base: Check = { key: 'language', state: 'ask', why: 'doubt', route: r.kind, proof: r.proof };
   // Whichever language it is taught in, where the page names none.
   const langs = r.lang ? [r.lang] : program.teach;
@@ -359,7 +383,7 @@ function farness(c: Check, p: Profile): number {
 }
 const WAYS: (RouteKind | 'any')[] = ['none', 'certificate', 'moi', 'interview', 'own_exam', 'conditional', 'any'];
 
-function language(program: Program, i: Intake | null, p: Profile, s: Setting): Check {
+function language(program: Program, i: Intake | null, p: Profile, s: At): Check {
   if (!program.routes.length) return { key: 'language', state: 'ask', why: 'doubt', doubt: 'unchecked', proof: null, ways: [] };
   const ways = program.routes.map((r) => wayOf(r, i, program, p, s)).sort((a, b) =>
     RANK[a.state] - RANK[b.state]
@@ -371,7 +395,7 @@ function language(program: Program, i: Intake | null, p: Profile, s: Setting): C
 
 // --- all of it ----------------------------------------------------------------
 
-function rest(program: Program, country: Country, i: Intake | null, p: Profile, s: Setting): Check[] {
+function rest(program: Program, country: Country, i: Intake | null, p: Profile, s: At): Check[] {
   const start = i ? (i.start ?? `${i.term}-01`) : s.today;
   return program.needs.flatMap((row): Check[] => {
     const one = ((): Check | null => {
@@ -412,7 +436,12 @@ function rest(program: Program, country: Country, i: Intake | null, p: Profile, 
           const c = certificate({ kind: 'certificate', test: row.value.test, min: row.value.min, proof: row.proof }, [row.value.test], i, p, s);
           return settle({ ...c, key: 'exam' }, row, s.today);
         }
-        case 'other': return { key: 'other', state: 'ask', why: 'note', proof: row.proof, note: row.note };
+        case 'other': {
+          const it = { key: 'other', proof: row.proof, seal: sealOf(s.slug, row.note) } as const;
+          const said = p.extra.conditions[it.seal];
+          if (said === undefined) return { ...it, state: 'ask', why: 'note', note: row.note };
+          return settle({ ...it, ...(said ? { state: 'met', why: 'agreed' } : { state: 'lack', why: 'refused' }) }, row, s.today);
+        }
       }
     })();
     return one ? [row.soft ? { ...one, soft: true } : one] : [];
@@ -437,7 +466,7 @@ function groupOf(checks: Check[]): Group {
 function stepOf(c: Check): Step {
   const step = (kind: StepKind, more: Partial<Step> = {}): Step => ({ kind, checks: [c], ...more });
   if (c.question) return step('tell', { question: c.question });
-  if (c.key === 'other' || c.why === 'cert_course') return step('read');
+  if (c.why === 'note' || c.why === 'cert_course') return step('read');
   // Nothing to ask: they will publish the days, and we will look again.
   if (c.why === 'no_dates') return step('next_round');
   if (c.state === 'ask' || (c.state === 'never' && c.why !== 'degree_first')) return step('ask_them');
@@ -487,9 +516,10 @@ const verdict = (program: Program, intake: Intake | null, list: Check[]): Judged
   return { group, program, intake, checks, steps: stepsFor(group, checks), via: group === 'b' ? viaOf(checks) : null };
 };
 
-type Place = Pick<University, 'country' | 'accreditations'>;
+type Place = Pick<University, 'country' | 'accreditations' | 'slug'>;
 /** For one start of one programme. */
-function judgeFor(base: Program, i: Intake | null, place: Place, p: Profile, s: Setting): Judged {
+function judgeFor(base: Program, i: Intake | null, place: Place, p: Profile, setting: Setting): Judged {
+  const s: At = { ...setting, slug: place.slug };
   const program = programFor(base, p.extra.citizenship, i?.term);
   const proof = accredited(place, s.today)?.proof ?? null;
   const known: Check = { key: 'accreditation', state: proof ? 'met' : 'ask', why: proof ? 'fine' : 'doubt', proof };
@@ -522,7 +552,7 @@ export function judge(program: Program, place: Place, p: Profile, s: Setting): J
  * All programmes of one institution. Where only the language or the preparatory year is missing and the
  * institution itself offers it, and it can be begun now, that is a way too: first the course, then the degree.
  */
-export function judgeAll(u: Pick<University, 'country' | 'accreditations' | 'programs'>, p: Profile, s: Setting): Judged[] {
+export function judgeAll(u: Pick<University, 'country' | 'accreditations' | 'slug' | 'programs'>, p: Profile, s: Setting): Judged[] {
   const all = u.programs.map((program) => judge(program, u, p, s));
   const now = all.filter((j) => j.group === 'a' || j.group === 'b');
   return all.map((j) => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { addWorkDays, daysBetween, tashkentToday } from '../src/shared/dates';
-import { passwordProblem } from '../src/shared/limits';
+import { CONDITIONS_MAX, passwordProblem } from '../src/shared/limits';
 import { LANGS, testLabel, testName } from '../src/shared/names';
 import { cleanProfile, completeness, gradePercent, missingFor, profileProblems } from '../src/shared/profile';
 import { student } from './sample';
@@ -28,6 +28,19 @@ describe('profile', () => {
     expect(p.goals).toMatchObject({ level: '', countries: ['KR'], budget: 8000 });
     expect(p.certs).toEqual([{ test: 'ielts', score: 6.5, date: '2026-10-10', number: '' }]);
     expect('nonsense' in p || 'evil' in p.person).toBe(false);
+  });
+
+  it('takes a plain yes or no to a condition, and no end of them', () => {
+    const of = (conditions: unknown) => cleanProfile({ extra: { conditions } }).extra.conditions;
+    expect(of({ k3jd9x1ab2: true, zz00: false, 'NOT A SEAL': true, aaaa1: 'yes', bbbb2: 1, cccc3: null })).toEqual({ k3jd9x1ab2: true, zz00: false });
+    for (const bad of [null, [], 'yes', 7, undefined]) expect(of(bad)).toEqual({});
+    // The latest are kept, and the whole list is given each time: that is how an answer is taken back.
+    const many = Object.fromEntries(Array.from({ length: CONDITIONS_MAX + 5 }, (_, i) => [`seal${i}`, true]));
+    expect(Object.keys(of(many))).toHaveLength(CONDITIONS_MAX);
+    expect([`seal0` in of(many), `seal${CONDITIONS_MAX + 4}` in of(many)]).toEqual([false, true]);
+    const one = cleanProfile({ extra: { conditions: { aaaa1: true, bbbb2: false } } });
+    expect(cleanProfile({ extra: { conditions: { bbbb2: false } } }, one).extra.conditions).toEqual({ bbbb2: false });
+    expect(cleanProfile({ extra: { grant: 'no' } }, one).extra.conditions).toEqual({ aaaa1: true, bbbb2: false });
   });
 
   it('changes only the sections it is given', () => {

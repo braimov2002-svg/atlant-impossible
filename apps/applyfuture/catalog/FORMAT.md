@@ -86,7 +86,7 @@ page looked at again after a month. Rounds that are over are left out.
 | `age`, `gap`, `work` | `min`/`max`; `max` years since the last studies; `years` |
 | `exam` | `test`, `min`: another exam than the language (SAT …) |
 | `interview`, `contest`, `women` | nothing: there is an interview / places are won in a contest / women only |
-| `other` | `note` says what |
+| `other` | `note` says what. The student answers it with yes or no ("Does this suit you?"), and as long as they have not, the programme stays out of groups A and B: so one condition in each row, worded so that a plain yes means it is met or does not concern them. What only informs and stops nobody is `"mandatory": false`. When the English words change, the student is asked again |
 
 ### `language_routes` – one row for every way to show the language; any one of them is enough
 | `kind` | besides |

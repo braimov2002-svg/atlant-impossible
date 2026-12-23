@@ -27,7 +27,7 @@ export function Identity({ u, link }: { u: CatalogUniversity; link?: boolean }) 
     <div className="pg-id">
       <Tile word={u.slug} size={link ? 56 : 72} />
       <div className="pg-id-text">
-        {link ? <Link className="pg-uni" to={`/u/${u.slug}`}>{u.name}</Link> : local && <p className="h3" lang="und">{local}</p>}
+        {link ? <Link className="pg-uni" to={`/u/${u.slug}`}>{u.name}</Link> : local && <p className="h3" lang={new Intl.Locale(`und-${u.country}`).maximize().language}>{local}</p>}
         <p>{kind(u)}</p>
         <p className="pg-where"><Flag country={u.country} />{u.city}, {f.country(u.country)}</p>
         {u.demo && <p className="pg-demo"><Tag tone="warn">DEMO</Tag> <span className="small">{t('demo')}</span></p>}

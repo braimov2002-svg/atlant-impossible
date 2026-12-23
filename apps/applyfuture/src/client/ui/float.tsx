@@ -60,7 +60,7 @@ export function Sheet({ title, onClose, children, foot, wide, tall, routed }: { 
         if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) close.current();
       }}
     >
-      <div className="sheet-head"><h2 className="h2" id={id} tabIndex={-1}>{title}</h2><IconBtn icon="x" label={t('close')} onClick={onClose} /></div>
+      <div className="sheet-head"><h2 className="h2" id={id} tabIndex={-1} aria-live="polite">{title}</h2><IconBtn icon="x" label={t('close')} onClick={onClose} /></div>
       <div className="sheet-body">{children}</div>
       {foot && <div className="sheet-foot">{foot}</div>}
     </dialog>

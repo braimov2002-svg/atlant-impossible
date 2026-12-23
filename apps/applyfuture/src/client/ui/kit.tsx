@@ -120,10 +120,12 @@ export function Banner({ tone = 'plain', title, children, icon, action }: { tone
     </div>
   );
 }
-/** What went wrong with a change, next to its button. */
+/** What went wrong with a change, next to its button; at the end of a long form it comes into sight. */
 export function ErrorLine({ error }: { error: unknown }) {
   const text = useErrorText();
-  return error ? <p className="field-error" role="alert"><Icon name="warning-circle/fill" size={18} />{text(error)}</p> : null;
+  const line = useRef<HTMLParagraphElement>(null);
+  useEffect(() => void line.current?.scrollIntoView({ block: 'nearest' }), [error]);
+  return error ? <p className="field-error" role="alert" ref={line}><Icon name="warning-circle/fill" size={18} />{text(error)}</p> : null;
 }
 export function Empty({ icon, title, children, action }: { icon: IconName; title: ReactNode; children?: ReactNode; action?: ReactNode }) {
   return (

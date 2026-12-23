@@ -162,7 +162,7 @@ export function FactCard({ facts, quiet, mixed = true, tick, current, onFocus, o
       )}
       <div className="da-body">
         <FactLine table={x.table} row={x.row} around={around} mixed={mixed} nameId={`${id}n`} />
-        <Quote text={(x.row.quote as string) ?? ''} lang={source?.language} />
+        {!(x.row.said === false && !x.row.quote) && <Quote text={(x.row.quote as string) ?? ''} lang={source?.language} />}
         {changes.length > 0 && <ChangeList changes={changes} />}
         <div className="da-end">
           <div className="da-state" id={`${id}s`}>

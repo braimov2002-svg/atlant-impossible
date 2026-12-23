@@ -42,15 +42,17 @@ export function FactForm({ editing }: { editing: Editing }) {
   /** What of it nobody typed: carried over from the last one, or taken over from a colleague. */
   const [given, setGiven] = useState<Raw>({});
   const raw: Raw = useMemo(() => ({ ...begin, ...typed }), [begin, typed]);
-  /** For a recognition alone only a register will do: where there is none yet, one begins with adding it. */
-  const register = !first && tables.length === 1 && table === 'accreditations';
-  const pages = register ? desk.sources.filter((s) => !lacksProof(table, s.kind)) : desk.sources;
+  /** For a recognition only a register will do: where there is none yet, one begins with adding it. */
+  const register = table === 'accreditations';
+  const pages = register && tables.length === 1 ? desk.sources.filter((s) => !lacksProof(table, s.kind)) : desk.sources;
   const [source, setSource] = useState<number | null>(first ? first.source_id : 'facts' in editing ? null : (editing.source ?? (pages.length === 1 ? pages[0].id : null)));
   const page = desk.source({ source_id: source });
   const [adding, setAdding] = useState(!pages.length);
   // The country has named its official list already: nobody types the address anew for each institution.
   const list = useCountry(register ? desk.country : null).data?.country.list;
   const fresh = useSourceFields(register ? { ...EMPTY, kind: 'register', ...(list?.url && !desk.sources.some((s) => s.url === list.url) && { url: list.url, title: list.name }) } : undefined);
+  /** A page stands in its fields: the fact is from there, whether their own button was pressed or not. */
+  const typing = adding && (fresh.dirty || (source === null && !!fresh.value.url));
 
   const [tried, setTried] = useState(false);
   const [left, setLeft] = useState<ReadonlySet<string>>(new Set());
@@ -95,18 +97,20 @@ export function FactForm({ editing }: { editing: Editing }) {
   };
 
   const lacks = page && lacksProof(table, page.kind);
-  const ready = !!page && !lacks && isOpened(page);
+  const ready = !!page && !lacks && !typing && isOpened(page);
   const extras = extrasOf(table);
   const scope = [...(table !== 'intakes' && extras.includes('term') ? ['term'] : []), ...(extras.includes('citizenship') ? ['citizenship'] : [])];
   /** Mistakes for which no field is on the form: said at its end, so that nothing is refused without a word. */
-  const shown = new Set([...fieldsFor(table, full), ...scope, 'quote', ...(silent ? [] : ['note'])]);
+  const shown = new Set([...fieldsFor(table, full), ...scope, 'quote', 'note']);
   const elsewhere = tried ? wrong.filter((p) => !shown.has(p.split(':')[0])).map((p) => w.problem(table, p, full)) : [];
   const save = (confirm: boolean) =>
     run(async () => {
       flushSync(() => (setTried(true), setTold([])));
       if (stopAtWrong(body.current!) || problems.length || (ofProgram && !facts.length && !parents.length)) return;
+      const from = typing ? await addPage() : source;
+      if (from === undefined) return;
       try {
-        await desk.save({ table, facts, parents, source_id: source, row, confirm });
+        await desk.save({ table, facts, parents, source_id: from, row, confirm });
       } catch (e) {
         if (!(e instanceof Stopped)) throw e;
         if (!facts.length && ofProgram) setPrograms(e.parents as number[]);
@@ -150,19 +154,20 @@ export function FactForm({ editing }: { editing: Editing }) {
     // A form inside another window over the page bubbles up to here.
     if (e.target === body.current) void save(ready);
   };
-  const addPage = () =>
-    run(async () => {
-      const page = fresh.check();
-      if (!page) return void requestAnimationFrame(() => stopAtWrong(body.current!));
-      try {
-        setSource(await desk.addSource(page));
-      } catch (e) {
-        if (fresh.take(e)) return;
-        throw e;
-      }
+  /** Answers the new page; nothing, where something in its fields is wrong. */
+  async function addPage() {
+    const page = fresh.check();
+    if (!page) return void requestAnimationFrame(() => stopAtWrong(body.current!));
+    try {
+      const id = await desk.addSource(page);
+      setSource(id);
       fresh.reset();
       setAdding(false);
-    });
+      return id;
+    } catch (e) {
+      if (!fresh.take(e)) throw e;
+    }
+  }
   const title = first ? t('correct_x', { x: w.words(table, first.row, desk.around).name }) : tables.length > 1 ? t('add_fact') : t(`add_${table}`);
   const foot = (
     <>
@@ -209,7 +214,7 @@ export function FactForm({ editing }: { editing: Editing }) {
           <FactFields control={control} part="what" />
           {known && table !== 'programs' && table !== 'scholarships' && <Tick checked={silent} onChange={(on) => set({ said: !on })} hint={silent ? t('h_said_no') : undefined}>{t('said_no')}</Tick>}
           {known && <FactFields control={control} part="said" />}
-          {known && !silent && <Cell k="note" control={control} />}
+          {known && <Cell k="note" control={control} />}
         </div>
 
         <div className="da-pane da-proof">
@@ -223,7 +228,7 @@ export function FactForm({ editing }: { editing: Editing }) {
           {page && <div className="da-page"><OpenedLine source={page} /><OpenPage source={page} /></div>}
           {adding ? (
             <div className="da-new"><h4>{t('add_source')}</h4><SourceFields state={fresh} />
-              <div className="cluster"><Btn kind="line" busy={busy} onClick={() => void addPage()}>{t('save_source')}</Btn>{desk.sources.length > 0 && <Btn kind="quiet" onClick={() => (fresh.reset(), setAdding(false))}>{t('cancel')}</Btn>}</div>
+              <div className="cluster"><Btn kind="line" busy={busy} onClick={() => void run(addPage)}>{t('save_source')}</Btn>{desk.sources.length > 0 && <Btn kind="quiet" onClick={() => (fresh.reset(), setAdding(false))}>{t('cancel')}</Btn>}</div>
             </div>
           ) : (
             <div><Btn kind="quiet" size="s" icon="plus" onClick={() => setAdding(true)}>{t('add_source')}</Btn></div>
@@ -237,7 +242,7 @@ export function FactForm({ editing }: { editing: Editing }) {
         </div>
         <div className="whole stack g12">
           {!facts.length && !clash && <Tick checked={more} onChange={setMore}>{t('then_more')}</Tick>}
-          {!ready && <p className="small muted">{t(!page ? 'confirm_after_choosing' : lacks ? `why_${lacks}` : 'confirm_after_opening')}</p>}
+          {!ready && <p className="small muted">{t(!page || typing ? 'confirm_after_choosing' : lacks ? `why_${lacks}` : 'confirm_after_opening')}</p>}
           {elsewhere.map((p) => <p className="field-error" role="alert" key={p.key + p.text}><Icon name="warning-circle/fill" size={18} />{p.label}: {p.text}</p>)}
           <ErrorLine error={error} />
         </div>

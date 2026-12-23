@@ -79,6 +79,13 @@ export default {
     await c.says('School leaving certificate', /^The page does not say, checked on/);
     const rows = (await c.all()).filter((x) => x.row.type === 'school_diploma');
     t.check(rows.length === 2 && rows.every((x) => x.state === 'unknown' && x.row.said === false), `it stands as ${rows.map((x) => x.state)}`);
+    t.check(!(await c.card('School leaving certificate').getByText('No words of the page were copied').count()), 'it asks for the words of what the page does not say');
+    // What the page tells instead can be put right as well.
+    await c.press('School leaving certificate', 'Correct');
+    await c.form.getByRole('group', { name: 'Note for the student' }).getByLabel('English').fill('Ask the admissions office.');
+    await c.foot('Save and confirm');
+    await gone(c.p);
+    await c.says('School leaving certificate', 'Ask the admissions office.');
     await c.press('Culinary Arts', 'Confirm');
     await c.says('Culinary Arts', /^Confirmed on/);
     // What is settled keeps the rest in its menu.
@@ -180,7 +187,9 @@ export default {
     await c.p.page.getByLabel('Kind').selectOption({ label: 'Average mark' });
     // An empty mark is not "there is no minimum".
     await c.foot('Save as a draft');
-    await c.p.sees('Enter a mark, or tick that there is no minimum.');
+    const wrong = c.form.getByText('Enter a mark, or tick that there is no minimum.');
+    await wrong.waitFor();
+    t.check(await wrong.evaluate((el) => { const { top, bottom } = el.getBoundingClientRect(); return top >= 0 && bottom <= innerHeight; }), 'what is wrong stands out of sight');
     await c.p.type(/^100-point/, '70');
     await c.p.press('Add another page');
     await c.p.press('Add the page');

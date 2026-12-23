@@ -289,6 +289,15 @@ export default {
     await opens();
     await p.sees(/^An accreditation can be confirmed only from an official register/);
     t.check(!(await save.count()), 'a college recognises itself');
+    // A register that is only typed in is kept with what is taken from it.
+    await p.press('Add another page');
+    await form.getByLabel('Address', { exact: true }).fill('https://demo-register.example/2027');
+    await form.getByLabel('Title of the page').fill('DEMO register 2027');
+    await p.press('Save as a draft');
+    await gone(p);
+    const now = await read(p, id);
+    const typed = now.sources.find((s) => s.title === 'DEMO register 2027');
+    t.check(typed?.kind === 'register' && now.accreditations.some((x) => x.source_id === typed.id), `the page that was typed is lost: ${JSON.stringify(typed)}`);
     await (await member(t, 'admin')).api('DELETE', `/data/institutions/${id}`);
   },
 

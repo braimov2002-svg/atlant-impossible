@@ -1,0 +1,671 @@
+{
+ "slug": "skku",
+ "name": "Sungkyunkwan University (SKKU)",
+ "name_local": "성균관대학교",
+ "country": "KR",
+ "city": "Seoul",
+ "kind": "private",
+ "type": "university",
+ "website": "https://www.skku.edu/",
+ "aliases": [
+  "skku",
+  "sungkyunkwan",
+  "sungkyunkwan university",
+  "sungkyunkwan universiteti",
+  "sungkyun",
+  "songgyungvan",
+  "sungkyunkvan",
+  "sunkyunkwan",
+  "seonggyungwan",
+  "сонгюнгван",
+  "сонгюнгвань",
+  "сонгюнгван университети",
+  "университет сонгюнгван",
+  "сункюнкван",
+  "성균관",
+  "성균관대",
+  "성균관대학교",
+  "성대"
+ ],
+ "about": {
+  "en": "A private university with two campuses: Seoul for the humanities and social sciences, Suwon for the natural sciences. So far only its Korean language course is entered here.",
+  "uz": "Ikki kampusli xususiy universitet: Seulda gumanitar va ijtimoiy fanlar, Suvonda tabiiy fanlar. Hozircha bu yerga faqat koreys tili kursi kiritilgan.",
+  "ru": "Частный университет с двумя кампусами: в Сеуле гуманитарные и социальные науки, в Сувоне естественные. Пока сюда внесён только курс корейского языка."
+ },
+ "submit": "portal",
+ "sources": {
+  "regular": {
+   "url": "https://koreansli.skku.edu/ksli_eng/program/regular.do",
+   "title": "Sungkyun Language Institute: Regular Course, Overview, Humanities & Social Sciences Campus (Seoul)",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "regular-suwon": {
+   "url": "https://koreansli.skku.edu/ksli_eng/program/regular_sw.do",
+   "title": "Sungkyun Language Institute: Regular Course, Overview, Natural Sciences Campus (Suwon)",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "apply": {
+   "url": "https://koreansli.skku.edu/ksli_eng/application/regular_g.do",
+   "title": "Sungkyun Language Institute: Regular Course, Application (updated 1 December 2026)",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "lodging": {
+   "url": "https://koreansli.skku.edu/ksli_eng/gallery/lodging.do",
+   "title": "Sungkyun Language Institute: Accommodation",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "transfer": {
+   "url": "https://koreansli.skku.edu/ksli_eng/gallery/admission.do",
+   "title": "Sungkyun Language Institute: SKKU Undergraduate Admission (deferred admission, scholarship for Korean)",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  }
+ },
+ "accreditations": [],
+ "programs": [
+  {
+   "code": "language",
+   "level": "language",
+   "name": {
+    "en": "Korean language course, Seoul",
+    "uz": "Koreys tili kursi, Seul",
+    "ru": "Курс корейского языка, Сеул"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "languages"
+   ],
+   "method": "portal",
+   "apply_url": "https://koreansli.skku.edu/ksli_eng/application/regular_g.do",
+   "source": "regular",
+   "quote": "The Regular Korean Program is designed for foreigners and overseas Koreans who wish to enter regular degree programs at Korean universities … Seoul - Humanities & Social Sciences Campus",
+   "intakes": [
+    {
+     "term": "2027-03",
+     "opens": "2026-12-07",
+     "closes": "2027-01-22",
+     "starts_on": "2027-03-08",
+     "note": {
+      "en": "You cannot apply before the first day, and the intake may close early if the places are gone.",
+      "uz": "Birinchi kundan oldin ariza berib bo'lmaydi, joylar tugasa, qabul oldinroq yopilishi mumkin.",
+      "ru": "Раньше первого дня подать нельзя, а если места закончатся, приём могут закрыть раньше."
+     },
+     "source": "regular",
+     "quote": "Dec 7, 2026 ~ Jan 22, 2027 … Mar 4, 2027 … Mar 8, 2027 … May 17, 2027 … Our application period can be closed earlier than the deadline because of capacity, classroom, or other reasons."
+    },
+    {
+     "term": "2027-06",
+     "opens": "2027-03-15",
+     "closes": "2027-04-30",
+     "starts_on": "2027-06-07",
+     "note": {
+      "en": "You cannot apply before the first day, and the intake may close early if the places are gone.",
+      "uz": "Birinchi kundan oldin ariza berib bo'lmaydi, joylar tugasa, qabul oldinroq yopilishi mumkin.",
+      "ru": "Раньше первого дня подать нельзя, а если места закончатся, приём могут закрыть раньше."
+     },
+     "source": "regular",
+     "quote": "Mar 15 ~ Apr 30, 2027 … Jun 3, 2027 … Jun 7, 2027 … Aug 12, 2027 … Our application period can be closed earlier than the deadline because of capacity, classroom, or other reasons."
+    },
+    {
+     "term": "2027-09",
+     "opens": "2027-06-14",
+     "closes": "2027-07-30",
+     "starts_on": "2027-09-06",
+     "note": {
+      "en": "You cannot apply before the first day, and the intake may close early if the places are gone.",
+      "uz": "Birinchi kundan oldin ariza berib bo'lmaydi, joylar tugasa, qabul oldinroq yopilishi mumkin.",
+      "ru": "Раньше первого дня подать нельзя, а если места закончатся, приём могут закрыть раньше."
+     },
+     "source": "regular",
+     "quote": "Jun 14 ~ Jul 30, 2027 … Sep 2, 2027 … Sep 6, 2027 … Nov 22, 2027 … Our application period can be closed earlier than the deadline because of capacity, classroom, or other reasons."
+    },
+    {
+     "term": "2027-12",
+     "opens": "2027-09-08",
+     "closes": "2027-10-29",
+     "starts_on": "2027-12-06",
+     "note": {
+      "en": "You cannot apply before the first day, and the intake may close early if the places are gone.",
+      "uz": "Birinchi kundan oldin ariza berib bo'lmaydi, joylar tugasa, qabul oldinroq yopilishi mumkin.",
+      "ru": "Раньше первого дня подать нельзя, а если места закончатся, приём могут закрыть раньше."
+     },
+     "source": "regular",
+     "quote": "Sep 8 ~ Oct 29, 2027 … Dec 2, 2027 … Dec 6, 2027 … Feb 18, 2028 … Our application period can be closed earlier than the deadline because of capacity, classroom, or other reasons."
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "note": {
+      "en": "The page names a full-time general high school and does not mention colleges and lyceums: with such a diploma ask koreaneng@skku.edu first.",
+      "uz": "Sahifada kunduzgi umumiy maktab aytilgan, kollej va litsey haqida gap yo'q: diplomingiz shunday bo'lsa, avval koreaneng@skku.edu dan so'rang.",
+      "ru": "На странице названа дневная общеобразовательная школа, о колледжах и лицеях речи нет: с таким дипломом сначала спросите koreaneng@skku.edu."
+     },
+     "source": "apply",
+     "quote": "Hold a full-time general high school (upper secondary) diploma; or equivalent educational qualification or higher level education"
+    },
+    {
+     "kind": "age",
+     "min": 18,
+     "source": "apply",
+     "quote": "Eighteen (18) years or older"
+    },
+    {
+     "kind": "foreign",
+     "source": "apply",
+     "quote": "Foreigners other than Korean citizen, permanent resident, or Korean passport holder"
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "For a D-4 visa you sign up for at least two sessions at once.",
+      "uz": "D-4 vizasi uchun birdaniga kamida ikki sessiyaga yozilish kerak.",
+      "ru": "Для визы D-4 нужно записаться сразу минимум на две сессии."
+     },
+     "source": "apply",
+     "quote": "D-4 Applicant … Minimum 2 session registered in need of school's visa support"
+    },
+    {
+     "kind": "funds",
+     "amount": 10000000,
+     "currency": "KRW",
+     "note": {
+      "en": "The money has to have been in the account for the last 30 days, yours or a parent's.",
+      "uz": "Pul oxirgi 30 kun hisobda turgan bo'lishi kerak, o'zingizniki yoki ota-onangizdan biriniki.",
+      "ru": "Деньги должны пролежать на счёте последние 30 дней, на вашем или на счёте родителя."
+     },
+     "source": "apply",
+     "quote": "Must hold minimum amount KRW10,000,000 or equivalent in past 30 days from application date … Account holder must be the applicant oneself or parents name"
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "If you finished your last studies more than a year ago, you can show official papers on what you did since.",
+      "uz": "Oxirgi o'qishni bitirganingizga bir yildan oshgan bo'lsa, shu vaqtda nima qilganingizni rasmiy hujjat bilan ko'rsata olasiz.",
+      "ru": "Если после последней учёбы прошло больше года, вы можете официально подтвердить, чем занимались."
+     },
+     "source": "apply",
+     "quote": "Applicants who have a gap of more than one year after obtaining their most recent academic … degree must submit official documents verifying their activities during the gap period."
+    },
+    {
+     "kind": "interview",
+     "mandatory": false,
+     "note": {
+      "en": "Only if the committee asks for it.",
+      "uz": "Faqat komissiya so'rasa.",
+      "ru": "Только если попросит комиссия."
+     },
+     "source": "apply",
+     "quote": "Additional requirements or an interview may be required upon the SLI Admission Committee's decision."
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "said": false,
+     "note": {
+      "en": "The list of papers has no language certificate, and the course begins at level 1; a pre-test is filled in with the application. The page does not say outright that no certificate is needed.",
+      "uz": "Hujjatlar ro'yxatida til sertifikati yo'q, kurs 1-darajadan boshlanadi; ariza bilan birga kichik test (Pre-test) to'ldiriladi. Sertifikat kerak emasligi ochiq aytilmagan.",
+      "ru": "В списке документов языкового сертификата нет, курс начинается с 1-го уровня; вместе с заявкой заполняют небольшой тест (Pre-test). Прямо, что сертификат не нужен, страница не говорит."
+     },
+     "source": "apply"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "amount_min": 1800000,
+     "currency": "KRW",
+     "per": "term",
+     "year": 2027,
+     "note": {
+      "en": "For one session of about ten weeks in Seoul; books are extra.",
+      "uz": "Seuldagi taxminan o'n haftalik bir sessiya uchun; kitoblar alohida.",
+      "ru": "За одну сессию около десяти недель, Сеул; учебники отдельно."
+     },
+     "source": "apply",
+     "quote": "Tuition … (Seoul campus) … Tuition … (Suwon campus) … (2027) KRW1,800,000 … (2027) KRW1,550,000 … Textbook cost is not included."
+    },
+    {
+     "kind": "application",
+     "amount_min": 80000,
+     "currency": "KRW",
+     "per": "once",
+     "year": 2027,
+     "note": {
+      "en": "Not given back; new students only.",
+      "uz": "Qaytarilmaydi; faqat yangi talabalar uchun.",
+      "ru": "Не возвращают; только для новых студентов."
+     },
+     "source": "apply",
+     "quote": "Application fee … (2027) KRW80,000 … Our non-refundable application fee is for new student only."
+    },
+    {
+     "kind": "dormitory",
+     "said": false,
+     "note": {
+      "en": "There is no dormitory for the language course in Seoul: you look for a room yourself or through the partner agency on this page.",
+      "uz": "Seulda til kursi uchun yotoqxona yo'q: uyni o'zingiz yoki shu sahifadagi hamkor agentlik orqali topasiz.",
+      "ru": "В Сеуле общежития для языкового курса нет: жильё ищут сами или через партнёрское агентство на этой странице."
+     },
+     "source": "lodging"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "SKKU bachelor's after the course",
+      "uz": "Kursdan keyin SKKU bakalavriati",
+      "ru": "Бакалавриат SKKU после курса"
+     },
+     "note": {
+      "en": "Not for the course: a discount on the first semester of a later bachelor's at SKKU. Level 6 takes off 100%, level 5 50%, level 4 of this course with excellent results 25%.",
+      "uz": "Kurs uchun emas: keyin SKKU bakalavriatiga kirganda birinchi semestrga chegirma. 6-daraja 100%, 5-daraja 50%, shu kursning a'lo tugatilgan 4-darajasi 25%.",
+      "ru": "Не на курс: скидка на первый семестр, если потом поступить в бакалавриат SKKU. 6-й уровень 100%, 5-й 50%, 4-й уровень этого курса с отличными результатами 25%."
+     },
+     "source": "transfer",
+     "quote": "Scholarship will be granted if the successful candidate meets the following Korean language proficiency (1st semester only) … Completion of Level 6 at Sungkyun Language Institute or TOPIK Level 6: 100% tuition waiver … TOPIK Level 5: 50% tuition waiver … Completion of Level 4 at Sungkyun Language Institute: 25% tuition waiver"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "note": {
+      "en": "Online, with the \"Pre-test\" form from the same page.",
+      "uz": "Onlayn, shu sahifadagi \"Pre-test\" shakli bilan birga.",
+      "ru": "Онлайн, вместе с формой \"Pre-test\" с той же страницы."
+     },
+     "source": "apply",
+     "quote": "SLI online application form … Download and fill in「Pre-test」format"
+    },
+    {
+     "type": "passport",
+     "source": "apply",
+     "quote": "Passport copy"
+    },
+    {
+     "type": "school_diploma",
+     "apostille": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "note": {
+      "en": "From the last place you studied. The apostille must be original and less than six months old; the apostille goes on the paper itself, not on a translation. Papers are not given back.",
+      "uz": "Oxirgi o'qigan joyingizdan. Apostil asl va olti oydan yangi bo'lishi kerak; u tarjimaga emas, hujjatning o'ziga qo'yiladi. Hujjatlar qaytarilmaydi.",
+      "ru": "С последнего места учёбы. Апостиль должен быть оригинальным и не старше шести месяцев; его ставят на сам документ, а не на перевод. Документы не возвращают."
+     },
+     "source": "apply",
+     "quote": "Original academic records from applicant’s finally enrolled school … Apostille documents must have been issued within 6 months prior to the application submission date. … Please have all documents written in languages other than Korean or English translated into Korean or English and notarized before submission."
+    },
+    {
+     "type": "bank_statement",
+     "original": "yes",
+     "source": "apply",
+     "quote": "Original statement of bank … Must hold minimum amount KRW10,000,000 or equivalent in past 30 days from application date"
+    },
+    {
+     "type": "birth_certificate",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "citizenship": "UZ",
+     "note": {
+      "en": "Or a certificate of family relationship.",
+      "uz": "Yoki oila tarkibi haqidagi ma'lumotnoma.",
+      "ru": "Или справка о составе семьи."
+     },
+     "source": "apply",
+     "quote": "Mandatory for Nationals of Countries Designated by the Ministry of Justice: … Uzbekistan, … Certificate of family relationship or birth certificate … a notarized translation must be submitted along with the original document"
+    },
+    {
+     "type": "parents_passport",
+     "citizenship": "UZ",
+     "source": "apply",
+     "quote": "A photocopy of the parents’ passport or identification card"
+    },
+    {
+     "type": "parents_income",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "citizenship": "UZ",
+     "note": {
+      "en": "Two papers: from work and on income, with the monthly pay and the income of the year.",
+      "uz": "Ikki hujjat: ish joyidan va daromad haqida, oylik maosh va yillik daromad bilan.",
+      "ru": "Два документа: с работы и о доходе, с месячной зарплатой и годовым доходом."
+     },
+     "source": "apply",
+     "quote": "Parents’ certificate of employment and income certificate … (must indicate monthly salary and annual income)"
+    },
+    {
+     "type": "sponsor_letter",
+     "required": false,
+     "note": {
+      "en": "Optional: a guarantee from a Korean citizen living in Korea, with papers on job and money. They may ask for it.",
+      "uz": "Ixtiyoriy: Koreyada yashovchi Koreya fuqarosining kafolat xati, ishi va mablag'i haqidagi hujjatlar bilan. So'rab qolishlari mumkin.",
+      "ru": "По желанию: гарантия гражданина Кореи, живущего в Корее, с документами о работе и средствах. Её могут попросить."
+     },
+     "source": "apply",
+     "quote": "Korean sponsorship(If applicable): … For applicants whose nationality is designated by Korean ministry of justice (optional) … Sponsor must be Korean national resident."
+    }
+   ]
+  },
+  {
+   "code": "language-suwon",
+   "level": "language",
+   "name": {
+    "en": "Korean language course, Suwon",
+    "uz": "Koreys tili kursi, Suvon",
+    "ru": "Курс корейского языка, Сувон"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "languages"
+   ],
+   "method": "portal",
+   "apply_url": "https://koreansli.skku.edu/ksli_eng/application/regular_g.do",
+   "source": "regular-suwon",
+   "quote": "The Regular Korean Program (RKP) is suitable for non-Koreans or overseas Koreans seeking intensive learning and cultural experience and preparation for admission to Korean universities. … Suwon (Natural Sciences Campus)",
+   "intakes": [
+    {
+     "term": "2027-03",
+     "opens": "2026-12-07",
+     "closes": "2027-01-22",
+     "starts_on": "2027-03-08",
+     "note": {
+      "en": "You cannot apply before the first day, and the intake may close early if the places are gone.",
+      "uz": "Birinchi kundan oldin ariza berib bo'lmaydi, joylar tugasa, qabul oldinroq yopilishi mumkin.",
+      "ru": "Раньше первого дня подать нельзя, а если места закончатся, приём могут закрыть раньше."
+     },
+     "source": "regular-suwon",
+     "quote": "Dec 7, 2026 ~ Jan 22, 2027 … Mar 4, 2027 … Mar 8, 2027 … May 17, 2027 … Our application period can be closed earlier than the deadline because of capacity, classroom, or other reasons."
+    },
+    {
+     "term": "2027-06",
+     "opens": "2027-03-15",
+     "closes": "2027-04-30",
+     "starts_on": "2027-06-07",
+     "note": {
+      "en": "You cannot apply before the first day, and the intake may close early if the places are gone.",
+      "uz": "Birinchi kundan oldin ariza berib bo'lmaydi, joylar tugasa, qabul oldinroq yopilishi mumkin.",
+      "ru": "Раньше первого дня подать нельзя, а если места закончатся, приём могут закрыть раньше."
+     },
+     "source": "regular-suwon",
+     "quote": "Mar 15 ~ Apr 30, 2027 … Jun 3, 2027 … Jun 7, 2027 … Aug 12, 2027 … Our application period can be closed earlier than the deadline because of capacity, classroom, or other reasons."
+    },
+    {
+     "term": "2027-09",
+     "opens": "2027-06-14",
+     "closes": "2027-07-30",
+     "starts_on": "2027-09-06",
+     "note": {
+      "en": "You cannot apply before the first day, and the intake may close early if the places are gone.",
+      "uz": "Birinchi kundan oldin ariza berib bo'lmaydi, joylar tugasa, qabul oldinroq yopilishi mumkin.",
+      "ru": "Раньше первого дня подать нельзя, а если места закончатся, приём могут закрыть раньше."
+     },
+     "source": "regular-suwon",
+     "quote": "Jun 14 ~ Jul 30, 2027 … Sep 2, 2027 … Sep 6, 2027 … Nov 22, 2027 … Our application period can be closed earlier than the deadline because of capacity, classroom, or other reasons."
+    },
+    {
+     "term": "2027-12",
+     "opens": "2027-09-08",
+     "closes": "2027-10-29",
+     "starts_on": "2027-12-06",
+     "note": {
+      "en": "You cannot apply before the first day, and the intake may close early if the places are gone.",
+      "uz": "Birinchi kundan oldin ariza berib bo'lmaydi, joylar tugasa, qabul oldinroq yopilishi mumkin.",
+      "ru": "Раньше первого дня подать нельзя, а если места закончатся, приём могут закрыть раньше."
+     },
+     "source": "regular-suwon",
+     "quote": "Sep 8 ~ Oct 29, 2027 … Dec 2, 2027 … Dec 6, 2027 … Feb 18, 2028 … Our application period can be closed earlier than the deadline because of capacity, classroom, or other reasons."
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "note": {
+      "en": "The page names a full-time general high school and does not mention colleges and lyceums: with such a diploma ask shiyuan127@skku.edu first.",
+      "uz": "Sahifada kunduzgi umumiy maktab aytilgan, kollej va litsey haqida gap yo'q: diplomingiz shunday bo'lsa, avval shiyuan127@skku.edu dan so'rang.",
+      "ru": "На странице названа дневная общеобразовательная школа, о колледжах и лицеях речи нет: с таким дипломом сначала спросите shiyuan127@skku.edu."
+     },
+     "source": "apply",
+     "quote": "Hold a full-time general high school (upper secondary) diploma; or equivalent educational qualification or higher level education"
+    },
+    {
+     "kind": "age",
+     "min": 18,
+     "source": "apply",
+     "quote": "Eighteen (18) years or older"
+    },
+    {
+     "kind": "foreign",
+     "source": "apply",
+     "quote": "Foreigners other than Korean citizen, permanent resident, or Korean passport holder"
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "For a D-4 visa you sign up for at least two sessions at once.",
+      "uz": "D-4 vizasi uchun birdaniga kamida ikki sessiyaga yozilish kerak.",
+      "ru": "Для визы D-4 нужно записаться сразу минимум на две сессии."
+     },
+     "source": "apply",
+     "quote": "D-4 Applicant … Minimum 2 session registered in need of school's visa support"
+    },
+    {
+     "kind": "funds",
+     "amount": 10000000,
+     "currency": "KRW",
+     "note": {
+      "en": "The money has to have been in the account for the last 30 days, yours or a parent's.",
+      "uz": "Pul oxirgi 30 kun hisobda turgan bo'lishi kerak, o'zingizniki yoki ota-onangizdan biriniki.",
+      "ru": "Деньги должны пролежать на счёте последние 30 дней, на вашем или на счёте родителя."
+     },
+     "source": "apply",
+     "quote": "Must hold minimum amount KRW10,000,000 or equivalent in past 30 days from application date … Account holder must be the applicant oneself or parents name"
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "If you finished your last studies more than a year ago, you can show official papers on what you did since.",
+      "uz": "Oxirgi o'qishni bitirganingizga bir yildan oshgan bo'lsa, shu vaqtda nima qilganingizni rasmiy hujjat bilan ko'rsata olasiz.",
+      "ru": "Если после последней учёбы прошло больше года, вы можете официально подтвердить, чем занимались."
+     },
+     "source": "apply",
+     "quote": "Applicants who have a gap of more than one year after obtaining their most recent academic … degree must submit official documents verifying their activities during the gap period."
+    },
+    {
+     "kind": "interview",
+     "mandatory": false,
+     "note": {
+      "en": "Only if the committee asks for it.",
+      "uz": "Faqat komissiya so'rasa.",
+      "ru": "Только если попросит комиссия."
+     },
+     "source": "apply",
+     "quote": "Additional requirements or an interview may be required upon the SLI Admission Committee's decision."
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "said": false,
+     "note": {
+      "en": "The list of papers has no language certificate, and the course begins at level 1; a pre-test is filled in with the application. The page does not say outright that no certificate is needed.",
+      "uz": "Hujjatlar ro'yxatida til sertifikati yo'q, kurs 1-darajadan boshlanadi; ariza bilan birga kichik test (Pre-test) to'ldiriladi. Sertifikat kerak emasligi ochiq aytilmagan.",
+      "ru": "В списке документов языкового сертификата нет, курс начинается с 1-го уровня; вместе с заявкой заполняют небольшой тест (Pre-test). Прямо, что сертификат не нужен, страница не говорит."
+     },
+     "source": "apply"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "amount_min": 1550000,
+     "currency": "KRW",
+     "per": "term",
+     "year": 2027,
+     "note": {
+      "en": "For one session of about ten weeks in Suwon; books are extra.",
+      "uz": "Suvondagi taxminan o'n haftalik bir sessiya uchun; kitoblar alohida.",
+      "ru": "За одну сессию около десяти недель, Сувон; учебники отдельно."
+     },
+     "source": "apply",
+     "quote": "Tuition … (Seoul campus) … Tuition … (Suwon campus) … (2027) KRW1,800,000 … (2027) KRW1,550,000 … Textbook cost is not included."
+    },
+    {
+     "kind": "application",
+     "amount_min": 80000,
+     "currency": "KRW",
+     "per": "once",
+     "year": 2027,
+     "note": {
+      "en": "Not given back; new students only.",
+      "uz": "Qaytarilmaydi; faqat yangi talabalar uchun.",
+      "ru": "Не возвращают; только для новых студентов."
+     },
+     "source": "apply",
+     "quote": "Application fee … (2027) KRW80,000 … Our non-refundable application fee is for new student only."
+    },
+    {
+     "kind": "dormitory",
+     "amount_min": 1200000,
+     "currency": "KRW",
+     "per": "term",
+     "note": {
+      "en": "New students only, six people in a flat of three rooms. Not everybody gets a place.",
+      "uz": "Faqat yangi talabalarga, uch xonali kvartirada olti kishi. Hammaga joy yetmasligi mumkin.",
+      "ru": "Только для новых студентов, шесть человек в квартире из трёх комнат. Места хватает не всем."
+     },
+     "source": "lodging",
+     "quote": "Dormitory Fee: 1,200,000 KRW per semester … Rooms are assigned on a first-come, first-served basis … the dormitory is not guaranteed to be assigned to all applicants"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "SKKU bachelor's after the course",
+      "uz": "Kursdan keyin SKKU bakalavriati",
+      "ru": "Бакалавриат SKKU после курса"
+     },
+     "note": {
+      "en": "Not for the course: a discount on the first semester of a later bachelor's at SKKU. Level 6 takes off 100%, level 5 50%, level 4 of this course with excellent results 25%.",
+      "uz": "Kurs uchun emas: keyin SKKU bakalavriatiga kirganda birinchi semestrga chegirma. 6-daraja 100%, 5-daraja 50%, shu kursning a'lo tugatilgan 4-darajasi 25%.",
+      "ru": "Не на курс: скидка на первый семестр, если потом поступить в бакалавриат SKKU. 6-й уровень 100%, 5-й 50%, 4-й уровень этого курса с отличными результатами 25%."
+     },
+     "source": "transfer",
+     "quote": "Scholarship will be granted if the successful candidate meets the following Korean language proficiency (1st semester only) … Completion of Level 6 at Sungkyun Language Institute or TOPIK Level 6: 100% tuition waiver … TOPIK Level 5: 50% tuition waiver … Completion of Level 4 at Sungkyun Language Institute: 25% tuition waiver"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "note": {
+      "en": "Online, with the \"Pre-test\" form from the same page.",
+      "uz": "Onlayn, shu sahifadagi \"Pre-test\" shakli bilan birga.",
+      "ru": "Онлайн, вместе с формой \"Pre-test\" с той же страницы."
+     },
+     "source": "apply",
+     "quote": "SLI online application form … Download and fill in「Pre-test」format"
+    },
+    {
+     "type": "passport",
+     "source": "apply",
+     "quote": "Passport copy"
+    },
+    {
+     "type": "school_diploma",
+     "apostille": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "note": {
+      "en": "From the last place you studied. The apostille must be original and less than six months old; the apostille goes on the paper itself, not on a translation. Papers are not given back.",
+      "uz": "Oxirgi o'qigan joyingizdan. Apostil asl va olti oydan yangi bo'lishi kerak; u tarjimaga emas, hujjatning o'ziga qo'yiladi. Hujjatlar qaytarilmaydi.",
+      "ru": "С последнего места учёбы. Апостиль должен быть оригинальным и не старше шести месяцев; его ставят на сам документ, а не на перевод. Документы не возвращают."
+     },
+     "source": "apply",
+     "quote": "Original academic records from applicant’s finally enrolled school … Apostille documents must have been issued within 6 months prior to the application submission date. … Please have all documents written in languages other than Korean or English translated into Korean or English and notarized before submission."
+    },
+    {
+     "type": "bank_statement",
+     "original": "yes",
+     "source": "apply",
+     "quote": "Original statement of bank … Must hold minimum amount KRW10,000,000 or equivalent in past 30 days from application date"
+    },
+    {
+     "type": "birth_certificate",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "citizenship": "UZ",
+     "note": {
+      "en": "Or a certificate of family relationship.",
+      "uz": "Yoki oila tarkibi haqidagi ma'lumotnoma.",
+      "ru": "Или справка о составе семьи."
+     },
+     "source": "apply",
+     "quote": "Mandatory for Nationals of Countries Designated by the Ministry of Justice: … Uzbekistan, … Certificate of family relationship or birth certificate … a notarized translation must be submitted along with the original document"
+    },
+    {
+     "type": "parents_passport",
+     "citizenship": "UZ",
+     "source": "apply",
+     "quote": "A photocopy of the parents’ passport or identification card"
+    },
+    {
+     "type": "parents_income",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "citizenship": "UZ",
+     "note": {
+      "en": "Two papers: from work and on income, with the monthly pay and the income of the year.",
+      "uz": "Ikki hujjat: ish joyidan va daromad haqida, oylik maosh va yillik daromad bilan.",
+      "ru": "Два документа: с работы и о доходе, с месячной зарплатой и годовым доходом."
+     },
+     "source": "apply",
+     "quote": "Parents’ certificate of employment and income certificate … (must indicate monthly salary and annual income)"
+    },
+    {
+     "type": "sponsor_letter",
+     "required": false,
+     "note": {
+      "en": "Optional: a guarantee from a Korean citizen living in Korea, with papers on job and money. They may ask for it.",
+      "uz": "Ixtiyoriy: Koreyada yashovchi Koreya fuqarosining kafolat xati, ishi va mablag'i haqidagi hujjatlar bilan. So'rab qolishlari mumkin.",
+      "ru": "По желанию: гарантия гражданина Кореи, живущего в Корее, с документами о работе и средствах. Её могут попросить."
+     },
+     "source": "apply",
+     "quote": "Korean sponsorship(If applicable): … For applicants whose nationality is designated by Korean ministry of justice (optional) … Sponsor must be Korean national resident."
+    }
+   ]
+  }
+ ]
+}

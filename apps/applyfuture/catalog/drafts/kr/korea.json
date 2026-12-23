@@ -1,0 +1,2148 @@
+{
+ "slug": "korea",
+ "name": "Korea University",
+ "name_local": "고려대학교",
+ "country": "KR",
+ "city": "Seoul",
+ "kind": "private",
+ "type": "university",
+ "website": "https://www.korea.ac.kr/",
+ "aliases": [
+  "korea university",
+  "korea universiteti",
+  "korea univ",
+  "koreya universiteti",
+  "koryo",
+  "koryo university",
+  "goryeo",
+  "goryeo university",
+  "ku",
+  "ku seoul",
+  "университет корё",
+  "корё",
+  "университет корея",
+  "корея университети",
+  "кореа университет",
+  "고려대",
+  "고려대학교",
+  "고대"
+ ],
+ "about": {
+  "en": "A private university in the Seongbuk district of Seoul, among the best known in Korea. Most bachelor's majors are taught in Korean, International Studies in English.",
+  "uz": "Seulning Songbuk tumanidagi xususiy universitet, Koreyadagi eng mashhurlaridan biri. Bakalavr yo'nalishlarining ko'pi koreys tilida, International Studies ingliz tilida.",
+  "ru": "Частный университет в районе Сонбук города Сеул, один из самых известных в Корее. Большинство направлений бакалавриата на корейском, International Studies на английском."
+ },
+ "submit": "portal",
+ "sources": {
+  "guide": {
+   "url": "https://oia.korea.ac.kr/_attach/file/2026/08/lpZzpFXiuEfpfIZPBrYB.pdf",
+   "title": "Application Guide for International Undergraduate Admission (Freshmen), Spring 2027 (PDF)",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "calendar": {
+   "url": "https://oia.korea.ac.kr/oia2026/Admission-Guide.do",
+   "title": "Undergraduate Admission: Admission Guide, Application Calendar",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "tuition": {
+   "url": "https://oia.korea.ac.kr/oia2026/Tuition.do",
+   "title": "Undergraduate Admission: Tuition, 2026 academic year",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "scholarships": {
+   "url": "https://oia.korea.ac.kr/oia2026/KU-Scholarships.do",
+   "title": "Undergraduate Admission: KU Scholarships",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "klc": {
+   "url": "https://klceng.korea.ac.kr/klceng/course/regular_intro.do",
+   "title": "Korean Language Center: Regular Program, Introduction and Program Schedule",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "klc-apply": {
+   "url": "https://klceng.korea.ac.kr/klceng/course/regular_guide.do",
+   "title": "Korean Language Center: Regular Program, Application Procedure",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "klc-online": {
+   "url": "https://klceng.korea.ac.kr/klceng/course/2025_online_application_eng.do",
+   "title": "Korean Language Center: Online Application, schedule of the 2027 Regular Program",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "klc-dorm": {
+   "url": "https://klceng.korea.ac.kr/klceng/life/domitory_regular.do",
+   "title": "Korean Language Center: Dormitory for the Regular Program",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "klc-faq": {
+   "url": "https://klceng.korea.ac.kr/klceng/klcstory/faq.do",
+   "title": "Korean Language Center: FAQ",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  }
+ },
+ "accreditations": [],
+ "programs": [
+  {
+   "code": "language",
+   "level": "language",
+   "name": {
+    "en": "Korean language course",
+    "uz": "Koreys tili kursi",
+    "ru": "Курс корейского языка"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "languages"
+   ],
+   "method": "portal",
+   "apply_url": "https://klceng.korea.ac.kr/klceng/course/2025_online_application_eng.do",
+   "note": {
+    "en": "You apply online and then send the original papers by post or bring them; scans by email are not accepted.",
+    "uz": "Ariza onlayn topshiriladi, keyin hujjatlarning asli pochta orqali yuboriladi yoki olib boriladi; emaildagi nusxalar qabul qilinmaydi.",
+    "ru": "Заявку подают онлайн, затем оригиналы отправляют почтой или приносят; сканы по электронной почте не принимают."
+   },
+   "source": "klc",
+   "quote": "We have 4 semesters in this program, Spring, Summer, Fall, Winter Course and 6 level based on Korean language proficiency level.",
+   "intakes": [
+    {
+     "term": "2027-03",
+     "opens": "2026-12-07",
+     "closes": "2027-01-22",
+     "starts_on": "2027-03-18",
+     "note": {
+      "en": "The course has to be paid by this day too. For a D-4 visa the original papers must have arrived two weeks earlier; another page prints 18 January for that, which does not fit, so ask the centre and send them at once. New students get afternoon classes only. The intake may close early.",
+      "uz": "Kurs puli ham shu kungacha to'langan bo'lishi kerak. D-4 vizasi uchun hujjatlarning asli ikki hafta oldin yetib borishi shart; boshqa sahifada buning uchun 18-yanvar yozilgan, bu to'g'ri kelmaydi, shuning uchun markazdan so'rang va hujjatlarni darhol yuboring. Yangi talabalar faqat tushdan keyin o'qiydi. Qabul oldinroq yopilishi mumkin.",
+      "ru": "К этому дню нужно и оплатить курс. Для визы D-4 оригиналы должны прийти на две недели раньше; на другой странице для этого указано 18 января, это не сходится, поэтому уточните в центре и отправляйте сразу. Новички учатся только после обеда. Приём могут закрыть раньше."
+     },
+     "source": "klc",
+     "quote": "2027 … Spring … 2026/12/07 ~ 2027/01/22 … 2027/01/22 … 2027/03/17 … 2027/03/18 ~ 2027/05/31 … the original application documents arrive at the Korean Language Center office no later than two weeks before the application deadline"
+    },
+    {
+     "term": "2027-06",
+     "opens": "2027-03-08",
+     "closes": "2027-04-23",
+     "starts_on": "2027-06-16",
+     "note": {
+      "en": "They may stop taking applications earlier if many people apply. For a D-4 visa the original papers must have arrived two weeks before this day.",
+      "uz": "Ariza ko'p bo'lsa, qabul bu kundan oldin ham yopilishi mumkin. D-4 vizasi uchun hujjatlarning asli shu kundan ikki hafta oldin yetib borgan bo'lishi shart.",
+      "ru": "Если заявок много, приём могут закрыть раньше. Для визы D-4 оригиналы документов должны прийти за две недели до этого дня."
+     },
+     "source": "klc",
+     "quote": "2027/03/08 ~ 2027/04/23 … 2027/06/16 ~ 2027/08/26 … we may close earlier than the application deadline announced on the website"
+    },
+    {
+     "term": "2027-09",
+     "opens": "2027-06-07",
+     "closes": "2027-07-23",
+     "starts_on": "2027-09-10",
+     "note": {
+      "en": "They may stop taking applications earlier if many people apply. For a D-4 visa the original papers must have arrived two weeks before this day.",
+      "uz": "Ariza ko'p bo'lsa, qabul bu kundan oldin ham yopilishi mumkin. D-4 vizasi uchun hujjatlarning asli shu kundan ikki hafta oldin yetib borgan bo'lishi shart.",
+      "ru": "Если заявок много, приём могут закрыть раньше. Для визы D-4 оригиналы документов должны прийти за две недели до этого дня."
+     },
+     "source": "klc",
+     "quote": "2027/06/07 ~ 2027/07/23 … 2027/09/10 ~ 2027/11/26 … we may close earlier than the application deadline announced on the website"
+    },
+    {
+     "term": "2027-12",
+     "opens": "2027-09-06",
+     "closes": "2027-10-22",
+     "starts_on": "2027-12-14",
+     "note": {
+      "en": "They may stop taking applications earlier if many people apply. For a D-4 visa the original papers must have arrived two weeks before this day.",
+      "uz": "Ariza ko'p bo'lsa, qabul bu kundan oldin ham yopilishi mumkin. D-4 vizasi uchun hujjatlarning asli shu kundan ikki hafta oldin yetib borgan bo'lishi shart.",
+      "ru": "Если заявок много, приём могут закрыть раньше. Для визы D-4 оригиналы документов должны прийти за две недели до этого дня."
+     },
+     "source": "klc",
+     "quote": "2027/09/06 ~2027/10/22 … 2027/12/14 ~ 2028/02/28 … we may close earlier than the application deadline announced on the website"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "source": "klc-apply",
+     "quote": "Overseas Koreans or international citizens with a high school diploma or equivalent academic ability"
+    },
+    {
+     "kind": "other",
+     "citizenship": "UZ",
+     "note": {
+      "en": "Citizens of Uzbekistan sign up for four terms at once: a whole year. Other nationalities may take two.",
+      "uz": "O'zbekiston fuqarolari birdaniga to'rt chorakka yoziladi: butun bir yilga. Boshqa mamlakat fuqarolariga ikki chorak ham mumkin.",
+      "ru": "Граждане Узбекистана записываются сразу на четыре семестра: на целый год. Гражданам других стран можно на два."
+     },
+     "source": "klc-apply",
+     "quote": "Mongolian, Uzbekistani, Vietnamese students must apply for at least 4 semesters(12 months) at once."
+    },
+    {
+     "kind": "funds",
+     "amount": 10000000,
+     "currency": "KRW",
+     "note": {
+      "en": "In your own or a parent's account. For citizens of Uzbekistan the bank paper has stricter rules, see the list of documents.",
+      "uz": "O'zingiz yoki ota-onangizdan birining hisobida. O'zbekiston fuqarolari uchun bank hujjatining talabi qattiqroq, hujjatlar ro'yxatiga qarang.",
+      "ru": "На вашем счёте или на счёте одного из родителей. Для граждан Узбекистана требования к банковской справке строже, смотрите список документов."
+     },
+     "source": "klc-apply",
+     "quote": "Bank statement (Minimum balance of KRW 10,000,000) … in the name of the applicant or their parent"
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "If you finished your last studies more than six months ago, you can show papers on what you did since.",
+      "uz": "Oxirgi o'qishni bitirganingizga olti oydan oshgan bo'lsa, shu vaqtda nima qilganingizni hujjat bilan ko'rsata olasiz.",
+      "ru": "Если после последней учёбы прошло больше шести месяцев, вы можете подтвердить документами, чем занимались."
+     },
+     "source": "klc-apply",
+     "quote": "Gap certificate: If more than six months have passed after your latest graduation (or latest school enrollment), please submit documents that may prove your activities during the period."
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "said": false,
+     "note": {
+      "en": "The list of papers has no language certificate, and there are classes from level 1. The page does not say outright that none is needed.",
+      "uz": "Hujjatlar ro'yxatida til sertifikati yo'q, guruhlar 1-darajadan boshlanadi. Sertifikat kerak emasligi sahifada ochiq aytilmagan.",
+      "ru": "В списке документов языкового сертификата нет, занятия идут с 1-го уровня. Прямо, что он не нужен, страница не говорит."
+     },
+     "source": "klc-apply"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "amount_min": 1800000,
+     "currency": "KRW",
+     "per": "term",
+     "note": {
+      "en": "For one term of ten weeks, books not included. Fees change every spring, and the new price also applies to those who signed up for several terms ahead.",
+      "uz": "O'n haftalik bir chorak uchun, kitoblar alohida. Narx har bahorda o'zgaradi, bir necha chorakka oldindan yozilganlarga ham yangi narx qo'llanadi.",
+      "ru": "За один семестр в десять недель, без учебников. Цену пересматривают каждую весну, и новая цена касается и тех, кто записался на несколько семестров вперёд."
+     },
+     "source": "klc-apply",
+     "quote": "Top-Level Course: KRW 1,800,000/semester … Pay extra expense for teaching materials. … Even if there are pre-registered students, tuition fees will be settled after the year’s tuition is determined."
+    },
+    {
+     "kind": "application",
+     "amount_min": 120000,
+     "currency": "KRW",
+     "per": "once",
+     "note": {
+      "en": "The centre calls it the admission fee; it is not given back, even if the visa is refused.",
+      "uz": "Markaz buni qabul to'lovi (admission fee) deb ataydi; viza rad etilsa ham qaytarilmaydi.",
+      "ru": "Центр называет это вступительным взносом (admission fee); его не возвращают даже при отказе в визе."
+     },
+     "source": "klc-apply",
+     "quote": "Admission Fee: KRW 120,000 (non-refundable)"
+    },
+    {
+     "kind": "dormitory",
+     "amount_min": 1450000,
+     "currency": "KRW",
+     "per": "term",
+     "note": {
+      "en": "A double room, for new students and one term only. For spring you apply on 4 and 5 February 2027; first come, first served.",
+      "uz": "Ikki kishilik xona, faqat yangi talabalarga va faqat bir chorakka. Bahor uchun ariza 2027-yil 4-5-fevralda; kim oldin topshirsa, o'sha oladi.",
+      "ru": "Двухместная комната, только для новых студентов и только на один семестр. На весну заявки 4 и 5 февраля 2027 года; кто раньше, тот и получит."
+     },
+     "source": "klc-dorm",
+     "quote": "1,450,000 KRW per person (one semester) … Spring 2027.02.04. ~ 2027.02.05. … The maximum residence period is one term. Extensions are not permitted."
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Prize at the end of a term",
+      "uz": "Chorak oxiridagi stipendiya",
+      "ru": "Стипендия по итогам семестра"
+     },
+     "note": {
+      "en": "Nothing for new students. About 3% of all students are chosen at the end of each term; the sum is not named.",
+      "uz": "Yangi talabalarga hech narsa berilmaydi. Har chorak oxirida barcha talabalarning taxminan 3 foizi tanlanadi; miqdori aytilmagan.",
+      "ru": "Новичкам не дают ничего. В конце каждого семестра выбирают около 3% всех студентов; сумма не названа."
+     },
+     "source": "klc-faq",
+     "quote": "There are no entrance scholarships available to new students. However, we do select approximately 3% of all of our students as scholarship students at the end of each semester."
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "source": "klc-apply",
+     "quote": "Submit the online application form on the Korean Language Center Website"
+    },
+    {
+     "type": "photo",
+     "note": {
+      "en": "Colour, 3.5 × 4.5 cm.",
+      "uz": "Rangli, 3,5 × 4,5 sm.",
+      "ru": "Цветная, 3,5 × 4,5 см."
+     },
+     "source": "klc-apply",
+     "quote": "3.5cm*4.5cm sized color ID photo - Upload the photo on the online application page"
+    },
+    {
+     "type": "passport",
+     "source": "klc-apply",
+     "quote": "Page showing applicant’s photo and personal information in the passport"
+    },
+    {
+     "type": "school_diploma",
+     "apostille": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "note": {
+      "en": "Papers are not given back, so send a notarised copy with an apostille instead of the only original. If you finished a university, its diploma; if you still study there, also a certificate of enrolment.",
+      "uz": "Hujjatlar qaytarilmaydi, shuning uchun yagona asl nusxa o'rniga apostilli notarial nusxa yuboring. Universitetni bitirgan bo'lsangiz, uning diplomi; hali o'qiyotgan bo'lsangiz, o'qish joyidan ma'lumotnoma ham kerak.",
+      "ru": "Документы не возвращают, поэтому вместо единственного оригинала отправьте нотариальную копию с апостилем. Если вы окончили вуз, нужен его диплом; если ещё учитесь, также справка с места учёбы."
+     },
+     "source": "klc-apply",
+     "quote": "The final school graduation certificate must be authenticated with an Apostille in the country where the applicant's school is located. … If the original document is issued only once, a notarized copy must be authenticated with an Apostille … All documents that are not written in Korean, English, and Chinese should be submitted with a certified translation in Korean or English before submission."
+    },
+    {
+     "type": "bank_statement",
+     "original": "yes",
+     "citizenship": "UZ",
+     "note": {
+      "en": "For citizens of Uzbekistan only from a Korean bank in Uzbekistan, and the money must have lain there for at least three months: open the account early. The paper itself must be less than a month old.",
+      "uz": "O'zbekiston fuqarolari uchun faqat O'zbekistondagi Koreya bankidan, pul esa hisobda kamida uch oy turgan bo'lishi kerak: hisobni oldinroq oching. Hujjatning o'zi bir oydan eski bo'lmasin.",
+      "ru": "Для граждан Узбекистана только от корейского банка в Узбекистане, и деньги должны пролежать на счёте не меньше трёх месяцев: откройте счёт заранее. Самой справке должно быть меньше месяца."
+     },
+     "source": "klc-apply",
+     "quote": "(Uzbekistan) Bank statement written by a Korean bank in Uzbekistan with a minimum balance of KRW 10,000,000 (The balance must have been maintained for at least three months)"
+    },
+    {
+     "type": "birth_certificate",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "citizenship": "UZ",
+     "note": {
+      "en": "Or a family relation certificate; it shows who your parents are.",
+      "uz": "Yoki oila tarkibi haqidagi ma'lumotnoma; ota-onangiz kimligini ko'rsatadi.",
+      "ru": "Или справка о составе семьи; она показывает, кто ваши родители."
+     },
+     "source": "klc-apply",
+     "quote": "(Ghana, Nigeria, Nepal, Myanmar, Bangladesh, Vietnam, Mongolia, Sri Lanka, Uzbekistan, … ) must provide a document proving parents' financial support … 1) Certificate of Family relations / birth certificate"
+    },
+    {
+     "type": "parents_passport",
+     "citizenship": "UZ",
+     "note": {
+      "en": "If a parent has no passport, a copy of the ID card.",
+      "uz": "Ota yoki onada pasport bo'lmasa, ID-karta nusxasi.",
+      "ru": "Если у родителя нет загранпаспорта, копия ID-карты."
+     },
+     "source": "klc-apply",
+     "quote": "2) A copy of the parents' passport - Copy ID in case parents don't have a passport"
+    },
+    {
+     "type": "parents_income",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "citizenship": "UZ",
+     "note": {
+      "en": "Two papers: from work, with the position and since when; and on income, with the monthly pay. Parents with a business of their own give its registration and income papers.",
+      "uz": "Ikki hujjat: ish joyidan, lavozim va qachondan beri ishlashi bilan; daromad haqida, oylik maoshi bilan. Ota-onaning o'z biznesi bo'lsa, uning ro'yxatdan o'tganlik va daromad hujjatlari.",
+      "ru": "Два документа: с работы, с должностью и сроком работы; и о доходе, с месячной зарплатой. Если у родителей свой бизнес, его регистрация и справка о доходах."
+     },
+     "source": "klc-apply",
+     "quote": "3) Certificate of employment of parents (must state the position and duration of employment) 4) Parents' income certificate (must state monthly salary indication) - Submission of business registration certificate and income certification data if parents run a business"
+    },
+    {
+     "type": "other",
+     "required": false,
+     "note": {
+      "en": "If you work now: a certificate from your job and a letter on why you want to study in Korea.",
+      "uz": "Hozir ishlayotgan bo'lsangiz: ish joyidan ma'lumotnoma va nega Koreyada o'qimoqchi ekaningiz haqida xat.",
+      "ru": "Если вы сейчас работаете: справка с работы и письмо о том, зачем вам учёба в Корее."
+     },
+     "source": "klc-apply",
+     "quote": "Currently employed applicants: Certificate of employment, Statement of Purpose for Studying Abroad"
+    }
+   ]
+  },
+  {
+   "code": "bachelor-ko",
+   "level": "bachelor",
+   "name": {
+    "en": "Bachelor's in Korean",
+    "uz": "Koreys tilidagi bakalavr",
+    "ru": "Бакалавриат на корейском"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "business",
+    "humanities",
+    "languages",
+    "social",
+    "engineering",
+    "it",
+    "science",
+    "health",
+    "education",
+    "media",
+    "agriculture",
+    "sport",
+    "architecture"
+   ],
+   "majors": [
+    "Business Administration",
+    "Economics",
+    "Political Science and International Relations",
+    "Statistics",
+    "Media & Communication",
+    "Global Entertainment",
+    "Korean Language and Literature",
+    "Psychology",
+    "Computer Science and Engineering",
+    "Data Science",
+    "Artificial Intelligence",
+    "Mechanical Engineering",
+    "Electrical Engineering",
+    "Materials Science & Engineering",
+    "Architecture (5 years)",
+    "Life Sciences",
+    "Biotechnology",
+    "Mathematics",
+    "Physics",
+    "Chemistry",
+    "Medicine",
+    "Nursing",
+    "Biomedical Engineering",
+    "Korean Language Education",
+    "Physical Education",
+    "Smart Security",
+    "University College (major chosen after a year)"
+   ],
+   "method": "portal",
+   "apply_url": "https://oia.korea.ac.kr/oia2026/Admission-Guide.do",
+   "note": {
+    "en": "The application for March 2027 is over (it ran in August 2026). The rules below come from that guide; the one for autumn is not out yet.",
+    "uz": "2027-yil mart uchun ariza tugagan (2026-yil avgustda edi). Quyidagi qoidalar o'sha qo'llanmadan; kuzgisi hali chiqmagan.",
+    "ru": "Приём на март 2027 года окончен (он шёл в августе 2026 года). Правила ниже взяты из того руководства; осеннее ещё не вышло."
+   },
+   "source": "guide",
+   "quote": "1) International Undergraduate Admission Ⅰ … applicants must select a first-choice major. Selecting a second-choice major is optional.",
+   "intakes": [
+    {
+     "term": "2027-09",
+     "said": false,
+     "note": {
+      "en": "The page only says March 2027 for the application, not confirmed yet, and June 2027 for the results.",
+      "uz": "Sahifada ariza uchun faqat 2027-yil mart deyilgan, hali tasdiqlanmagan, natija uchun esa iyun 2027.",
+      "ru": "На странице для заявок указан только март 2027 года, ещё не подтверждено, а для результатов июнь 2027 года."
+     },
+     "source": "calendar"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "expected": true,
+     "term": "2027-03",
+     "note": {
+      "en": "The guide speaks of schooling equal to twelve Korean years and does not say how it counts eleven years of school: ask admission@korea.ac.kr first.",
+      "uz": "Qo'llanmada Koreyaning 12 yillik maktabiga teng ta'lim deyilgan, 11 yillik maktab qanday hisoblanishi aytilmagan: avval admission@korea.ac.kr dan so'rang.",
+      "ru": "В руководстве говорится об образовании, равном двенадцати корейским классам, а как считают одиннадцатилетнюю школу, не сказано: сначала спросите admission@korea.ac.kr."
+     },
+     "source": "guide",
+     "quote": "The applicant must have completed regular primary and secondary education, equivalent to Grades 1 to 12 in the Korean education system, either in Korea or overseas, and plan to graduate before February 2027."
+    },
+    {
+     "kind": "ordinary",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "Completion of qualification examinations and programs such as GED, homeschooling, online courses, or language schools, etc., … are not regarded as equivalent to a regular academic school curriculum."
+    },
+    {
+     "kind": "foreign",
+     "parents": true,
+     "term": "2027-03",
+     "note": {
+      "en": "If one of you used to be a Korean citizen, papers on giving that up are needed.",
+      "uz": "Oldin birortangiz Koreya fuqarosi bo'lgan bo'lsa, undan voz kechganlik hujjatlari kerak.",
+      "ru": "Если кто-то из вас раньше был гражданином Кореи, нужны документы об отказе от гражданства."
+     },
+     "source": "guide",
+     "quote": "Both the applicant and the applicant’s parent(s) must be non-Korean citizens."
+    },
+    {
+     "kind": "funds",
+     "term": "2027-03",
+     "said": false,
+     "note": {
+      "en": "After admission you have to prove money in the bank; the guide does not name the sum.",
+      "uz": "Qabul qilingandan keyin bankda pul borligini isbotlash kerak; miqdori qo'llanmada aytilmagan.",
+      "ru": "После зачисления нужно подтвердить деньги в банке; сумма в руководстве не названа."
+     },
+     "source": "guide"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "topik",
+     "min_total": 1,
+     "term": "2027-03",
+     "note": {
+      "en": "No lowest score is named, any result up to two years old lets you apply. After admission: with TOPIK 5 no limits, with 4 one semester of Korean lessons, with 3 or lower two semesters and no major courses in that time.",
+      "uz": "Eng past ball aytilmagan, ikki yildan eski bo'lmagan har qanday natija bilan topshirish mumkin. Qabuldan keyin: TOPIK 5 bilan cheklov yo'q, 4 bilan bir semestr koreys tili, 3 va undan past bilan ikki semestr til, bu vaqtda mutaxassislik fanlari o'tilmaydi.",
+      "ru": "Минимальный балл не назван, подать можно с любым результатом не старше двух лет. После зачисления: с TOPIK 5 ограничений нет, с 4 семестр корейского, с 3 и ниже два семестра корейского, и в это время без предметов по специальности."
+     },
+     "source": "guide",
+     "quote": "Only those official test results within 2-year as of the application submission are acceptable. … A score report of the Test of Proficiency in Korean (TOPIK / TOPIK iBT regular test)"
+    },
+    {
+     "kind": "certificate",
+     "test": "ko_course",
+     "min_total": 1,
+     "term": "2027-03",
+     "note": {
+      "en": "From the centre of Korea University itself or of another university in Korea with the IEQAS certificate. No lowest level is named; level 5 frees you from Korean lessons after admission. With the certificate of another university you still sit a placement test.",
+      "uz": "Korea University'ning o'z markazidan yoki IEQAS sertifikati bor boshqa Koreya universitetidan. Eng past daraja aytilmagan; 5-daraja qabuldan keyingi koreys tili darslaridan ozod qiladi. Boshqa universitet sertifikati bilan baribir daraja testi topshiriladi.",
+      "ru": "Из центра самого Korea University или другого корейского вуза с сертификатом IEQAS. Минимальный уровень не назван; 5-й уровень освобождает от уроков корейского после зачисления. С сертификатом другого вуза всё равно сдают тест на уровень."
+     },
+     "source": "guide",
+     "quote": "A certificate of level completion and transcripts from the Korean Language Center at Korea … University (Seoul Campus) … A certificate of level completion and transcripts from a Korean language center at other IEQAS … universities* in Korea accredited by the Korean Ministry of Education"
+    },
+    {
+     "kind": "certificate",
+     "test": "sejong",
+     "min_total": 3,
+     "term": "2027-03",
+     "note": {
+      "en": "The guide says \"intermediate level\" and does not say whether the first half of it is enough. Online courses do not count. The SKA test of the same institute is accepted too.",
+      "uz": "Qo'llanmada \"o'rta daraja\" (intermediate) deyilgan, uning birinchi yarmi yetarlimi, aytilmagan. Onlayn kurs o'tmaydi. Shu institutning SKA testi ham qabul qilinadi.",
+      "ru": "В руководстве сказано \"средний уровень\" (intermediate), а достаточно ли его первой половины, не сказано. Онлайн-курсы не подходят. Тест SKA того же института тоже принимают."
+     },
+     "source": "guide",
+     "quote": "A certificate of completion of intermediate level from King Sejong Institute or Sejong Korean … Language Assessment (SKA) … A certificate of completion from Online King Sejong Institute is NOT acceptable."
+    },
+    {
+     "kind": "certificate",
+     "test": "ielts",
+     "min_total": 0,
+     "term": "2027-03",
+     "note": {
+      "en": "IELTS Academic only, not older than two years; IELTS Indicator is not accepted. No lowest score is named.",
+      "uz": "Faqat IELTS Academic, ikki yildan eski bo'lmasin; IELTS Indicator o'tmaydi. Eng past ball aytilmagan.",
+      "ru": "Только IELTS Academic не старше двух лет; IELTS Indicator не принимают. Минимальный балл не назван."
+     },
+     "source": "guide",
+     "quote": "Only those official test results within 2-year as of the application submission are acceptable. … A score report for TOEFL iBT (including Home Edition / Enhancement) or IELTS Academic … TOEFL My Best Scores/Essential, IELTS Indicator are NOT acceptable."
+    },
+    {
+     "kind": "certificate",
+     "test": "toefl",
+     "min_total": 0,
+     "term": "2027-03",
+     "note": {
+      "en": "Not older than two years; the Home Edition is accepted, MyBest scores and TOEFL Essentials are not. No lowest score is named.",
+      "uz": "Ikki yildan eski bo'lmasin; Home Edition o'tadi, MyBest va TOEFL Essentials o'tmaydi. Eng past ball aytilmagan.",
+      "ru": "Не старше двух лет; Home Edition принимают, MyBest и TOEFL Essentials нет. Минимальный балл не назван."
+     },
+     "source": "guide",
+     "quote": "Only those official test results within 2-year as of the application submission are acceptable. … A score report for TOEFL iBT (including Home Edition / Enhancement) or IELTS Academic … TOEFL My Best Scores/Essential, IELTS Indicator are NOT acceptable."
+    },
+    {
+     "kind": "certificate",
+     "test": "toefl6",
+     "min_total": 1,
+     "term": "2027-03",
+     "note": {
+      "en": "Not older than two years; the Home Edition is accepted, MyBest scores and TOEFL Essentials are not. No lowest score is named.",
+      "uz": "Ikki yildan eski bo'lmasin; Home Edition o'tadi, MyBest va TOEFL Essentials o'tmaydi. Eng past ball aytilmagan.",
+      "ru": "Не старше двух лет; Home Edition принимают, MyBest и TOEFL Essentials нет. Минимальный балл не назван."
+     },
+     "source": "guide",
+     "quote": "Only those official test results within 2-year as of the application submission are acceptable. … A score report for TOEFL iBT (including Home Edition / Enhancement) or IELTS Academic … TOEFL My Best Scores/Essential, IELTS Indicator are NOT acceptable."
+    },
+    {
+     "kind": "moi",
+     "language": "ko",
+     "term": "2027-03",
+     "note": {
+      "en": "Only if all of secondary school was in Korean, by a programme the Korean Ministry of Education recognises.",
+      "uz": "Faqat o'rta maktabning hammasi koreys tilida, Koreya Ta'lim vazirligi tan olgan dastur bo'yicha o'tgan bo'lsa.",
+      "ru": "Только если вся средняя школа прошла на корейском по программе, которую признаёт Министерство образования Кореи."
+     },
+     "source": "guide",
+     "quote": "Applicants who have completed the entire curriculum of secondary education in Korean or English as the … primary language of instruction** must submit an official academic transcript and a letter of confirmation … about Korean or English being the medium of instruction issued by the school."
+    },
+    {
+     "kind": "moi",
+     "language": "en",
+     "term": "2027-03",
+     "note": {
+      "en": "Only if all of secondary school was in that language; the school confirms it in a letter.",
+      "uz": "Faqat o'rta maktabning hammasi shu tilda o'tgan bo'lsa; buni maktab xat bilan tasdiqlaydi.",
+      "ru": "Только если вся средняя школа прошла на этом языке; школа подтверждает это письмом."
+     },
+     "source": "guide",
+     "quote": "Applicants who have completed the entire curriculum of secondary education in Korean or English as the … primary language of instruction** must submit an official academic transcript and a letter of confirmation … about Korean or English being the medium of instruction issued by the school."
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "amount_min": 5800000,
+     "amount_max": 7700000,
+     "currency": "KRW",
+     "per": "semester",
+     "year": 2026,
+     "note": {
+      "en": "The university writes \"approximately\": 5.8 million for humanities and social sciences, 6.7 for natural sciences, 7.7 for engineering. Medicine and nursing have no line of their own.",
+      "uz": "Universitet \"taxminan\" deb yozgan: gumanitar va ijtimoiy fanlar 5,8 mln, tabiiy fanlar 6,7 mln, muhandislik 7,7 mln. Tibbiyot va hamshiralik alohida ko'rsatilmagan.",
+      "ru": "Вуз пишет \"примерно\": 5,8 млн за гуманитарные и социальные науки, 6,7 за естественные, 7,7 за инженерные. Медицина и сестринское дело отдельно не указаны."
+     },
+     "source": "tuition",
+     "quote": "※ as of 2026 academic year / per semester … Humanities & Social Sciences | Approx. 5,800,000 … Natural Sciences | Approx. 6,700,000 … Engineering | Approx. 7,700,000"
+    },
+    {
+     "kind": "application",
+     "amount_min": 150000,
+     "currency": "KRW",
+     "per": "once",
+     "term": "2027-03",
+     "note": {
+      "en": "Not given back. If you apply to Admission I and II at once, you pay for each.",
+      "uz": "Qaytarilmaydi. Admission I va II ga birdan topshirilsa, har biri uchun alohida to'lanadi.",
+      "ru": "Не возвращают. Если подавать сразу в Admission I и II, платят за каждую заявку."
+     },
+     "source": "guide",
+     "quote": "Humanities or Science … 150,000"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Anam Global Scholarship",
+      "uz": "Anam Global stipendiyasi",
+      "ru": "Стипендия Anam Global"
+     },
+     "covers": "full",
+     "note": {
+      "en": "All tuition for 8 semesters; for the best in each field. You do not apply for it. To keep it you need 12 credits and an average of 3.5 every semester.",
+      "uz": "8 semestrning butun kontrakti; har yo'nalishning eng yaxshilariga. Alohida ariza kerak emas. Saqlab qolish uchun har semestr 12 kredit va o'rtacha 3.5 ball kerak.",
+      "ru": "Вся оплата за 8 семестров; лучшим в каждой области. Подавать на неё не нужно. Чтобы сохранить, нужны 12 кредитов и средний балл 3,5 в каждом семестре."
+     },
+     "source": "scholarships",
+     "quote": "Anam Global Scholarship … All freshman applicants are automatically eligible … Full tuition fee for 8 semesters … Students must have earned at least 12 credits and maintained a GPA of 3.5 or higher in the previous semester."
+    },
+    {
+     "name": {
+      "en": "Global Leader Scholarship A",
+      "uz": "Global Leader A stipendiyasi",
+      "ru": "Стипендия Global Leader A"
+     },
+     "covers": "full",
+     "note": {
+      "en": "All tuition for 4 semesters, for the best results. You do not apply for it. To keep it you need 12 credits and an average of 3.5 every semester.",
+      "uz": "4 semestrning butun kontrakti, eng yaxshi natijalar uchun. Alohida ariza kerak emas. Saqlab qolish uchun har semestr 12 kredit va o'rtacha 3.5 ball kerak.",
+      "ru": "Вся оплата за 4 семестра за лучшие результаты. Подавать на неё не нужно. Чтобы сохранить, нужны 12 кредитов и средний балл 3,5 в каждом семестре."
+     },
+     "source": "scholarships",
+     "quote": "Global Leader Scholarship A … (Freshman) Full tuition fee for 4 semesters … Students must have earned at least 12 credits and maintained a GPA of 3.5 or higher in the previous semester."
+    },
+    {
+     "name": {
+      "en": "Global Leader Scholarship B",
+      "uz": "Global Leader B stipendiyasi",
+      "ru": "Стипендия Global Leader B"
+     },
+     "covers": "part",
+     "note": {
+      "en": "Half of the tuition for 4 semesters. You do not apply for it. To keep it you need 12 credits and an average of 3.0 every semester.",
+      "uz": "4 semestr kontraktining yarmi. Alohida ariza kerak emas. Saqlab qolish uchun har semestr 12 kredit va o'rtacha 3.0 ball kerak.",
+      "ru": "Половина оплаты за 4 семестра. Подавать на неё не нужно. Чтобы сохранить, нужны 12 кредитов и средний балл 3,0 в каждом семестре."
+     },
+     "source": "scholarships",
+     "quote": "Global Leader Scholarship B … (Freshman) 50% of tuition fee for 4 semesters … maintained a GPA of 3.0 or higher in the previous semester."
+    },
+    {
+     "name": {
+      "en": "KU Global Friends Scholarship",
+      "uz": "KU Global Friends stipendiyasi",
+      "ru": "Стипендия KU Global Friends"
+     },
+     "covers": "full",
+     "note": {
+      "en": "All tuition for 4 semesters, for people from developing countries with excellent results; which countries count is not said. You do not apply for it. To keep it you need 12 credits and an average of 3.0 every semester.",
+      "uz": "4 semestrning butun kontrakti, rivojlanayotgan mamlakatlardan natijasi a'lo bo'lganlarga; qaysi mamlakatlar kirishi aytilmagan. Alohida ariza kerak emas. Saqlab qolish uchun har semestr 12 kredit va o'rtacha 3.0 ball kerak.",
+      "ru": "Вся оплата за 4 семестра для людей из развивающихся стран с отличными результатами; какие страны входят, не сказано. Подавать на неё не нужно. Чтобы сохранить, нужны 12 кредитов и средний балл 3,0 в каждом семестре."
+     },
+     "source": "scholarships",
+     "quote": "Applicants from Africa, South America, or other developing countries are automatically eligible … (Freshman) Full tuition fee for 4 semesters … maintained a GPA of 3.0 or higher in the previous semester."
+    },
+    {
+     "name": {
+      "en": "KU STEM Scholarship",
+      "uz": "KU STEM stipendiyasi",
+      "ru": "Стипендия KU STEM"
+     },
+     "covers": "full",
+     "note": {
+      "en": "All tuition for 4 semesters, if you send proof of outstanding work in science, technology or mathematics. You do not apply for it. To keep it you need 12 credits and an average of 3.5 every semester.",
+      "uz": "4 semestrning butun kontrakti, agar fan, texnologiya yoki matematikadagi katta yutuq hujjatini yuborsangiz. Alohida ariza kerak emas. Saqlab qolish uchun har semestr 12 kredit va o'rtacha 3.5 ball kerak.",
+      "ru": "Вся оплата за 4 семестра, если приложить подтверждение выдающихся успехов в науке, технике или математике. Подавать на неё не нужно. Чтобы сохранить, нужны 12 кредитов и средний балл 3,5 в каждом семестре."
+     },
+     "source": "scholarships",
+     "quote": "Applicants who submitted a certificate of outstanding outputs in science, technology, engineering and mathematics are automatically eligible … (Freshman) Full tuition fee for 4 semesters"
+    },
+    {
+     "name": {
+      "en": "Bright Futures Scholarship B",
+      "uz": "Bright Futures B stipendiyasi",
+      "ru": "Стипендия Bright Futures B"
+     },
+     "covers": "part",
+     "note": {
+      "en": "1,000,000 won a semester, up to 8 semesters, for those who already hold a state scholarship of their own country. To keep it: 12 credits and an average of 3.0 every semester.",
+      "uz": "Semestriga 1 000 000 von, 8 semestrgacha, o'z davlatining stipendiyasini olganlarga. Saqlab qolish uchun: har semestr 12 kredit va o'rtacha 3.0 ball.",
+      "ru": "1 000 000 вон за семестр, до 8 семестров, для тех, кто получил государственную стипендию своей страны. Чтобы сохранить: 12 кредитов и средний балл 3,0 каждый семестр."
+     },
+     "source": "scholarships",
+     "quote": "Applicants selected as national scholarship recipients in their home country are automatically eligible for the Bright Future Scholarship. … KRW 1,000,000 per semester (Freshman) up to 8 semesters"
+    },
+    {
+     "name": {
+      "en": "Challenge Scholarship C",
+      "uz": "Challenge C stipendiyasi",
+      "ru": "Стипендия Challenge C"
+     },
+     "covers": "part",
+     "note": {
+      "en": "Once, in the first semester: 500,000 won for level 6 or 300,000 for level 5 of the university's own Korean course.",
+      "uz": "Bir marta, birinchi semestrda: universitetning o'z koreys tili kursidagi 6-daraja uchun 500 000 von, 5-daraja uchun 300 000 von.",
+      "ru": "Один раз, в первом семестре: 500 000 вон за 6-й уровень собственных курсов вуза или 300 000 за 5-й."
+     },
+     "source": "scholarships",
+     "quote": "Submission of a certificate of completion level 5 or higher in regular program offered by the KU Korean Language Center (Seoul Campus) … Level 6: KRW 500,000 Level 5: KRW 300,000 … Scholarship will be granted once in the first semester."
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "Together with the consent to the use of your data and the statement on citizenship. Everything is uploaded as PDF and also sent by post.",
+      "uz": "Shaxsiy ma'lumotlarga rozilik va fuqarolik haqidagi bayonot bilan birga. Hammasi PDF qilib yuklanadi va pochta orqali ham yuboriladi.",
+      "ru": "Вместе с согласием на обработку данных и заявлением о гражданстве. Всё загружают в PDF и ещё отправляют почтой."
+     },
+     "source": "guide",
+     "quote": "Documents ① - ③ must be completed, and be printed from the online … application system for submission."
+    },
+    {
+     "type": "motivation",
+     "original": "yes",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "The Statement of Purpose must be written in either Korean or English, and it should not exceed the specified length."
+    },
+    {
+     "type": "passport",
+     "original": "yes",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "Photocopy of the Passport … Information (photo) Page of … the Applicant and Parent(s)"
+    },
+    {
+     "type": "parents_passport",
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "If a parent has no passport: a copy of the ID card with a notarised translation.",
+      "uz": "Ota yoki onada pasport bo'lmasa: ID-karta nusxasi notarial tarjimasi bilan.",
+      "ru": "Если у родителя нет загранпаспорта: копия ID-карты с нотариальным переводом."
+     },
+     "source": "guide",
+     "quote": "In case parent(s) do not hold valid passports, a photocopy of their official ID … (with notarized translation) may be submitted in lieu of a passport."
+    },
+    {
+     "type": "birth_certificate",
+     "translate": [
+      "en",
+      "ko"
+     ],
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "Or another official paper that shows your parents.",
+      "uz": "Yoki ota-onangizni ko'rsatuvchi boshqa rasmiy hujjat.",
+      "ru": "Или другой официальный документ, где указаны ваши родители."
+     },
+     "source": "guide",
+     "quote": "Applicants other than Chinese: Birth certificate of the applicant, family register, … resident registration or certificate of family relations to confirm the relationship … All documents must be translated in English or Korean with notarization."
+    },
+    {
+     "type": "language_cert",
+     "original": "yes",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "Authorized language proficiency test score of English or Korean (TOPIK, TOPIK iBT,"
+    },
+    {
+     "type": "school_diploma",
+     "apostille": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "Papers not in Korean or English need a notarised translation. If the only original cannot be sent, a notarised copy with an apostille.",
+      "uz": "Koreys yoki ingliz tilida bo'lmagan hujjatga notarial tarjima kerak. Yagona asl nusxani yuborib bo'lmasa, apostilli notarial nusxa.",
+      "ru": "К документам не на корейском и не на английском нужен нотариальный перевод. Если единственный оригинал отправить нельзя, нотариальная копия с апостилем."
+     },
+     "source": "guide",
+     "quote": "Graduation … In case applicants cannot submit the original academic documents, apostille … stamps or Korean consular authentication must be on original notarized … academic documents … Documents that are not in Korean or English must be translated and publicly notarized."
+    },
+    {
+     "type": "school_transcript",
+     "apostille": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "With marks for every semester and an explanation of the scale; from every high school you went to.",
+      "uz": "Har semestr baholari va baholash tizimining izohi bilan; o'qigan har bir yuqori maktabingizdan.",
+      "ru": "С оценками за каждый семестр и пояснением шкалы; из каждой старшей школы, где вы учились."
+     },
+     "source": "guide",
+     "quote": "All academic transcripts must have descriptions clarifying the grading scale. … In case applicants cannot submit the original academic documents, apostille … stamps or Korean consular authentication must be on original notarized … academic documents … Documents that are not in Korean or English must be translated and publicly notarized."
+    },
+    {
+     "type": "bank_statement",
+     "later": true,
+     "term": "2027-03",
+     "note": {
+      "en": "Only after admission; the guide does not name the sum.",
+      "uz": "Faqat qabul qilingandan keyin; miqdori qo'llanmada aytilmagan.",
+      "ru": "Только после зачисления; сумма в руководстве не названа."
+     },
+     "source": "guide",
+     "quote": "An applicant’s admission may be denied or revoked if the required final academic documents and … proof of bank balance are not submitted by the designated deadline"
+    },
+    {
+     "type": "other",
+     "required": false,
+     "term": "2027-03",
+     "note": {
+      "en": "Extra achievements: up to 10 papers such as SAT, A-level, other languages, prizes from school.",
+      "uz": "Qo'shimcha yutuqlar: SAT, A-level, boshqa tillar, maktab mukofotlari kabi 10 tagacha hujjat.",
+      "ru": "Дополнительные достижения: до 10 документов, например SAT, A-level, другие языки, школьные награды."
+     },
+     "source": "guide",
+     "quote": "Optional documents for submission (maximum 10 items) … Standardized international admissions qualifications tests (ACT, A-level, AP, IB, SAT,"
+    }
+   ]
+  },
+  {
+   "code": "bachelor-ko-arts",
+   "level": "bachelor",
+   "name": {
+    "en": "Bachelor's in art and design",
+    "uz": "San'at va dizayn bakalavriati",
+    "ru": "Бакалавриат: искусство и дизайн"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "design"
+   ],
+   "majors": [
+    "Art & Design"
+   ],
+   "method": "portal",
+   "apply_url": "https://oia.korea.ac.kr/oia2026/Admission-Guide.do",
+   "note": {
+    "en": "The application for March 2027 is over (it ran in August 2026). The rules below come from that guide; the one for autumn is not out yet.",
+    "uz": "2027-yil mart uchun ariza tugagan (2026-yil avgustda edi). Quyidagi qoidalar o'sha qo'llanmadan; kuzgisi hali chiqmagan.",
+    "ru": "Приём на март 2027 года окончен (он шёл в августе 2026 года). Правила ниже взяты из того руководства; осеннее ещё не вышло."
+   },
+   "source": "guide",
+   "quote": "School of Art & Design … Art & Design … Art & Design … Applicable to Art & Design applicants only",
+   "intakes": [
+    {
+     "term": "2027-09",
+     "said": false,
+     "note": {
+      "en": "The page only says March 2027 for the application, not confirmed yet, and June 2027 for the results.",
+      "uz": "Sahifada ariza uchun faqat 2027-yil mart deyilgan, hali tasdiqlanmagan, natija uchun esa iyun 2027.",
+      "ru": "На странице для заявок указан только март 2027 года, ещё не подтверждено, а для результатов июнь 2027 года."
+     },
+     "source": "calendar"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "expected": true,
+     "term": "2027-03",
+     "note": {
+      "en": "The guide speaks of schooling equal to twelve Korean years and does not say how it counts eleven years of school: ask admission@korea.ac.kr first.",
+      "uz": "Qo'llanmada Koreyaning 12 yillik maktabiga teng ta'lim deyilgan, 11 yillik maktab qanday hisoblanishi aytilmagan: avval admission@korea.ac.kr dan so'rang.",
+      "ru": "В руководстве говорится об образовании, равном двенадцати корейским классам, а как считают одиннадцатилетнюю школу, не сказано: сначала спросите admission@korea.ac.kr."
+     },
+     "source": "guide",
+     "quote": "The applicant must have completed regular primary and secondary education, equivalent to Grades 1 to 12 in the Korean education system, either in Korea or overseas, and plan to graduate before February 2027."
+    },
+    {
+     "kind": "ordinary",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "Completion of qualification examinations and programs such as GED, homeschooling, online courses, or language schools, etc., … are not regarded as equivalent to a regular academic school curriculum."
+    },
+    {
+     "kind": "foreign",
+     "parents": true,
+     "term": "2027-03",
+     "note": {
+      "en": "If one of you used to be a Korean citizen, papers on giving that up are needed.",
+      "uz": "Oldin birortangiz Koreya fuqarosi bo'lgan bo'lsa, undan voz kechganlik hujjatlari kerak.",
+      "ru": "Если кто-то из вас раньше был гражданином Кореи, нужны документы об отказе от гражданства."
+     },
+     "source": "guide",
+     "quote": "Both the applicant and the applicant’s parent(s) must be non-Korean citizens."
+    },
+    {
+     "kind": "funds",
+     "term": "2027-03",
+     "said": false,
+     "note": {
+      "en": "After admission you have to prove money in the bank; the guide does not name the sum.",
+      "uz": "Qabul qilingandan keyin bankda pul borligini isbotlash kerak; miqdori qo'llanmada aytilmagan.",
+      "ru": "После зачисления нужно подтвердить деньги в банке; сумма в руководстве не названа."
+     },
+     "source": "guide"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "topik",
+     "min_total": 1,
+     "term": "2027-03",
+     "note": {
+      "en": "No lowest score is named, any result up to two years old lets you apply. After admission: with TOPIK 5 no limits, with 4 one semester of Korean lessons, with 3 or lower two semesters and no major courses in that time.",
+      "uz": "Eng past ball aytilmagan, ikki yildan eski bo'lmagan har qanday natija bilan topshirish mumkin. Qabuldan keyin: TOPIK 5 bilan cheklov yo'q, 4 bilan bir semestr koreys tili, 3 va undan past bilan ikki semestr til, bu vaqtda mutaxassislik fanlari o'tilmaydi.",
+      "ru": "Минимальный балл не назван, подать можно с любым результатом не старше двух лет. После зачисления: с TOPIK 5 ограничений нет, с 4 семестр корейского, с 3 и ниже два семестра корейского, и в это время без предметов по специальности."
+     },
+     "source": "guide",
+     "quote": "Only those official test results within 2-year as of the application submission are acceptable. … A score report of the Test of Proficiency in Korean (TOPIK / TOPIK iBT regular test)"
+    },
+    {
+     "kind": "certificate",
+     "test": "ko_course",
+     "min_total": 1,
+     "term": "2027-03",
+     "note": {
+      "en": "From the centre of Korea University itself or of another university in Korea with the IEQAS certificate. No lowest level is named; level 5 frees you from Korean lessons after admission. With the certificate of another university you still sit a placement test.",
+      "uz": "Korea University'ning o'z markazidan yoki IEQAS sertifikati bor boshqa Koreya universitetidan. Eng past daraja aytilmagan; 5-daraja qabuldan keyingi koreys tili darslaridan ozod qiladi. Boshqa universitet sertifikati bilan baribir daraja testi topshiriladi.",
+      "ru": "Из центра самого Korea University или другого корейского вуза с сертификатом IEQAS. Минимальный уровень не назван; 5-й уровень освобождает от уроков корейского после зачисления. С сертификатом другого вуза всё равно сдают тест на уровень."
+     },
+     "source": "guide",
+     "quote": "A certificate of level completion and transcripts from the Korean Language Center at Korea … University (Seoul Campus) … A certificate of level completion and transcripts from a Korean language center at other IEQAS … universities* in Korea accredited by the Korean Ministry of Education"
+    },
+    {
+     "kind": "certificate",
+     "test": "sejong",
+     "min_total": 3,
+     "term": "2027-03",
+     "note": {
+      "en": "The guide says \"intermediate level\" and does not say whether the first half of it is enough. Online courses do not count. The SKA test of the same institute is accepted too.",
+      "uz": "Qo'llanmada \"o'rta daraja\" (intermediate) deyilgan, uning birinchi yarmi yetarlimi, aytilmagan. Onlayn kurs o'tmaydi. Shu institutning SKA testi ham qabul qilinadi.",
+      "ru": "В руководстве сказано \"средний уровень\" (intermediate), а достаточно ли его первой половины, не сказано. Онлайн-курсы не подходят. Тест SKA того же института тоже принимают."
+     },
+     "source": "guide",
+     "quote": "A certificate of completion of intermediate level from King Sejong Institute or Sejong Korean … Language Assessment (SKA) … A certificate of completion from Online King Sejong Institute is NOT acceptable."
+    },
+    {
+     "kind": "certificate",
+     "test": "ielts",
+     "min_total": 0,
+     "term": "2027-03",
+     "note": {
+      "en": "IELTS Academic only, not older than two years; IELTS Indicator is not accepted. No lowest score is named.",
+      "uz": "Faqat IELTS Academic, ikki yildan eski bo'lmasin; IELTS Indicator o'tmaydi. Eng past ball aytilmagan.",
+      "ru": "Только IELTS Academic не старше двух лет; IELTS Indicator не принимают. Минимальный балл не назван."
+     },
+     "source": "guide",
+     "quote": "Only those official test results within 2-year as of the application submission are acceptable. … A score report for TOEFL iBT (including Home Edition / Enhancement) or IELTS Academic … TOEFL My Best Scores/Essential, IELTS Indicator are NOT acceptable."
+    },
+    {
+     "kind": "certificate",
+     "test": "toefl",
+     "min_total": 0,
+     "term": "2027-03",
+     "note": {
+      "en": "Not older than two years; the Home Edition is accepted, MyBest scores and TOEFL Essentials are not. No lowest score is named.",
+      "uz": "Ikki yildan eski bo'lmasin; Home Edition o'tadi, MyBest va TOEFL Essentials o'tmaydi. Eng past ball aytilmagan.",
+      "ru": "Не старше двух лет; Home Edition принимают, MyBest и TOEFL Essentials нет. Минимальный балл не назван."
+     },
+     "source": "guide",
+     "quote": "Only those official test results within 2-year as of the application submission are acceptable. … A score report for TOEFL iBT (including Home Edition / Enhancement) or IELTS Academic … TOEFL My Best Scores/Essential, IELTS Indicator are NOT acceptable."
+    },
+    {
+     "kind": "certificate",
+     "test": "toefl6",
+     "min_total": 1,
+     "term": "2027-03",
+     "note": {
+      "en": "Not older than two years; the Home Edition is accepted, MyBest scores and TOEFL Essentials are not. No lowest score is named.",
+      "uz": "Ikki yildan eski bo'lmasin; Home Edition o'tadi, MyBest va TOEFL Essentials o'tmaydi. Eng past ball aytilmagan.",
+      "ru": "Не старше двух лет; Home Edition принимают, MyBest и TOEFL Essentials нет. Минимальный балл не назван."
+     },
+     "source": "guide",
+     "quote": "Only those official test results within 2-year as of the application submission are acceptable. … A score report for TOEFL iBT (including Home Edition / Enhancement) or IELTS Academic … TOEFL My Best Scores/Essential, IELTS Indicator are NOT acceptable."
+    },
+    {
+     "kind": "moi",
+     "language": "ko",
+     "term": "2027-03",
+     "note": {
+      "en": "Only if all of secondary school was in Korean, by a programme the Korean Ministry of Education recognises.",
+      "uz": "Faqat o'rta maktabning hammasi koreys tilida, Koreya Ta'lim vazirligi tan olgan dastur bo'yicha o'tgan bo'lsa.",
+      "ru": "Только если вся средняя школа прошла на корейском по программе, которую признаёт Министерство образования Кореи."
+     },
+     "source": "guide",
+     "quote": "Applicants who have completed the entire curriculum of secondary education in Korean or English as the … primary language of instruction** must submit an official academic transcript and a letter of confirmation … about Korean or English being the medium of instruction issued by the school."
+    },
+    {
+     "kind": "moi",
+     "language": "en",
+     "term": "2027-03",
+     "note": {
+      "en": "Only if all of secondary school was in that language; the school confirms it in a letter.",
+      "uz": "Faqat o'rta maktabning hammasi shu tilda o'tgan bo'lsa; buni maktab xat bilan tasdiqlaydi.",
+      "ru": "Только если вся средняя школа прошла на этом языке; школа подтверждает это письмом."
+     },
+     "source": "guide",
+     "quote": "Applicants who have completed the entire curriculum of secondary education in Korean or English as the … primary language of instruction** must submit an official academic transcript and a letter of confirmation … about Korean or English being the medium of instruction issued by the school."
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "amount_min": 7800000,
+     "currency": "KRW",
+     "per": "semester",
+     "year": 2026,
+     "note": {
+      "en": "The university writes \"approximately\", and the price may change.",
+      "uz": "Universitet \"taxminan\" deb yozgan, narx o'zgarishi mumkin.",
+      "ru": "Вуз пишет \"примерно\", цена может измениться."
+     },
+     "source": "tuition",
+     "quote": "※ as of 2026 academic year / per semester … Art | Approx. 7,800,000"
+    },
+    {
+     "kind": "application",
+     "amount_min": 200000,
+     "currency": "KRW",
+     "per": "once",
+     "term": "2027-03",
+     "note": {
+      "en": "Not given back. If you apply to Admission I and II at once, you pay for each.",
+      "uz": "Qaytarilmaydi. Admission I va II ga birdan topshirilsa, har biri uchun alohida to'lanadi.",
+      "ru": "Не возвращают. Если подавать сразу в Admission I и II, платят за каждую заявку."
+     },
+     "source": "guide",
+     "quote": "Art & Design … 200,000"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Anam Global Scholarship",
+      "uz": "Anam Global stipendiyasi",
+      "ru": "Стипендия Anam Global"
+     },
+     "covers": "full",
+     "note": {
+      "en": "All tuition for 8 semesters; for the best in each field. You do not apply for it. To keep it you need 12 credits and an average of 3.5 every semester.",
+      "uz": "8 semestrning butun kontrakti; har yo'nalishning eng yaxshilariga. Alohida ariza kerak emas. Saqlab qolish uchun har semestr 12 kredit va o'rtacha 3.5 ball kerak.",
+      "ru": "Вся оплата за 8 семестров; лучшим в каждой области. Подавать на неё не нужно. Чтобы сохранить, нужны 12 кредитов и средний балл 3,5 в каждом семестре."
+     },
+     "source": "scholarships",
+     "quote": "Anam Global Scholarship … All freshman applicants are automatically eligible … Full tuition fee for 8 semesters … Students must have earned at least 12 credits and maintained a GPA of 3.5 or higher in the previous semester."
+    },
+    {
+     "name": {
+      "en": "Global Leader Scholarship A",
+      "uz": "Global Leader A stipendiyasi",
+      "ru": "Стипендия Global Leader A"
+     },
+     "covers": "full",
+     "note": {
+      "en": "All tuition for 4 semesters, for the best results. You do not apply for it. To keep it you need 12 credits and an average of 3.5 every semester.",
+      "uz": "4 semestrning butun kontrakti, eng yaxshi natijalar uchun. Alohida ariza kerak emas. Saqlab qolish uchun har semestr 12 kredit va o'rtacha 3.5 ball kerak.",
+      "ru": "Вся оплата за 4 семестра за лучшие результаты. Подавать на неё не нужно. Чтобы сохранить, нужны 12 кредитов и средний балл 3,5 в каждом семестре."
+     },
+     "source": "scholarships",
+     "quote": "Global Leader Scholarship A … (Freshman) Full tuition fee for 4 semesters … Students must have earned at least 12 credits and maintained a GPA of 3.5 or higher in the previous semester."
+    },
+    {
+     "name": {
+      "en": "Global Leader Scholarship B",
+      "uz": "Global Leader B stipendiyasi",
+      "ru": "Стипендия Global Leader B"
+     },
+     "covers": "part",
+     "note": {
+      "en": "Half of the tuition for 4 semesters. You do not apply for it. To keep it you need 12 credits and an average of 3.0 every semester.",
+      "uz": "4 semestr kontraktining yarmi. Alohida ariza kerak emas. Saqlab qolish uchun har semestr 12 kredit va o'rtacha 3.0 ball kerak.",
+      "ru": "Половина оплаты за 4 семестра. Подавать на неё не нужно. Чтобы сохранить, нужны 12 кредитов и средний балл 3,0 в каждом семестре."
+     },
+     "source": "scholarships",
+     "quote": "Global Leader Scholarship B … (Freshman) 50% of tuition fee for 4 semesters … maintained a GPA of 3.0 or higher in the previous semester."
+    },
+    {
+     "name": {
+      "en": "KU Global Friends Scholarship",
+      "uz": "KU Global Friends stipendiyasi",
+      "ru": "Стипендия KU Global Friends"
+     },
+     "covers": "full",
+     "note": {
+      "en": "All tuition for 4 semesters, for people from developing countries with excellent results; which countries count is not said. You do not apply for it. To keep it you need 12 credits and an average of 3.0 every semester.",
+      "uz": "4 semestrning butun kontrakti, rivojlanayotgan mamlakatlardan natijasi a'lo bo'lganlarga; qaysi mamlakatlar kirishi aytilmagan. Alohida ariza kerak emas. Saqlab qolish uchun har semestr 12 kredit va o'rtacha 3.0 ball kerak.",
+      "ru": "Вся оплата за 4 семестра для людей из развивающихся стран с отличными результатами; какие страны входят, не сказано. Подавать на неё не нужно. Чтобы сохранить, нужны 12 кредитов и средний балл 3,0 в каждом семестре."
+     },
+     "source": "scholarships",
+     "quote": "Applicants from Africa, South America, or other developing countries are automatically eligible … (Freshman) Full tuition fee for 4 semesters … maintained a GPA of 3.0 or higher in the previous semester."
+    },
+    {
+     "name": {
+      "en": "Bright Futures Scholarship B",
+      "uz": "Bright Futures B stipendiyasi",
+      "ru": "Стипендия Bright Futures B"
+     },
+     "covers": "part",
+     "note": {
+      "en": "1,000,000 won a semester, up to 8 semesters, for those who already hold a state scholarship of their own country. To keep it: 12 credits and an average of 3.0 every semester.",
+      "uz": "Semestriga 1 000 000 von, 8 semestrgacha, o'z davlatining stipendiyasini olganlarga. Saqlab qolish uchun: har semestr 12 kredit va o'rtacha 3.0 ball.",
+      "ru": "1 000 000 вон за семестр, до 8 семестров, для тех, кто получил государственную стипендию своей страны. Чтобы сохранить: 12 кредитов и средний балл 3,0 каждый семестр."
+     },
+     "source": "scholarships",
+     "quote": "Applicants selected as national scholarship recipients in their home country are automatically eligible for the Bright Future Scholarship. … KRW 1,000,000 per semester (Freshman) up to 8 semesters"
+    },
+    {
+     "name": {
+      "en": "Challenge Scholarship C",
+      "uz": "Challenge C stipendiyasi",
+      "ru": "Стипендия Challenge C"
+     },
+     "covers": "part",
+     "note": {
+      "en": "Once, in the first semester: 500,000 won for level 6 or 300,000 for level 5 of the university's own Korean course.",
+      "uz": "Bir marta, birinchi semestrda: universitetning o'z koreys tili kursidagi 6-daraja uchun 500 000 von, 5-daraja uchun 300 000 von.",
+      "ru": "Один раз, в первом семестре: 500 000 вон за 6-й уровень собственных курсов вуза или 300 000 за 5-й."
+     },
+     "source": "scholarships",
+     "quote": "Submission of a certificate of completion level 5 or higher in regular program offered by the KU Korean Language Center (Seoul Campus) … Level 6: KRW 500,000 Level 5: KRW 300,000 … Scholarship will be granted once in the first semester."
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "Together with the consent to the use of your data and the statement on citizenship. Everything is uploaded as PDF and also sent by post.",
+      "uz": "Shaxsiy ma'lumotlarga rozilik va fuqarolik haqidagi bayonot bilan birga. Hammasi PDF qilib yuklanadi va pochta orqali ham yuboriladi.",
+      "ru": "Вместе с согласием на обработку данных и заявлением о гражданстве. Всё загружают в PDF и ещё отправляют почтой."
+     },
+     "source": "guide",
+     "quote": "Documents ① - ③ must be completed, and be printed from the online … application system for submission."
+    },
+    {
+     "type": "motivation",
+     "original": "yes",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "The Statement of Purpose must be written in either Korean or English, and it should not exceed the specified length."
+    },
+    {
+     "type": "passport",
+     "original": "yes",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "Photocopy of the Passport … Information (photo) Page of … the Applicant and Parent(s)"
+    },
+    {
+     "type": "parents_passport",
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "If a parent has no passport: a copy of the ID card with a notarised translation.",
+      "uz": "Ota yoki onada pasport bo'lmasa: ID-karta nusxasi notarial tarjimasi bilan.",
+      "ru": "Если у родителя нет загранпаспорта: копия ID-карты с нотариальным переводом."
+     },
+     "source": "guide",
+     "quote": "In case parent(s) do not hold valid passports, a photocopy of their official ID … (with notarized translation) may be submitted in lieu of a passport."
+    },
+    {
+     "type": "birth_certificate",
+     "translate": [
+      "en",
+      "ko"
+     ],
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "Or another official paper that shows your parents.",
+      "uz": "Yoki ota-onangizni ko'rsatuvchi boshqa rasmiy hujjat.",
+      "ru": "Или другой официальный документ, где указаны ваши родители."
+     },
+     "source": "guide",
+     "quote": "Applicants other than Chinese: Birth certificate of the applicant, family register, … resident registration or certificate of family relations to confirm the relationship … All documents must be translated in English or Korean with notarization."
+    },
+    {
+     "type": "language_cert",
+     "original": "yes",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "Authorized language proficiency test score of English or Korean (TOPIK, TOPIK iBT,"
+    },
+    {
+     "type": "school_diploma",
+     "apostille": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "Papers not in Korean or English need a notarised translation. If the only original cannot be sent, a notarised copy with an apostille.",
+      "uz": "Koreys yoki ingliz tilida bo'lmagan hujjatga notarial tarjima kerak. Yagona asl nusxani yuborib bo'lmasa, apostilli notarial nusxa.",
+      "ru": "К документам не на корейском и не на английском нужен нотариальный перевод. Если единственный оригинал отправить нельзя, нотариальная копия с апостилем."
+     },
+     "source": "guide",
+     "quote": "Graduation … In case applicants cannot submit the original academic documents, apostille … stamps or Korean consular authentication must be on original notarized … academic documents … Documents that are not in Korean or English must be translated and publicly notarized."
+    },
+    {
+     "type": "school_transcript",
+     "apostille": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "With marks for every semester and an explanation of the scale; from every high school you went to.",
+      "uz": "Har semestr baholari va baholash tizimining izohi bilan; o'qigan har bir yuqori maktabingizdan.",
+      "ru": "С оценками за каждый семестр и пояснением шкалы; из каждой старшей школы, где вы учились."
+     },
+     "source": "guide",
+     "quote": "All academic transcripts must have descriptions clarifying the grading scale. … In case applicants cannot submit the original academic documents, apostille … stamps or Korean consular authentication must be on original notarized … academic documents … Documents that are not in Korean or English must be translated and publicly notarized."
+    },
+    {
+     "type": "bank_statement",
+     "later": true,
+     "term": "2027-03",
+     "note": {
+      "en": "Only after admission; the guide does not name the sum.",
+      "uz": "Faqat qabul qilingandan keyin; miqdori qo'llanmada aytilmagan.",
+      "ru": "Только после зачисления; сумма в руководстве не названа."
+     },
+     "source": "guide",
+     "quote": "An applicant’s admission may be denied or revoked if the required final academic documents and … proof of bank balance are not submitted by the designated deadline"
+    },
+    {
+     "type": "portfolio",
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "Up to 10 works on A4, one on a sheet, with the university's form that they are yours. Say so if artificial intelligence helped.",
+      "uz": "10 tagacha ish, A4 da, har varaqda bittadan, ishlar o'zingizniki ekani haqidagi universitet shakli bilan. Sun'iy intellekt yordam bergan bo'lsa, buni yozing.",
+      "ru": "До 10 работ на A4, по одной на листе, с формой вуза о вашем авторстве. Если помогал искусственный интеллект, укажите это."
+     },
+     "source": "guide",
+     "quote": "Portfolio should be printed on A4, with each sheet containing only a single piece … Portfolio (A4, max. 10 items)"
+    },
+    {
+     "type": "other",
+     "required": false,
+     "term": "2027-03",
+     "note": {
+      "en": "Extra achievements: up to 10 papers such as SAT, A-level, other languages, prizes from school.",
+      "uz": "Qo'shimcha yutuqlar: SAT, A-level, boshqa tillar, maktab mukofotlari kabi 10 tagacha hujjat.",
+      "ru": "Дополнительные достижения: до 10 документов, например SAT, A-level, другие языки, школьные награды."
+     },
+     "source": "guide",
+     "quote": "Optional documents for submission (maximum 10 items) … Standardized international admissions qualifications tests (ACT, A-level, AP, IB, SAT,"
+    }
+   ]
+  },
+  {
+   "code": "bachelor-en-international",
+   "level": "bachelor",
+   "name": {
+    "en": "Bachelor's in International Studies (in English)",
+    "uz": "International Studies bakalavriati (ingliz tilida)",
+    "ru": "Бакалавриат International Studies (на английском)"
+   },
+   "teach": [
+    "en"
+   ],
+   "fields": [
+    "social",
+    "humanities"
+   ],
+   "majors": [
+    "International Studies"
+   ],
+   "method": "portal",
+   "apply_url": "https://oia.korea.ac.kr/oia2026/Admission-Guide.do",
+   "note": {
+    "en": "The application for March 2027 is over (it ran in August 2026). The rules below come from that guide; the one for autumn is not out yet.",
+    "uz": "2027-yil mart uchun ariza tugagan (2026-yil avgustda edi). Quyidagi qoidalar o'sha qo'llanmadan; kuzgisi hali chiqmagan.",
+    "ru": "Приём на март 2027 года окончен (он шёл в августе 2026 года). Правила ниже взяты из того руководства; осеннее ещё не вышло."
+   },
+   "source": "guide",
+   "quote": "International Studies (English Track)★ … For the International Studies major (English track), proof of English language proficiency is required.",
+   "intakes": [
+    {
+     "term": "2027-09",
+     "said": false,
+     "note": {
+      "en": "The page only says March 2027 for the application, not confirmed yet, and June 2027 for the results.",
+      "uz": "Sahifada ariza uchun faqat 2027-yil mart deyilgan, hali tasdiqlanmagan, natija uchun esa iyun 2027.",
+      "ru": "На странице для заявок указан только март 2027 года, ещё не подтверждено, а для результатов июнь 2027 года."
+     },
+     "source": "calendar"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "expected": true,
+     "term": "2027-03",
+     "note": {
+      "en": "The guide speaks of schooling equal to twelve Korean years and does not say how it counts eleven years of school: ask admission@korea.ac.kr first.",
+      "uz": "Qo'llanmada Koreyaning 12 yillik maktabiga teng ta'lim deyilgan, 11 yillik maktab qanday hisoblanishi aytilmagan: avval admission@korea.ac.kr dan so'rang.",
+      "ru": "В руководстве говорится об образовании, равном двенадцати корейским классам, а как считают одиннадцатилетнюю школу, не сказано: сначала спросите admission@korea.ac.kr."
+     },
+     "source": "guide",
+     "quote": "The applicant must have completed regular primary and secondary education, equivalent to Grades 1 to 12 in the Korean education system, either in Korea or overseas, and plan to graduate before February 2027."
+    },
+    {
+     "kind": "ordinary",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "Completion of qualification examinations and programs such as GED, homeschooling, online courses, or language schools, etc., … are not regarded as equivalent to a regular academic school curriculum."
+    },
+    {
+     "kind": "foreign",
+     "parents": true,
+     "term": "2027-03",
+     "note": {
+      "en": "If one of you used to be a Korean citizen, papers on giving that up are needed.",
+      "uz": "Oldin birortangiz Koreya fuqarosi bo'lgan bo'lsa, undan voz kechganlik hujjatlari kerak.",
+      "ru": "Если кто-то из вас раньше был гражданином Кореи, нужны документы об отказе от гражданства."
+     },
+     "source": "guide",
+     "quote": "Both the applicant and the applicant’s parent(s) must be non-Korean citizens."
+    },
+    {
+     "kind": "funds",
+     "term": "2027-03",
+     "said": false,
+     "note": {
+      "en": "After admission you have to prove money in the bank; the guide does not name the sum.",
+      "uz": "Qabul qilingandan keyin bankda pul borligini isbotlash kerak; miqdori qo'llanmada aytilmagan.",
+      "ru": "После зачисления нужно подтвердить деньги в банке; сумма в руководстве не названа."
+     },
+     "source": "guide"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "ielts",
+     "min_total": 0,
+     "term": "2027-03",
+     "note": {
+      "en": "IELTS Academic only, not older than two years; IELTS Indicator is not accepted. No lowest score is named.",
+      "uz": "Faqat IELTS Academic, ikki yildan eski bo'lmasin; IELTS Indicator o'tmaydi. Eng past ball aytilmagan.",
+      "ru": "Только IELTS Academic не старше двух лет; IELTS Indicator не принимают. Минимальный балл не назван."
+     },
+     "source": "guide",
+     "quote": "Only those official test results within 2-year as of the application submission are acceptable. … A score report for TOEFL iBT (including Home Edition / Enhancement) or IELTS Academic … TOEFL My Best Scores/Essential, IELTS Indicator are NOT acceptable."
+    },
+    {
+     "kind": "certificate",
+     "test": "toefl",
+     "min_total": 0,
+     "term": "2027-03",
+     "note": {
+      "en": "Not older than two years; the Home Edition is accepted, MyBest scores and TOEFL Essentials are not. No lowest score is named.",
+      "uz": "Ikki yildan eski bo'lmasin; Home Edition o'tadi, MyBest va TOEFL Essentials o'tmaydi. Eng past ball aytilmagan.",
+      "ru": "Не старше двух лет; Home Edition принимают, MyBest и TOEFL Essentials нет. Минимальный балл не назван."
+     },
+     "source": "guide",
+     "quote": "Only those official test results within 2-year as of the application submission are acceptable. … A score report for TOEFL iBT (including Home Edition / Enhancement) or IELTS Academic … TOEFL My Best Scores/Essential, IELTS Indicator are NOT acceptable."
+    },
+    {
+     "kind": "certificate",
+     "test": "toefl6",
+     "min_total": 1,
+     "term": "2027-03",
+     "note": {
+      "en": "Not older than two years; the Home Edition is accepted, MyBest scores and TOEFL Essentials are not. No lowest score is named.",
+      "uz": "Ikki yildan eski bo'lmasin; Home Edition o'tadi, MyBest va TOEFL Essentials o'tmaydi. Eng past ball aytilmagan.",
+      "ru": "Не старше двух лет; Home Edition принимают, MyBest и TOEFL Essentials нет. Минимальный балл не назван."
+     },
+     "source": "guide",
+     "quote": "Only those official test results within 2-year as of the application submission are acceptable. … A score report for TOEFL iBT (including Home Edition / Enhancement) or IELTS Academic … TOEFL My Best Scores/Essential, IELTS Indicator are NOT acceptable."
+    },
+    {
+     "kind": "moi",
+     "language": "en",
+     "term": "2027-03",
+     "note": {
+      "en": "Only if all of secondary school was in English. For this major the guide asks for proof of English and does not say outright that a letter is enough: ask first.",
+      "uz": "Faqat o'rta maktabning hammasi ingliz tilida o'tgan bo'lsa. Bu yo'nalish uchun ingliz tili isboti so'raladi, xatning o'zi yetarlimi, ochiq aytilmagan: avval so'rang.",
+      "ru": "Только если вся средняя школа прошла на английском. Для этого направления нужно подтвердить английский, а достаточно ли письма, прямо не сказано: сначала спросите."
+     },
+     "source": "guide",
+     "quote": "Applicants who have completed the entire curriculum of secondary education in Korean or English as the … primary language of instruction** must submit an official academic transcript and a letter of confirmation … about Korean or English being the medium of instruction issued by the school."
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "said": false,
+     "note": {
+      "en": "The price list has no line for International Studies; ask admission@korea.ac.kr.",
+      "uz": "Narxlar ro'yxatida International Studies alohida ko'rsatilmagan; admission@korea.ac.kr dan so'rang.",
+      "ru": "В списке цен нет отдельной строки для International Studies; спросите admission@korea.ac.kr."
+     },
+     "source": "tuition"
+    },
+    {
+     "kind": "application",
+     "amount_min": 150000,
+     "currency": "KRW",
+     "per": "once",
+     "term": "2027-03",
+     "note": {
+      "en": "Not given back. If you apply to Admission I and II at once, you pay for each.",
+      "uz": "Qaytarilmaydi. Admission I va II ga birdan topshirilsa, har biri uchun alohida to'lanadi.",
+      "ru": "Не возвращают. Если подавать сразу в Admission I и II, платят за каждую заявку."
+     },
+     "source": "guide",
+     "quote": "Humanities or Science … 150,000"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Anam Global Scholarship",
+      "uz": "Anam Global stipendiyasi",
+      "ru": "Стипендия Anam Global"
+     },
+     "covers": "full",
+     "note": {
+      "en": "All tuition for 8 semesters; for the best in each field. You do not apply for it. To keep it you need 12 credits and an average of 3.5 every semester.",
+      "uz": "8 semestrning butun kontrakti; har yo'nalishning eng yaxshilariga. Alohida ariza kerak emas. Saqlab qolish uchun har semestr 12 kredit va o'rtacha 3.5 ball kerak.",
+      "ru": "Вся оплата за 8 семестров; лучшим в каждой области. Подавать на неё не нужно. Чтобы сохранить, нужны 12 кредитов и средний балл 3,5 в каждом семестре."
+     },
+     "source": "scholarships",
+     "quote": "Anam Global Scholarship … All freshman applicants are automatically eligible … Full tuition fee for 8 semesters … Students must have earned at least 12 credits and maintained a GPA of 3.5 or higher in the previous semester."
+    },
+    {
+     "name": {
+      "en": "Global Leader Scholarship A",
+      "uz": "Global Leader A stipendiyasi",
+      "ru": "Стипендия Global Leader A"
+     },
+     "covers": "full",
+     "note": {
+      "en": "All tuition for 4 semesters, for the best results. You do not apply for it. To keep it you need 12 credits and an average of 3.5 every semester.",
+      "uz": "4 semestrning butun kontrakti, eng yaxshi natijalar uchun. Alohida ariza kerak emas. Saqlab qolish uchun har semestr 12 kredit va o'rtacha 3.5 ball kerak.",
+      "ru": "Вся оплата за 4 семестра за лучшие результаты. Подавать на неё не нужно. Чтобы сохранить, нужны 12 кредитов и средний балл 3,5 в каждом семестре."
+     },
+     "source": "scholarships",
+     "quote": "Global Leader Scholarship A … (Freshman) Full tuition fee for 4 semesters … Students must have earned at least 12 credits and maintained a GPA of 3.5 or higher in the previous semester."
+    },
+    {
+     "name": {
+      "en": "Global Leader Scholarship B",
+      "uz": "Global Leader B stipendiyasi",
+      "ru": "Стипендия Global Leader B"
+     },
+     "covers": "part",
+     "note": {
+      "en": "Half of the tuition for 4 semesters. You do not apply for it. To keep it you need 12 credits and an average of 3.0 every semester.",
+      "uz": "4 semestr kontraktining yarmi. Alohida ariza kerak emas. Saqlab qolish uchun har semestr 12 kredit va o'rtacha 3.0 ball kerak.",
+      "ru": "Половина оплаты за 4 семестра. Подавать на неё не нужно. Чтобы сохранить, нужны 12 кредитов и средний балл 3,0 в каждом семестре."
+     },
+     "source": "scholarships",
+     "quote": "Global Leader Scholarship B … (Freshman) 50% of tuition fee for 4 semesters … maintained a GPA of 3.0 or higher in the previous semester."
+    },
+    {
+     "name": {
+      "en": "KU Global Friends Scholarship",
+      "uz": "KU Global Friends stipendiyasi",
+      "ru": "Стипендия KU Global Friends"
+     },
+     "covers": "full",
+     "note": {
+      "en": "All tuition for 4 semesters, for people from developing countries with excellent results; which countries count is not said. You do not apply for it. To keep it you need 12 credits and an average of 3.0 every semester.",
+      "uz": "4 semestrning butun kontrakti, rivojlanayotgan mamlakatlardan natijasi a'lo bo'lganlarga; qaysi mamlakatlar kirishi aytilmagan. Alohida ariza kerak emas. Saqlab qolish uchun har semestr 12 kredit va o'rtacha 3.0 ball kerak.",
+      "ru": "Вся оплата за 4 семестра для людей из развивающихся стран с отличными результатами; какие страны входят, не сказано. Подавать на неё не нужно. Чтобы сохранить, нужны 12 кредитов и средний балл 3,0 в каждом семестре."
+     },
+     "source": "scholarships",
+     "quote": "Applicants from Africa, South America, or other developing countries are automatically eligible … (Freshman) Full tuition fee for 4 semesters … maintained a GPA of 3.0 or higher in the previous semester."
+    },
+    {
+     "name": {
+      "en": "Bright Futures Scholarship B",
+      "uz": "Bright Futures B stipendiyasi",
+      "ru": "Стипендия Bright Futures B"
+     },
+     "covers": "part",
+     "note": {
+      "en": "1,000,000 won a semester, up to 8 semesters, for those who already hold a state scholarship of their own country. To keep it: 12 credits and an average of 3.0 every semester.",
+      "uz": "Semestriga 1 000 000 von, 8 semestrgacha, o'z davlatining stipendiyasini olganlarga. Saqlab qolish uchun: har semestr 12 kredit va o'rtacha 3.0 ball.",
+      "ru": "1 000 000 вон за семестр, до 8 семестров, для тех, кто получил государственную стипендию своей страны. Чтобы сохранить: 12 кредитов и средний балл 3,0 каждый семестр."
+     },
+     "source": "scholarships",
+     "quote": "Applicants selected as national scholarship recipients in their home country are automatically eligible for the Bright Future Scholarship. … KRW 1,000,000 per semester (Freshman) up to 8 semesters"
+    },
+    {
+     "name": {
+      "en": "Challenge Scholarship C",
+      "uz": "Challenge C stipendiyasi",
+      "ru": "Стипендия Challenge C"
+     },
+     "covers": "part",
+     "note": {
+      "en": "Once, in the first semester: 500,000 won for level 6 or 300,000 for level 5 of the university's own Korean course.",
+      "uz": "Bir marta, birinchi semestrda: universitetning o'z koreys tili kursidagi 6-daraja uchun 500 000 von, 5-daraja uchun 300 000 von.",
+      "ru": "Один раз, в первом семестре: 500 000 вон за 6-й уровень собственных курсов вуза или 300 000 за 5-й."
+     },
+     "source": "scholarships",
+     "quote": "Submission of a certificate of completion level 5 or higher in regular program offered by the KU Korean Language Center (Seoul Campus) … Level 6: KRW 500,000 Level 5: KRW 300,000 … Scholarship will be granted once in the first semester."
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "Together with the consent to the use of your data and the statement on citizenship. Everything is uploaded as PDF and also sent by post.",
+      "uz": "Shaxsiy ma'lumotlarga rozilik va fuqarolik haqidagi bayonot bilan birga. Hammasi PDF qilib yuklanadi va pochta orqali ham yuboriladi.",
+      "ru": "Вместе с согласием на обработку данных и заявлением о гражданстве. Всё загружают в PDF и ещё отправляют почтой."
+     },
+     "source": "guide",
+     "quote": "Documents ① - ③ must be completed, and be printed from the online … application system for submission."
+    },
+    {
+     "type": "motivation",
+     "original": "yes",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "The Statement of Purpose must be written in either Korean or English, and it should not exceed the specified length."
+    },
+    {
+     "type": "passport",
+     "original": "yes",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "Photocopy of the Passport … Information (photo) Page of … the Applicant and Parent(s)"
+    },
+    {
+     "type": "parents_passport",
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "If a parent has no passport: a copy of the ID card with a notarised translation.",
+      "uz": "Ota yoki onada pasport bo'lmasa: ID-karta nusxasi notarial tarjimasi bilan.",
+      "ru": "Если у родителя нет загранпаспорта: копия ID-карты с нотариальным переводом."
+     },
+     "source": "guide",
+     "quote": "In case parent(s) do not hold valid passports, a photocopy of their official ID … (with notarized translation) may be submitted in lieu of a passport."
+    },
+    {
+     "type": "birth_certificate",
+     "translate": [
+      "en",
+      "ko"
+     ],
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "Or another official paper that shows your parents.",
+      "uz": "Yoki ota-onangizni ko'rsatuvchi boshqa rasmiy hujjat.",
+      "ru": "Или другой официальный документ, где указаны ваши родители."
+     },
+     "source": "guide",
+     "quote": "Applicants other than Chinese: Birth certificate of the applicant, family register, … resident registration or certificate of family relations to confirm the relationship … All documents must be translated in English or Korean with notarization."
+    },
+    {
+     "type": "language_cert",
+     "original": "yes",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "Applicants who apply to International Studies major, must submit proof of … language proficiency in English."
+    },
+    {
+     "type": "school_diploma",
+     "apostille": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "Papers not in Korean or English need a notarised translation. If the only original cannot be sent, a notarised copy with an apostille.",
+      "uz": "Koreys yoki ingliz tilida bo'lmagan hujjatga notarial tarjima kerak. Yagona asl nusxani yuborib bo'lmasa, apostilli notarial nusxa.",
+      "ru": "К документам не на корейском и не на английском нужен нотариальный перевод. Если единственный оригинал отправить нельзя, нотариальная копия с апостилем."
+     },
+     "source": "guide",
+     "quote": "Graduation … In case applicants cannot submit the original academic documents, apostille … stamps or Korean consular authentication must be on original notarized … academic documents … Documents that are not in Korean or English must be translated and publicly notarized."
+    },
+    {
+     "type": "school_transcript",
+     "apostille": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "With marks for every semester and an explanation of the scale; from every high school you went to.",
+      "uz": "Har semestr baholari va baholash tizimining izohi bilan; o'qigan har bir yuqori maktabingizdan.",
+      "ru": "С оценками за каждый семестр и пояснением шкалы; из каждой старшей школы, где вы учились."
+     },
+     "source": "guide",
+     "quote": "All academic transcripts must have descriptions clarifying the grading scale. … In case applicants cannot submit the original academic documents, apostille … stamps or Korean consular authentication must be on original notarized … academic documents … Documents that are not in Korean or English must be translated and publicly notarized."
+    },
+    {
+     "type": "bank_statement",
+     "later": true,
+     "term": "2027-03",
+     "note": {
+      "en": "Only after admission; the guide does not name the sum.",
+      "uz": "Faqat qabul qilingandan keyin; miqdori qo'llanmada aytilmagan.",
+      "ru": "Только после зачисления; сумма в руководстве не названа."
+     },
+     "source": "guide",
+     "quote": "An applicant’s admission may be denied or revoked if the required final academic documents and … proof of bank balance are not submitted by the designated deadline"
+    },
+    {
+     "type": "other",
+     "required": false,
+     "term": "2027-03",
+     "note": {
+      "en": "Extra achievements: up to 10 papers such as SAT, A-level, other languages, prizes from school.",
+      "uz": "Qo'shimcha yutuqlar: SAT, A-level, boshqa tillar, maktab mukofotlari kabi 10 tagacha hujjat.",
+      "ru": "Дополнительные достижения: до 10 документов, например SAT, A-level, другие языки, школьные награды."
+     },
+     "source": "guide",
+     "quote": "Optional documents for submission (maximum 10 items) … Standardized international admissions qualifications tests (ACT, A-level, AP, IB, SAT,"
+    }
+   ]
+  },
+  {
+   "code": "bachelor-open",
+   "level": "bachelor",
+   "name": {
+    "en": "Bachelor's: Global Open Major (Admission II)",
+    "uz": "Bakalavr: Global Open Major (Admission II)",
+    "ru": "Бакалавриат: Global Open Major (Admission II)"
+   },
+   "teach": [
+    "ko",
+    "en"
+   ],
+   "fields": [
+    "humanities",
+    "social",
+    "science",
+    "engineering",
+    "design"
+   ],
+   "majors": [
+    "Global Open Major"
+   ],
+   "method": "portal",
+   "apply_url": "https://oia.korea.ac.kr/oia2026/Admission-Guide.do",
+   "note": {
+    "en": "For foreigners only: you choose the major after the first year. To get the one you want you then need TOPIK 5, IELTS 7.0 or TOEFL 100 (5 on the new scale). The application for March 2027 is over, the autumn guide is not out yet.",
+    "uz": "Faqat chet elliklar uchun: yo'nalish birinchi kursdan keyin tanlanadi. Istagan yo'nalishni olish uchun o'shanda TOPIK 5, IELTS 7.0 yoki TOEFL 100 (yangi shkalada 5) kerak. 2027-yil mart uchun ariza tugagan, kuzgi qo'llanma hali chiqmagan.",
+    "ru": "Только для иностранцев: направление выбирают после первого курса. Чтобы получить желаемое, к тому времени нужен TOPIK 5, IELTS 7.0 или TOEFL 100 (5 по новой шкале). Приём на март 2027 года окончен, осеннее руководство ещё не вышло."
+   },
+   "source": "guide",
+   "quote": "Applicants will be admitted to and enrolled in the College of International Studies, … Students will be assigned a major in one of the following fields of Humanities, … To be assigned to the major you apply for, TOPIK level 5 (Korean) or IELTS 7.0 or TOEFL iBT … 100 (5 in the new TOEFL scale) (English) or higher is required.",
+   "intakes": [
+    {
+     "term": "2027-09",
+     "said": false,
+     "note": {
+      "en": "The page only says March 2027 for the application, not confirmed yet, and June 2027 for the results.",
+      "uz": "Sahifada ariza uchun faqat 2027-yil mart deyilgan, hali tasdiqlanmagan, natija uchun esa iyun 2027.",
+      "ru": "На странице для заявок указан только март 2027 года, ещё не подтверждено, а для результатов июнь 2027 года."
+     },
+     "source": "calendar"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "expected": true,
+     "term": "2027-03",
+     "note": {
+      "en": "The guide speaks of schooling equal to twelve Korean years and does not say how it counts eleven years of school: ask admission@korea.ac.kr first.",
+      "uz": "Qo'llanmada Koreyaning 12 yillik maktabiga teng ta'lim deyilgan, 11 yillik maktab qanday hisoblanishi aytilmagan: avval admission@korea.ac.kr dan so'rang.",
+      "ru": "В руководстве говорится об образовании, равном двенадцати корейским классам, а как считают одиннадцатилетнюю школу, не сказано: сначала спросите admission@korea.ac.kr."
+     },
+     "source": "guide",
+     "quote": "The applicant must have completed regular primary and secondary education, equivalent to Grades 1 to 12 in the Korean education system, either in Korea or overseas, and plan to graduate before February 2027."
+    },
+    {
+     "kind": "ordinary",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "Completion of qualification examinations and programs such as GED, homeschooling, online courses, or language schools, etc., … are not regarded as equivalent to a regular academic school curriculum."
+    },
+    {
+     "kind": "foreign",
+     "parents": true,
+     "term": "2027-03",
+     "note": {
+      "en": "If one of you used to be a Korean citizen, papers on giving that up are needed.",
+      "uz": "Oldin birortangiz Koreya fuqarosi bo'lgan bo'lsa, undan voz kechganlik hujjatlari kerak.",
+      "ru": "Если кто-то из вас раньше был гражданином Кореи, нужны документы об отказе от гражданства."
+     },
+     "source": "guide",
+     "quote": "Both the applicant and the applicant’s parent(s) must be non-Korean citizens."
+    },
+    {
+     "kind": "funds",
+     "term": "2027-03",
+     "said": false,
+     "note": {
+      "en": "After admission you have to prove money in the bank; the guide does not name the sum.",
+      "uz": "Qabul qilingandan keyin bankda pul borligini isbotlash kerak; miqdori qo'llanmada aytilmagan.",
+      "ru": "После зачисления нужно подтвердить деньги в банке; сумма в руководстве не названа."
+     },
+     "source": "guide"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "topik",
+     "min_total": 1,
+     "term": "2027-03",
+     "note": {
+      "en": "No lowest score is named, any result up to two years old lets you apply. After admission: with TOPIK 5 no limits, with 4 one semester of Korean lessons, with 3 or lower two semesters and no major courses in that time.",
+      "uz": "Eng past ball aytilmagan, ikki yildan eski bo'lmagan har qanday natija bilan topshirish mumkin. Qabuldan keyin: TOPIK 5 bilan cheklov yo'q, 4 bilan bir semestr koreys tili, 3 va undan past bilan ikki semestr til, bu vaqtda mutaxassislik fanlari o'tilmaydi.",
+      "ru": "Минимальный балл не назван, подать можно с любым результатом не старше двух лет. После зачисления: с TOPIK 5 ограничений нет, с 4 семестр корейского, с 3 и ниже два семестра корейского, и в это время без предметов по специальности."
+     },
+     "source": "guide",
+     "quote": "Only those official test results within 2-year as of the application submission are acceptable. … A score report of the Test of Proficiency in Korean (TOPIK / TOPIK iBT regular test)"
+    },
+    {
+     "kind": "certificate",
+     "test": "ko_course",
+     "min_total": 1,
+     "term": "2027-03",
+     "note": {
+      "en": "From the centre of Korea University itself or of another university in Korea with the IEQAS certificate. No lowest level is named; level 5 frees you from Korean lessons after admission. With the certificate of another university you still sit a placement test.",
+      "uz": "Korea University'ning o'z markazidan yoki IEQAS sertifikati bor boshqa Koreya universitetidan. Eng past daraja aytilmagan; 5-daraja qabuldan keyingi koreys tili darslaridan ozod qiladi. Boshqa universitet sertifikati bilan baribir daraja testi topshiriladi.",
+      "ru": "Из центра самого Korea University или другого корейского вуза с сертификатом IEQAS. Минимальный уровень не назван; 5-й уровень освобождает от уроков корейского после зачисления. С сертификатом другого вуза всё равно сдают тест на уровень."
+     },
+     "source": "guide",
+     "quote": "A certificate of level completion and transcripts from the Korean Language Center at Korea … University (Seoul Campus) … A certificate of level completion and transcripts from a Korean language center at other IEQAS … universities* in Korea accredited by the Korean Ministry of Education"
+    },
+    {
+     "kind": "certificate",
+     "test": "sejong",
+     "min_total": 3,
+     "term": "2027-03",
+     "note": {
+      "en": "The guide says \"intermediate level\" and does not say whether the first half of it is enough. Online courses do not count. The SKA test of the same institute is accepted too.",
+      "uz": "Qo'llanmada \"o'rta daraja\" (intermediate) deyilgan, uning birinchi yarmi yetarlimi, aytilmagan. Onlayn kurs o'tmaydi. Shu institutning SKA testi ham qabul qilinadi.",
+      "ru": "В руководстве сказано \"средний уровень\" (intermediate), а достаточно ли его первой половины, не сказано. Онлайн-курсы не подходят. Тест SKA того же института тоже принимают."
+     },
+     "source": "guide",
+     "quote": "A certificate of completion of intermediate level from King Sejong Institute or Sejong Korean … Language Assessment (SKA) … A certificate of completion from Online King Sejong Institute is NOT acceptable."
+    },
+    {
+     "kind": "certificate",
+     "test": "ielts",
+     "min_total": 0,
+     "term": "2027-03",
+     "note": {
+      "en": "IELTS Academic only, not older than two years; IELTS Indicator is not accepted. No lowest score is named.",
+      "uz": "Faqat IELTS Academic, ikki yildan eski bo'lmasin; IELTS Indicator o'tmaydi. Eng past ball aytilmagan.",
+      "ru": "Только IELTS Academic не старше двух лет; IELTS Indicator не принимают. Минимальный балл не назван."
+     },
+     "source": "guide",
+     "quote": "Only those official test results within 2-year as of the application submission are acceptable. … A score report for TOEFL iBT (including Home Edition / Enhancement) or IELTS Academic … TOEFL My Best Scores/Essential, IELTS Indicator are NOT acceptable."
+    },
+    {
+     "kind": "certificate",
+     "test": "toefl",
+     "min_total": 0,
+     "term": "2027-03",
+     "note": {
+      "en": "Not older than two years; the Home Edition is accepted, MyBest scores and TOEFL Essentials are not. No lowest score is named.",
+      "uz": "Ikki yildan eski bo'lmasin; Home Edition o'tadi, MyBest va TOEFL Essentials o'tmaydi. Eng past ball aytilmagan.",
+      "ru": "Не старше двух лет; Home Edition принимают, MyBest и TOEFL Essentials нет. Минимальный балл не назван."
+     },
+     "source": "guide",
+     "quote": "Only those official test results within 2-year as of the application submission are acceptable. … A score report for TOEFL iBT (including Home Edition / Enhancement) or IELTS Academic … TOEFL My Best Scores/Essential, IELTS Indicator are NOT acceptable."
+    },
+    {
+     "kind": "certificate",
+     "test": "toefl6",
+     "min_total": 1,
+     "term": "2027-03",
+     "note": {
+      "en": "Not older than two years; the Home Edition is accepted, MyBest scores and TOEFL Essentials are not. No lowest score is named.",
+      "uz": "Ikki yildan eski bo'lmasin; Home Edition o'tadi, MyBest va TOEFL Essentials o'tmaydi. Eng past ball aytilmagan.",
+      "ru": "Не старше двух лет; Home Edition принимают, MyBest и TOEFL Essentials нет. Минимальный балл не назван."
+     },
+     "source": "guide",
+     "quote": "Only those official test results within 2-year as of the application submission are acceptable. … A score report for TOEFL iBT (including Home Edition / Enhancement) or IELTS Academic … TOEFL My Best Scores/Essential, IELTS Indicator are NOT acceptable."
+    },
+    {
+     "kind": "moi",
+     "language": "ko",
+     "term": "2027-03",
+     "note": {
+      "en": "Only if all of secondary school was in Korean, by a programme the Korean Ministry of Education recognises.",
+      "uz": "Faqat o'rta maktabning hammasi koreys tilida, Koreya Ta'lim vazirligi tan olgan dastur bo'yicha o'tgan bo'lsa.",
+      "ru": "Только если вся средняя школа прошла на корейском по программе, которую признаёт Министерство образования Кореи."
+     },
+     "source": "guide",
+     "quote": "Applicants who have completed the entire curriculum of secondary education in Korean or English as the … primary language of instruction** must submit an official academic transcript and a letter of confirmation … about Korean or English being the medium of instruction issued by the school."
+    },
+    {
+     "kind": "moi",
+     "language": "en",
+     "term": "2027-03",
+     "note": {
+      "en": "Only if all of secondary school was in that language; the school confirms it in a letter.",
+      "uz": "Faqat o'rta maktabning hammasi shu tilda o'tgan bo'lsa; buni maktab xat bilan tasdiqlaydi.",
+      "ru": "Только если вся средняя школа прошла на этом языке; школа подтверждает это письмом."
+     },
+     "source": "guide",
+     "quote": "Applicants who have completed the entire curriculum of secondary education in Korean or English as the … primary language of instruction** must submit an official academic transcript and a letter of confirmation … about Korean or English being the medium of instruction issued by the school."
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "amount_min": 7700000,
+     "currency": "KRW",
+     "per": "semester",
+     "year": 2026,
+     "note": {
+      "en": "The university writes \"approximately\", and the price may change.",
+      "uz": "Universitet \"taxminan\" deb yozgan, narx o'zgarishi mumkin.",
+      "ru": "Вуз пишет \"примерно\", цена может измениться."
+     },
+     "source": "tuition",
+     "quote": "※ as of 2026 academic year / per semester … Global Open Major | Approx. 7,700,000"
+    },
+    {
+     "kind": "application",
+     "amount_min": 150000,
+     "currency": "KRW",
+     "per": "once",
+     "term": "2027-03",
+     "note": {
+      "en": "Not given back. If you apply to Admission I and II at once, you pay for each. The table names only humanities or science, and art and design (200,000).",
+      "uz": "Qaytarilmaydi. Admission I va II ga birdan topshirilsa, har biri uchun alohida to'lanadi. Jadvalda faqat gumanitar yoki tabiiy fanlar hamda san'at va dizayn (200 000) aytilgan.",
+      "ru": "Не возвращают. Если подавать сразу в Admission I и II, платят за каждую заявку. В таблице названы только гуманитарные или естественные науки и искусство с дизайном (200 000)."
+     },
+     "source": "guide",
+     "quote": "Humanities or Science … 150,000"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Anam Global Scholarship",
+      "uz": "Anam Global stipendiyasi",
+      "ru": "Стипендия Anam Global"
+     },
+     "covers": "full",
+     "note": {
+      "en": "All tuition for 8 semesters; for the best in each field. You do not apply for it. To keep it you need 12 credits and an average of 3.5 every semester.",
+      "uz": "8 semestrning butun kontrakti; har yo'nalishning eng yaxshilariga. Alohida ariza kerak emas. Saqlab qolish uchun har semestr 12 kredit va o'rtacha 3.5 ball kerak.",
+      "ru": "Вся оплата за 8 семестров; лучшим в каждой области. Подавать на неё не нужно. Чтобы сохранить, нужны 12 кредитов и средний балл 3,5 в каждом семестре."
+     },
+     "source": "scholarships",
+     "quote": "Anam Global Scholarship … All freshman applicants are automatically eligible … Full tuition fee for 8 semesters … Students must have earned at least 12 credits and maintained a GPA of 3.5 or higher in the previous semester."
+    },
+    {
+     "name": {
+      "en": "Global Leader Scholarship A",
+      "uz": "Global Leader A stipendiyasi",
+      "ru": "Стипендия Global Leader A"
+     },
+     "covers": "full",
+     "note": {
+      "en": "All tuition for 4 semesters, for the best results. You do not apply for it. To keep it you need 12 credits and an average of 3.5 every semester.",
+      "uz": "4 semestrning butun kontrakti, eng yaxshi natijalar uchun. Alohida ariza kerak emas. Saqlab qolish uchun har semestr 12 kredit va o'rtacha 3.5 ball kerak.",
+      "ru": "Вся оплата за 4 семестра за лучшие результаты. Подавать на неё не нужно. Чтобы сохранить, нужны 12 кредитов и средний балл 3,5 в каждом семестре."
+     },
+     "source": "scholarships",
+     "quote": "Global Leader Scholarship A … (Freshman) Full tuition fee for 4 semesters … Students must have earned at least 12 credits and maintained a GPA of 3.5 or higher in the previous semester."
+    },
+    {
+     "name": {
+      "en": "Global Leader Scholarship B",
+      "uz": "Global Leader B stipendiyasi",
+      "ru": "Стипендия Global Leader B"
+     },
+     "covers": "part",
+     "note": {
+      "en": "Half of the tuition for 4 semesters. You do not apply for it. To keep it you need 12 credits and an average of 3.0 every semester.",
+      "uz": "4 semestr kontraktining yarmi. Alohida ariza kerak emas. Saqlab qolish uchun har semestr 12 kredit va o'rtacha 3.0 ball kerak.",
+      "ru": "Половина оплаты за 4 семестра. Подавать на неё не нужно. Чтобы сохранить, нужны 12 кредитов и средний балл 3,0 в каждом семестре."
+     },
+     "source": "scholarships",
+     "quote": "Global Leader Scholarship B … (Freshman) 50% of tuition fee for 4 semesters … maintained a GPA of 3.0 or higher in the previous semester."
+    },
+    {
+     "name": {
+      "en": "KU Global Friends Scholarship",
+      "uz": "KU Global Friends stipendiyasi",
+      "ru": "Стипендия KU Global Friends"
+     },
+     "covers": "full",
+     "note": {
+      "en": "All tuition for 4 semesters, for people from developing countries with excellent results; which countries count is not said. You do not apply for it. To keep it you need 12 credits and an average of 3.0 every semester.",
+      "uz": "4 semestrning butun kontrakti, rivojlanayotgan mamlakatlardan natijasi a'lo bo'lganlarga; qaysi mamlakatlar kirishi aytilmagan. Alohida ariza kerak emas. Saqlab qolish uchun har semestr 12 kredit va o'rtacha 3.0 ball kerak.",
+      "ru": "Вся оплата за 4 семестра для людей из развивающихся стран с отличными результатами; какие страны входят, не сказано. Подавать на неё не нужно. Чтобы сохранить, нужны 12 кредитов и средний балл 3,0 в каждом семестре."
+     },
+     "source": "scholarships",
+     "quote": "Applicants from Africa, South America, or other developing countries are automatically eligible … (Freshman) Full tuition fee for 4 semesters … maintained a GPA of 3.0 or higher in the previous semester."
+    },
+    {
+     "name": {
+      "en": "KU STEM Scholarship",
+      "uz": "KU STEM stipendiyasi",
+      "ru": "Стипендия KU STEM"
+     },
+     "covers": "full",
+     "note": {
+      "en": "All tuition for 4 semesters, if you send proof of outstanding work in science, technology or mathematics. You do not apply for it. To keep it you need 12 credits and an average of 3.5 every semester.",
+      "uz": "4 semestrning butun kontrakti, agar fan, texnologiya yoki matematikadagi katta yutuq hujjatini yuborsangiz. Alohida ariza kerak emas. Saqlab qolish uchun har semestr 12 kredit va o'rtacha 3.5 ball kerak.",
+      "ru": "Вся оплата за 4 семестра, если приложить подтверждение выдающихся успехов в науке, технике или математике. Подавать на неё не нужно. Чтобы сохранить, нужны 12 кредитов и средний балл 3,5 в каждом семестре."
+     },
+     "source": "scholarships",
+     "quote": "Applicants who submitted a certificate of outstanding outputs in science, technology, engineering and mathematics are automatically eligible … (Freshman) Full tuition fee for 4 semesters"
+    },
+    {
+     "name": {
+      "en": "Bright Futures Scholarship B",
+      "uz": "Bright Futures B stipendiyasi",
+      "ru": "Стипендия Bright Futures B"
+     },
+     "covers": "part",
+     "note": {
+      "en": "1,000,000 won a semester, up to 8 semesters, for those who already hold a state scholarship of their own country. To keep it: 12 credits and an average of 3.0 every semester.",
+      "uz": "Semestriga 1 000 000 von, 8 semestrgacha, o'z davlatining stipendiyasini olganlarga. Saqlab qolish uchun: har semestr 12 kredit va o'rtacha 3.0 ball.",
+      "ru": "1 000 000 вон за семестр, до 8 семестров, для тех, кто получил государственную стипендию своей страны. Чтобы сохранить: 12 кредитов и средний балл 3,0 каждый семестр."
+     },
+     "source": "scholarships",
+     "quote": "Applicants selected as national scholarship recipients in their home country are automatically eligible for the Bright Future Scholarship. … KRW 1,000,000 per semester (Freshman) up to 8 semesters"
+    },
+    {
+     "name": {
+      "en": "Challenge Scholarship C",
+      "uz": "Challenge C stipendiyasi",
+      "ru": "Стипендия Challenge C"
+     },
+     "covers": "part",
+     "note": {
+      "en": "Once, in the first semester: 500,000 won for level 6 or 300,000 for level 5 of the university's own Korean course.",
+      "uz": "Bir marta, birinchi semestrda: universitetning o'z koreys tili kursidagi 6-daraja uchun 500 000 von, 5-daraja uchun 300 000 von.",
+      "ru": "Один раз, в первом семестре: 500 000 вон за 6-й уровень собственных курсов вуза или 300 000 за 5-й."
+     },
+     "source": "scholarships",
+     "quote": "Submission of a certificate of completion level 5 or higher in regular program offered by the KU Korean Language Center (Seoul Campus) … Level 6: KRW 500,000 Level 5: KRW 300,000 … Scholarship will be granted once in the first semester."
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "Together with the consent to the use of your data and the statement on citizenship. Everything is uploaded as PDF and also sent by post.",
+      "uz": "Shaxsiy ma'lumotlarga rozilik va fuqarolik haqidagi bayonot bilan birga. Hammasi PDF qilib yuklanadi va pochta orqali ham yuboriladi.",
+      "ru": "Вместе с согласием на обработку данных и заявлением о гражданстве. Всё загружают в PDF и ещё отправляют почтой."
+     },
+     "source": "guide",
+     "quote": "Documents ① - ③ must be completed, and be printed from the online … application system for submission."
+    },
+    {
+     "type": "motivation",
+     "original": "yes",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "The Statement of Purpose must be written in either Korean or English, and it should not exceed the specified length."
+    },
+    {
+     "type": "passport",
+     "original": "yes",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "Photocopy of the Passport … Information (photo) Page of … the Applicant and Parent(s)"
+    },
+    {
+     "type": "parents_passport",
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "If a parent has no passport: a copy of the ID card with a notarised translation.",
+      "uz": "Ota yoki onada pasport bo'lmasa: ID-karta nusxasi notarial tarjimasi bilan.",
+      "ru": "Если у родителя нет загранпаспорта: копия ID-карты с нотариальным переводом."
+     },
+     "source": "guide",
+     "quote": "In case parent(s) do not hold valid passports, a photocopy of their official ID … (with notarized translation) may be submitted in lieu of a passport."
+    },
+    {
+     "type": "birth_certificate",
+     "translate": [
+      "en",
+      "ko"
+     ],
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "Or another official paper that shows your parents.",
+      "uz": "Yoki ota-onangizni ko'rsatuvchi boshqa rasmiy hujjat.",
+      "ru": "Или другой официальный документ, где указаны ваши родители."
+     },
+     "source": "guide",
+     "quote": "Applicants other than Chinese: Birth certificate of the applicant, family register, … resident registration or certificate of family relations to confirm the relationship … All documents must be translated in English or Korean with notarization."
+    },
+    {
+     "type": "language_cert",
+     "original": "yes",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "Authorized language proficiency test score of English or Korean (TOPIK, TOPIK iBT,"
+    },
+    {
+     "type": "school_diploma",
+     "apostille": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "Papers not in Korean or English need a notarised translation. If the only original cannot be sent, a notarised copy with an apostille.",
+      "uz": "Koreys yoki ingliz tilida bo'lmagan hujjatga notarial tarjima kerak. Yagona asl nusxani yuborib bo'lmasa, apostilli notarial nusxa.",
+      "ru": "К документам не на корейском и не на английском нужен нотариальный перевод. Если единственный оригинал отправить нельзя, нотариальная копия с апостилем."
+     },
+     "source": "guide",
+     "quote": "Graduation … In case applicants cannot submit the original academic documents, apostille … stamps or Korean consular authentication must be on original notarized … academic documents … Documents that are not in Korean or English must be translated and publicly notarized."
+    },
+    {
+     "type": "school_transcript",
+     "apostille": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "With marks for every semester and an explanation of the scale; from every high school you went to.",
+      "uz": "Har semestr baholari va baholash tizimining izohi bilan; o'qigan har bir yuqori maktabingizdan.",
+      "ru": "С оценками за каждый семестр и пояснением шкалы; из каждой старшей школы, где вы учились."
+     },
+     "source": "guide",
+     "quote": "All academic transcripts must have descriptions clarifying the grading scale. … In case applicants cannot submit the original academic documents, apostille … stamps or Korean consular authentication must be on original notarized … academic documents … Documents that are not in Korean or English must be translated and publicly notarized."
+    },
+    {
+     "type": "bank_statement",
+     "later": true,
+     "term": "2027-03",
+     "note": {
+      "en": "Only after admission; the guide does not name the sum.",
+      "uz": "Faqat qabul qilingandan keyin; miqdori qo'llanmada aytilmagan.",
+      "ru": "Только после зачисления; сумма в руководстве не названа."
+     },
+     "source": "guide",
+     "quote": "An applicant’s admission may be denied or revoked if the required final academic documents and … proof of bank balance are not submitted by the designated deadline"
+    },
+    {
+     "type": "other",
+     "required": false,
+     "term": "2027-03",
+     "note": {
+      "en": "Extra achievements: up to 10 papers such as SAT, A-level, other languages, prizes from school.",
+      "uz": "Qo'shimcha yutuqlar: SAT, A-level, boshqa tillar, maktab mukofotlari kabi 10 tagacha hujjat.",
+      "ru": "Дополнительные достижения: до 10 документов, например SAT, A-level, другие языки, школьные награды."
+     },
+     "source": "guide",
+     "quote": "Optional documents for submission (maximum 10 items) … Standardized international admissions qualifications tests (ACT, A-level, AP, IB, SAT,"
+    }
+   ]
+  }
+ ]
+}

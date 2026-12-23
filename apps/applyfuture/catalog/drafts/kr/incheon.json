@@ -1,0 +1,1606 @@
+{
+ "slug": "incheon",
+ "name": "Incheon National University",
+ "name_local": "인천대학교",
+ "country": "KR",
+ "city": "Incheon",
+ "kind": "public",
+ "type": "university",
+ "website": "https://www.inu.ac.kr/",
+ "aliases": [
+  "incheon",
+  "inu",
+  "incheon national university",
+  "incheon milliy universiteti",
+  "inchon universiteti",
+  "incheon universiteti",
+  "инчхон",
+  "инчхонский национальный университет",
+  "инчон миллий университети",
+  "인천대",
+  "인천대학교",
+  "국립인천대학교"
+ ],
+ "submit": "portal",
+ "about": {
+  "en": "National university in Incheon. Its guide for 2027 is not out yet.",
+  "uz": "Incheondagi milliy universitet. 2027-yil qo'llanmasi hali chiqmagan.",
+  "ru": "Национальный университет в Инчхоне. Правила на 2027 год ещё не вышли."
+ },
+ "sources": {
+  "ug": {
+   "url": "https://www.inu.ac.kr/bbs/global/3153/378298/download",
+   "title": "2026 Fall Semester Undergraduate Admissions Guide for International Students",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "grad": {
+   "url": "https://www.inu.ac.kr/bbs/global/3153/381569/download",
+   "title": "Fall 2026 Graduate Admission Guide for International Students",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "board": {
+   "url": "https://www.inu.ac.kr/bbs/global/3153/artclList.do",
+   "title": "Notices for international students",
+   "kind": "official",
+   "language": "ko",
+   "seen_at": "2026-12-23"
+  }
+ },
+ "programs": [
+  {
+   "code": "bachelor-ko",
+   "level": "bachelor",
+   "name": {
+    "en": "Bachelor's in Korean",
+    "uz": "Koreys tilidagi bakalavr",
+    "ru": "Бакалавриат на корейском"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "humanities",
+    "languages",
+    "science",
+    "social",
+    "media",
+    "business",
+    "engineering",
+    "it",
+    "design",
+    "sport",
+    "architecture",
+    "law"
+   ],
+   "majors": [
+    "Korean Language & Literature",
+    "English Language & Literature",
+    "German Language & Literature",
+    "French Language & Literature",
+    "Japanese Regional Culture",
+    "Chinese Language & Cultural Studies",
+    "Mathematics",
+    "Physics",
+    "Chemistry",
+    "Fashion & Industry",
+    "Marine Science",
+    "Social Welfare",
+    "Media and Communication",
+    "Library and Information Science",
+    "Creative Human Resource Development",
+    "Public Administration",
+    "Political Science & Int'l Relations",
+    "Economics",
+    "Global Trade & Service",
+    "Consumer Sciences",
+    "Mechanical Engineering",
+    "Electrical Engineering",
+    "Electronics Engineering",
+    "Semiconductor Convergence Engineering",
+    "Industrial and Management Engineering",
+    "Materials Science and Engineering",
+    "Safety Engineering",
+    "Energy and Chemical Engineering",
+    "Biomedical and Robotics Engineering",
+    "Computer Science & Engineering",
+    "Information and Telecommunication Engineering",
+    "Embedded-Systems Engineering",
+    "Business Administration",
+    "Data Science",
+    "Tax & Accounting",
+    "Korean Painting",
+    "Western Painting",
+    "Design",
+    "Performing Arts",
+    "Sports Science",
+    "Health and Exercise Science",
+    "Urban Policy and Administration",
+    "Civil and Environmental Engineering",
+    "Urban Engineering",
+    "Architectural Engineering",
+    "Architecture and Urban Design",
+    "Life Sciences",
+    "Molecular and medical science",
+    "Bioengineering",
+    "Nano-Bioengineering",
+    "Undeclared Majors of International Students",
+    "Smart Logistics Engineering",
+    "Law"
+   ],
+   "method": "portal",
+   "apply_url": "http://admission.inu.ac.kr",
+   "note": {
+    "en": "Everything here comes from the guide for September 2026; the one for 2027 is not out. In September the College of Education, bioengineering, computer science and the undeclared majors take nobody.",
+    "uz": "Bu yerdagi hammasi 2026-yil sentabr qo'llanmasidan; 2027-yilniki chiqmagan. Sentabrda ta'lim kolleji, bioinjeneriya, kompyuter fanlari va yo'nalishsiz bo'lim qabul qilmaydi.",
+    "ru": "Всё здесь из правил на сентябрь 2026 года; на 2027 год их ещё нет. В сентябре педагогический колледж, биоинженерия, информатика и отделение без выбранного направления не набирают."
+   },
+   "source": "ug",
+   "quote": "A. Korean Language Proficiency (Korean Track) : Applicants must meet one of the following requirements … (applicable to all departments/majors unless otherwise specified)",
+   "intakes": [
+    {
+     "term": "2027-03",
+     "note": {
+      "en": "The board of the university shows no guide for this start yet; its newest one is for September 2026.",
+      "uz": "Universitet e'lonlar taxtasida bu boshlanish uchun qo'llanma hali yo'q; eng yangisi 2026-yil sentabr uchun.",
+      "ru": "На доске объявлений вуза правил на этот набор ещё нет; самые новые на сентябрь 2026 года."
+     },
+     "source": "board",
+     "said": false
+    },
+    {
+     "term": "2027-09",
+     "note": {
+      "en": "The board of the university shows no guide for this start yet; its newest one is for September 2026.",
+      "uz": "Universitet e'lonlar taxtasida bu boshlanish uchun qo'llanma hali yo'q; eng yangisi 2026-yil sentabr uchun.",
+      "ru": "На доске объявлений вуза правил на этот набор ещё нет; самые новые на сентябрь 2026 года."
+     },
+     "source": "board",
+     "said": false
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "foreign",
+     "parents": true,
+     "note": {
+      "en": "The other citizenship must date from before you began high school. From the guide for September 2026.",
+      "uz": "Chet el fuqaroligi yuqori maktabni boshlashdan oldin olingan bo'lishi kerak. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Иностранное гражданство должно быть получено до начала старшей школы. Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "Applicants whose parents and the applicant are all foreign nationals (pure foreigners)."
+    },
+    {
+     "kind": "education",
+     "need": "school",
+     "expected": true,
+     "note": {
+      "en": "From the guide for September 2026.",
+      "uz": "2026-yil sentabr qo'llanmasidan.",
+      "ru": "Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "have graduated (or are expected to graduate) from high school"
+    },
+    {
+     "kind": "ordinary",
+     "note": {
+      "en": "From the guide for September 2026.",
+      "uz": "2026-yil sentabr qo'llanmasidan.",
+      "ru": "Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "Applicants with educational backgrounds such as the Korean GED, overseas GED, homeschooling, or cyber … learning are not eligible to apply."
+    },
+    {
+     "kind": "interview",
+     "note": {
+      "en": "Whoever misses it is not admitted. The performing arts have a practical test as well. From the guide for September 2026.",
+      "uz": "Kelmaganlar qabul qilinmaydi. Sahna san'atida amaliy sinov ham bor. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Кто не явился, не проходит. На сценическом искусстве есть и практический экзамен. Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "applicants will be selected through an interview that comprehensively evaluates academic ability, aptitude, … and language proficiency"
+    },
+    {
+     "kind": "funds",
+     "note": {
+      "en": "A bank certificate is asked for after admission. The sum for 2027 is not published yet.",
+      "uz": "Bank ma'lumotnomasi qabuldan keyin so'raladi. 2027-yil summasi hali e'lon qilinmagan.",
+      "ru": "Справку из банка просят после зачисления. Сумма на 2027 год ещё не опубликована."
+     },
+     "source": "ug",
+     "said": false
+    },
+    {
+     "kind": "other",
+     "mandatory": false,
+     "note": {
+      "en": "TOPIK 4 is needed to graduate. From the guide for September 2026.",
+      "uz": "Bitirish uchun TOPIK 4 kerak. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Для выпуска нужен TOPIK 4. Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "Korean Track students : Students must obtain TOPIK level 4 or higher (administered by the National Institute for … International Education) before graduation"
+    },
+    {
+     "kind": "other",
+     "mandatory": false,
+     "note": {
+      "en": "Everybody takes an adjustment programme with Korean lessons after admission. From the guide for September 2026.",
+      "uz": "Qabuldan keyin hamma koreys tili darslari bor moslashuv dasturini o'taydi. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "После зачисления все проходят программу адаптации с уроками корейского. Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "all students must complete the IPA (Intensive … Program for Adjustment) including the Mandatory Korean Language Liberal Arts program"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "note": {
+      "en": "TOPIK or a finished Korean course at a university in Korea is accepted; Korean literature, public administration, computer science and data science ask for more. The scores for 2027 are not published yet.",
+      "uz": "TOPIK yoki Koreyadagi universitetda tugatilgan koreys tili kursi qabul qilinadi; koreys adabiyoti, davlat boshqaruvi, kompyuter fanlari va data science ko'proq so'raydi. 2027-yil ballari hali e'lon qilinmagan.",
+      "ru": "Принимают TOPIK или законченный курс корейского при вузе в Корее; корейская литература, госуправление, информатика и data science просят больше. Баллы на 2027 год ещё не опубликованы."
+     },
+     "source": "ug",
+     "said": false
+    },
+    {
+     "kind": "own_exam",
+     "language": "ko",
+     "place": "onsite",
+     "note": {
+      "en": "It is taken in classrooms of the university in Incheon, for those without a valid certificate. It was held only for the first round, not for the second, which was for people already in Korea. From the guide for September 2026.",
+      "uz": "U Incheondagi universitet xonalarida, amaldagi sertifikati yo'qlar uchun o'tkaziladi. U faqat birinchi bosqichda bo'lgan, Koreyada yashayotganlar uchun ikkinchi bosqichda bo'lmagan. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Его сдают в аудиториях университета в Инчхоне те, у кого нет действующего сертификата. Он был только в первом наборе, во втором, для живущих в Корее, его не было. Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "Applicants who have passed the INU Korean Language Proficiency Test (except applicants to the Dept. of … Korean Language & Literature). … Only applicants without a valid language certificate"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "application",
+     "note": {
+      "en": "The guide for 2027 is not out. The figure of 2026 may change, so it is not shown.",
+      "uz": "2027-yil qo'llanmasi chiqmagan. 2026-yil raqami o'zgarishi mumkin, shuning uchun ko'rsatilmagan.",
+      "ru": "Правила на 2027 год не вышли. Цифра 2026 года может измениться, поэтому не показана."
+     },
+     "source": "ug",
+     "said": false
+    },
+    {
+     "kind": "tuition",
+     "note": {
+      "en": "The guide for 2027 is not out. The figure of 2026 may change, so it is not shown.",
+      "uz": "2027-yil qo'llanmasi chiqmagan. 2026-yil raqami o'zgarishi mumkin, shuning uchun ko'rsatilmagan.",
+      "ru": "Правила на 2027 год не вышли. Цифра 2026 года может измениться, поэтому не показана."
+     },
+     "source": "ug",
+     "said": false
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "New students by TOPIK",
+      "uz": "TOPIK bo'yicha yangi talabalar",
+      "ru": "Новые студенты по TOPIK"
+     },
+     "covers": "part",
+     "note": {
+      "en": "First semester: a part of tuition falls away by your TOPIK level. From the guide for September 2026.",
+      "uz": "Birinchi semestr: TOPIK darajangizga qarab o'qish pulining bir qismi kechiladi. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Первый семестр: часть платы снимают по уровню TOPIK. Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "Tuition fees for new admitted students are … discounted based on TOPIK scores."
+    },
+    {
+     "name": {
+      "en": "Enrolled students by grades",
+      "uz": "Baholar bo'yicha o'qiyotganlar",
+      "ru": "Студенты по оценкам"
+     },
+     "covers": "part",
+     "note": {
+      "en": "From the second semester by grades. From the guide for September 2026.",
+      "uz": "Ikkinchi semestrdan baholar bo'yicha. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Со второго семестра по оценкам. Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "Tuition fees for enrolled students are discounted … based on GPA."
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "required": true,
+     "original": "yes",
+     "note": {
+      "en": "From the guide for September 2026.",
+      "uz": "2026-yil sentabr qo'llanmasidan.",
+      "ru": "Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "Submit the online application, then print … documents ①–③, sign, and submit together with"
+    },
+    {
+     "type": "other",
+     "required": true,
+     "original": "yes",
+     "note": {
+      "en": "Form for the check whether you may apply, printed after the online form and signed. From the guide for September 2026.",
+      "uz": "Ariza berish huquqini tekshirish shakli, onlayn arizadan keyin chop etilib imzolanadi. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Бланк проверки права на подачу, печатают после онлайн-заявки и подписывают. Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "Application for Eligibility Review"
+    },
+    {
+     "type": "consent_form",
+     "required": true,
+     "original": "yes",
+     "note": {
+      "en": "Printed from the application system, checked and stamped by your school. From the guide for September 2026.",
+      "uz": "Ariza tizimidan chop etiladi, maktabingiz tekshirib muhr bosadi. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Печатают из системы заявок, школа проверяет и ставит печать. Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "Academic Verification Request Form"
+    },
+    {
+     "type": "school_diploma",
+     "required": true,
+     "apostille": "yes",
+     "original": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "Who has not finished yet may hand it in without the apostille first and brings the final one after admission. From the guide for September 2026.",
+      "uz": "Hali bitirmaganlar avval apostilsiz topshirishi, yakuniysini qabuldan keyin olib kelishi mumkin. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Кто ещё не закончил, сначала сдаёт без апостиля, а окончательный аттестат после зачисления. Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "High School Graduation (or Expected Graduation) Certificate … Apostille or … Consular"
+    },
+    {
+     "type": "school_transcript",
+     "required": true,
+     "apostille": "yes",
+     "original": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "From the guide for September 2026.",
+      "uz": "2026-yil sentabr qo'llanmasidan.",
+      "ru": "Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "High School Transcript … Apostille or … Consular"
+    },
+    {
+     "type": "language_cert",
+     "required": false,
+     "note": {
+      "en": "Valid on the last day for papers. From the guide for September 2026.",
+      "uz": "Hujjat topshirishning oxirgi kunida amal qilsin. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Действует в последний день приёма бумаг. Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "Language proficiency test results … will be accepted only if they are within their validity"
+    },
+    {
+     "type": "family_certificate",
+     "required": true,
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "With a notarised translation. If the parents are divorced or one has died, add the paper that shows it. From the guide for September 2026.",
+      "uz": "Notarial tarjima bilan. Ota-ona ajrashgan yoki biri vafot etgan bo'lsa, tasdiqlovchi hujjat qo'shiladi. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "С нотариальным переводом. Если родители в разводе или один умер, приложите подтверждение. Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "Family Relationship Certificate"
+    },
+    {
+     "type": "passport",
+     "required": true,
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "With a notarised translation. If there is no passport, a copy of the identity card. From the guide for September 2026.",
+      "uz": "Notarial tarjima bilan. Pasport bo'lmasa, shaxsiy guvohnoma nusxasi. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "С нотариальным переводом. Если паспорта нет, копия удостоверения личности. Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "Copies of the passports of the applicant and both parents"
+    },
+    {
+     "type": "parents_passport",
+     "required": true,
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "With a notarised translation. From the guide for September 2026.",
+      "uz": "Notarial tarjima bilan. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "С нотариальным переводом. Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "Copies of the passports of the applicant and both parents"
+    },
+    {
+     "type": "portfolio",
+     "required": false,
+     "note": {
+      "en": "Only for the School of Fine Arts: photos of your works with a description and a resume. From the guide for September 2026.",
+      "uz": "Faqat tasviriy san'at uchun: ishlaringiz rasmlari, izohi va rezyume. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Только для изобразительного искусства: фото работ с описанием и резюме. Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "Applicants to the School of Fine Arts and Division of Design (Transfer Admission) must submit a portfolio."
+    },
+    {
+     "type": "bank_statement",
+     "required": true,
+     "later": true,
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "In your name or that of a parent, after admission. From the guide for September 2026.",
+      "uz": "O'zingiz yoki ota-onangiz nomiga, qabuldan keyin. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "На ваше имя или имя родителя, после зачисления. Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "Bank Balance Certificate (issued under the applicant’s, parent’s, or … spouse’s name)"
+    },
+    {
+     "type": "bank_statement",
+     "required": true,
+     "later": true,
+     "citizenship": "UZ",
+     "note": {
+      "en": "Only from KDB in Uzbekistan. Whoever lives in Korea may bring one from a bank in Korea. From the guide for September 2026.",
+      "uz": "Faqat O'zbekistondagi KDB dan. Koreyada yashayotganlar Koreya bankidan olib kelishi mumkin. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Только из KDB в Узбекистане. Живущие в Корее могут принести справку корейского банка. Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "Applicants with Uzbek nationality must submit a Bank Balance Certificate issued … by a Korean financial institution (KDB) located in Uzbekistan."
+    }
+   ]
+  },
+  {
+   "code": "bachelor-en",
+   "level": "bachelor",
+   "name": {
+    "en": "International Business Economics in English",
+    "uz": "Ingliz tilida International Business Economics",
+    "ru": "International Business Economics на английском"
+   },
+   "teach": [
+    "en"
+   ],
+   "fields": [
+    "business"
+   ],
+   "majors": [
+    "IBE (International Business Economics)"
+   ],
+   "method": "portal",
+   "apply_url": "http://admission.inu.ac.kr",
+   "note": {
+    "en": "The only bachelor's programme in English. Some courses may still be in Korean. Everything here comes from the guide for September 2026.",
+    "uz": "Ingliz tilidagi yagona bakalavr dasturi. Ayrim darslar koreys tilida bo'lishi mumkin. Hammasi 2026-yil sentabr qo'llanmasidan.",
+    "ru": "Единственная программа бакалавриата на английском. Некоторые занятия могут быть на корейском. Всё из правил на сентябрь 2026 года."
+   },
+   "source": "ug",
+   "quote": "English-Track Department (Courses Taught in English) … IBE(International Business Economics) Major",
+   "intakes": [
+    {
+     "term": "2027-03",
+     "note": {
+      "en": "The board of the university shows no guide for this start yet; its newest one is for September 2026.",
+      "uz": "Universitet e'lonlar taxtasida bu boshlanish uchun qo'llanma hali yo'q; eng yangisi 2026-yil sentabr uchun.",
+      "ru": "На доске объявлений вуза правил на этот набор ещё нет; самые новые на сентябрь 2026 года."
+     },
+     "source": "board",
+     "said": false
+    },
+    {
+     "term": "2027-09",
+     "note": {
+      "en": "The board of the university shows no guide for this start yet; its newest one is for September 2026.",
+      "uz": "Universitet e'lonlar taxtasida bu boshlanish uchun qo'llanma hali yo'q; eng yangisi 2026-yil sentabr uchun.",
+      "ru": "На доске объявлений вуза правил на этот набор ещё нет; самые новые на сентябрь 2026 года."
+     },
+     "source": "board",
+     "said": false
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "foreign",
+     "parents": true,
+     "note": {
+      "en": "The other citizenship must date from before you began high school. From the guide for September 2026.",
+      "uz": "Chet el fuqaroligi yuqori maktabni boshlashdan oldin olingan bo'lishi kerak. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Иностранное гражданство должно быть получено до начала старшей школы. Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "Applicants whose parents and the applicant are all foreign nationals (pure foreigners)."
+    },
+    {
+     "kind": "education",
+     "need": "school",
+     "expected": true,
+     "note": {
+      "en": "From the guide for September 2026.",
+      "uz": "2026-yil sentabr qo'llanmasidan.",
+      "ru": "Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "have graduated (or are expected to graduate) from high school"
+    },
+    {
+     "kind": "ordinary",
+     "note": {
+      "en": "From the guide for September 2026.",
+      "uz": "2026-yil sentabr qo'llanmasidan.",
+      "ru": "Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "Applicants with educational backgrounds such as the Korean GED, overseas GED, homeschooling, or cyber … learning are not eligible to apply."
+    },
+    {
+     "kind": "interview",
+     "note": {
+      "en": "Whoever misses it is not admitted. The performing arts have a practical test as well. From the guide for September 2026.",
+      "uz": "Kelmaganlar qabul qilinmaydi. Sahna san'atida amaliy sinov ham bor. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Кто не явился, не проходит. На сценическом искусстве есть и практический экзамен. Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "applicants will be selected through an interview that comprehensively evaluates academic ability, aptitude, … and language proficiency"
+    },
+    {
+     "kind": "funds",
+     "note": {
+      "en": "A bank certificate is asked for after admission. The sum for 2027 is not published yet.",
+      "uz": "Bank ma'lumotnomasi qabuldan keyin so'raladi. 2027-yil summasi hali e'lon qilinmagan.",
+      "ru": "Справку из банка просят после зачисления. Сумма на 2027 год ещё не опубликована."
+     },
+     "source": "ug",
+     "said": false
+    },
+    {
+     "kind": "other",
+     "mandatory": false,
+     "note": {
+      "en": "Everybody takes an adjustment programme with Korean lessons after admission. From the guide for September 2026.",
+      "uz": "Qabuldan keyin hamma koreys tili darslari bor moslashuv dasturini o'taydi. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "После зачисления все проходят программу адаптации с уроками корейского. Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "all students must complete the IPA (Intensive … Program for Adjustment) including the Mandatory Korean Language Liberal Arts program"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "note": {
+      "en": "TOEFL, TOEIC, IELTS or PETS is accepted. The scores for 2027 are not published yet.",
+      "uz": "TOEFL, TOEIC, IELTS yoki PETS qabul qilinadi. 2027-yil ballari hali e'lon qilinmagan.",
+      "ru": "Принимают TOEFL, TOEIC, IELTS или PETS. Баллы на 2027 год ещё не опубликованы."
+     },
+     "source": "ug",
+     "said": false
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "application",
+     "note": {
+      "en": "The guide for 2027 is not out. The figure of 2026 may change, so it is not shown.",
+      "uz": "2027-yil qo'llanmasi chiqmagan. 2026-yil raqami o'zgarishi mumkin, shuning uchun ko'rsatilmagan.",
+      "ru": "Правила на 2027 год не вышли. Цифра 2026 года может измениться, поэтому не показана."
+     },
+     "source": "ug",
+     "said": false
+    },
+    {
+     "kind": "tuition",
+     "note": {
+      "en": "The guide for 2027 is not out. The figure of 2026 may change, so it is not shown.",
+      "uz": "2027-yil qo'llanmasi chiqmagan. 2026-yil raqami o'zgarishi mumkin, shuning uchun ko'rsatilmagan.",
+      "ru": "Правила на 2027 год не вышли. Цифра 2026 года может измениться, поэтому не показана."
+     },
+     "source": "ug",
+     "said": false
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "New students by English score",
+      "uz": "Ingliz tili balli bo'yicha yangi talabalar",
+      "ru": "Новые студенты по баллу английского"
+     },
+     "covers": "part",
+     "note": {
+      "en": "First semester: a part of tuition falls away by your English score. From the guide for September 2026.",
+      "uz": "Birinchi semestr: ingliz tili ballingizga qarab o'qish pulining bir qismi kechiladi. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Первый семестр: часть платы снимают по баллу английского. Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "Tuition fees for new admitted students are … discounted based on English Proficiency test"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "required": true,
+     "original": "yes",
+     "note": {
+      "en": "From the guide for September 2026.",
+      "uz": "2026-yil sentabr qo'llanmasidan.",
+      "ru": "Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "Submit the online application, then print … documents ①–③, sign, and submit together with"
+    },
+    {
+     "type": "other",
+     "required": true,
+     "original": "yes",
+     "note": {
+      "en": "Form for the check whether you may apply, printed after the online form and signed. From the guide for September 2026.",
+      "uz": "Ariza berish huquqini tekshirish shakli, onlayn arizadan keyin chop etilib imzolanadi. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Бланк проверки права на подачу, печатают после онлайн-заявки и подписывают. Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "Application for Eligibility Review"
+    },
+    {
+     "type": "consent_form",
+     "required": true,
+     "original": "yes",
+     "note": {
+      "en": "Printed from the application system, checked and stamped by your school. From the guide for September 2026.",
+      "uz": "Ariza tizimidan chop etiladi, maktabingiz tekshirib muhr bosadi. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Печатают из системы заявок, школа проверяет и ставит печать. Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "Academic Verification Request Form"
+    },
+    {
+     "type": "school_diploma",
+     "required": true,
+     "apostille": "yes",
+     "original": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "Who has not finished yet may hand it in without the apostille first and brings the final one after admission. From the guide for September 2026.",
+      "uz": "Hali bitirmaganlar avval apostilsiz topshirishi, yakuniysini qabuldan keyin olib kelishi mumkin. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Кто ещё не закончил, сначала сдаёт без апостиля, а окончательный аттестат после зачисления. Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "High School Graduation (or Expected Graduation) Certificate … Apostille or … Consular"
+    },
+    {
+     "type": "school_transcript",
+     "required": true,
+     "apostille": "yes",
+     "original": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "From the guide for September 2026.",
+      "uz": "2026-yil sentabr qo'llanmasidan.",
+      "ru": "Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "High School Transcript … Apostille or … Consular"
+    },
+    {
+     "type": "language_cert",
+     "required": true,
+     "note": {
+      "en": "Valid on the last day for papers. From the guide for September 2026.",
+      "uz": "Hujjat topshirishning oxirgi kunida amal qilsin. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Действует в последний день приёма бумаг. Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "Language proficiency test results … will be accepted only if they are within their validity"
+    },
+    {
+     "type": "family_certificate",
+     "required": true,
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "With a notarised translation. If the parents are divorced or one has died, add the paper that shows it. From the guide for September 2026.",
+      "uz": "Notarial tarjima bilan. Ota-ona ajrashgan yoki biri vafot etgan bo'lsa, tasdiqlovchi hujjat qo'shiladi. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "С нотариальным переводом. Если родители в разводе или один умер, приложите подтверждение. Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "Family Relationship Certificate"
+    },
+    {
+     "type": "passport",
+     "required": true,
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "With a notarised translation. If there is no passport, a copy of the identity card. From the guide for September 2026.",
+      "uz": "Notarial tarjima bilan. Pasport bo'lmasa, shaxsiy guvohnoma nusxasi. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "С нотариальным переводом. Если паспорта нет, копия удостоверения личности. Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "Copies of the passports of the applicant and both parents"
+    },
+    {
+     "type": "parents_passport",
+     "required": true,
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "With a notarised translation. From the guide for September 2026.",
+      "uz": "Notarial tarjima bilan. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "С нотариальным переводом. Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "Copies of the passports of the applicant and both parents"
+    },
+    {
+     "type": "bank_statement",
+     "required": true,
+     "later": true,
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "In your name or that of a parent, after admission. From the guide for September 2026.",
+      "uz": "O'zingiz yoki ota-onangiz nomiga, qabuldan keyin. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "На ваше имя или имя родителя, после зачисления. Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "Bank Balance Certificate (issued under the applicant’s, parent’s, or … spouse’s name)"
+    },
+    {
+     "type": "bank_statement",
+     "required": true,
+     "later": true,
+     "citizenship": "UZ",
+     "note": {
+      "en": "Only from KDB in Uzbekistan. Whoever lives in Korea may bring one from a bank in Korea. From the guide for September 2026.",
+      "uz": "Faqat O'zbekistondagi KDB dan. Koreyada yashayotganlar Koreya bankidan olib kelishi mumkin. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Только из KDB в Узбекистане. Живущие в Корее могут принести справку корейского банка. Из правил на сентябрь 2026 года."
+     },
+     "source": "ug",
+     "quote": "Applicants with Uzbek nationality must submit a Bank Balance Certificate issued … by a Korean financial institution (KDB) located in Uzbekistan."
+    }
+   ]
+  },
+  {
+   "code": "master",
+   "level": "master",
+   "name": {
+    "en": "Master's",
+    "uz": "Magistratura",
+    "ru": "Магистратура"
+   },
+   "teach": [
+    "ko",
+    "en"
+   ],
+   "months": 24,
+   "fields": [
+    "humanities",
+    "languages",
+    "education",
+    "social",
+    "law",
+    "business",
+    "media",
+    "science",
+    "engineering",
+    "it",
+    "architecture",
+    "design",
+    "sport"
+   ],
+   "majors": [
+    "Korean Language and Literature",
+    "Korean Language Education for Foreigners",
+    "English Language and Literature",
+    "Japanese Regional Culture",
+    "Chinese Cultural Studies",
+    "Education",
+    "Social Welfare",
+    "Public Administration",
+    "Politics and International Relations",
+    "Media Communication",
+    "Law",
+    "Business Administration",
+    "International Trade",
+    "Economics",
+    "Northeast Asian Studies",
+    "Consumer Science",
+    "Tourism, Convention, and Entertainment",
+    "Mathematics",
+    "Physics",
+    "Chemistry",
+    "Life Science",
+    "Marine Science",
+    "Clothing & Textiles",
+    "Cosmetic Science and Management",
+    "Mechanical Engineering",
+    "Biomedical & Robotics Engineering",
+    "Electrical Engineering",
+    "Electronics Engineering",
+    "Industrial & Management Engineering",
+    "Materials Science and Engineering",
+    "Safety Engineering",
+    "Energy and Chemical Engineering",
+    "Computer Science and Engineering",
+    "Information and Telecommunication Engineering",
+    "Embedded Systems Engineering",
+    "Civil and Environmental Engineering",
+    "Environmental and Energy Engineering",
+    "Architectural Design and Engineering",
+    "Bioengineering and Nano-Bioengineering",
+    "International Climate Cooperation",
+    "Intelligent Semiconductor Engineering",
+    "Artificial Intelligence",
+    "Bio-Health Convergence",
+    "Human Movement Science",
+    "Design",
+    "German Language and Literature",
+    "French Language and Literature",
+    "Ethics",
+    "Urban Policy and Administration",
+    "Library and Information Science",
+    "Urban Construction Engineering",
+    "Future Mobility Major",
+    "Arts",
+    "Performing Arts"
+   ],
+   "method": "portal",
+   "apply_url": "https://www.jinhakapply.com",
+   "note": {
+    "en": "Everything here comes from the guide for September 2026. Before you apply you need a professor of this university who will be your supervisor and recommends you. A course that joins master's and doctorate in four years exists too.",
+    "uz": "Bu yerdagi hammasi 2026-yil sentabr qo'llanmasidan. Arizadan oldin sizga rahbar bo'ladigan va tavsiya qiladigan shu universitet professori kerak. Magistratura va doktoranturani to'rt yilda birlashtirgan kurs ham bor.",
+    "ru": "Всё здесь из правил на сентябрь 2026 года. До подачи нужен профессор этого вуза, который станет руководителем и даст рекомендацию. Есть и объединённый курс на четыре года."
+   },
+   "source": "grad",
+   "quote": "Duration of Coursework  2 years  2 years  4 years … Medium of instruction: Korean/English",
+   "intakes": [
+    {
+     "term": "2027-03",
+     "note": {
+      "en": "The board of the university shows no guide for this start yet; its newest one is for September 2026.",
+      "uz": "Universitet e'lonlar taxtasida bu boshlanish uchun qo'llanma hali yo'q; eng yangisi 2026-yil sentabr uchun.",
+      "ru": "На доске объявлений вуза правил на этот набор ещё нет; самые новые на сентябрь 2026 года."
+     },
+     "source": "board",
+     "said": false
+    },
+    {
+     "term": "2027-09",
+     "note": {
+      "en": "The board of the university shows no guide for this start yet; its newest one is for September 2026.",
+      "uz": "Universitet e'lonlar taxtasida bu boshlanish uchun qo'llanma hali yo'q; eng yangisi 2026-yil sentabr uchun.",
+      "ru": "На доске объявлений вуза правил на этот набор ещё нет; самые новые на сентябрь 2026 года."
+     },
+     "source": "board",
+     "said": false
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "foreign",
+     "parents": true,
+     "note": {
+      "en": "Whoever had all schooling and university outside Korea may apply even with Korean citizenship. From the guide for September 2026.",
+      "uz": "Butun maktab va universitetni Koreyadan tashqarida o'qiganlar Koreya fuqarosi bo'lsa ham ariza bera oladi. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Кто всю школу и вуз прошёл вне Кореи, может подать и с корейским гражданством. Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Applicants AND both of their parents should not hold Korean nationality."
+    },
+    {
+     "kind": "education",
+     "need": "bachelor",
+     "expected": true,
+     "note": {
+      "en": "From the guide for September 2026.",
+      "uz": "2026-yil sentabr qo'llanmasidan.",
+      "ru": "Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Combined Master’s & Doctoral Programs: a Bachelor’s degree (4-year program) … (expected) Graduation"
+    },
+    {
+     "kind": "interview",
+     "note": {
+      "en": "In person or by video. From the guide for September 2026.",
+      "uz": "Yuzma-yuz yoki video orqali. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Очно или по видео. Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Applicants who fail to attend the interview will be disqualified."
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "A future supervisor at the university who agrees and writes a recommendation before you apply. From the guide for September 2026.",
+      "uz": "Arizadan oldin rozilik berib tavsiyanoma yozadigan bo'lajak ilmiy rahbar. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Будущий руководитель в вузе, который до подачи согласился и написал рекомендацию. Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Applicants should find a professor(expected academic … advisor) of the Department to apply to on the INU"
+    },
+    {
+     "kind": "funds",
+     "note": {
+      "en": "A bank certificate of your own, a parent or a sponsor is asked for with the application. The sum for 2027 is not published yet.",
+      "uz": "Ariza bilan o'zingiz, ota-ona yoki homiyning bank ma'lumotnomasi so'raladi. 2027-yil summasi hali e'lon qilinmagan.",
+      "ru": "С заявкой просят справку из банка: вашу, родителя или спонсора. Сумма на 2027 год ещё не опубликована."
+     },
+     "source": "grad",
+     "said": false
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "note": {
+      "en": "TOPIK or an English certificate (TOEFL, IELTS, TEPS, TOEIC) is accepted. The scores for 2027 are not published yet.",
+      "uz": "TOPIK yoki ingliz tili sertifikati (TOEFL, IELTS, TEPS, TOEIC) qabul qilinadi. 2027-yil ballari hali e'lon qilinmagan.",
+      "ru": "Принимают TOPIK или сертификат английского (TOEFL, IELTS, TEPS, TOEIC). Баллы на 2027 год ещё не опубликованы."
+     },
+     "source": "grad",
+     "said": false
+    },
+    {
+     "kind": "moi",
+     "language": "en",
+     "note": {
+      "en": "A bachelor's or master's that was taught in English, with a paper that proves it. From the guide for September 2026.",
+      "uz": "Ingliz tilida o'qilgan bakalavr yoki magistratura, tasdiqlovchi hujjat bilan. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Бакалавриат или магистратура на английском, с подтверждением. Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Applicants who have completed degree program (Bachelor or Master) in English"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "application",
+     "note": {
+      "en": "The guide for 2027 is not out. The figure of 2026 may change, so it is not shown.",
+      "uz": "2027-yil qo'llanmasi chiqmagan. 2026-yil raqami o'zgarishi mumkin, shuning uchun ko'rsatilmagan.",
+      "ru": "Правила на 2027 год не вышли. Цифра 2026 года может измениться, поэтому не показана."
+     },
+     "source": "grad",
+     "said": false
+    },
+    {
+     "kind": "tuition",
+     "note": {
+      "en": "The guide for 2027 is not out. The figure of 2026 may change, so it is not shown.",
+      "uz": "2027-yil qo'llanmasi chiqmagan. 2026-yil raqami o'zgarishi mumkin, shuning uchun ko'rsatilmagan.",
+      "ru": "Правила на 2027 год не вышли. Цифра 2026 года может измениться, поэтому не показана."
+     },
+     "source": "grad",
+     "said": false
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Full scholarship",
+      "uz": "To'liq grant",
+      "ru": "Полная стипендия"
+     },
+     "covers": "full",
+     "note": {
+      "en": "Tuition in full on the recommendation of your supervisor, for good grades before and during the studies. The admission fee is still paid. Research papers are owed in return. From the guide for September 2026.",
+      "uz": "O'qish puli to'liq, ilmiy rahbar tavsiyasi bilan, oldingi va joriy baholar yaxshi bo'lsa. Kirish yig'imi baribir to'lanadi. Evaziga ilmiy ishlar talab qilinadi. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Вся плата по рекомендации руководителя, при хороших оценках до и во время учёбы. Вступительный взнос всё равно платят. Взамен нужны научные работы. Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Each academic advisor can recommend two students each year for this scholarship … Students who receive a full scholarship must still pay the admission fee"
+    },
+    {
+     "name": {
+      "en": "Special scholarship",
+      "uz": "Maxsus grant",
+      "ru": "Специальная стипендия"
+     },
+     "covers": "part",
+     "note": {
+      "en": "First semester: 50% of tuition for international students, 85% with an average of 3.0 of 4.5 in the degree before. Later 50% from 3.0, 60% from 3.5, 85% from 3.75, and the department can give you work. From the guide for September 2026.",
+      "uz": "Birinchi semestr: xalqaro talabalarga o'qish pulining 50% i, oldingi diplomda o'rtacha 4.5 dan 3.0 bo'lsa 85%. Keyin 3.0 dan 50%, 3.5 dan 60%, 3.75 dan 85%, kafedra ish topshirishi mumkin. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Первый семестр: 50% платы иностранным студентам, 85% при среднем 3.0 из 4.5 за прошлую степень. Дальше от 3.0 50%, от 3.5 60%, от 3.75 85%, кафедра может поручать работу. Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Special Scholarship (Tuition Waiver) … 85 %     GPA of 3.75 or higher out of 4.5 scale … 60 %     GPA of 3.5 to less than 3.75 out of 4.5 scale … 50 %     GPA of 3.0 to less than 3.5 out of 4.5 scale"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "required": true,
+     "original": "yes",
+     "note": {
+      "en": "From the guide for September 2026.",
+      "uz": "2026-yil sentabr qo'llanmasidan.",
+      "ru": "Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Apply on “Jinhak apply” and print"
+    },
+    {
+     "type": "uni_diploma",
+     "required": true,
+     "apostille": "yes",
+     "original": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "From the guide for September 2026.",
+      "uz": "2026-yil sentabr qo'llanmasidan.",
+      "ru": "Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Academic Degree … Apostille Legalization by the government agencies"
+    },
+    {
+     "type": "uni_transcript",
+     "required": true,
+     "apostille": "yes",
+     "original": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "From the guide for September 2026.",
+      "uz": "2026-yil sentabr qo'llanmasidan.",
+      "ru": "Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Apostille Legalization by the government agencies … Academic Transcript"
+    },
+    {
+     "type": "recommendation",
+     "required": true,
+     "direct": true,
+     "note": {
+      "en": "From your future supervisor at this university, who hands it in through the department. From the guide for September 2026.",
+      "uz": "Shu universitetdagi bo'lajak rahbaringizdan, u kafedra orqali topshiradi. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "От будущего руководителя в этом вузе, он сдаёт его через кафедру. Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "website and ask him/her to write a recommendation … letter and submit it to the Graduate School through … the Department Office."
+    },
+    {
+     "type": "motivation",
+     "required": true,
+     "note": {
+      "en": "A study plan on the form of the university, three pages at most. From the guide for September 2026.",
+      "uz": "Universitet shaklidagi o'qish rejasi, ko'pi bilan uch bet. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "План учёбы на бланке вуза, не больше трёх страниц. Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Study Plan … Within three pages of A4 paper"
+    },
+    {
+     "type": "language_cert",
+     "required": false,
+     "original": "yes",
+     "note": {
+      "en": "From the guide for September 2026.",
+      "uz": "2026-yil sentabr qo'llanmasidan.",
+      "ru": "Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Original Copy of Certified … Language Test result"
+    },
+    {
+     "type": "bank_statement",
+     "required": true,
+     "original": "yes",
+     "note": {
+      "en": "Yours or that of a parent. A sponsor with a tie to you is possible as well, on two more forms. From the guide for September 2026.",
+      "uz": "O'zingizniki yoki ota-onangizniki. Sizga aloqador homiy ham bo'lishi mumkin, yana ikki hujjat bilan. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Ваша или родителя. Возможен и спонсор, связанный с вами, ещё с двумя бумагами. Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Applicant’s or parents’ bank statement"
+    },
+    {
+     "type": "consent_form",
+     "required": true,
+     "original": "yes",
+     "note": {
+      "en": "From the guide for September 2026.",
+      "uz": "2026-yil sentabr qo'llanmasidan.",
+      "ru": "Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Letter of Consent for"
+    },
+    {
+     "type": "passport",
+     "required": true,
+     "note": {
+      "en": "From the guide for September 2026.",
+      "uz": "2026-yil sentabr qo'llanmasidan.",
+      "ru": "Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "A Scanned copy of valid, unexpired passport ID pages … of applicant and parents"
+    },
+    {
+     "type": "parents_passport",
+     "required": true,
+     "note": {
+      "en": "From the guide for September 2026.",
+      "uz": "2026-yil sentabr qo'llanmasidan.",
+      "ru": "Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "A Scanned copy of valid, unexpired passport ID pages … of applicant and parents"
+    },
+    {
+     "type": "family_certificate",
+     "required": false,
+     "note": {
+      "en": "The guide adds that it is unnecessary if neither you nor your parents are Korean citizens. From the guide for September 2026.",
+      "uz": "Qo'llanmada: siz va ota-onangiz Koreya fuqarosi bo'lmasa, kerak emas. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "В правилах сказано, что она не нужна, если ни вы, ни родители не граждане Кореи. Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Certificate that shows the relationship between the … applicant and parents"
+    },
+    {
+     "type": "portfolio",
+     "required": false,
+     "note": {
+      "en": "Only for architecture, arts and design: brought to the interview. From the guide for September 2026.",
+      "uz": "Faqat arxitektura, san'at va dizayn uchun: suhbatga olib kelinadi. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Только для архитектуры, искусства и дизайна: приносят на собеседование. Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Portfolio (submission is not required, but must be brought to the interview)"
+    }
+   ]
+  },
+  {
+   "code": "phd",
+   "level": "phd",
+   "name": {
+    "en": "Doctorate",
+    "uz": "Doktorantura",
+    "ru": "Докторантура"
+   },
+   "teach": [
+    "ko",
+    "en"
+   ],
+   "months": 24,
+   "fields": [
+    "humanities",
+    "languages",
+    "education",
+    "social",
+    "law",
+    "business",
+    "media",
+    "science",
+    "engineering",
+    "it",
+    "architecture",
+    "design",
+    "sport"
+   ],
+   "majors": [
+    "Korean Language and Literature",
+    "Korean Language Education for Foreigners",
+    "English Language and Literature",
+    "Japanese Regional Culture",
+    "Chinese Cultural Studies",
+    "Education",
+    "Social Welfare",
+    "Public Administration",
+    "Politics and International Relations",
+    "Media Communication",
+    "Law",
+    "Business Administration",
+    "International Trade",
+    "Economics",
+    "Northeast Asian Studies",
+    "Consumer Science",
+    "Tourism, Convention, and Entertainment",
+    "Mathematics",
+    "Physics",
+    "Chemistry",
+    "Life Science",
+    "Marine Science",
+    "Clothing & Textiles",
+    "Cosmetic Science and Management",
+    "Mechanical Engineering",
+    "Biomedical & Robotics Engineering",
+    "Electrical Engineering",
+    "Electronics Engineering",
+    "Industrial & Management Engineering",
+    "Materials Science and Engineering",
+    "Safety Engineering",
+    "Energy and Chemical Engineering",
+    "Computer Science and Engineering",
+    "Information and Telecommunication Engineering",
+    "Embedded Systems Engineering",
+    "Civil and Environmental Engineering",
+    "Environmental and Energy Engineering",
+    "Architectural Design and Engineering",
+    "Bioengineering and Nano-Bioengineering",
+    "International Climate Cooperation",
+    "Intelligent Semiconductor Engineering",
+    "Artificial Intelligence",
+    "Bio-Health Convergence",
+    "Human Movement Science",
+    "Design",
+    "Urban Planning and Policy",
+    "Child, Forest and Nature Education",
+    "Urban Convergence Engineering"
+   ],
+   "method": "portal",
+   "apply_url": "https://www.jinhakapply.com",
+   "note": {
+    "en": "Everything here comes from the guide for September 2026. Before you apply you need a professor of this university who will be your supervisor and recommends you. A course that joins master's and doctorate in four years exists too.",
+    "uz": "Bu yerdagi hammasi 2026-yil sentabr qo'llanmasidan. Arizadan oldin sizga rahbar bo'ladigan va tavsiya qiladigan shu universitet professori kerak. Magistratura va doktoranturani to'rt yilda birlashtirgan kurs ham bor.",
+    "ru": "Всё здесь из правил на сентябрь 2026 года. До подачи нужен профессор этого вуза, который станет руководителем и даст рекомендацию. Есть и объединённый курс на четыре года."
+   },
+   "source": "grad",
+   "quote": "Duration of Coursework  2 years  2 years  4 years … Medium of instruction: Korean/English",
+   "intakes": [
+    {
+     "term": "2027-03",
+     "note": {
+      "en": "The board of the university shows no guide for this start yet; its newest one is for September 2026.",
+      "uz": "Universitet e'lonlar taxtasida bu boshlanish uchun qo'llanma hali yo'q; eng yangisi 2026-yil sentabr uchun.",
+      "ru": "На доске объявлений вуза правил на этот набор ещё нет; самые новые на сентябрь 2026 года."
+     },
+     "source": "board",
+     "said": false
+    },
+    {
+     "term": "2027-09",
+     "note": {
+      "en": "The board of the university shows no guide for this start yet; its newest one is for September 2026.",
+      "uz": "Universitet e'lonlar taxtasida bu boshlanish uchun qo'llanma hali yo'q; eng yangisi 2026-yil sentabr uchun.",
+      "ru": "На доске объявлений вуза правил на этот набор ещё нет; самые новые на сентябрь 2026 года."
+     },
+     "source": "board",
+     "said": false
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "foreign",
+     "parents": true,
+     "note": {
+      "en": "Whoever had all schooling and university outside Korea may apply even with Korean citizenship. From the guide for September 2026.",
+      "uz": "Butun maktab va universitetni Koreyadan tashqarida o'qiganlar Koreya fuqarosi bo'lsa ham ariza bera oladi. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Кто всю школу и вуз прошёл вне Кореи, может подать и с корейским гражданством. Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Applicants AND both of their parents should not hold Korean nationality."
+    },
+    {
+     "kind": "education",
+     "need": "master",
+     "expected": true,
+     "note": {
+      "en": "From the guide for September 2026.",
+      "uz": "2026-yil sentabr qo'llanmasidan.",
+      "ru": "Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Doctoral Programs: a Master’s degree or higher … (expected) Graduation"
+    },
+    {
+     "kind": "interview",
+     "note": {
+      "en": "In person or by video. From the guide for September 2026.",
+      "uz": "Yuzma-yuz yoki video orqali. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Очно или по видео. Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Applicants who fail to attend the interview will be disqualified."
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "A future supervisor at the university who agrees and writes a recommendation before you apply. From the guide for September 2026.",
+      "uz": "Arizadan oldin rozilik berib tavsiyanoma yozadigan bo'lajak ilmiy rahbar. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Будущий руководитель в вузе, который до подачи согласился и написал рекомендацию. Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Applicants should find a professor(expected academic … advisor) of the Department to apply to on the INU"
+    },
+    {
+     "kind": "funds",
+     "note": {
+      "en": "A bank certificate of your own, a parent or a sponsor is asked for with the application. The sum for 2027 is not published yet.",
+      "uz": "Ariza bilan o'zingiz, ota-ona yoki homiyning bank ma'lumotnomasi so'raladi. 2027-yil summasi hali e'lon qilinmagan.",
+      "ru": "С заявкой просят справку из банка: вашу, родителя или спонсора. Сумма на 2027 год ещё не опубликована."
+     },
+     "source": "grad",
+     "said": false
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "note": {
+      "en": "TOPIK or an English certificate (TOEFL, IELTS, TEPS, TOEIC) is accepted. The scores for 2027 are not published yet.",
+      "uz": "TOPIK yoki ingliz tili sertifikati (TOEFL, IELTS, TEPS, TOEIC) qabul qilinadi. 2027-yil ballari hali e'lon qilinmagan.",
+      "ru": "Принимают TOPIK или сертификат английского (TOEFL, IELTS, TEPS, TOEIC). Баллы на 2027 год ещё не опубликованы."
+     },
+     "source": "grad",
+     "said": false
+    },
+    {
+     "kind": "moi",
+     "language": "en",
+     "note": {
+      "en": "A bachelor's or master's that was taught in English, with a paper that proves it. From the guide for September 2026.",
+      "uz": "Ingliz tilida o'qilgan bakalavr yoki magistratura, tasdiqlovchi hujjat bilan. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Бакалавриат или магистратура на английском, с подтверждением. Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Applicants who have completed degree program (Bachelor or Master) in English"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "application",
+     "note": {
+      "en": "The guide for 2027 is not out. The figure of 2026 may change, so it is not shown.",
+      "uz": "2027-yil qo'llanmasi chiqmagan. 2026-yil raqami o'zgarishi mumkin, shuning uchun ko'rsatilmagan.",
+      "ru": "Правила на 2027 год не вышли. Цифра 2026 года может измениться, поэтому не показана."
+     },
+     "source": "grad",
+     "said": false
+    },
+    {
+     "kind": "tuition",
+     "note": {
+      "en": "The guide for 2027 is not out. The figure of 2026 may change, so it is not shown.",
+      "uz": "2027-yil qo'llanmasi chiqmagan. 2026-yil raqami o'zgarishi mumkin, shuning uchun ko'rsatilmagan.",
+      "ru": "Правила на 2027 год не вышли. Цифра 2026 года может измениться, поэтому не показана."
+     },
+     "source": "grad",
+     "said": false
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Full scholarship",
+      "uz": "To'liq grant",
+      "ru": "Полная стипендия"
+     },
+     "covers": "full",
+     "note": {
+      "en": "Tuition in full on the recommendation of your supervisor, for good grades before and during the studies. The admission fee is still paid. Research papers are owed in return. From the guide for September 2026.",
+      "uz": "O'qish puli to'liq, ilmiy rahbar tavsiyasi bilan, oldingi va joriy baholar yaxshi bo'lsa. Kirish yig'imi baribir to'lanadi. Evaziga ilmiy ishlar talab qilinadi. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Вся плата по рекомендации руководителя, при хороших оценках до и во время учёбы. Вступительный взнос всё равно платят. Взамен нужны научные работы. Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Each academic advisor can recommend two students each year for this scholarship … Students who receive a full scholarship must still pay the admission fee"
+    },
+    {
+     "name": {
+      "en": "Special scholarship",
+      "uz": "Maxsus grant",
+      "ru": "Специальная стипендия"
+     },
+     "covers": "part",
+     "note": {
+      "en": "First semester: 50% of tuition for international students, 85% with an average of 3.0 of 4.5 in the degree before. Later 50% from 3.0, 60% from 3.5, 85% from 3.75, and the department can give you work. From the guide for September 2026.",
+      "uz": "Birinchi semestr: xalqaro talabalarga o'qish pulining 50% i, oldingi diplomda o'rtacha 4.5 dan 3.0 bo'lsa 85%. Keyin 3.0 dan 50%, 3.5 dan 60%, 3.75 dan 85%, kafedra ish topshirishi mumkin. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Первый семестр: 50% платы иностранным студентам, 85% при среднем 3.0 из 4.5 за прошлую степень. Дальше от 3.0 50%, от 3.5 60%, от 3.75 85%, кафедра может поручать работу. Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Special Scholarship (Tuition Waiver) … 85 %     GPA of 3.75 or higher out of 4.5 scale … 60 %     GPA of 3.5 to less than 3.75 out of 4.5 scale … 50 %     GPA of 3.0 to less than 3.5 out of 4.5 scale"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "required": true,
+     "original": "yes",
+     "note": {
+      "en": "From the guide for September 2026.",
+      "uz": "2026-yil sentabr qo'llanmasidan.",
+      "ru": "Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Apply on “Jinhak apply” and print"
+    },
+    {
+     "type": "uni_diploma",
+     "required": true,
+     "apostille": "yes",
+     "original": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "Of the bachelor's and of the master's. From the guide for September 2026.",
+      "uz": "Bakalavr va magistratura uchun. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "За бакалавриат и за магистратуру. Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Academic Degree … Apostille Legalization by the government agencies … (Master’s Program)"
+    },
+    {
+     "type": "uni_transcript",
+     "required": true,
+     "apostille": "yes",
+     "original": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "Of the bachelor's and of the master's. From the guide for September 2026.",
+      "uz": "Bakalavr va magistratura uchun. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "За бакалавриат и за магистратуру. Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Apostille Legalization by the government agencies … Academic Transcript … (Master’s Program)"
+    },
+    {
+     "type": "recommendation",
+     "required": true,
+     "direct": true,
+     "note": {
+      "en": "From your future supervisor at this university, who hands it in through the department. From the guide for September 2026.",
+      "uz": "Shu universitetdagi bo'lajak rahbaringizdan, u kafedra orqali topshiradi. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "От будущего руководителя в этом вузе, он сдаёт его через кафедру. Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "website and ask him/her to write a recommendation … letter and submit it to the Graduate School through … the Department Office."
+    },
+    {
+     "type": "motivation",
+     "required": true,
+     "note": {
+      "en": "A study plan on the form of the university, three pages at most. From the guide for September 2026.",
+      "uz": "Universitet shaklidagi o'qish rejasi, ko'pi bilan uch bet. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "План учёбы на бланке вуза, не больше трёх страниц. Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Study Plan … Within three pages of A4 paper"
+    },
+    {
+     "type": "language_cert",
+     "required": false,
+     "original": "yes",
+     "note": {
+      "en": "From the guide for September 2026.",
+      "uz": "2026-yil sentabr qo'llanmasidan.",
+      "ru": "Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Original Copy of Certified … Language Test result"
+    },
+    {
+     "type": "bank_statement",
+     "required": true,
+     "original": "yes",
+     "note": {
+      "en": "Yours or that of a parent. A sponsor with a tie to you is possible as well, on two more forms. From the guide for September 2026.",
+      "uz": "O'zingizniki yoki ota-onangizniki. Sizga aloqador homiy ham bo'lishi mumkin, yana ikki hujjat bilan. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Ваша или родителя. Возможен и спонсор, связанный с вами, ещё с двумя бумагами. Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Applicant’s or parents’ bank statement"
+    },
+    {
+     "type": "consent_form",
+     "required": true,
+     "original": "yes",
+     "note": {
+      "en": "From the guide for September 2026.",
+      "uz": "2026-yil sentabr qo'llanmasidan.",
+      "ru": "Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Letter of Consent for"
+    },
+    {
+     "type": "passport",
+     "required": true,
+     "note": {
+      "en": "From the guide for September 2026.",
+      "uz": "2026-yil sentabr qo'llanmasidan.",
+      "ru": "Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "A Scanned copy of valid, unexpired passport ID pages … of applicant and parents"
+    },
+    {
+     "type": "parents_passport",
+     "required": true,
+     "note": {
+      "en": "From the guide for September 2026.",
+      "uz": "2026-yil sentabr qo'llanmasidan.",
+      "ru": "Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "A Scanned copy of valid, unexpired passport ID pages … of applicant and parents"
+    },
+    {
+     "type": "family_certificate",
+     "required": false,
+     "note": {
+      "en": "The guide adds that it is unnecessary if neither you nor your parents are Korean citizens. From the guide for September 2026.",
+      "uz": "Qo'llanmada: siz va ota-onangiz Koreya fuqarosi bo'lmasa, kerak emas. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "В правилах сказано, что она не нужна, если ни вы, ни родители не граждане Кореи. Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Certificate that shows the relationship between the … applicant and parents"
+    },
+    {
+     "type": "portfolio",
+     "required": false,
+     "note": {
+      "en": "Only for architecture, arts and design: brought to the interview. From the guide for September 2026.",
+      "uz": "Faqat arxitektura, san'at va dizayn uchun: suhbatga olib kelinadi. 2026-yil sentabr qo'llanmasidan.",
+      "ru": "Только для архитектуры, искусства и дизайна: приносят на собеседование. Из правил на сентябрь 2026 года."
+     },
+     "source": "grad",
+     "quote": "Portfolio (submission is not required, but must be brought to the interview)"
+    }
+   ]
+  }
+ ],
+ "accreditations": []
+}

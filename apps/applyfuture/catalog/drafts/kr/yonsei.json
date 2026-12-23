@@ -1,0 +1,1342 @@
+{
+ "slug": "yonsei",
+ "name": "Yonsei University",
+ "name_local": "연세대학교",
+ "country": "KR",
+ "city": "Seoul",
+ "kind": "private",
+ "type": "university",
+ "website": "https://www.yonsei.ac.kr/",
+ "aliases": [
+  "yonsei",
+  "yonsei university",
+  "yonsei universiteti",
+  "yonsey",
+  "yonse",
+  "yonsei seoul",
+  "yonsei uni",
+  "ёнсе",
+  "ёнсей",
+  "йонсей",
+  "ёнсе университети",
+  "университет ёнсе",
+  "университет ёнсей",
+  "연세",
+  "연세대",
+  "연세대학교"
+ ],
+ "about": {
+  "en": "A private university in Sinchon, Seoul, founded on Christian values. The bachelor's majors entered here are taught in Korean, and most first-year students study on the campus in Incheon.",
+  "uz": "Seulning Sinchon mavzesidagi, xristian qadriyatlariga asoslangan xususiy universitet. Bu yerga kiritilgan bakalavr yo'nalishlari koreys tilida, birinchi kurs talabalarining ko'pi Inchxondagi kampusda o'qiydi.",
+  "ru": "Частный университет в сеульском районе Синчхон, основанный на христианских ценностях. Внесённые сюда направления бакалавриата на корейском, большинство первокурсников учится в кампусе в Инчхоне."
+ },
+ "submit": "portal",
+ "sources": {
+  "guide": {
+   "url": "https://admission.yonsei.ac.kr/seoul/upload/guide/20260529144906YVFHLB.PDF",
+   "title": "2027 Admission Guideline for International Students, March entry (Korean and English, PDF)",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "about": {
+   "url": "https://admission.yonsei.ac.kr/seoul/admission/html/international/about_yonsei.asp",
+   "title": "Office of Admissions: Int'l student, About Yonsei (in Korean)",
+   "kind": "official",
+   "language": "ko",
+   "seen_at": "2026-12-23"
+  }
+ },
+ "accreditations": [],
+ "programs": [
+  {
+   "code": "bachelor-ko",
+   "level": "bachelor",
+   "name": {
+    "en": "Bachelor's in Korean",
+    "uz": "Koreys tilidagi bakalavr",
+    "ru": "Бакалавриат на корейском"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "humanities",
+    "languages",
+    "social",
+    "business",
+    "science",
+    "engineering",
+    "it",
+    "architecture",
+    "design",
+    "education",
+    "sport",
+    "media"
+   ],
+   "majors": [
+    "Business Administration",
+    "Economics",
+    "Applied Statistics",
+    "Political Science & Int’l Studies",
+    "Public Administration",
+    "Social Welfare",
+    "Sociology",
+    "Mass Communication",
+    "Korean Language & Literature",
+    "English Language & Literature",
+    "Psychology",
+    "Mathematics",
+    "Physics",
+    "Chemistry",
+    "Electrical & Electronic Engineering",
+    "Mechanical Engineering",
+    "Architecture & Architectural Engineering",
+    "Computer Science & Engineering",
+    "Artificial Intelligence",
+    "Biotechnology",
+    "Integrated Design",
+    "Education",
+    "Sport Industry Studies"
+   ],
+   "method": "portal",
+   "apply_url": "https://admission.yonsei.ac.kr/seoul/admission/html/international/guide.asp",
+   "note": {
+    "en": "The application for March 2027 is over (September 2026). The rules below come from that guide; the one for September is not out yet. Before you enter your major you need TOPIK 3 (not for sports majors), before you graduate TOPIK 4.",
+    "uz": "2027-yil mart uchun ariza tugagan (2026-yil sentyabrda edi). Quyidagi qoidalar o'sha qo'llanmadan; sentyabr uchun hali chiqmagan. Mutaxassislikka o'tishdan oldin TOPIK 3 (sport yo'nalishidan tashqari), bitirishdan oldin TOPIK 4 kerak.",
+    "ru": "Приём на март 2027 года окончен (он был в сентябре 2026 года). Правила ниже из того руководства; на сентябрь оно ещё не вышло. До перехода на специальность нужен TOPIK 3 (кроме спортивных специальностей), до выпуска TOPIK 4."
+   },
+   "source": "guide",
+   "quote": "International Student Track … The departments and majors listed above are undergraduate programs conducted in … Korean, and some departments and majors may include courses taught in English.",
+   "intakes": [
+    {
+     "term": "2027-09",
+     "said": false,
+     "note": {
+      "en": "The page says that foreigners can start in March or in September; the days for September 2027 are not out yet.",
+      "uz": "Sahifada chet elliklar martda yoki sentyabrda boshlashi mumkin deyilgan; 2027-yil sentyabr uchun kunlar hali chiqmagan.",
+      "ru": "На странице сказано, что иностранцы могут начать в марте или в сентябре; дни на сентябрь 2027 года ещё не опубликованы."
+     },
+     "source": "about"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "expected": true,
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "Applicants must either hold or be expected to hold a high school diploma. … Expected graduates must graduate by February 2027."
+    },
+    {
+     "kind": "ordinary",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "GED, home schooling, distance learning, or other equivalent certificates are not … considered as a high school diploma"
+    },
+    {
+     "kind": "foreign",
+     "parents": true,
+     "term": "2027-03",
+     "note": {
+      "en": "Nobody of you may hold Korean citizenship besides another one.",
+      "uz": "Hech biringizda boshqa fuqarolik bilan birga Koreya fuqaroligi bo'lmasligi kerak.",
+      "ru": "Ни у кого из вас не должно быть корейского гражданства помимо другого."
+     },
+     "source": "guide",
+     "quote": "Applicants and both of their parents must hold a non-Korean nationality."
+    },
+    {
+     "kind": "funds",
+     "amount": 22000000,
+     "currency": "KRW",
+     "term": "2027-03",
+     "note": {
+      "en": "Only after admission, for the certificate of admission that the visa needs. In your own or a parent's account.",
+      "uz": "Faqat qabul qilingandan keyin, viza uchun kerak bo'ladigan qabul guvohnomasi uchun. O'zingiz yoki ota-onangizdan birining hisobida.",
+      "ru": "Только после зачисления, для сертификата о зачислении, который нужен для визы. На вашем счёте или на счёте родителя."
+     },
+     "source": "guide",
+     "quote": "[Degree Program Freshmen] KRW 22,000,000 or more … The account holder of the Certificate of Bank Balance must be the … applicant or his/her parent."
+    },
+    {
+     "kind": "other",
+     "term": "2027-03",
+     "note": {
+      "en": "Everybody takes courses on Christianity and goes to chapel, whatever their faith.",
+      "uz": "Diniy e'tiqodidan qat'i nazar, hamma xristianlik haqidagi fanlarni o'tadi va ibodatxona (chapel) mashg'ulotlariga qatnaydi.",
+      "ru": "Все, независимо от веры, проходят курсы о христианстве и посещают часовню (chapel)."
+     },
+     "source": "guide",
+     "quote": "All enrolled students … are required to complete the designated Christianity courses and chapel."
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "topik",
+     "min_total": 1,
+     "term": "2027-03",
+     "note": {
+      "en": "The guide names no lowest score: any valid result lets you apply, and it counts when they choose.",
+      "uz": "Qo'llanmada eng past ball aytilmagan: amal qiladigan har qanday natija bilan topshirish mumkin, tanlovda u hisobga olinadi.",
+      "ru": "Минимальный балл в руководстве не назван: подать можно с любым действующим результатом, при отборе он учитывается."
+     },
+     "source": "guide",
+     "quote": "Only certificates that are valid as of the application deadline will be accepted. … Korean or English language proficiency test score"
+    },
+    {
+     "kind": "certificate",
+     "test": "ielts",
+     "min_total": 0,
+     "term": "2027-03",
+     "note": {
+      "en": "The guide names no lowest score: any valid result lets you apply, and it counts when they choose.",
+      "uz": "Qo'llanmada eng past ball aytilmagan: amal qiladigan har qanday natija bilan topshirish mumkin, tanlovda u hisobga olinadi.",
+      "ru": "Минимальный балл в руководстве не назван: подать можно с любым действующим результатом, при отборе он учитывается."
+     },
+     "source": "guide",
+     "quote": "Only certificates that are valid as of the application deadline will be accepted. … Korean or English language proficiency test score … For tests such as TOEFL, SAT, AP, ACT, and IELTS, applicants must submit official scores … through the designated score-reporting … system"
+    },
+    {
+     "kind": "certificate",
+     "test": "toefl",
+     "min_total": 0,
+     "term": "2027-03",
+     "note": {
+      "en": "The guide names no lowest score: any valid result lets you apply, and it counts when they choose.",
+      "uz": "Qo'llanmada eng past ball aytilmagan: amal qiladigan har qanday natija bilan topshirish mumkin, tanlovda u hisobga olinadi.",
+      "ru": "Минимальный балл в руководстве не назван: подать можно с любым действующим результатом, при отборе он учитывается."
+     },
+     "source": "guide",
+     "quote": "Only certificates that are valid as of the application deadline will be accepted. … Korean or English language proficiency test score … For tests such as TOEFL, SAT, AP, ACT, and IELTS, applicants must submit official scores"
+    },
+    {
+     "kind": "certificate",
+     "test": "toefl6",
+     "min_total": 1,
+     "term": "2027-03",
+     "note": {
+      "en": "The guide names no lowest score: any valid result lets you apply, and it counts when they choose.",
+      "uz": "Qo'llanmada eng past ball aytilmagan: amal qiladigan har qanday natija bilan topshirish mumkin, tanlovda u hisobga olinadi.",
+      "ru": "Минимальный балл в руководстве не назван: подать можно с любым действующим результатом, при отборе он учитывается."
+     },
+     "source": "guide",
+     "quote": "Only certificates that are valid as of the application deadline will be accepted. … Korean or English language proficiency test score … For tests such as TOEFL, SAT, AP, ACT, and IELTS, applicants must submit official scores"
+    },
+    {
+     "kind": "certificate",
+     "test": "ko_course",
+     "min_total": 1,
+     "term": "2027-03",
+     "note": {
+      "en": "Any Korean language school, at home or abroad; no lowest level is named. Later only the certificate of Yonsei's own institute frees you from the Korean test.",
+      "uz": "Istalgan koreys tili maktabi, O'zbekistonda yoki chet elda; eng past daraja aytilmagan. Keyin koreys tili testidan faqat Yonsei institutining o'z sertifikati ozod qiladi.",
+      "ru": "Любая школа корейского языка, дома или за границей; минимальный уровень не назван. Потом от теста по корейскому освобождает только сертификат института самого Yonsei."
+     },
+     "source": "guide",
+     "quote": "Certificate of completion from an Korean language institution … Certificate of completion from a Korean language … institution located in home country or abroad"
+    },
+    {
+     "kind": "moi",
+     "language": "en",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "Official documentation proving completion of high school courses … conducted in Korean or English"
+    },
+    {
+     "kind": "moi",
+     "language": "ko",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "Official documentation proving completion of high school courses … conducted in Korean or English"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "term": "2027-03",
+     "said": false,
+     "note": {
+      "en": "The guide gives no sum and sends you to www.yonsei.ac.kr, Admissions, Tuition. In the first year you pay the price of the Global Basic Education Division.",
+      "uz": "Qo'llanmada summa yo'q, www.yonsei.ac.kr, Admissions, Tuition bo'limiga yuboradi. Birinchi yilda Global Basic Education Division narxi to'lanadi.",
+      "ru": "Суммы в руководстве нет, оно отсылает на www.yonsei.ac.kr, Admissions, Tuition. В первый год платят по цене Global Basic Education Division."
+     },
+     "source": "guide"
+    },
+    {
+     "kind": "application",
+     "amount_min": 200000,
+     "currency": "KRW",
+     "per": "once",
+     "term": "2027-03",
+     "note": {
+      "en": "Not given back.",
+      "uz": "Qaytarilmaydi.",
+      "ru": "Не возвращают."
+     },
+     "source": "guide",
+     "quote": "All Majors & departments … 200,000 KRW … (Except for the colleges listed below)"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Scholarships",
+      "uz": "Stipendiyalar",
+      "ru": "Стипендии"
+     },
+     "said": false,
+     "note": {
+      "en": "The guide does not describe scholarships; the office for them is +82-2-2123-8191.",
+      "uz": "Qo'llanmada stipendiyalar yozilmagan; bu ishlar bo'limi: +82-2-2123-8191.",
+      "ru": "Стипендии в руководстве не описаны; отдел стипендий: +82-2-2123-8191."
+     },
+     "source": "guide"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "Printed and sent by post with all other papers; they must arrive by the day set. The academic history sheet, with all your schools, goes with it.",
+      "uz": "Chop etiladi va boshqa hamma hujjatlar bilan pochta orqali yuboriladi; belgilangan kungacha yetib borishi kerak. Barcha maktablaringiz yozilgan varaq ham qo'shiladi.",
+      "ru": "Распечатывают и отправляют почтой со всеми документами; они должны прийти к назначенному дню. К ней прилагают лист со всеми вашими школами."
+     },
+     "source": "guide",
+     "quote": "One printed copy of the application completed online"
+    },
+    {
+     "type": "motivation",
+     "original": "yes",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "Personal Statement Essential One printed copy of the official form completed online"
+    },
+    {
+     "type": "school_diploma",
+     "apostille": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "First the notarised translation, then the apostille. If you are still at school, the certificate follows after admission.",
+      "uz": "Avval notarial tarjima, keyin apostil. Hali maktabda bo'lsangiz, attestat qabuldan keyin topshiriladi.",
+      "ru": "Сначала нотариальный перевод, потом апостиль. Если вы ещё учитесь, аттестат сдают после зачисления."
+     },
+     "source": "guide",
+     "quote": "Original document with an Apostille or Consulate … Authentication … Documents written in languages other than Korean or … English must have a notarized translation and then be … authenticated with an Apostille or Consulate … Applicants expected to graduate must submit a high school … diploma or certificate of graduation after acceptance."
+    },
+    {
+     "type": "school_transcript",
+     "apostille": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "From every high school you went to, by years and semesters.",
+      "uz": "O'qigan har bir yuqori maktabingizdan, yillar va semestrlar bo'yicha.",
+      "ru": "Из каждой старшей школы, где вы учились, по годам и семестрам."
+     },
+     "source": "guide",
+     "quote": "Original yearly transcripts by each semester (term, quarter, … etc.) with an Apostille or Consulate Authentication"
+    },
+    {
+     "type": "passport",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "A Copy of the applicant's and his/her parents' passports"
+    },
+    {
+     "type": "parents_passport",
+     "term": "2027-03",
+     "note": {
+      "en": "Or copies of their ID cards, certified and with a notarised translation.",
+      "uz": "Yoki ID-kartalarining tasdiqlangan, notarial tarjimali nusxasi.",
+      "ru": "Или заверенные копии их ID-карт с нотариальным переводом."
+     },
+     "source": "guide",
+     "quote": "It may be replaced with copies of identification cards of … native country (with authentication)"
+    },
+    {
+     "type": "birth_certificate",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "The original goes there by post and is not given back; in unavoidable cases a notarised copy is accepted.",
+      "uz": "Asli pochta orqali yuboriladi va qaytarilmaydi; iloji bo'lmasa, notarial nusxa qabul qilinadi.",
+      "ru": "Отправляют оригинал, его не возвращают; если иначе нельзя, принимают нотариальную копию."
+     },
+     "source": "guide",
+     "quote": "Original Birth Certificate … Documents in languages other than Korean and English must be translated into Korean or … English and must be notarized and submitted."
+    },
+    {
+     "type": "language_cert",
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "TOEFL and IELTS results are sent to Yonsei by the test centre itself (ETS code 9893).",
+      "uz": "TOEFL va IELTS natijasini Yonsei'ga test markazining o'zi yuboradi (ETS kodi 9893).",
+      "ru": "Результаты TOEFL и IELTS в Yonsei отправляет сам экзаменационный центр (код ETS 9893)."
+     },
+     "source": "guide",
+     "quote": "Korean or English language proficiency test scores"
+    },
+    {
+     "type": "bank_statement",
+     "original": "after",
+     "later": true,
+     "term": "2027-03",
+     "note": {
+      "en": "After admission, in two originals: one for the university, one for the consulate.",
+      "uz": "Qabuldan keyin, ikki asl nusxada: biri universitetga, biri konsullikka.",
+      "ru": "После зачисления, в двух оригиналах: один вузу, другой консульству."
+     },
+     "source": "guide",
+     "quote": "[ORIGINAL DOCUMENT] Certificate of Bank Balance … [Degree Program Freshmen] KRW 22,000,000 or more"
+    },
+    {
+     "type": "other",
+     "required": false,
+     "term": "2027-03",
+     "note": {
+      "en": "Extra achievements: awards, SAT or A-level results, other languages.",
+      "uz": "Qo'shimcha yutuqlar: mukofotlar, SAT yoki A-level natijalari, boshqa tillar.",
+      "ru": "Дополнительные достижения: награды, результаты SAT или A-level, другие языки."
+     },
+     "source": "guide",
+     "quote": "Middle school transcripts, awards, reports of standardized … test scores, proof of foreign language proficiency, … certificates/licenses, school profile etc."
+    }
+   ]
+  },
+  {
+   "code": "bachelor-glc",
+   "level": "bachelor",
+   "name": {
+    "en": "Bachelor's: Global Leaders College (GLC)",
+    "uz": "Bakalavr: Global Leaders College (GLC)",
+    "ru": "Бакалавриат: Global Leaders College (GLC)"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "business",
+    "languages",
+    "media",
+    "engineering",
+    "it"
+   ],
+   "majors": [
+    "International Commerce",
+    "Korean Language & Culture Education",
+    "Cultural Media",
+    "Bio & Living Engineering",
+    "Applied Information Engineering"
+   ],
+   "method": "portal",
+   "apply_url": "https://admission.yonsei.ac.kr/seoul/admission/html/international/guide.asp",
+   "note": {
+    "en": "A track of its own; you may apply to it and to the ordinary one at once, with separate papers. The application for March 2027 is over (September 2026), the guide for September is not out yet. TOPIK 3 is needed before you enter the major, TOPIK 4 before you graduate.",
+    "uz": "Alohida yo'l; unga ham, oddiy qabulga ham birdan, alohida hujjatlar bilan topshirish mumkin. 2027-yil mart uchun ariza tugagan (2026-yil sentyabrda edi), sentyabr uchun qo'llanma hali chiqmagan. Mutaxassislikka o'tishdan oldin TOPIK 3, bitirishdan oldin TOPIK 4 kerak.",
+    "ru": "Отдельный путь; можно подать и сюда, и на обычный приём, с отдельными документами. Приём на март 2027 года окончен (сентябрь 2026 года), руководство на сентябрь ещё не вышло. До перехода на специальность нужен TOPIK 3, до выпуска TOPIK 4."
+   },
+   "source": "guide",
+   "quote": "GLC International Student Track … Admitted students for GLC International Student track can select a specific major … within the Global Leadership Division … Applicants may apply for both ‘International Student Admission’ and ‘GLC International … Student Admission’ tracks.",
+   "intakes": [
+    {
+     "term": "2027-09",
+     "said": false,
+     "note": {
+      "en": "The page says that foreigners can start in March or in September; the days for September 2027 are not out yet.",
+      "uz": "Sahifada chet elliklar martda yoki sentyabrda boshlashi mumkin deyilgan; 2027-yil sentyabr uchun kunlar hali chiqmagan.",
+      "ru": "На странице сказано, что иностранцы могут начать в марте или в сентябре; дни на сентябрь 2027 года ещё не опубликованы."
+     },
+     "source": "about"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "expected": true,
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "Applicants must either hold or be expected to hold a high school diploma. … Expected graduates must graduate by February 2027."
+    },
+    {
+     "kind": "ordinary",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "GED, home schooling, distance learning, or other equivalent certificates are not … considered as a high school diploma"
+    },
+    {
+     "kind": "foreign",
+     "parents": true,
+     "term": "2027-03",
+     "note": {
+      "en": "Nobody of you may hold Korean citizenship besides another one.",
+      "uz": "Hech biringizda boshqa fuqarolik bilan birga Koreya fuqaroligi bo'lmasligi kerak.",
+      "ru": "Ни у кого из вас не должно быть корейского гражданства помимо другого."
+     },
+     "source": "guide",
+     "quote": "Applicants and both of their parents must hold a non-Korean nationality."
+    },
+    {
+     "kind": "funds",
+     "amount": 22000000,
+     "currency": "KRW",
+     "term": "2027-03",
+     "note": {
+      "en": "Only after admission, for the certificate of admission that the visa needs. In your own or a parent's account.",
+      "uz": "Faqat qabul qilingandan keyin, viza uchun kerak bo'ladigan qabul guvohnomasi uchun. O'zingiz yoki ota-onangizdan birining hisobida.",
+      "ru": "Только после зачисления, для сертификата о зачислении, который нужен для визы. На вашем счёте или на счёте родителя."
+     },
+     "source": "guide",
+     "quote": "[Degree Program Freshmen] KRW 22,000,000 or more … The account holder of the Certificate of Bank Balance must be the … applicant or his/her parent."
+    },
+    {
+     "kind": "other",
+     "term": "2027-03",
+     "note": {
+      "en": "Everybody takes courses on Christianity and goes to chapel, whatever their faith.",
+      "uz": "Diniy e'tiqodidan qat'i nazar, hamma xristianlik haqidagi fanlarni o'tadi va ibodatxona (chapel) mashg'ulotlariga qatnaydi.",
+      "ru": "Все, независимо от веры, проходят курсы о христианстве и посещают часовню (chapel)."
+     },
+     "source": "guide",
+     "quote": "All enrolled students … are required to complete the designated Christianity courses and chapel."
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "topik",
+     "min_total": 1,
+     "term": "2027-03",
+     "note": {
+      "en": "The guide names no lowest score: any valid result lets you apply, and it counts when they choose.",
+      "uz": "Qo'llanmada eng past ball aytilmagan: amal qiladigan har qanday natija bilan topshirish mumkin, tanlovda u hisobga olinadi.",
+      "ru": "Минимальный балл в руководстве не назван: подать можно с любым действующим результатом, при отборе он учитывается."
+     },
+     "source": "guide",
+     "quote": "Only certificates that are valid as of the application deadline will be accepted. … Korean or English language proficiency test score"
+    },
+    {
+     "kind": "certificate",
+     "test": "ielts",
+     "min_total": 0,
+     "term": "2027-03",
+     "note": {
+      "en": "The guide names no lowest score: any valid result lets you apply, and it counts when they choose.",
+      "uz": "Qo'llanmada eng past ball aytilmagan: amal qiladigan har qanday natija bilan topshirish mumkin, tanlovda u hisobga olinadi.",
+      "ru": "Минимальный балл в руководстве не назван: подать можно с любым действующим результатом, при отборе он учитывается."
+     },
+     "source": "guide",
+     "quote": "Only certificates that are valid as of the application deadline will be accepted. … Korean or English language proficiency test score … For tests such as TOEFL, SAT, AP, ACT, and IELTS, applicants must submit official scores … through the designated score-reporting … system"
+    },
+    {
+     "kind": "certificate",
+     "test": "toefl",
+     "min_total": 0,
+     "term": "2027-03",
+     "note": {
+      "en": "The guide names no lowest score: any valid result lets you apply, and it counts when they choose.",
+      "uz": "Qo'llanmada eng past ball aytilmagan: amal qiladigan har qanday natija bilan topshirish mumkin, tanlovda u hisobga olinadi.",
+      "ru": "Минимальный балл в руководстве не назван: подать можно с любым действующим результатом, при отборе он учитывается."
+     },
+     "source": "guide",
+     "quote": "Only certificates that are valid as of the application deadline will be accepted. … Korean or English language proficiency test score … For tests such as TOEFL, SAT, AP, ACT, and IELTS, applicants must submit official scores"
+    },
+    {
+     "kind": "certificate",
+     "test": "toefl6",
+     "min_total": 1,
+     "term": "2027-03",
+     "note": {
+      "en": "The guide names no lowest score: any valid result lets you apply, and it counts when they choose.",
+      "uz": "Qo'llanmada eng past ball aytilmagan: amal qiladigan har qanday natija bilan topshirish mumkin, tanlovda u hisobga olinadi.",
+      "ru": "Минимальный балл в руководстве не назван: подать можно с любым действующим результатом, при отборе он учитывается."
+     },
+     "source": "guide",
+     "quote": "Only certificates that are valid as of the application deadline will be accepted. … Korean or English language proficiency test score … For tests such as TOEFL, SAT, AP, ACT, and IELTS, applicants must submit official scores"
+    },
+    {
+     "kind": "certificate",
+     "test": "ko_course",
+     "min_total": 1,
+     "term": "2027-03",
+     "note": {
+      "en": "Any Korean language school, at home or abroad; no lowest level is named. Later only the certificate of Yonsei's own institute frees you from the Korean test.",
+      "uz": "Istalgan koreys tili maktabi, O'zbekistonda yoki chet elda; eng past daraja aytilmagan. Keyin koreys tili testidan faqat Yonsei institutining o'z sertifikati ozod qiladi.",
+      "ru": "Любая школа корейского языка, дома или за границей; минимальный уровень не назван. Потом от теста по корейскому освобождает только сертификат института самого Yonsei."
+     },
+     "source": "guide",
+     "quote": "Certificate of completion from an Korean language institution … Certificate of completion from a Korean language … institution located in home country or abroad"
+    },
+    {
+     "kind": "moi",
+     "language": "en",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "Official documentation proving completion of high school courses … conducted in Korean or English"
+    },
+    {
+     "kind": "moi",
+     "language": "ko",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "Official documentation proving completion of high school courses … conducted in Korean or English"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "term": "2027-03",
+     "said": false,
+     "note": {
+      "en": "The guide gives no sum and sends you to www.yonsei.ac.kr, Admissions, Tuition. In the first year you pay the price of the Global Basic Education Division.",
+      "uz": "Qo'llanmada summa yo'q, www.yonsei.ac.kr, Admissions, Tuition bo'limiga yuboradi. Birinchi yilda Global Basic Education Division narxi to'lanadi.",
+      "ru": "Суммы в руководстве нет, оно отсылает на www.yonsei.ac.kr, Admissions, Tuition. В первый год платят по цене Global Basic Education Division."
+     },
+     "source": "guide"
+    },
+    {
+     "kind": "application",
+     "amount_min": 200000,
+     "currency": "KRW",
+     "per": "once",
+     "term": "2027-03",
+     "note": {
+      "en": "Not given back.",
+      "uz": "Qaytarilmaydi.",
+      "ru": "Не возвращают."
+     },
+     "source": "guide",
+     "quote": "GLC Int’l Student Track Global Leadership Division 200,000 KRW"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Scholarships",
+      "uz": "Stipendiyalar",
+      "ru": "Стипендии"
+     },
+     "said": false,
+     "note": {
+      "en": "The guide does not describe scholarships; the office for them is +82-2-2123-8191.",
+      "uz": "Qo'llanmada stipendiyalar yozilmagan; bu ishlar bo'limi: +82-2-2123-8191.",
+      "ru": "Стипендии в руководстве не описаны; отдел стипендий: +82-2-2123-8191."
+     },
+     "source": "guide"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "Printed and sent by post with all other papers; they must arrive by the day set. The academic history sheet, with all your schools, goes with it.",
+      "uz": "Chop etiladi va boshqa hamma hujjatlar bilan pochta orqali yuboriladi; belgilangan kungacha yetib borishi kerak. Barcha maktablaringiz yozilgan varaq ham qo'shiladi.",
+      "ru": "Распечатывают и отправляют почтой со всеми документами; они должны прийти к назначенному дню. К ней прилагают лист со всеми вашими школами."
+     },
+     "source": "guide",
+     "quote": "One printed copy of the application completed online"
+    },
+    {
+     "type": "motivation",
+     "original": "yes",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "Personal Statement Essential One printed copy of the official form completed online"
+    },
+    {
+     "type": "school_diploma",
+     "apostille": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "First the notarised translation, then the apostille. If you are still at school, the certificate follows after admission.",
+      "uz": "Avval notarial tarjima, keyin apostil. Hali maktabda bo'lsangiz, attestat qabuldan keyin topshiriladi.",
+      "ru": "Сначала нотариальный перевод, потом апостиль. Если вы ещё учитесь, аттестат сдают после зачисления."
+     },
+     "source": "guide",
+     "quote": "Original document with an Apostille or Consulate … Authentication … Documents written in languages other than Korean or … English must have a notarized translation and then be … authenticated with an Apostille or Consulate … Applicants expected to graduate must submit a high school … diploma or certificate of graduation after acceptance."
+    },
+    {
+     "type": "school_transcript",
+     "apostille": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "From every high school you went to, by years and semesters.",
+      "uz": "O'qigan har bir yuqori maktabingizdan, yillar va semestrlar bo'yicha.",
+      "ru": "Из каждой старшей школы, где вы учились, по годам и семестрам."
+     },
+     "source": "guide",
+     "quote": "Original yearly transcripts by each semester (term, quarter, … etc.) with an Apostille or Consulate Authentication"
+    },
+    {
+     "type": "passport",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "A Copy of the applicant's and his/her parents' passports"
+    },
+    {
+     "type": "parents_passport",
+     "term": "2027-03",
+     "note": {
+      "en": "Or copies of their ID cards, certified and with a notarised translation.",
+      "uz": "Yoki ID-kartalarining tasdiqlangan, notarial tarjimali nusxasi.",
+      "ru": "Или заверенные копии их ID-карт с нотариальным переводом."
+     },
+     "source": "guide",
+     "quote": "It may be replaced with copies of identification cards of … native country (with authentication)"
+    },
+    {
+     "type": "birth_certificate",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "The original goes there by post and is not given back; in unavoidable cases a notarised copy is accepted.",
+      "uz": "Asli pochta orqali yuboriladi va qaytarilmaydi; iloji bo'lmasa, notarial nusxa qabul qilinadi.",
+      "ru": "Отправляют оригинал, его не возвращают; если иначе нельзя, принимают нотариальную копию."
+     },
+     "source": "guide",
+     "quote": "Original Birth Certificate … Documents in languages other than Korean and English must be translated into Korean or … English and must be notarized and submitted."
+    },
+    {
+     "type": "language_cert",
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "TOEFL and IELTS results are sent to Yonsei by the test centre itself (ETS code 9893).",
+      "uz": "TOEFL va IELTS natijasini Yonsei'ga test markazining o'zi yuboradi (ETS kodi 9893).",
+      "ru": "Результаты TOEFL и IELTS в Yonsei отправляет сам экзаменационный центр (код ETS 9893)."
+     },
+     "source": "guide",
+     "quote": "Korean or English language proficiency test scores"
+    },
+    {
+     "type": "bank_statement",
+     "original": "after",
+     "later": true,
+     "term": "2027-03",
+     "note": {
+      "en": "After admission, in two originals: one for the university, one for the consulate.",
+      "uz": "Qabuldan keyin, ikki asl nusxada: biri universitetga, biri konsullikka.",
+      "ru": "После зачисления, в двух оригиналах: один вузу, другой консульству."
+     },
+     "source": "guide",
+     "quote": "[ORIGINAL DOCUMENT] Certificate of Bank Balance … [Degree Program Freshmen] KRW 22,000,000 or more"
+    },
+    {
+     "type": "other",
+     "required": false,
+     "term": "2027-03",
+     "note": {
+      "en": "Extra achievements: awards, SAT or A-level results, other languages.",
+      "uz": "Qo'shimcha yutuqlar: mukofotlar, SAT yoki A-level natijalari, boshqa tillar.",
+      "ru": "Дополнительные достижения: награды, результаты SAT или A-level, другие языки."
+     },
+     "source": "guide",
+     "quote": "Middle school transcripts, awards, reports of standardized … test scores, proof of foreign language proficiency, … certificates/licenses, school profile etc."
+    }
+   ]
+  },
+  {
+   "code": "bachelor-ko-medicine",
+   "level": "bachelor",
+   "name": {
+    "en": "Medicine, dentistry, pharmacy",
+    "uz": "Tibbiyot, stomatologiya, farmatsiya",
+    "ru": "Медицина, стоматология, фармация"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "health"
+   ],
+   "majors": [
+    "Pre-Medicine",
+    "Pre-Dentistry",
+    "Pharmacy",
+    "Advanced Pharmaceutical Sciences"
+   ],
+   "method": "portal",
+   "apply_url": "https://admission.yonsei.ac.kr/seoul/admission/html/international/guide.asp",
+   "note": {
+    "en": "Advanced Pharmaceutical Sciences does not lead to the pharmacist's licence. The application for March 2027 is over (September 2026); the guide for September is not out yet.",
+    "uz": "Advanced Pharmaceutical Sciences farmatsevt litsenziyasi imtihoniga huquq bermaydi. 2027-yil mart uchun ariza tugagan (2026-yil sentyabrda edi); sentyabr uchun qo'llanma hali chiqmagan.",
+    "ru": "Advanced Pharmaceutical Sciences не даёт права на экзамен на лицензию фармацевта. Приём на март 2027 года окончен (сентябрь 2026 года); руководство на сентябрь ещё не вышло."
+   },
+   "source": "guide",
+   "quote": "College of Medicine, Dentistry and Pharmacy … The departments and majors listed above are undergraduate programs conducted in … Korean, and some departments and majors may include courses taught in English. … Advanced Pharmaceutical Sciences in the College of Pharmacy is a … four-year program and does not grant eligibility to take the national pharmacist licensure",
+   "intakes": [
+    {
+     "term": "2027-09",
+     "said": false,
+     "note": {
+      "en": "The page says that foreigners can start in March or in September; the days for September 2027 are not out yet.",
+      "uz": "Sahifada chet elliklar martda yoki sentyabrda boshlashi mumkin deyilgan; 2027-yil sentyabr uchun kunlar hali chiqmagan.",
+      "ru": "На странице сказано, что иностранцы могут начать в марте или в сентябре; дни на сентябрь 2027 года ещё не опубликованы."
+     },
+     "source": "about"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "expected": true,
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "Applicants must either hold or be expected to hold a high school diploma. … Expected graduates must graduate by February 2027."
+    },
+    {
+     "kind": "ordinary",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "GED, home schooling, distance learning, or other equivalent certificates are not … considered as a high school diploma"
+    },
+    {
+     "kind": "foreign",
+     "parents": true,
+     "term": "2027-03",
+     "note": {
+      "en": "Nobody of you may hold Korean citizenship besides another one.",
+      "uz": "Hech biringizda boshqa fuqarolik bilan birga Koreya fuqaroligi bo'lmasligi kerak.",
+      "ru": "Ни у кого из вас не должно быть корейского гражданства помимо другого."
+     },
+     "source": "guide",
+     "quote": "Applicants and both of their parents must hold a non-Korean nationality."
+    },
+    {
+     "kind": "funds",
+     "amount": 22000000,
+     "currency": "KRW",
+     "term": "2027-03",
+     "note": {
+      "en": "Only after admission, for the certificate of admission that the visa needs. In your own or a parent's account.",
+      "uz": "Faqat qabul qilingandan keyin, viza uchun kerak bo'ladigan qabul guvohnomasi uchun. O'zingiz yoki ota-onangizdan birining hisobida.",
+      "ru": "Только после зачисления, для сертификата о зачислении, который нужен для визы. На вашем счёте или на счёте родителя."
+     },
+     "source": "guide",
+     "quote": "[Degree Program Freshmen] KRW 22,000,000 or more … The account holder of the Certificate of Bank Balance must be the … applicant or his/her parent."
+    },
+    {
+     "kind": "other",
+     "term": "2027-03",
+     "note": {
+      "en": "Everybody takes courses on Christianity and goes to chapel, whatever their faith.",
+      "uz": "Diniy e'tiqodidan qat'i nazar, hamma xristianlik haqidagi fanlarni o'tadi va ibodatxona (chapel) mashg'ulotlariga qatnaydi.",
+      "ru": "Все, независимо от веры, проходят курсы о христианстве и посещают часовню (chapel)."
+     },
+     "source": "guide",
+     "quote": "All enrolled students … are required to complete the designated Christianity courses and chapel."
+    },
+    {
+     "kind": "interview",
+     "term": "2027-03",
+     "note": {
+      "en": "In person in Seoul: you have to travel there while your application is open. It is pass or fail.",
+      "uz": "Seulda, shaxsan: ariza ko'rilayotgan paytda u yerga borish kerak. Natija: o'tdi yoki o'tmadi.",
+      "ru": "Очно в Сеуле: туда нужно приехать, пока рассматривают заявку. Результат: прошёл или не прошёл."
+     },
+     "source": "guide",
+     "quote": "Applicants who do not attend the interview will be disqualified. … Interview method: On site … Interview location: Designated places in … Yonsei University, Sinchon Campus"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "topik",
+     "min_total": 5,
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "College of Medicine, … Dentistry, Nursing, … Level 5 or above TOPIK score report"
+    },
+    {
+     "kind": "certificate",
+     "test": "ko_course",
+     "min_total": 5,
+     "term": "2027-03",
+     "note": {
+      "en": "Only from Yonsei's own Korean Language Institute (KLI).",
+      "uz": "Faqat Yonsei'ning o'z koreys tili institutidan (KLI).",
+      "ru": "Только из института корейского языка самого Yonsei (KLI)."
+     },
+     "source": "guide",
+     "quote": "Korean language certificate from Yonsei KLI level 5 or above"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "term": "2027-03",
+     "said": false,
+     "note": {
+      "en": "The guide gives no sum and sends you to www.yonsei.ac.kr, Admissions, Tuition.",
+      "uz": "Qo'llanmada summa yo'q, www.yonsei.ac.kr, Admissions, Tuition bo'limiga yuboradi.",
+      "ru": "Суммы в руководстве нет, оно отсылает на www.yonsei.ac.kr, Admissions, Tuition."
+     },
+     "source": "guide"
+    },
+    {
+     "kind": "application",
+     "amount_min": 230000,
+     "currency": "KRW",
+     "per": "once",
+     "term": "2027-03",
+     "note": {
+      "en": "Not given back.",
+      "uz": "Qaytarilmaydi.",
+      "ru": "Не возвращают."
+     },
+     "source": "guide",
+     "quote": "College of Medicine, Dentistry, Pharmacy 230,000 KRW"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Scholarships",
+      "uz": "Stipendiyalar",
+      "ru": "Стипендии"
+     },
+     "said": false,
+     "note": {
+      "en": "For Advanced Pharmaceutical Sciences the guide names scholarships for good marks and for research, without sums. For the rest it says nothing; ask +82-2-2123-8191.",
+      "uz": "Advanced Pharmaceutical Sciences uchun qo'llanmada yaxshi baho va tadqiqot stipendiyalari aytilgan, summasi yo'q. Qolganlari haqida gap yo'q; +82-2-2123-8191 dan so'rang.",
+      "ru": "Для Advanced Pharmaceutical Sciences руководство называет стипендии за учёбу и за исследования, без сумм. Об остальных ничего не сказано; спросите +82-2-2123-8191."
+     },
+     "source": "guide"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "Printed and sent by post with all other papers; they must arrive by the day set. The academic history sheet, with all your schools, goes with it.",
+      "uz": "Chop etiladi va boshqa hamma hujjatlar bilan pochta orqali yuboriladi; belgilangan kungacha yetib borishi kerak. Barcha maktablaringiz yozilgan varaq ham qo'shiladi.",
+      "ru": "Распечатывают и отправляют почтой со всеми документами; они должны прийти к назначенному дню. К ней прилагают лист со всеми вашими школами."
+     },
+     "source": "guide",
+     "quote": "One printed copy of the application completed online"
+    },
+    {
+     "type": "motivation",
+     "original": "yes",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "Personal Statement Essential One printed copy of the official form completed online"
+    },
+    {
+     "type": "school_diploma",
+     "apostille": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "First the notarised translation, then the apostille. If you are still at school, the certificate follows after admission.",
+      "uz": "Avval notarial tarjima, keyin apostil. Hali maktabda bo'lsangiz, attestat qabuldan keyin topshiriladi.",
+      "ru": "Сначала нотариальный перевод, потом апостиль. Если вы ещё учитесь, аттестат сдают после зачисления."
+     },
+     "source": "guide",
+     "quote": "Original document with an Apostille or Consulate … Authentication … Documents written in languages other than Korean or … English must have a notarized translation and then be … authenticated with an Apostille or Consulate … Applicants expected to graduate must submit a high school … diploma or certificate of graduation after acceptance."
+    },
+    {
+     "type": "school_transcript",
+     "apostille": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "From every high school you went to, by years and semesters.",
+      "uz": "O'qigan har bir yuqori maktabingizdan, yillar va semestrlar bo'yicha.",
+      "ru": "Из каждой старшей школы, где вы учились, по годам и семестрам."
+     },
+     "source": "guide",
+     "quote": "Original yearly transcripts by each semester (term, quarter, … etc.) with an Apostille or Consulate Authentication"
+    },
+    {
+     "type": "passport",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "A Copy of the applicant's and his/her parents' passports"
+    },
+    {
+     "type": "parents_passport",
+     "term": "2027-03",
+     "note": {
+      "en": "Or copies of their ID cards, certified and with a notarised translation.",
+      "uz": "Yoki ID-kartalarining tasdiqlangan, notarial tarjimali nusxasi.",
+      "ru": "Или заверенные копии их ID-карт с нотариальным переводом."
+     },
+     "source": "guide",
+     "quote": "It may be replaced with copies of identification cards of … native country (with authentication)"
+    },
+    {
+     "type": "birth_certificate",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "The original goes there by post and is not given back; in unavoidable cases a notarised copy is accepted.",
+      "uz": "Asli pochta orqali yuboriladi va qaytarilmaydi; iloji bo'lmasa, notarial nusxa qabul qilinadi.",
+      "ru": "Отправляют оригинал, его не возвращают; если иначе нельзя, принимают нотариальную копию."
+     },
+     "source": "guide",
+     "quote": "Original Birth Certificate … Documents in languages other than Korean and English must be translated into Korean or … English and must be notarized and submitted."
+    },
+    {
+     "type": "language_cert",
+     "original": "yes",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "Level 5 or above TOPIK score report"
+    },
+    {
+     "type": "bank_statement",
+     "original": "after",
+     "later": true,
+     "term": "2027-03",
+     "note": {
+      "en": "After admission, in two originals: one for the university, one for the consulate.",
+      "uz": "Qabuldan keyin, ikki asl nusxada: biri universitetga, biri konsullikka.",
+      "ru": "После зачисления, в двух оригиналах: один вузу, другой консульству."
+     },
+     "source": "guide",
+     "quote": "[ORIGINAL DOCUMENT] Certificate of Bank Balance … [Degree Program Freshmen] KRW 22,000,000 or more"
+    },
+    {
+     "type": "other",
+     "required": false,
+     "term": "2027-03",
+     "note": {
+      "en": "Extra achievements: awards, SAT or A-level results, other languages.",
+      "uz": "Qo'shimcha yutuqlar: mukofotlar, SAT yoki A-level natijalari, boshqa tillar.",
+      "ru": "Дополнительные достижения: награды, результаты SAT или A-level, другие языки."
+     },
+     "source": "guide",
+     "quote": "Middle school transcripts, awards, reports of standardized … test scores, proof of foreign language proficiency, … certificates/licenses, school profile etc."
+    }
+   ]
+  },
+  {
+   "code": "bachelor-ko-nursing",
+   "level": "bachelor",
+   "name": {
+    "en": "Nursing",
+    "uz": "Hamshiralik ishi",
+    "ru": "Сестринское дело"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "health"
+   ],
+   "majors": [
+    "Nursing"
+   ],
+   "method": "portal",
+   "apply_url": "https://admission.yonsei.ac.kr/seoul/admission/html/international/guide.asp",
+   "note": {
+    "en": "The application for March 2027 is over (September 2026); the guide for September is not out yet.",
+    "uz": "2027-yil mart uchun ariza tugagan (2026-yil sentyabrda edi); sentyabr uchun qo'llanma hali chiqmagan.",
+    "ru": "Приём на март 2027 года окончен (сентябрь 2026 года); руководство на сентябрь ещё не вышло."
+   },
+   "source": "guide",
+   "quote": "College of … *Nursing … The departments and majors listed above are undergraduate programs conducted in … Korean, and some departments and majors may include courses taught in English.",
+   "intakes": [
+    {
+     "term": "2027-09",
+     "said": false,
+     "note": {
+      "en": "The page says that foreigners can start in March or in September; the days for September 2027 are not out yet.",
+      "uz": "Sahifada chet elliklar martda yoki sentyabrda boshlashi mumkin deyilgan; 2027-yil sentyabr uchun kunlar hali chiqmagan.",
+      "ru": "На странице сказано, что иностранцы могут начать в марте или в сентябре; дни на сентябрь 2027 года ещё не опубликованы."
+     },
+     "source": "about"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "expected": true,
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "Applicants must either hold or be expected to hold a high school diploma. … Expected graduates must graduate by February 2027."
+    },
+    {
+     "kind": "ordinary",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "GED, home schooling, distance learning, or other equivalent certificates are not … considered as a high school diploma"
+    },
+    {
+     "kind": "foreign",
+     "parents": true,
+     "term": "2027-03",
+     "note": {
+      "en": "Nobody of you may hold Korean citizenship besides another one.",
+      "uz": "Hech biringizda boshqa fuqarolik bilan birga Koreya fuqaroligi bo'lmasligi kerak.",
+      "ru": "Ни у кого из вас не должно быть корейского гражданства помимо другого."
+     },
+     "source": "guide",
+     "quote": "Applicants and both of their parents must hold a non-Korean nationality."
+    },
+    {
+     "kind": "funds",
+     "amount": 22000000,
+     "currency": "KRW",
+     "term": "2027-03",
+     "note": {
+      "en": "Only after admission, for the certificate of admission that the visa needs. In your own or a parent's account.",
+      "uz": "Faqat qabul qilingandan keyin, viza uchun kerak bo'ladigan qabul guvohnomasi uchun. O'zingiz yoki ota-onangizdan birining hisobida.",
+      "ru": "Только после зачисления, для сертификата о зачислении, который нужен для визы. На вашем счёте или на счёте родителя."
+     },
+     "source": "guide",
+     "quote": "[Degree Program Freshmen] KRW 22,000,000 or more … The account holder of the Certificate of Bank Balance must be the … applicant or his/her parent."
+    },
+    {
+     "kind": "other",
+     "term": "2027-03",
+     "note": {
+      "en": "Everybody takes courses on Christianity and goes to chapel, whatever their faith.",
+      "uz": "Diniy e'tiqodidan qat'i nazar, hamma xristianlik haqidagi fanlarni o'tadi va ibodatxona (chapel) mashg'ulotlariga qatnaydi.",
+      "ru": "Все, независимо от веры, проходят курсы о христианстве и посещают часовню (chapel)."
+     },
+     "source": "guide",
+     "quote": "All enrolled students … are required to complete the designated Christianity courses and chapel."
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "topik",
+     "min_total": 5,
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "College of Medicine, … Dentistry, Nursing, … Level 5 or above TOPIK score report"
+    },
+    {
+     "kind": "certificate",
+     "test": "ko_course",
+     "min_total": 5,
+     "term": "2027-03",
+     "note": {
+      "en": "Only from Yonsei's own Korean Language Institute (KLI).",
+      "uz": "Faqat Yonsei'ning o'z koreys tili institutidan (KLI).",
+      "ru": "Только из института корейского языка самого Yonsei (KLI)."
+     },
+     "source": "guide",
+     "quote": "Korean language certificate from Yonsei KLI level 5 or above"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "term": "2027-03",
+     "said": false,
+     "note": {
+      "en": "The guide gives no sum and sends you to www.yonsei.ac.kr, Admissions, Tuition.",
+      "uz": "Qo'llanmada summa yo'q, www.yonsei.ac.kr, Admissions, Tuition bo'limiga yuboradi.",
+      "ru": "Суммы в руководстве нет, оно отсылает на www.yonsei.ac.kr, Admissions, Tuition."
+     },
+     "source": "guide"
+    },
+    {
+     "kind": "application",
+     "amount_min": 200000,
+     "currency": "KRW",
+     "per": "once",
+     "term": "2027-03",
+     "note": {
+      "en": "Not given back.",
+      "uz": "Qaytarilmaydi.",
+      "ru": "Не возвращают."
+     },
+     "source": "guide",
+     "quote": "All Majors & departments … 200,000 KRW … (Except for the colleges listed below)"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Scholarships",
+      "uz": "Stipendiyalar",
+      "ru": "Стипендии"
+     },
+     "said": false,
+     "note": {
+      "en": "The guide does not describe scholarships; the office for them is +82-2-2123-8191.",
+      "uz": "Qo'llanmada stipendiyalar yozilmagan; bu ishlar bo'limi: +82-2-2123-8191.",
+      "ru": "Стипендии в руководстве не описаны; отдел стипендий: +82-2-2123-8191."
+     },
+     "source": "guide"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "Printed and sent by post with all other papers; they must arrive by the day set. The academic history sheet, with all your schools, goes with it.",
+      "uz": "Chop etiladi va boshqa hamma hujjatlar bilan pochta orqali yuboriladi; belgilangan kungacha yetib borishi kerak. Barcha maktablaringiz yozilgan varaq ham qo'shiladi.",
+      "ru": "Распечатывают и отправляют почтой со всеми документами; они должны прийти к назначенному дню. К ней прилагают лист со всеми вашими школами."
+     },
+     "source": "guide",
+     "quote": "One printed copy of the application completed online"
+    },
+    {
+     "type": "motivation",
+     "original": "yes",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "Personal Statement Essential One printed copy of the official form completed online"
+    },
+    {
+     "type": "school_diploma",
+     "apostille": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "First the notarised translation, then the apostille. If you are still at school, the certificate follows after admission.",
+      "uz": "Avval notarial tarjima, keyin apostil. Hali maktabda bo'lsangiz, attestat qabuldan keyin topshiriladi.",
+      "ru": "Сначала нотариальный перевод, потом апостиль. Если вы ещё учитесь, аттестат сдают после зачисления."
+     },
+     "source": "guide",
+     "quote": "Original document with an Apostille or Consulate … Authentication … Documents written in languages other than Korean or … English must have a notarized translation and then be … authenticated with an Apostille or Consulate … Applicants expected to graduate must submit a high school … diploma or certificate of graduation after acceptance."
+    },
+    {
+     "type": "school_transcript",
+     "apostille": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "From every high school you went to, by years and semesters.",
+      "uz": "O'qigan har bir yuqori maktabingizdan, yillar va semestrlar bo'yicha.",
+      "ru": "Из каждой старшей школы, где вы учились, по годам и семестрам."
+     },
+     "source": "guide",
+     "quote": "Original yearly transcripts by each semester (term, quarter, … etc.) with an Apostille or Consulate Authentication"
+    },
+    {
+     "type": "passport",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "A Copy of the applicant's and his/her parents' passports"
+    },
+    {
+     "type": "parents_passport",
+     "term": "2027-03",
+     "note": {
+      "en": "Or copies of their ID cards, certified and with a notarised translation.",
+      "uz": "Yoki ID-kartalarining tasdiqlangan, notarial tarjimali nusxasi.",
+      "ru": "Или заверенные копии их ID-карт с нотариальным переводом."
+     },
+     "source": "guide",
+     "quote": "It may be replaced with copies of identification cards of … native country (with authentication)"
+    },
+    {
+     "type": "birth_certificate",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "The original goes there by post and is not given back; in unavoidable cases a notarised copy is accepted.",
+      "uz": "Asli pochta orqali yuboriladi va qaytarilmaydi; iloji bo'lmasa, notarial nusxa qabul qilinadi.",
+      "ru": "Отправляют оригинал, его не возвращают; если иначе нельзя, принимают нотариальную копию."
+     },
+     "source": "guide",
+     "quote": "Original Birth Certificate … Documents in languages other than Korean and English must be translated into Korean or … English and must be notarized and submitted."
+    },
+    {
+     "type": "language_cert",
+     "original": "yes",
+     "term": "2027-03",
+     "source": "guide",
+     "quote": "Level 5 or above TOPIK score report"
+    },
+    {
+     "type": "bank_statement",
+     "original": "after",
+     "later": true,
+     "term": "2027-03",
+     "note": {
+      "en": "After admission, in two originals: one for the university, one for the consulate.",
+      "uz": "Qabuldan keyin, ikki asl nusxada: biri universitetga, biri konsullikka.",
+      "ru": "После зачисления, в двух оригиналах: один вузу, другой консульству."
+     },
+     "source": "guide",
+     "quote": "[ORIGINAL DOCUMENT] Certificate of Bank Balance … [Degree Program Freshmen] KRW 22,000,000 or more"
+    },
+    {
+     "type": "other",
+     "required": false,
+     "term": "2027-03",
+     "note": {
+      "en": "Extra achievements: awards, SAT or A-level results, other languages.",
+      "uz": "Qo'shimcha yutuqlar: mukofotlar, SAT yoki A-level natijalari, boshqa tillar.",
+      "ru": "Дополнительные достижения: награды, результаты SAT или A-level, другие языки."
+     },
+     "source": "guide",
+     "quote": "Middle school transcripts, awards, reports of standardized … test scores, proof of foreign language proficiency, … certificates/licenses, school profile etc."
+    }
+   ]
+  }
+ ]
+}

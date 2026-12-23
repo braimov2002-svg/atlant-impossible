@@ -1,0 +1,802 @@
+{
+ "slug": "dankook",
+ "name": "Dankook University",
+ "name_local": "단국대학교",
+ "country": "KR",
+ "city": "Yongin",
+ "kind": "private",
+ "type": "university",
+ "website": "https://www.dankook.ac.kr/",
+ "aliases": [
+  "dankook",
+  "dankook university",
+  "dankook universiteti",
+  "danguk",
+  "dku",
+  "данкук",
+  "университет данкук",
+  "данкук университети",
+  "단국",
+  "단국대",
+  "단국대학교"
+ ],
+ "submit": "portal",
+ "about": {
+  "en": "Private university founded in 1947, with campuses in Yongin (Jukjeon), about 30 minutes from Gangnam in Seoul, and in Cheonan. Four bachelor's programmes are taught in English.",
+  "uz": "1947-yilda tashkil etilgan xususiy universitet, kampuslari Seulning Gangnam tumanidan 30 daqiqadagi Yonginda (Jukjeon) va Cheonanda. To'rtta bakalavr dasturi ingliz tilida.",
+  "ru": "Частный университет, основан в 1947 году, кампусы в Йонъине (Чукчон), в 30 минутах от Каннама в Сеуле, и в Чхонане. Четыре программы бакалавриата на английском."
+ },
+ "sources": {
+  "ko329": {
+   "url": "https://www.dankook.ac.kr/ko/-329",
+   "title": "학부 외국인유학생 입학 (Undergraduate admission for international students)",
+   "kind": "official",
+   "language": "ko",
+   "seen_at": "2026-12-23"
+  },
+  "prospectus": {
+   "url": "https://www.dankook.ac.kr/documents/d/international/-en-ug-prospectus",
+   "title": "Undergraduate Prospectus for International Students",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "deg": {
+   "url": "https://www.dankook.ac.kr/web/international/-41",
+   "title": "Degree Program: undergraduate admission",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "klp": {
+   "url": "https://www.dankook.ac.kr/web/international/-44",
+   "title": "Korean Language Program",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  }
+ },
+ "programs": [
+  {
+   "code": "bachelor-ko",
+   "level": "bachelor",
+   "name": {
+    "en": "Bachelor's in Korean",
+    "uz": "Koreys tilidagi bakalavr",
+    "ru": "Бакалавриат на корейском"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "humanities",
+    "languages",
+    "law",
+    "social",
+    "media",
+    "business",
+    "engineering",
+    "it",
+    "architecture",
+    "design",
+    "science",
+    "agriculture",
+    "sport",
+    "health"
+   ],
+   "majors": [
+    "Korean Language and Literature",
+    "History",
+    "Philosophy",
+    "British and American Humanities",
+    "Law",
+    "Political Science and International Relations",
+    "Public Administration",
+    "Urban and Regional Planning",
+    "Real Estate",
+    "Journalism",
+    "Media Contents",
+    "Advertising and Public Relations",
+    "Counseling",
+    "Economics",
+    "International Trade",
+    "Business Administration",
+    "Accounting",
+    "Electronics and Electrical Engineering",
+    "Semiconductor Convergence Engineering",
+    "Polymer Science and Engineering",
+    "Fiber System Engineering",
+    "Civil and Environmental Engineering",
+    "Mechanical Engineering",
+    "Chemical Engineering",
+    "Architecture (5 years)",
+    "Architectural Engineering",
+    "Software Science",
+    "Computer Engineering",
+    "Artificial Intelligence (AI)",
+    "AI Architecture Convergence",
+    "Statistics Data Science",
+    "Ceramic Arts",
+    "Visual Communication Design",
+    "Fashion Merchandise Design",
+    "Korean Traditional Dance",
+    "Ballet",
+    "Modern Dance",
+    "Piano",
+    "Instrumental Music",
+    "Vocal Music",
+    "Music Composition",
+    "Korean Traditional Music",
+    "Musical (Acting)",
+    "Acting and Filmmaking",
+    "Chinese Studies",
+    "Japanese Studies",
+    "Mongolian Studies",
+    "Middle Eastern Studies",
+    "Vietnamese Studies",
+    "German",
+    "French",
+    "Spanish",
+    "Russian",
+    "Portuguese",
+    "English",
+    "Global Korean Language",
+    "Crop Science and Biotechnology",
+    "Animal Biotechnology",
+    "Environmental Horticulture",
+    "Landscape Architecture",
+    "Biological Science",
+    "Microbiology",
+    "Food Engineering",
+    "Physics",
+    "Chemistry",
+    "Food Science and Nutrition",
+    "Materials Science and Engineering",
+    "Energy Engineering",
+    "Management Engineering",
+    "Craft Design",
+    "Oriental Painting",
+    "Western Painting",
+    "Sculpture",
+    "Music Technology",
+    "Jazz Performance",
+    "Singer Songwriting",
+    "Literary Creative Writing",
+    "Recreation and Leisure Sports",
+    "Sports Management",
+    "Exercise Prescription and Rehabilitation",
+    "Taekwondo",
+    "Public Policy",
+    "Social Welfare",
+    "Food and Resource Economics",
+    "Health Administration"
+   ],
+   "method": "portal",
+   "apply_url": "http://jinhakapply.com",
+   "note": {
+    "en": "Everybody spends the first year at the Jukjeon campus near Seoul with intensive Korean and begins the chosen major in the second year, at Jukjeon or Cheonan. Only Acting and Filmmaking starts its major in the first year.",
+    "uz": "Hamma birinchi yilni Seul yaqinidagi Jukjeon kampusida jadal koreys tili bilan o'tkazadi, tanlangan yo'nalish ikkinchi yilda Jukjeon yoki Cheonanda boshlanadi. Faqat Acting and Filmmaking birinchi yildan boshlanadi.",
+    "ru": "Первый год все учат интенсивный корейский в кампусе Чукчон под Сеулом, а выбранное направление начинают на втором курсе в Чукчоне или Чхонане. Только Acting and Filmmaking начинается с первого курса."
+   },
+   "source": "prospectus",
+   "quote": "All applicants for the Korean Track program (except Acting & Filmmaking department) will be admitted under the … School of Global Core Education at the Jukjeon Campus",
+   "intakes": [
+    {
+     "term": "2027-09",
+     "note": {
+      "en": "Two rounds: the first in April with the result in May, the second in June with the result in July. The exact days come with the admission guide for September 2027.",
+      "uz": "Ikki bosqich: birinchisi aprelda, natijasi mayda; ikkinchisi iyunda, natijasi iyulda. Aniq kunlar 2027-yil sentabr qo'llanmasida chiqadi.",
+      "ru": "Два набора: первый в апреле, результат в мае; второй в июне, результат в июле. Точные дни будут в правилах на сентябрь 2027 года."
+     },
+     "source": "prospectus",
+     "said": false
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "foreign",
+     "parents": true,
+     "note": {
+      "en": "A Korean citizen with a second citizenship cannot apply.",
+      "uz": "Ikkinchi fuqaroligi bor Koreya fuqarosi ariza bera olmaydi.",
+      "ru": "Гражданин Кореи со вторым гражданством подать не может."
+     },
+     "source": "deg",
+     "quote": "both the applicant and their parents must be non-Korean citizens"
+    },
+    {
+     "kind": "education",
+     "need": "school",
+     "expected": true,
+     "source": "ko329",
+     "quote": "초·중등 12년 과정의 전 교육과정을 이수한 국내·외 고등학교 졸업(예정)자 [English: those who completed the whole 12-year primary and secondary course and graduated or are about to graduate from a high school in Korea or abroad]"
+    },
+    {
+     "kind": "years",
+     "min": 12,
+     "note": {
+      "en": "The page asks for the whole 12-year school course. It does not say how it counts 11 years of school: ask apply@dankook.ac.kr before you pay.",
+      "uz": "Sahifa 12 yillik to'liq maktab kursini so'raydi. 11 yillik maktab qanday hisoblanishi aytilmagan: to'lovdan oldin apply@dankook.ac.kr dan so'rang.",
+      "ru": "Страница просит полный 12-летний школьный курс. Как считают 11 лет школы, не сказано: спросите apply@dankook.ac.kr до оплаты."
+     },
+     "source": "deg",
+     "quote": "Applicants must have completed the entire 12-year primary and secondary education curriculum"
+    },
+    {
+     "kind": "funds",
+     "note": {
+      "en": "The page has a form for a financial guarantee and does not name the sum.",
+      "uz": "Sahifada moliyaviy kafolat shakli bor, summa aytilmagan.",
+      "ru": "На странице есть бланк финансовой гарантии, сумма не названа."
+     },
+     "source": "ko329",
+     "said": false
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "topik",
+     "min_total": 3,
+     "source": "deg",
+     "quote": "Applicants must hold a TOPIK Level 3 or higher"
+    },
+    {
+     "kind": "certificate",
+     "test": "sejong",
+     "min_total": 3,
+     "note": {
+      "en": "King Sejong Institute: Intermediate 1 finished. The prospectus does not say whether online courses count.",
+      "uz": "King Sejong instituti: Intermediate 1 tugatilgan. Onlayn kurslar haqida prospektda aytilmagan.",
+      "ru": "Институт короля Седжона: закончен Intermediate 1. Об онлайн-курсах в проспекте не сказано."
+     },
+     "source": "prospectus",
+     "quote": "intermediate level 1 from King Sejong Institute"
+    },
+    {
+     "kind": "certificate",
+     "test": "ko_course",
+     "min_total": 3,
+     "note": {
+      "en": "Only the language programme of Dankook itself. More than six months at a Korean centre abroad certified by Dankook counts as well.",
+      "uz": "Faqat Dankookning o'z til dasturi. Dankook tan olgan chet eldagi koreys tili markazida olti oydan ortiq o'qish ham hisobga olinadi.",
+      "ru": "Только языковая программа самого Dankook. Засчитывают и больше шести месяцев в зарубежном центре корейского, признанном Dankook."
+     },
+     "source": "prospectus",
+     "quote": "Completed the DKU Language Program Level 3 or above"
+    },
+    {
+     "kind": "own_exam",
+     "language": "ko",
+     "place": "online",
+     "note": {
+      "en": "For applicants to the first year who have no TOPIK.",
+      "uz": "TOPIK bo'lmagan birinchi kurs arizachilari uchun.",
+      "ru": "Для поступающих на первый курс без TOPIK."
+     },
+     "source": "prospectus",
+     "quote": "Passing the DKU Online Korean Language Test (Freshman)"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "application",
+     "note": {
+      "en": "The fee is in the admission guide, which is on another site of the university.",
+      "uz": "Yig'im universitetning boshqa saytidagi qo'llanmada yozilgan.",
+      "ru": "Сбор указан в правилах приёма на другом сайте вуза."
+     },
+     "source": "ko329",
+     "said": false
+    },
+    {
+     "kind": "tuition",
+     "amount_min": 4350000,
+     "amount_max": 5968000,
+     "currency": "KRW",
+     "per": "semester",
+     "note": {
+      "en": "Humanities, languages, law, business, public science, health and creative writing 4,350,000; social science, statistics and data science 5,133,000; sports 5,267,000; engineering, AI and science 5,728,000; arts 5,968,000 won. The prospectus names no year.",
+      "uz": "Gumanitar fanlar, tillar, huquq, biznes, davlat boshqaruvi, sog'liqni saqlash va adabiy ijod 4 350 000; ijtimoiy fanlar, statistika va ma'lumotlar fani 5 133 000; sport 5 267 000; muhandislik, AI va tabiiy fanlar 5 728 000; san'at 5 968 000 von. Prospektda yil aytilmagan.",
+      "ru": "Гуманитарные, языки, право, бизнес, госуправление, здравоохранение и литературное творчество 4 350 000; социальные науки, статистика и наука о данных 5 133 000; спорт 5 267 000; инженерия, ИИ и естественные науки 5 728 000; искусство 5 968 000 вон. Год в проспекте не указан."
+     },
+     "source": "prospectus",
+     "quote": "4,350,000 … 5,133,000 … 5,267,000 … 5,728,000 … 5,968,000 … The tuition fees listed above are in Korean currency (KRW)"
+    },
+    {
+     "kind": "dormitory",
+     "amount_min": 1362140,
+     "amount_max": 2256150,
+     "currency": "KRW",
+     "per": "semester",
+     "note": {
+      "en": "For 169 days, the semester with the break. The price depends on the hall and the room. A place is guaranteed for international students.",
+      "uz": "169 kun uchun, semestr va ta'til bilan. Narx bino va xonaga bog'liq. Xalqaro talabalarga joy kafolatlanadi.",
+      "ru": "За 169 дней, семестр с каникулами. Цена зависит от корпуса и комнаты. Иностранным студентам место гарантировано."
+     },
+     "source": "prospectus",
+     "quote": "estimated based on 169-days of stay (semester + break period) … (1,362,140 KRW) … (2,256,150 KRW)"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "New students with TOPIK 6",
+      "uz": "TOPIK 6 bilan yangi talabalar",
+      "ru": "Новые студенты с TOPIK 6"
+     },
+     "covers": "part",
+     "note": {
+      "en": "60% of tuition and the dormitory for four years with TOPIK 6, as long as the average stays above 3.7.",
+      "uz": "TOPIK 6 bilan to'rt yil o'qish pulining 60 foizi va yotoqxona, o'rtacha baho 3.7 dan yuqori bo'lsa.",
+      "ru": "60% платы и общежитие на четыре года с TOPIK 6, пока средний балл выше 3.7."
+     },
+     "source": "prospectus",
+     "quote": "60% tuition waiver (4 years) + free dormitory (4 years) … TOPIK PBT/ IBT Level 6"
+    },
+    {
+     "name": {
+      "en": "New students, first semester",
+      "uz": "Yangi talabalar, birinchi semestr",
+      "ru": "Новые студенты, первый семестр"
+     },
+     "covers": "part",
+     "note": {
+      "en": "First semester, with a free dormitory: 50% with TOPIK 4 or 5 or Sejong Intermediate 2, 30% with TOPIK 3 or Sejong Intermediate 1, 20% after a language programme of Dankook, 15% with the test of the university.",
+      "uz": "Birinchi semestr, bepul yotoqxona bilan: TOPIK 4-5 yoki Sejong Intermediate 2 bilan 50%, TOPIK 3 yoki Sejong Intermediate 1 bilan 30%, Dankook til dasturidan keyin 20%, universitet testi bilan 15%.",
+      "ru": "Первый семестр, с бесплатным общежитием: 50% с TOPIK 4-5 или Sejong Intermediate 2, 30% с TOPIK 3 или Sejong Intermediate 1, 20% после языковой программы Dankook, 15% с тестом вуза."
+     },
+     "source": "prospectus",
+     "quote": "50% tuition waiver (1 semester) + free dormitory (1 semester) … 30% tuition waiver (1 semester) + free dormitory (1 semester) … 20% tuition waiver (1 semester) + free dormitory (1 semester) … 15% tuition waiver (1 semster)"
+    },
+    {
+     "name": {
+      "en": "Students from the second semester",
+      "uz": "Ikkinchi semestrdan talabalar",
+      "ru": "Студенты со второго семестра"
+     },
+     "covers": "part",
+     "note": {
+      "en": "From the second semester by grades and TOPIK: from 10% to 60% of tuition with a free dormitory for an average over 3.0. With TOPIK 4 an average over 2.5 still gives 30%, and the best student pays nothing.",
+      "uz": "Ikkinchi semestrdan baho va TOPIK bo'yicha: o'rtacha 3.0 dan yuqori bo'lsa 10% dan 60% gacha va bepul yotoqxona. TOPIK 4 bilan 2.5 dan yuqori baho ham 30% beradi, eng yaxshi talaba esa hech narsa to'lamaydi.",
+      "ru": "Со второго семестра по оценкам и TOPIK: от 10% до 60% платы и бесплатное общежитие при среднем балле выше 3.0. С TOPIK 4 и балл выше 2.5 даёт 30%, а лучший студент не платит ничего."
+     },
+     "source": "prospectus",
+     "quote": "Highest GPA from the  100 % tuition waiver … Over 4.0 from the previous  20% tuition waiver  50% tuition waiver  20% tuition waiver  60% tuition waiver … Over 2.5~3.0 from the  30 % tuition waiver"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "consent_form",
+     "required": true,
+     "source": "ko329",
+     "quote": "학력조회동의서(Official Agreement for Academic Verification) [English: consent to the check of your education]",
+     "note": {
+      "en": "The page only offers the form and does not say who must hand it in.",
+      "uz": "Sahifada shakl faqat berilgan, kim topshirishi shartligi aytilmagan.",
+      "ru": "На странице бланк только выложен, кто обязан его сдавать, не сказано."
+     }
+    },
+    {
+     "type": "sponsor_letter",
+     "required": true,
+     "note": {
+      "en": "The form of the university in which somebody promises to pay for you. The page only offers it and does not say who must hand it in.",
+      "uz": "Kimdir siz uchun to'lashga va'da beradigan universitet shakli. Sahifada u faqat berilgan, kim topshirishi shartligi aytilmagan.",
+      "ru": "Бланк вуза, в котором кто-то обязуется платить за вас. На странице он только выложен, кто обязан его сдавать, не сказано."
+     },
+     "source": "ko329",
+     "quote": "재정보증서(Affidavit of Financial Support) [English: affidavit of financial support]"
+    },
+    {
+     "type": "other",
+     "required": false,
+     "note": {
+      "en": "Confirmation of the translator, on the form of the university, for translated papers.",
+      "uz": "Tarjimon tasdig'i, universitet shaklida, tarjima qilingan hujjatlar uchun.",
+      "ru": "Подтверждение переводчика на бланке вуза, для переведённых бумаг."
+     },
+     "source": "ko329",
+     "quote": "번역자 확인서(Confirmation letter from the translator) [English: confirmation letter from the translator]"
+    },
+    {
+     "type": "other",
+     "required": false,
+     "note": {
+      "en": "Application for the dormitory, only if you want a place.",
+      "uz": "Yotoqxona uchun ariza, faqat joy kerak bo'lsa.",
+      "ru": "Заявление на общежитие, только если нужно место."
+     },
+     "source": "ko329",
+     "quote": "기숙사 입사 신청서(Dormitory Application Form) [English: dormitory application form]"
+    },
+    {
+     "type": "school_diploma",
+     "note": {
+      "en": "The page only offers the form sheets. The full list of papers is in the admission guide on another site of the university.",
+      "uz": "Sahifada faqat shakllar bor. Hujjatlarning to'liq ro'yxati universitetning boshqa saytidagi qo'llanmada.",
+      "ru": "На странице есть только бланки. Полный список бумаг в правилах приёма на другом сайте вуза."
+     },
+     "source": "ko329",
+     "said": false
+    }
+   ]
+  },
+  {
+   "code": "bachelor-en",
+   "level": "bachelor",
+   "name": {
+    "en": "Bachelor's in English, PRIMUS International College",
+    "uz": "Ingliz tilidagi bakalavr, PRIMUS International College",
+    "ru": "Бакалавриат на английском, PRIMUS International College"
+   },
+   "teach": [
+    "en"
+   ],
+   "fields": [
+    "business",
+    "humanities",
+    "it",
+    "engineering",
+    "science"
+   ],
+   "majors": [
+    "International Business Administration",
+    "Korean Studies",
+    "Mobile Systems Engineering",
+    "Biotechnology"
+   ],
+   "method": "portal",
+   "apply_url": "http://jinhakapply.com",
+   "note": {
+    "en": "All courses are in English, at the Jukjeon campus near Seoul.",
+    "uz": "Barcha darslar ingliz tilida, Seul yaqinidagi Jukjeon kampusida.",
+    "ru": "Все занятия на английском, в кампусе Чукчон под Сеулом."
+   },
+   "source": "prospectus",
+   "quote": "The English track programs at PRIMUS International College are fully … conducted in English",
+   "intakes": [
+    {
+     "term": "2027-09",
+     "note": {
+      "en": "Two rounds: the first in April with the result in May, the second in June with the result in July. The exact days come with the admission guide for September 2027.",
+      "uz": "Ikki bosqich: birinchisi aprelda, natijasi mayda; ikkinchisi iyunda, natijasi iyulda. Aniq kunlar 2027-yil sentabr qo'llanmasida chiqadi.",
+      "ru": "Два набора: первый в апреле, результат в мае; второй в июне, результат в июле. Точные дни будут в правилах на сентябрь 2027 года."
+     },
+     "source": "prospectus",
+     "said": false
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "foreign",
+     "parents": true,
+     "note": {
+      "en": "A Korean citizen with a second citizenship cannot apply.",
+      "uz": "Ikkinchi fuqaroligi bor Koreya fuqarosi ariza bera olmaydi.",
+      "ru": "Гражданин Кореи со вторым гражданством подать не может."
+     },
+     "source": "deg",
+     "quote": "both the applicant and their parents must be non-Korean citizens"
+    },
+    {
+     "kind": "education",
+     "need": "school",
+     "expected": true,
+     "source": "ko329",
+     "quote": "초·중등 12년 과정의 전 교육과정을 이수한 국내·외 고등학교 졸업(예정)자 [English: those who completed the whole 12-year primary and secondary course and graduated or are about to graduate from a high school in Korea or abroad]"
+    },
+    {
+     "kind": "years",
+     "min": 12,
+     "note": {
+      "en": "The page asks for the whole 12-year school course. It does not say how it counts 11 years of school: ask apply@dankook.ac.kr before you pay.",
+      "uz": "Sahifa 12 yillik to'liq maktab kursini so'raydi. 11 yillik maktab qanday hisoblanishi aytilmagan: to'lovdan oldin apply@dankook.ac.kr dan so'rang.",
+      "ru": "Страница просит полный 12-летний школьный курс. Как считают 11 лет школы, не сказано: спросите apply@dankook.ac.kr до оплаты."
+     },
+     "source": "deg",
+     "quote": "Applicants must have completed the entire 12-year primary and secondary education curriculum"
+    },
+    {
+     "kind": "funds",
+     "note": {
+      "en": "The page has a form for a financial guarantee and does not name the sum.",
+      "uz": "Sahifada moliyaviy kafolat shakli bor, summa aytilmagan.",
+      "ru": "На странице есть бланк финансовой гарантии, сумма не названа."
+     },
+     "source": "ko329",
+     "said": false
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "ielts",
+     "min_total": 5.5,
+     "note": {
+      "en": "Whoever finished secondary school in the USA, Canada, the United Kingdom, Ireland, Australia or New Zealand needs no score.",
+      "uz": "O'rta maktabni AQSH, Kanada, Buyuk Britaniya, Irlandiya, Avstraliya yoki Yangi Zelandiyada tugatganlarga ball kerak emas.",
+      "ru": "Кто закончил среднюю школу в США, Канаде, Великобритании, Ирландии, Австралии или Новой Зеландии, балл не нужен."
+     },
+     "source": "deg",
+     "quote": "IELTS score of 5.5 or higher or a TOEFL iBT score of 71 or higher"
+    },
+    {
+     "kind": "certificate",
+     "test": "toefl",
+     "min_total": 71,
+     "note": {
+      "en": "The scale up to 120. The page does not name a score on the new scale up to 6.",
+      "uz": "120 ballik shkala. Yangi 6 ballik shkaladagi ball sahifada aytilmagan.",
+      "ru": "Шкала до 120. Балл по новой шкале до 6 на странице не назван."
+     },
+     "source": "deg",
+     "quote": "IELTS score of 5.5 or higher or a TOEFL iBT score of 71 or higher"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "application",
+     "note": {
+      "en": "The fee is in the admission guide, which is on another site of the university.",
+      "uz": "Yig'im universitetning boshqa saytidagi qo'llanmada yozilgan.",
+      "ru": "Сбор указан в правилах приёма на другом сайте вуза."
+     },
+     "source": "ko329",
+     "said": false
+    },
+    {
+     "kind": "tuition",
+     "amount_min": 6557000,
+     "amount_max": 6992000,
+     "currency": "KRW",
+     "per": "semester",
+     "note": {
+      "en": "Business and Korean Studies 6,557,000; Mobile Systems and Biotechnology 6,992,000 won. The prospectus names no year.",
+      "uz": "Biznes va koreysshunoslik 6 557 000; mobil tizimlar va biotexnologiya 6 992 000 von. Prospektda yil aytilmagan.",
+      "ru": "Бизнес и корееведение 6 557 000; мобильные системы и биотехнология 6 992 000 вон. Год в проспекте не указан."
+     },
+     "source": "prospectus",
+     "quote": "International Business Administration, Korean Studies  6,557,000 KRW … Mobile Systems Engineering, Biotechnology  6,992,000 KRW"
+    },
+    {
+     "kind": "dormitory",
+     "amount_min": 1362140,
+     "amount_max": 2256150,
+     "currency": "KRW",
+     "per": "semester",
+     "note": {
+      "en": "For 169 days, the semester with the break. The price depends on the hall and the room. A place is guaranteed for international students.",
+      "uz": "169 kun uchun, semestr va ta'til bilan. Narx bino va xonaga bog'liq. Xalqaro talabalarga joy kafolatlanadi.",
+      "ru": "За 169 дней, семестр с каникулами. Цена зависит от корпуса и комнаты. Иностранным студентам место гарантировано."
+     },
+     "source": "prospectus",
+     "quote": "estimated based on 169-days of stay (semester + break period) … (1,362,140 KRW) … (2,256,150 KRW)"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "New students with IELTS 7.5",
+      "uz": "IELTS 7.5 bilan yangi talabalar",
+      "ru": "Новые студенты с IELTS 7.5"
+     },
+     "covers": "full",
+     "note": {
+      "en": "The whole tuition and the dormitory in the first semester.",
+      "uz": "Birinchi semestrda o'qish puli to'liq va yotoqxona.",
+      "ru": "Вся плата и общежитие в первом семестре."
+     },
+     "source": "prospectus",
+     "quote": "Minimum IELTS 7.5 or TOEFL IBT 110  100% tuition waiver + free dormitory"
+    },
+    {
+     "name": {
+      "en": "New students by English score",
+      "uz": "Ingliz tili balli bo'yicha yangi talabalar",
+      "ru": "Новые студенты по баллу английского"
+     },
+     "covers": "part",
+     "note": {
+      "en": "First semester: half of tuition already with IELTS 5.5, 60% with 6.5, 70% with 7.0.",
+      "uz": "Birinchi semestr: IELTS 5.5 bilan yarmi, 6.5 bilan 60%, 7.0 bilan 70%.",
+      "ru": "Первый семестр: половина уже с IELTS 5.5, 60% с 6.5, 70% с 7.0."
+     },
+     "source": "prospectus",
+     "quote": "Minimum IELTS 7.0 or TOEFL IBT 105  70% tuition waiver … Minimum IELTS 6.5 or TOEFL IBT 80  60% tuition waiver … Minimum IELTS 5.5 or TOEFL IBT 71  50% tuition waiver"
+    },
+    {
+     "name": {
+      "en": "Students from the second semester",
+      "uz": "Ikkinchi semestrdan talabalar",
+      "ru": "Студенты со второго семестра"
+     },
+     "covers": "part",
+     "note": {
+      "en": "From the second to the eighth semester by grades: 30% over 3.0, 50% over 3.5, 70% over 4.0, all of it over 4.3.",
+      "uz": "Ikkinchidan sakkizinchi semestrgacha baholar bo'yicha: 3.0 dan yuqori 30%, 3.5 dan 50%, 4.0 dan 70%, 4.3 dan to'liq.",
+      "ru": "Со второго по восьмой семестр по оценкам: выше 3.0 30%, выше 3.5 50%, выше 4.0 70%, выше 4.3 вся сумма."
+     },
+     "source": "prospectus",
+     "quote": "GPA over 4.3 from the previous semester  100% tuition waiver … GPA over 3.0 below 3.5 from the previous semester  30% tuition waiver"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "consent_form",
+     "required": true,
+     "source": "ko329",
+     "quote": "학력조회동의서(Official Agreement for Academic Verification) [English: consent to the check of your education]",
+     "note": {
+      "en": "The page only offers the form and does not say who must hand it in.",
+      "uz": "Sahifada shakl faqat berilgan, kim topshirishi shartligi aytilmagan.",
+      "ru": "На странице бланк только выложен, кто обязан его сдавать, не сказано."
+     }
+    },
+    {
+     "type": "sponsor_letter",
+     "required": true,
+     "note": {
+      "en": "The form of the university in which somebody promises to pay for you. The page only offers it and does not say who must hand it in.",
+      "uz": "Kimdir siz uchun to'lashga va'da beradigan universitet shakli. Sahifada u faqat berilgan, kim topshirishi shartligi aytilmagan.",
+      "ru": "Бланк вуза, в котором кто-то обязуется платить за вас. На странице он только выложен, кто обязан его сдавать, не сказано."
+     },
+     "source": "ko329",
+     "quote": "재정보증서(Affidavit of Financial Support) [English: affidavit of financial support]"
+    },
+    {
+     "type": "other",
+     "required": false,
+     "note": {
+      "en": "Confirmation of the translator, on the form of the university, for translated papers.",
+      "uz": "Tarjimon tasdig'i, universitet shaklida, tarjima qilingan hujjatlar uchun.",
+      "ru": "Подтверждение переводчика на бланке вуза, для переведённых бумаг."
+     },
+     "source": "ko329",
+     "quote": "번역자 확인서(Confirmation letter from the translator) [English: confirmation letter from the translator]"
+    },
+    {
+     "type": "other",
+     "required": false,
+     "note": {
+      "en": "Application for the dormitory, only if you want a place.",
+      "uz": "Yotoqxona uchun ariza, faqat joy kerak bo'lsa.",
+      "ru": "Заявление на общежитие, только если нужно место."
+     },
+     "source": "ko329",
+     "quote": "기숙사 입사 신청서(Dormitory Application Form) [English: dormitory application form]"
+    },
+    {
+     "type": "school_diploma",
+     "note": {
+      "en": "The page only offers the form sheets. The full list of papers is in the admission guide on another site of the university.",
+      "uz": "Sahifada faqat shakllar bor. Hujjatlarning to'liq ro'yxati universitetning boshqa saytidagi qo'llanmada.",
+      "ru": "На странице есть только бланки. Полный список бумаг в правилах приёма на другом сайте вуза."
+     },
+     "source": "ko329",
+     "said": false
+    }
+   ]
+  },
+  {
+   "code": "language",
+   "level": "language",
+   "name": {
+    "en": "Korean language course",
+    "uz": "Koreys tili kursi",
+    "ru": "Курс корейского языка"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "languages"
+   ],
+   "majors": [
+    "Korean language"
+   ],
+   "method": "",
+   "apply_url": "https://www.dankook.ac.kr/web/international/-44",
+   "note": {
+    "en": "Four terms a year of 200 hours each, in six levels. Those who need a visa come for one term on C-3-1 (up to 90 days, not extended) or for two terms and more on D-4-1.",
+    "uz": "Yiliga to'rt semestr, har biri 200 soat, olti daraja. Viza kerak bo'lganlar bir semestrga C-3-1 bilan (90 kungacha, uzaytirilmaydi), ikki va undan ko'p semestrga D-4-1 bilan keladi.",
+    "ru": "Четыре семестра в год по 200 часов, шесть уровней. Кому нужна виза, едет на один семестр по C-3-1 (до 90 дней, без продления) или на два и больше по D-4-1."
+   },
+   "source": "klp",
+   "quote": "4 semesters per year (spring, summer, fall, winter semesters / 200 hours per semester) … six levels … No extension … Stay up to 90 days … Enrollment required for at least two semesters",
+   "intakes": [
+    {
+     "term": "2027-03",
+     "note": {
+      "en": "Days are on the site of the language centre, which has not been read here.",
+      "uz": "Kunlar til markazi saytida, u bu yerda o'qilmagan.",
+      "ru": "Дни указаны на сайте языкового центра, здесь он не прочитан."
+     },
+     "source": "klp",
+     "said": false
+    },
+    {
+     "term": "2027-06",
+     "note": {
+      "en": "Days are on the site of the language centre, which has not been read here.",
+      "uz": "Kunlar til markazi saytida, u bu yerda o'qilmagan.",
+      "ru": "Дни указаны на сайте языкового центра, здесь он не прочитан."
+     },
+     "source": "klp",
+     "said": false
+    },
+    {
+     "term": "2027-09",
+     "note": {
+      "en": "Days are on the site of the language centre, which has not been read here.",
+      "uz": "Kunlar til markazi saytida, u bu yerda o'qilmagan.",
+      "ru": "Дни указаны на сайте языкового центра, здесь он не прочитан."
+     },
+     "source": "klp",
+     "said": false
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "source": "klp",
+     "said": false
+    },
+    {
+     "kind": "funds",
+     "source": "klp",
+     "said": false
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "note": {
+      "en": "The page says that groups are formed by level and does not say whether a certificate is asked for.",
+      "uz": "Sahifada guruhlar daraja bo'yicha tuzilishi aytilgan, sertifikat so'ralishi haqida aytilmagan.",
+      "ru": "На странице сказано, что группы делят по уровню, но не сказано, нужен ли сертификат."
+     },
+     "source": "klp",
+     "said": false
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "application",
+     "source": "klp",
+     "said": false
+    },
+    {
+     "kind": "tuition",
+     "source": "klp",
+     "said": false
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Going on to the bachelor's",
+      "uz": "Bakalavrga o'tish uchun",
+      "ru": "Переход на бакалавриат"
+     },
+     "covers": "part",
+     "note": {
+      "en": "Whoever goes on to a bachelor's here can get 20% of tuition and a free dormitory in the first semester. The prospectus asks for level 3 of the programme, or more than 6 months in it and the online Korean test passed.",
+      "uz": "Shu yerda bakalavrga o'tganlar birinchi semestrda o'qish pulining 20% ini va bepul yotoqxona olishi mumkin. Prospekt dasturning 3-darajasini yoki 6 oydan ortiq o'qib, onlayn koreys tili testidan o'tishni talab qiladi.",
+      "ru": "Кто продолжит здесь на бакалавриате, может получить 20% платы и бесплатное общежитие на первый семестр. Проспект требует 3-й уровень программы или больше 6 месяцев учёбы в ней и сданный онлайн-тест по корейскому."
+     },
+     "source": "prospectus",
+     "quote": "Completed the DKU Language Program Level 3 or above or … (Completed more than 6 months) … Passing the DKU Online Korean Language Test"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "source": "klp",
+     "said": false
+    }
+   ]
+  }
+ ],
+ "accreditations": []
+}

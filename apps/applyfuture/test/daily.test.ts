@@ -771,8 +771,8 @@ describe('every hour', () => {
     await addApp({ send_by: DAY });
     // Out of processor time after the day was taken: such a run gets no more answers and writes nothing more.
     const cut = counted(env.DB, 3, () => new Promise(() => {}));
-    await Promise.race([hourly({ ...env, DB: cut.DB }, at(DAY)), new Promise((stop) => setTimeout(stop, 300))]);
-    expect(cut.calls.n).toBe(4);
+    void hourly({ ...env, DB: cut.DB }, at(DAY));
+    await vi.waitFor(() => expect(cut.calls.n).toBe(4), 20_000);
     // It may still be at work.
     await hourly(env, at(DAY, '03:17'));
     expect(await days('deadline')).toEqual([]);

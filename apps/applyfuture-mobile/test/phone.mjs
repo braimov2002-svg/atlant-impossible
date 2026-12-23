@@ -116,6 +116,14 @@ const android = {
   dark: (on) => adb('shell', 'cmd', 'uimode', 'night', on ? 'yes' : 'no'),
   shot: () => sh('adb', 'exec-out', 'screencap', '-p'),
   back: () => adb('shell', 'input', 'keyevent', 'BACK'),
+  /** Out of another program, back to the app. On a new phone such programs have hints of their own that take the first press. */
+  async returns() {
+    for (let i = 0; i < 3; i++) {
+      await this.back();
+      if (await until('the app again', async () => (await this.front()) === APP, 5).catch(() => false)) return;
+    }
+    throw new Error(`${await this.front()} does not go away`);
+  },
   front: async () => (await adb('shell', 'dumpsys', 'activity', 'activities')).match(/topResumedActivity=.*? ([\w.]+)\//)?.[1] ?? '',
   async waits(names, seconds = 20) {
     let all = [];
@@ -204,8 +212,7 @@ const steps = {
       await sleep(4000);
       await shot(`beside-the-app${path.replace('/', '-')}`);
       if (KIND === 'android') {
-        await phone.back();
-        await until('the app again', async () => (await phone.front()) === APP);
+        await phone.returns();
         continue;
       }
       await finger('down');
@@ -264,22 +271,21 @@ const steps = {
   async 'the phone opens it in its own reader'() {
     await app('press', { name: 'Open' });
     if (KIND === 'ios') {
-      await sleep(4000);
+      await phone.waits(['A document for trying out'], 40);
       await shot('reader');
       await phone.tapsOr([0.09, 0.09], 'Done', 'Close');
       return void (await phone.waits(['Download']));
     }
     // A phone without a program for such files is told so.
     const what = await Promise.any([
-      until('a reader', async () => (await phone.front()) !== APP).then(() => phone.front()),
+      until('a reader', async () => [await phone.front()].find((x) => x && x !== APP)),
       app('sees', { text: 'There is no app on this phone', ms: 20_000 }).then(() => ''),
     ]);
     await sleep(2500);
     await shot('reader');
     if (!what) return 'this phone has no reader, and the app says so';
-    console.log(`  opened by ${what}`);
-    await phone.back();
-    await until('the app again', async () => (await phone.front()) === APP);
+    told(`  opened by ${what}`);
+    await phone.returns();
   },
   async 'a copy is saved whole in a folder one chooses'() {
     await app('press', { name: 'Download' });

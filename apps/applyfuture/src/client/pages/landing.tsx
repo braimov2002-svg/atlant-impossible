@@ -20,12 +20,13 @@ import { Link } from '../router';
 import { useSay } from '../say';
 import { FoundList, FoundRow, programPath } from '../study/row';
 import { GroupLetter, Origin } from '../ui/checks';
-import { Banner, Btn, ErrorLine, Estimate, Flag, Fold, Icon, Skeleton, Tag } from '../ui/kit';
+import { Banner, Btn, ErrorLine, Estimate, Flag, Fold, Icon, Skeleton, Tag, useArrival, useCalm } from '../ui/kit';
 import { Steps } from '../ui/line';
 
 export default function Landing() {
   const { online } = useApp();
   const t = useT(landing);
+  const head = useArrival();
   const { profile, told, tell } = usePerson();
   // A pressed answer shows at once, the count follows it.
   const later = useDeferredValue(profile);
@@ -47,7 +48,7 @@ export default function Landing() {
       <div className="la-finder">
         <header className="la-head">
           {!online && <Banner tone="warn" icon="wifi-slash">{t('offline')}</Banner>}
-          <h1 className="la-title">{t('title')}</h1>
+          <h1 className="la-title" ref={head} tabIndex={-1}>{t('title')}</h1>
           <p className="lead">{t('lead')}</p>
         </header>
         <div className="la-ask" ref={ask}>
@@ -92,6 +93,7 @@ function Board({ found, asked, told, error, reload, empty, busy, p }: {
   const blank = empty || failed;
   const lands = new Set([...a, ...b, ...c, ...no].map((x) => x.university.country)).size;
   const over = t('over', { n: found?.total ?? 0, k: lands });
+  const calm = useCalm(told && found && !empty ? q('tally_sr', { a: a.length, b: b.length, c: c.length }) : '');
   const done = ORDER.every((s) => isDone(s, p, asked));
   const list = <Btn kind={done ? 'main' : 'line'} size="l" to="/study">{t('see')}</Btn>;
   return (
@@ -106,7 +108,7 @@ function Board({ found, asked, told, error, reload, empty, busy, p }: {
         <Letters {...{ found, blank, busy }} tall />
         {failed && <div className="la-failed"><ErrorLine error={error} /><Btn kind="line" size="s" icon="arrow-clockwise" onClick={() => void reload()}>{t('retry')}</Btn></div>}
       </div>
-      <p className="sr" role="status">{told && found && !empty && q('tally_sr', { a: a.length, b: b.length, c: c.length })}</p>
+      <p className="sr" role="status">{calm}</p>
       <div className="la-said">
         {empty ? <p>{t('first_text')}</p> : found && found.total > 0 && <Meaning {...{ c, no, told }} />}
         <div className="la-go">

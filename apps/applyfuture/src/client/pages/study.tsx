@@ -209,7 +209,10 @@ function Results({ all, catalog, profile, told }: { all: Found[]; catalog: Catal
       {coming}
       {telling.sheet}
       {sheet && !beside && (
-        <Sheet tall title={t('filters')} onClose={() => setSheet(false)} foot={<Btn full disabled={!total} onClick={() => setSheet(false)}>{total ? t('show_n', { n: total }) : t('show_none')}</Btn>}>{controls}</Sheet>
+        <Sheet tall title={t('filters')} onClose={() => setSheet(false)} foot={<Btn full disabled={!total} onClick={() => setSheet(false)}>{total ? t('show_n', { n: total }) : t('show_none')}</Btn>}>
+          <p className="sr" role="status">{total ? t('found', { n: total }) : t('show_none')}</p>
+          {controls}
+        </Sheet>
       )}
     </>
   );

@@ -71,13 +71,16 @@ export function FileView({ url, name, mime, size }: { /** '/documents/7/file' */
       urls.forEach((x) => URL.revokeObjectURL(x));
     };
   }, [url, pdf, read]);
+  const says = (part: number) => (way.waits ? t('waiting') : part > 0 && part < 1 && t('opening', { n: Math.round(part * 100) }));
   return (
     <div className="stack g12">
+      {/* Said at every quarter, not at every number. */}
+      <p className="sr" role="status">{read && !shown && !error && says(Math.floor(way.part * 4) / 4)}</p>
       <div className="view">
         {error ? <ErrorLine error={error} />
           : damaged ? <p className="view-wait" role="alert">{t('damaged')}</p>
           : !read || (shown && !shown.pages && !reader) ? <div className="view-pdf"><Icon name="file-pdf" size={56} /><Btn kind="line" href={address}>{t('open')}</Btn></div>
-          : !shown ? <div className="view-wait" role="status"><Spinner size={32} />{way.waits ? t('waiting') : way.part > 0 && way.part < 1 && t('opening', { n: Math.round(way.part * 100) })}</div>
+          : !shown ? <div className="view-wait"><Spinner size={32} />{says(way.part)}</div>
           : !shown.pages ? <iframe src={`${shown.file}#navpanes=0&view=FitH`} title={said} />
           : <Zoom key={shown.file} name={said}>{shown.pages.map((x) => <img key={x} src={x} alt="" onError={() => setDamaged(true)} />)}</Zoom>}
       </div>

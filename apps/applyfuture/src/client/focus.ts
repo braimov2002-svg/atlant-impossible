@@ -1,0 +1,25 @@
+// What has the focus may go from the page: a row is taken out of its list, a photograph out of its paper. The keys and
+// the screen reader then go on beside it, or at the heading of its part, not at the top of everything.
+const BESIDE = 'a[href], button:not(:disabled), summary';
+const inside = (n: Node | null) => (!(n instanceof HTMLElement) ? null : n.matches(BESIDE) ? n : n.querySelector<HTMLElement>(BESIDE));
+
+let last: Element | null = null;
+document.addEventListener('focusin', (e) => void (last = e.target as Element));
+
+new MutationObserver((changes) => {
+  if (!last || last.isConnected) return;
+  const gone = last;
+  last = null;
+  const cut = changes.find((c) => [...c.removedNodes].some((n) => n.contains(gone)));
+  // A page that knows a better place goes first.
+  setTimeout(() => {
+    if (!cut || document.activeElement !== document.body) return;
+    const from = cut.target as Element;
+    const row = inside(cut.nextSibling) ?? inside(cut.previousSibling);
+    if (row?.isConnected && !gone.closest('dialog')) return row.focus({ preventScroll: true });
+    const head = (from.closest('section, dialog, #main') ?? document.getElementById('main'))?.querySelector<HTMLElement>('h1, h2, h3');
+    if (!head) return;
+    head.tabIndex = -1;
+    head.focus({ preventScroll: true });
+  }, 100);
+}).observe(document.body, { childList: true, subtree: true });

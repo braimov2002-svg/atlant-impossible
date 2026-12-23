@@ -75,7 +75,7 @@ function Bar({ places, kind }: { places: Place[]; kind: 'slim' | 'wide' }) {
     <nav className="nav" aria-label={t('menu')} style={{ '--n': places.length, '--i': Math.max(0, at) } as React.CSSProperties}>
       {at >= 0 && <span className="nav-ring" aria-hidden="true" />}
       {places.map((p, i) => (
-        <Link key={p.to} to={p.to} className="nav-item" aria-current={i === at ? 'page' : undefined}>
+        <Link key={p.to} to={p.to} className="nav-item" aria-current={i === at ? 'page' : undefined} aria-label={p.count && pulse?.[p.count] ? `${t(p.label)}: ${pulse[p.count]}` : undefined}>
           <Icon name={(i === at && ['house', 'buildings', 'paper-plane-tilt', 'files', 'user-circle', 'chat-circle-text', 'gear', 'squares-four', 'tray', 'graduation-cap', 'users-three', 'question'].includes(p.icon) ? `${p.icon}/fill` : p.icon) as IconName} size={kind === 'slim' ? 25 : 22} />
           {p.count && <Count n={pulse?.[p.count]} />}
           <span>{t(kind === 'slim' && p.label === 'study' ? 'explore' : p.label)}</span>

@@ -80,7 +80,7 @@ export function SourceBar({ source, titleId, whyId, onCorrect, calm }: { source:
 // --- adding and correcting a page ---------------------------------------------------
 
 const KINDS = SOURCE_FIELDS.kind.of as readonly DataSource['kind'][];
-const EMPTY: NewSource = { url: '', title: '', kind: 'official', language: null };
+export const EMPTY: NewSource = { url: '', title: '', kind: 'official', language: null };
 /** The state of the four fields of a page; `check` answers the clean page, or null and shows what is wrong. */
 export function useSourceFields(first: NewSource = EMPTY) {
   const [value, setValue] = useState(first);
@@ -92,7 +92,7 @@ export function useSourceFields(first: NewSource = EMPTY) {
       setValue((old) => ({ ...old, ...some }));
       setProblems((old) => old.filter((p) => !Object.keys(some).includes(p.split(':')[0])));
     },
-    reset: () => (setValue(EMPTY), setProblems([])),
+    reset: () => (setValue(first), setProblems([])),
     check: (): NewSource | null => {
       const { row, problems: found } = cleanSource({ ...value });
       setProblems(found);

@@ -82,12 +82,12 @@ describe('once a day', () => {
       await renew(env.DB, id);
       const place = (await does(staff)('GET', '/data/institutions?country=KR')).institutions.find((p: DataPlace) => p.id === id) as DataPlace;
       const groups = (await does(staff)('GET', '/data/queue?kind=old')).groups as DataGroup[];
-      return { old: place.old, active: place.active, waits: groups.filter((g) => g.institution?.id === id).map((g) => [g.source?.kind, g.rows]) };
+      return { old: place.old, active: place.active, recognised: place.recognised, waits: groups.filter((g) => g.institution?.id === id).map((g) => [g.source?.kind, g.rows]) };
     };
     const all = ((await does(staff)('GET', '/data/institutions?country=KR')).institutions.find((p: DataPlace) => p.id === id) as DataPlace).checked;
     for (const [last, old, active] of [[day(45), 0, true], [day(20), 1, true], [TODAY, 1, true], [day(-1), 1, false], [null, 0, true]] as [string | null, number, boolean][]) {
       await sql('UPDATE accreditations SET valid_until = ? WHERE institution_id = ?', last, id);
-      expect(await desk(), String(last)).toEqual({ old, active, waits: old ? [['register', 1]] : [] });
+      expect(await desk(), String(last)).toEqual({ old, active, recognised: active, waits: old ? [['register', 1]] : [] });
     }
     expect((await one('SELECT checked FROM institutions WHERE id = ?', id))!.checked).toBe(all);
     await sql('DELETE FROM institutions WHERE id = ?', id);

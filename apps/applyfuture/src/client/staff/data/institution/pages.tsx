@@ -6,7 +6,7 @@ import type { DataSource } from '../../../../shared/types';
 import { useRoute } from '../../../router';
 import { Btn, Empty, Icon } from '../../../ui/kit';
 import { AddFact, byPage, FactGroup, isOpen, isOpened, keyOf, sameRows, SourceSheet, useDesk, type FromPage } from '../facts';
-import { usePublishing } from './publish';
+import { useSteps } from './head';
 import { Two, useTwo } from './two';
 import { deskOf, NOWHERE } from './way';
 
@@ -91,8 +91,9 @@ function OnePage({ box, group: { source, facts, left }, fact, next, onNext, onSo
   onSource: () => void;
 }) {
   const desk = useDesk();
-  const { institution, programs, words: { t } } = desk;
-  const { admin, ready, busy, publish } = usePublishing();
+  const { programs, words: { t } } = desk;
+  /** After the last page: what else keeps students from seeing it. */
+  const [step] = useSteps();
   const waited = useRef(new Set<string>());
   for (const x of facts) {
     if (!isOpen(x)) continue;
@@ -150,9 +151,9 @@ function OnePage({ box, group: { source, facts, left }, fact, next, onNext, onSo
           <Icon name="check-circle/fill" size={26} />
           <div className="stack g4">
             <b>{t(next ? 'i_page_done' : 'i_all_done')}</b>
-            {next ? <p className="small">{next.source?.title ?? t('no_source')}: {t('facts_left', { n: next.left })}</p> : !institution!.place.active && ready && <p className="small">{t(`i_publish_ready_${admin ? 'admin' : 'staff'}`)}</p>}
+            {next ? <p className="small">{next.source?.title ?? t('no_source')}: {t('facts_left', { n: next.left })}</p> : step && <p className="small">{step.key !== 'publish' && t('i_still_need', { x: step.title.toLowerCase() })} {step.text}</p>}
           </div>
-          {next ? <Btn size="s" onClick={onNext}>{t('i_next_page')}</Btn> : institution!.place.state !== 'published' && ready && admin && <Btn size="s" busy={busy} onClick={() => void publish()}>{t('i_publish')}</Btn>}
+          {next ? <Btn size="s" onClick={onNext}>{t('i_next_page')}</Btn> : step?.way}
         </div>
       )}
     </div>

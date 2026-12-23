@@ -116,7 +116,7 @@ export default {
 
     await a.open(`/staff/data/${code}`);
     await a.sees(own);
-    await a.sees(/^(To do: )?Enter its programmes$|To do: enter its programmes/);
+    await a.sees(/^(To do: )?enter its programmes, confirm its accreditation$/i);
     await a.type('Name or city', 'nothing like it');
     await a.sees('No such institution here');
     await a.type('Name or city', 'demovile'); // as people type

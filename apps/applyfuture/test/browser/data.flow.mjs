@@ -253,6 +253,35 @@ export default {
     t.check(!(await mine()).page, 'the page of the walk is still there');
   },
 
+  'where the recognition is missing the last page says so, and only a register proves it': async (t) => {
+    const p = await member(t, 'staff');
+    const id = await enters(p, { ...college(), accreditations: [] });
+    await confirms(p, id, (x) => x.row.quote === PRICE);
+    await p.open(`/staff/data/u/${id}`);
+    if (t.phone) await p.press(/^International admission/);
+    await looks(p);
+    await press(p, PRICE, 'Confirm');
+    await p.sees('All pages are compared');
+    await p.sees('Before students see it, it still needs: a confirmed accreditation. Enter it from the official register.');
+    await p.page.locator('.di-after').getByRole('button', { name: 'Add an accreditation' }).click();
+    const form = p.page.locator('.da-form');
+    await form.getByLabel('Recognised by').fill('DEMO Ministry of Education');
+    const opens = async () => (await Promise.all([p.ctx.waitForEvent('page'), form.getByRole('link', { name: 'Open the page' }).click()]))[0].close();
+    const save = p.page.getByRole('button', { name: 'Save and confirm' });
+    await opens();
+    await save.waitFor();
+    // What a college says of itself is no proof.
+    await p.press('Add another page');
+    await form.getByText('The institution itself', { exact: true }).click();
+    await form.getByLabel('Address', { exact: true }).fill('https://demo-own.example/about');
+    await form.getByLabel('Title of the page').fill('About us');
+    await p.press('Add the page');
+    await opens();
+    await p.sees(/^An accreditation can be confirmed only from an official register/);
+    t.check(!(await save.count()), 'a college recognises itself');
+    await (await member(t, 'admin')).api('DELETE', `/data/institutions/${id}`);
+  },
+
   'of a programme taken from many pages the first are shown, and no fact is left without its way': async (t) => {
     const file = college();
     // Each of these is from a page of its own.

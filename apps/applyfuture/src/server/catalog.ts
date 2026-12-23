@@ -45,10 +45,11 @@ export function packs(list: unknown[]): string[] {
 
 // --- which are seen, and in what state ---------------------------------------
 
-/** Students see an institution when it is published, its country is open, and its recognition is confirmed, not too long ago, and has not run out. (The plus: of its own rows only, not of all in this state.) */
-const SEEN = `(state = 'published' AND EXISTS (SELECT 1 FROM countries c WHERE c.code = institutions.country AND c.state = 'open')
-  AND EXISTS (SELECT 1 FROM accreditations a WHERE a.institution_id = institutions.id AND +a.state = 'confirmed' AND a.said = 1 AND a.checked_at >= date('now', '+5 hours', '-${FRESH_MONTHS} months')
-    AND (a.valid_until IS NULL OR a.valid_until >= date('now', '+5 hours')))
+/** SQL: the recognition of `place` is confirmed, not too long ago, and has not run out. (The plus: of its own rows only, not of all in this state.) */
+const RECOGNISED = (place: string) => `EXISTS (SELECT 1 FROM accreditations a WHERE a.institution_id = ${place}.id AND +a.state = 'confirmed' AND a.said = 1 AND a.checked_at >= date('now', '+5 hours', '-${FRESH_MONTHS} months')
+    AND (a.valid_until IS NULL OR a.valid_until >= date('now', '+5 hours')))`;
+/** Students see an institution when it is published, its country is open, and it is recognised. */
+const SEEN = `(state = 'published' AND EXISTS (SELECT 1 FROM countries c WHERE c.code = institutions.country AND c.state = 'open') AND ${RECOGNISED('institutions')}
   AND EXISTS (SELECT 1 FROM programs p WHERE p.institution_id = institutions.id AND p.replaces_id IS NULL AND p.said = 1 AND p.state IN ('confirmed', 'outdated')))`;
 /** Works out anew who is seen; `where` narrows it. */
 export const activeStmt = (db: D1Database, where = '1 = 1', ...p: P[]) =>
@@ -83,10 +84,10 @@ const countStmt = (db: D1Database, id?: number) => {
   );
 };
 
-const LIST = `i.id, i.slug, i.name, i.name_local, i.country, i.city, i.kind, i.type, i.aliases, i.demo, i.state, i.active, i.checked_at, i.programs, i.confirmed, i.drafts, i.checked, i.old,
+const LIST = `i.id, i.slug, i.name, i.name_local, i.country, i.city, i.kind, i.type, i.aliases, i.demo, i.state, i.active, i.checked_at, i.programs, i.confirmed, i.drafts, i.checked, i.old, ${RECOGNISED('i')} AS recognised,
   (SELECT count(*) FROM reports r WHERE r.institution_id = i.id AND r.state = 'open') AS reports FROM institutions i`;
-type PlaceDb = Omit<DataPlace, 'aliases' | 'demo' | 'active'> & { aliases: string; demo: number; active: number };
-const place = (r: PlaceDb): DataPlace => ({ ...r, aliases: parse<string[]>(r.aliases, []), demo: !!r.demo, active: !!r.active });
+type PlaceDb = Omit<DataPlace, 'aliases' | 'demo' | 'active' | 'recognised'> & { aliases: string; demo: number; active: number; recognised: number };
+const place = (r: PlaceDb): DataPlace => ({ ...r, aliases: parse<string[]>(r.aliases, []), demo: !!r.demo, active: !!r.active, recognised: !!r.recognised });
 export const placesOf = async (db: D1Database, country: string): Promise<DataPlace[]> =>
   (await all<PlaceDb>(db, `SELECT ${LIST} WHERE i.country = ? ORDER BY i.name COLLATE NOCASE`, country)).map(place);
 

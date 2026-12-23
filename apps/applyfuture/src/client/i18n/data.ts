@@ -413,6 +413,11 @@ export const data = dict({
   why_not_opened: ['Avval sahifani oching', 'Сначала откройте страницу', 'Open the page first'],
   why_no_source: ["Avval qaysi sahifadan ekanini ko'rsating", 'Сначала укажите страницу', 'Say first which page it is from'],
   why_source: ["Bu rasmiy sahifa emas. Tasdiqlash uchun rasmiysini toping.", 'Это не официальная страница. Для подтверждения найдите официальную.', 'This is not an official page. Find one to confirm it.'],
+  why_register: [
+    "Akkreditatsiyani faqat rasmiy ro'yxat yoki vazirlik sahifasidan tasdiqlash mumkin",
+    'Аккредитацию можно подтвердить только по официальному реестру или странице министерства',
+    'An accreditation can be confirmed only from an official register or a ministry',
+  ],
   why_wrong: ['Avval xatosini tuzating', 'Сначала исправьте ошибку', 'Correct the mistake first'],
   why_changed: ["Uni bu orada kimdir o'zgartirgan. Yana bir ko'ring.", 'Тем временем кто-то это изменил. Посмотрите ещё раз.', 'Somebody changed it in the meantime. Look at it once more.'],
   why_gone: ["Uni bu orada hamkasbingiz tasdiqlagan yoki o'chirgan.", 'Тем временем коллега это подтвердил или удалил.', 'A colleague has confirmed or deleted it in the meantime.'],
@@ -595,6 +600,7 @@ export const data = dict({
   i_show_settled: ["Solishtirilgan {n} tasini ham ko'rsatish", 'Показать и {n} {n:сверенную|сверенные|сверенных}', 'Show the {n} compared {n:one|ones} too'],
   i_page_done: ['Bu sahifa tayyor', 'Эта страница готова', 'This page is done'],
   i_all_done: ['Hamma sahifalar solishtirildi', 'Все страницы сверены', 'All pages are compared'],
+  i_still_need: ["Talabalar ko'rishi uchun yana kerak: {x}.", 'Чтобы это увидели студенты, ещё нужно: {x}.', 'Before students see it, it still needs: {x}.'],
   i_next_page: ['Keyingi sahifa', 'Следующая страница', 'Next page'],
 
   // by programme, as students read it
@@ -915,7 +921,7 @@ export const data = dict({
   dl_t_reports: ['{n}\u00a0ta xabarga javob berish', 'ответить на {n}\u00a0{n:сообщение|сообщения|сообщений}', '{n}\u00a0{n:report|reports} to answer'],
   dl_t_publish: ["e'lon qilish", 'опубликовать', 'publish it'],
   dl_t_confirm: ['dasturini tasdiqlash', 'подтвердить программу', 'confirm a programme'],
-  dl_t_recognition: ['tan olinganini tasdiqlash', 'подтвердить признание', 'confirm its recognition'],
+  dl_t_recognition: ['akkreditatsiyasini tasdiqlash', 'подтвердить аккредитацию', 'confirm its accreditation'],
   dl_t_none: ['Hech narsa', 'Ничего', 'Nothing'],
 
   // a new institution

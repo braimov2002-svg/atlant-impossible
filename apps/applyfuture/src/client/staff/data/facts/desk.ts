@@ -1,7 +1,7 @@
 // The desk of one institution, or of one country: its facts, the pages they were taken from, and everything
 // one does with them. <FactsDesk> (index.tsx) stands around a page; useDesk() gives its pieces what they need.
 import { createContext, useContext, useMemo, useRef, useState } from 'react';
-import { cleanFact, PROGRAM_TABLES, TABLES, type FactRow, type FactTable } from '../../../../shared/facts';
+import { cleanFact, lacksProof, PROGRAM_TABLES, TABLES, type FactRow, type FactTable } from '../../../../shared/facts';
 import type { Currency, Text3 } from '../../../../shared/names';
 import type { DataCountryDetail, DataFact, DataInstitution, DataProgram, DataSource, FactRef, FactsDone } from '../../../../shared/types';
 import { api, ApiError } from '../../../api';
@@ -310,7 +310,8 @@ export function useDeskOf(of: Place): Desk {
     trouble: (x) => {
       const s = known.source(x);
       if (!s) return 'no_source';
-      if (s.kind === 'other') return 'source';
+      const lacks = lacksProof(x.table, s.kind);
+      if (lacks) return lacks;
       if (cleanFact(x.table, x.row).problems.length) return 'wrong';
       return isOpened(s) ? null : 'not_opened';
     },

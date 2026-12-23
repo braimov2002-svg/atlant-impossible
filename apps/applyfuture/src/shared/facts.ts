@@ -297,6 +297,9 @@ export const cleanInstitution = (raw: unknown, strict = false): Cleaned => {
   return { row, problems: strict ? [...problems, ...strange(input, INSTITUTION_FIELDS, ['sources', 'accreditations', 'programs', 'source'])] : problems };
 };
 export const cleanSource = (raw: unknown): Cleaned => cleanFields(SOURCE_FIELDS, isObject(raw) ? raw : {}, true);
+/** Why nothing can be confirmed from a page of this kind; null – it can. That a place is recognised is said by the register, not by the place itself. */
+export const lacksProof = (table: FactTable, kind: string | null): 'source' | 'register' | null =>
+  !kind || kind === 'other' ? 'source' : table === 'accreditations' && kind !== 'register' ? 'register' : null;
 
 // --- the database and back ---------------------------------------------------
 

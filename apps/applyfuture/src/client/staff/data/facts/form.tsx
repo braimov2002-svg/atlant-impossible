@@ -2,7 +2,7 @@
 // desk.edit(facts) and desk.add(tables, …); FactsDesk shows it.
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { flushSync } from 'react-dom';
-import { cleanFact, TABLES, type FactRow, type FactTable, type Raw } from '../../../../shared/facts';
+import { cleanFact, lacksProof, TABLES, type FactRow, type FactTable, type Raw } from '../../../../shared/facts';
 import type { TeachLang, Text3 } from '../../../../shared/names';
 import type { DataFact } from '../../../../shared/types';
 import { ApiError } from '../../../api';
@@ -12,7 +12,7 @@ import { Banner, Btn, Choice, ErrorLine, Icon, Select, stopAtWrong, Tick } from 
 import { ChangeList, FactLine } from './card';
 import { isOpened, keyOf, parentsOf, Stopped, useCountry, useDesk, type Editing } from './desk';
 import { Cell, FactFields, fieldsFor, type Control } from './fields';
-import { OpenedLine, OpenPage, SourceFields, useSourceFields } from './source';
+import { EMPTY, OpenedLine, OpenPage, SourceFields, useSourceFields } from './source';
 import { extrasOf } from './words';
 
 const slug = (s: string) => s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50).replace(/-+$/, '');
@@ -42,10 +42,13 @@ export function FactForm({ editing }: { editing: Editing }) {
   /** What of it nobody typed: carried over from the last one, or taken over from a colleague. */
   const [given, setGiven] = useState<Raw>({});
   const raw: Raw = useMemo(() => ({ ...begin, ...typed }), [begin, typed]);
-  const [source, setSource] = useState<number | null>(first ? first.source_id : 'facts' in editing ? null : (editing.source ?? (desk.sources.length === 1 ? desk.sources[0].id : null)));
+  /** For a recognition alone only a register will do: where there is none yet, one begins with adding it. */
+  const register = !first && tables.length === 1 && table === 'accreditations';
+  const pages = register ? desk.sources.filter((s) => !lacksProof(table, s.kind)) : desk.sources;
+  const [source, setSource] = useState<number | null>(first ? first.source_id : 'facts' in editing ? null : (editing.source ?? (pages.length === 1 ? pages[0].id : null)));
   const page = desk.source({ source_id: source });
-  const [adding, setAdding] = useState(!desk.sources.length);
-  const fresh = useSourceFields();
+  const [adding, setAdding] = useState(!pages.length);
+  const fresh = useSourceFields(register ? { ...EMPTY, kind: 'register' } : undefined);
 
   const [tried, setTried] = useState(false);
   const [left, setLeft] = useState<ReadonlySet<string>>(new Set());
@@ -89,7 +92,8 @@ export function FactForm({ editing }: { editing: Editing }) {
     onLeft: (k) => setLeft((old) => (old.has(k) ? old : new Set([...old, k]))),
   };
 
-  const ready = !!page && page.kind !== 'other' && isOpened(page);
+  const lacks = page && lacksProof(table, page.kind);
+  const ready = !!page && !lacks && isOpened(page);
   const extras = extrasOf(table);
   const scope = [...(table !== 'intakes' && extras.includes('term') ? ['term'] : []), ...(extras.includes('citizenship') ? ['citizenship'] : [])];
   /** Mistakes for which no field is on the form: said at its end, so that nothing is refused without a word. */
@@ -231,7 +235,7 @@ export function FactForm({ editing }: { editing: Editing }) {
         </div>
         <div className="whole stack g12">
           {!facts.length && !clash && <Tick checked={more} onChange={setMore}>{t('then_more')}</Tick>}
-          {!ready && <p className="small muted">{t(!page ? 'confirm_after_choosing' : page.kind === 'other' ? 'why_source' : 'confirm_after_opening')}</p>}
+          {!ready && <p className="small muted">{t(!page ? 'confirm_after_choosing' : lacks ? `why_${lacks}` : 'confirm_after_opening')}</p>}
           {elsewhere.map((p) => <p className="field-error" role="alert" key={p.key + p.text}><Icon name="warning-circle/fill" size={18} />{p.label}: {p.text}</p>)}
           <ErrorLine error={error} />
         </div>

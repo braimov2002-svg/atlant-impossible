@@ -267,6 +267,23 @@ describe('confirming', () => {
     }
   });
 
+  it('of a recognition is possible from a register only: no place says of itself that it is recognised', async () => {
+    // Without it nothing can be published: the list of the country says so.
+    const recognised = async () => (await does(staff)('GET', '/data/institutions?country=KR')).institutions.find((x: { id: number }) => x.id === id).recognised;
+    expect(await recognised()).toBe(false);
+    for (const kind of ['official', 'portal', 'register']) {
+      const s = await does(staff)('POST', '/data/sources', { institution: id, url: `https://${kind}.example/recognised`, title: kind, kind, language: 'en' });
+      const f = of('accreditations');
+      await does(staff)('PUT', `/data/facts/accreditations/${f.id}`, { was: f.updated_at, source_id: s.id, row: f.row });
+      await looks(staff, s.id);
+      await reload();
+      expect(await why(staff, of('accreditations')), kind).toBe(kind === 'register' ? undefined : 'register');
+    }
+    await reload();
+    expect(of('accreditations')).toMatchObject({ state: 'confirmed' });
+    expect(await recognised()).toBe(true);
+  });
+
   it('looking at one page is no look at the page that is later put in its place', async () => {
     const s = await does(staff)('POST', '/data/sources', { institution: id, url: 'https://confirming.example/old', title: 'Papers', kind: 'official', language: 'en' });
     const f = of('required_documents');

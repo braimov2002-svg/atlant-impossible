@@ -24,6 +24,7 @@ export const todoOf = (x: DataPlace, open: boolean, { t }: RowWords): string[] =
     x.drafts > 0 && t('dl_to_compare', { n: x.drafts }),
     x.old > 0 && t('dl_t_old', { n: x.old }),
     x.reports > 0 && t('dl_t_reports', { n: x.reports }),
-    x.state === 'draft' && x.programs > 0 && !x.drafts && t(x.confirmed ? 'dl_t_publish' : 'dl_t_confirm'),
-    stateOf(x, open) === 'unseen' && t(x.confirmed ? 'dl_t_recognition' : 'dl_t_confirm'),
+    !x.recognised && t('dl_t_recognition'),
+    (x.state === 'draft' ? x.programs > 0 && !x.drafts && !x.confirmed : stateOf(x, open) === 'unseen' && (x.recognised || !x.confirmed)) && t('dl_t_confirm'),
+    x.state === 'draft' && x.recognised && x.confirmed > 0 && !x.drafts && t('dl_t_publish'),
   ].filter((s) => s !== false);

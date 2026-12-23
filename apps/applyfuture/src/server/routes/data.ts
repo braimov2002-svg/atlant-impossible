@@ -3,7 +3,7 @@
 // hiding and deleting an institution, and everything about countries, is for the admin.
 import { Hono } from 'hono';
 import { tashkentToday } from '../../shared/dates';
-import { cleanFact, cleanInstitution, cleanSource, columnsOf, INSTITUTION_FIELDS, spec, TABLES, toColumns, type FactRow, type FactTable, type Raw } from '../../shared/facts';
+import { cleanFact, cleanInstitution, cleanSource, columnsOf, INSTITUTION_FIELDS, lacksProof, spec, TABLES, toColumns, type FactRow, type FactTable, type Raw } from '../../shared/facts';
 import { CITIZENSHIPS, CURRENCIES, type Text3 } from '../../shared/names';
 import { REPORT_PARTS, type DataCountry, type DataDesk, type DataGroup, type DataLine, type DataReport, type FactRef, type FactsDone } from '../../shared/types';
 import { refreshDrafts } from '../apps';
@@ -578,7 +578,8 @@ app.post('/confirm', async (c) => {
   const db = c.env.DB;
   const today = tashkentToday();
   const { good, refused, place, land, tables } = await asked(c, (table, r) => {
-    if (!r.source_kind || r.source_kind === 'other') return 'source';
+    const lacks = lacksProof(table, r.source_kind);
+    if (lacks) return lacks;
     if (cleanFact(table, factOf(table, r, today).row).problems.length) return 'wrong';
     return r.opened ? null : 'not_opened';
   });

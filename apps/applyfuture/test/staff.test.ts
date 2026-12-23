@@ -204,7 +204,7 @@ describe('the queue', () => {
 
   it('an erased student is gone from the lists, the results stay in the numbers', async () => {
     const s = await learner('Malika Karimova', { manager: staff.id });
-    await put(s.id, 'rejected', { staff_id: staff.id, sent_at: `${today} 01:00:00`, decided_at: `${today} 01:00:00` });
+    const app = await put(s.id, 'rejected', { staff_id: staff.id, sent_at: `${today} 01:00:00`, decided_at: `${today} 01:00:00` });
     await eraseStudent(env, s.id);
     for (const who of [staff, admin]) {
       expect(await queue(who.c, '?filter=all')).toEqual({ applications: [], counts: NONE });
@@ -217,6 +217,12 @@ describe('the queue', () => {
       expect(await who.c('GET', `/staff/students/${s.id}`)).toEqual(gone);
       expect(await who.c('PATCH', `/staff/students/${s.id}`, { manager_id: who.id })).toEqual(gone);
       expect(await who.c('PATCH', `/staff/students/${s.id}/profile`, { person: { surname: 'Karimova', given: 'Malika' } })).toEqual(gone);
+    }
+    // Whoever had it open writes nothing about them any more: nobody would ever erase that.
+    for (const who of [staff, admin]) {
+      for (const [method, path, body] of [['GET', ''], ['POST', '/notes', { note: 'Malika Karimova' }], ['PATCH', '/work', { interview_place: 'Malika' }], ['POST', '/status', { status: 'review', note: 'Malika' }]] as const) {
+        expect(await who.c(method, `/applications/${app}${path}`, body), `${method} ${path}`).toEqual({ status: 404, body: { error: 'not_found' } });
+      }
     }
     expect(await one('SELECT name, manager_id FROM users WHERE id = ?', s.id)).toEqual({ name: '', manager_id: null });
     expect(await many('SELECT 1 FROM profiles')).toEqual([]);

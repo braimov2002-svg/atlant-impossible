@@ -71,20 +71,6 @@
       "language": "en",
       "seen_at": "2026-12-22"
     },
-    "kyunghee-guide": {
-      "url": "https://iadmission.khu.ac.kr/upload/contents/202608/202608140232586120.pdf",
-      "title": "Kyung Hee University: undergraduate admission guide for international students, spring 2027 (PDF of 14 August 2026): visa information p. 69, family papers by country p. 71",
-      "kind": "official",
-      "language": "en",
-      "seen_at": "2026-12-22"
-    },
-    "kyunghee-graduate": {
-      "url": "https://iadmission.khu.ac.kr/upload/contents/202609/202609030457450100.pdf",
-      "title": "Kyung Hee University: graduate admission guide for international students, spring 2027 (PDF of 3 September 2026), p. 46: proof of language",
-      "kind": "official",
-      "language": "en",
-      "seen_at": "2026-12-22"
-    },
     "jeonbuk-notice": {
       "url": "https://ioffice.jbnu.ac.kr/bbs/ioffice/5310/401183/artclView.do",
       "title": "Jeonbuk National University, Jeonju: notice on graduate admission, spring 2027 (changed on 18 November 2026)",
@@ -291,33 +277,6 @@
     {
       "kind": "document",
       "levels": [
-        "master",
-        "phd"
-      ],
-      "note": {
-        "en": "The embassy may want further proof of language before it gives the visa; that depends on the embassy and on you. Ask it before you apply which certificate it takes.",
-        "uz": "Viza berishdan oldin elchixona til bo'yicha qo'shimcha hujjat so'rashi mumkin; bu elchixonaga va sizning holatingizga bog'liq. Topshirishdan oldin qaysi sertifikat kerakligini undan so'rang.",
-        "ru": "Перед выдачей визы посольство может попросить дополнительное подтверждение языка; это зависит от посольства и от вашего случая. Спросите там до подачи, какой сертификат подойдёт."
-      },
-      "source": "kyunghee-graduate",
-      "quote": "Additional language skills may … be required for visa issuance depending on the application … diplomatic office and the individual … circumstances of the student"
-    },
-    {
-      "kind": "document",
-      "levels": [
-        "bachelor"
-      ],
-      "note": {
-        "en": "Kyung Hee University advises everyone who needs a visa to have documents about the parents' work and income ready. What is asked differs from office to office, so ask the embassy.",
-        "uz": "Kyung Hee universiteti viza kerak bo'lganlarga ota-onaning ish joyi va daromadi haqidagi ma'lumotnomalarni oldindan tayyorlab qo'yishni maslahat beradi. Talablar idoraga qarab farq qiladi, elchixonadan so'rang.",
-        "ru": "Университет Кёнхи советует всем, кому нужна виза, заранее подготовить справки о работе и доходах родителей. Требования в разных ведомствах отличаются, спросите в посольстве."
-      },
-      "source": "kyunghee-guide",
-      "quote": "In case of applicants who need Visa, document preparation in advance is highly recommended for fast Visa issuance. … Document: ‘The Proof of Employment of parents’ and ‘The Proof of Income of parents’ … This information may vary from each immigration office"
-    },
-    {
-      "kind": "document",
-      "levels": [
         "bachelor",
         "master",
         "phd"
@@ -339,16 +298,6 @@
       },
       "source": "dongseo-guide",
       "quote": "For applications such as the issuance of a Certificate for Visa Issuance, documents that require consular legalization may be accepted with either traditional consular authentication (for non-member countries) or Apostille certification (for member countries). … Status of Apostille Member Countries (as of July 9, 2026) … Uzbekistan"
-    },
-    {
-      "kind": "document",
-      "note": {
-        "en": "For Uzbekistan, Kazakhstan, Kyrgyzstan, Ukraine and Thailand the document about your family is the birth certificate.",
-        "uz": "O'zbekiston, Qozog'iston, Qirg'iziston, Ukraina va Tailand uchun oila haqidagi hujjat – tug'ilganlik guvohnomasi.",
-        "ru": "Для Узбекистана, Казахстана, Кыргызстана, Украины и Таиланда документ о семье – свидетельство о рождении."
-      },
-      "source": "kyunghee-guide",
-      "quote": "Regional Family Relations Certificate document(Example) … Kyrgyzstan·Kazakhstan·Uzbekistan·Ukraina·Thailand birth certificate … The Sources from Republic of Korea Immigration Service"
     },
     {
       "kind": "document",

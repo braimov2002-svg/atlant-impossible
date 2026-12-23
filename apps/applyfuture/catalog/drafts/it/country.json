@@ -62,13 +62,6 @@
       "language": "en",
       "seen_at": "2026-12-23"
     },
-    "padua-permit": {
-      "url": "https://www.unipd.it/en/soggiorni-superiori-90-giorni-studenti",
-      "title": "University of Padua: residence permit for stays of more than 90 days, fees and work",
-      "kind": "official",
-      "language": "en",
-      "seen_at": "2026-12-23"
-    },
     "amb-legal": {
       "url": "https://ambtashkent.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/legalizzazione-e-traduzione-dei-documenti/",
       "title": "Embassy of Italy in Tashkent: legalisation and translation of documents",
@@ -312,28 +305,6 @@
       },
       "source": "y-first",
       "quote": "Within 8 (eight) working days from your arrival in Italy on a type D “national” visa for study (university enrolment), you must make an appointment to apply for a permit of stay"
-    },
-    {
-      "kind": "work",
-      "note": {
-        "en": "Work beside your studies: at most 20 hours a week and 1,040 hours a year, with a residence permit for study.",
-        "uz": "O'qish bilan birga ishlash: o'qish uchun yashash ruxsatnomasi bilan haftasiga ko'pi bilan 20 soat, yiliga 1 040 soat.",
-        "ru": "Работа во время учёбы: с видом на жительство для учёбы не больше 20 часов в неделю и 1 040 часов в год."
-      },
-      "source": "padua-permit",
-      "quote": "The holder of a residence permit for study or training purposes may carry out work activities for no more than 20 hours per week, which may also be accumulated, over fifty-two weeks, without prejudice to the annual limit of 1040 hours."
-    },
-    {
-      "kind": "fee",
-      "amount": 70.46,
-      "currency": "EUR",
-      "note": {
-        "en": "Residence permit for one year: 70.46 euro for the card; besides it 16 euro for a stamp and 30 euro for the service, all paid in Italy.",
-        "uz": "Bir yillik yashash ruxsatnomasi: karta uchun 70,46 yevro; bundan tashqari 16 yevro gerb markasi va 30 yevro xizmat haqi, hammasi Italiyada to'lanadi.",
-        "ru": "Вид на жительство на год: 70,46 евро за карту; кроме того 16 евро за гербовую марку и 30 евро за услугу, всё платят в Италии."
-      },
-      "source": "padua-permit",
-      "quote": "€ 16.00 for 1 revenue stamp (which can be purchased from a tobacconist's) … € 30.00 for service costs … € 70.46 for the issue of the electronic residence permit valid for 1 year"
     }
   ]
 }

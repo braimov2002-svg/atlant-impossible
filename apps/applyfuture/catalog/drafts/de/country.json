@@ -1,44 +1,9 @@
 {
   "country": "DE",
   "sources": {
-    "hd-visa": {
-      "url": "https://www.uni-heidelberg.de/en/study/application-enrolment/study-requirements/regulations-for-international-students-visa",
-      "title": "Heidelberg University: regulations for international students, visa",
-      "kind": "official",
-      "language": "en",
-      "seen_at": "2026-12-23"
-    },
-    "hd-residence": {
-      "url": "https://www.uni-heidelberg.de/en/regulations-for-international-students-residence-permit",
-      "title": "Heidelberg University: regulations for international students, residence permit",
-      "kind": "official",
-      "language": "en",
-      "seen_at": "2026-12-23"
-    },
-    "hd-jobs": {
-      "url": "https://www.uni-heidelberg.de/en/international-students-jobs-and-internships-while-studying",
-      "title": "Heidelberg University: jobs and internships while studying",
-      "kind": "official",
-      "language": "en",
-      "seen_at": "2026-12-23"
-    },
     "ks-visa": {
       "url": "https://www.uni-kassel.de/uni/en/international/coming-to-kassel/welcome-centre/visa-entry-and-residence-issues.html",
       "title": "University of Kassel, Welcome Centre: visa, entry and residence issues",
-      "kind": "official",
-      "language": "en",
-      "seen_at": "2026-12-23"
-    },
-    "kn-degree": {
-      "url": "https://www.htwg-konstanz.de/en/information-for/international-degree-seeking-students",
-      "title": "HTWG Konstanz: questions and answers for international students",
-      "kind": "official",
-      "language": "en",
-      "seen_at": "2026-12-23"
-    },
-    "kn-visas": {
-      "url": "https://www.htwg-konstanz.de/en/academics/center-for-international-students-konstanz/recognition-of-certificates/visas",
-      "title": "HTWG Konstanz, Center for International Students (Studienkolleg): visas",
       "kind": "official",
       "language": "en",
       "seen_at": "2026-12-23"
@@ -78,62 +43,6 @@
       }
     },
     {
-      "kind": "other",
-      "source": "hd-visa",
-      "quote": "Students from all other countries must apply for an entry visa for Germany for study purposes at the German embassy or consulate in their home country.",
-      "note": {
-        "en": "Entry visa for study: citizens of Uzbekistan are not on the page's list of those who enter without one. First comes an online application on the site of the German mission, then the papers. Apply as soon as you have the letter of admission.",
-        "uz": "O'qish uchun kirish vizasi: O'zbekiston fuqarolari sahifadagi vizasiz kiradiganlar ro'yxatida yo'q. Avval Germaniya vakolatxonasi saytida onlayn ariza, keyin hujjatlar. Qabul xatini olishingiz bilan murojaat qiling.",
-        "ru": "Въездная виза для учёбы: граждан Узбекистана нет в списке тех, кто въезжает без неё. Сначала онлайн-заявление на сайте представительства Германии, затем документы. Подавайте сразу после письма о зачислении."
-      }
-    },
-    {
-      "kind": "other",
-      "source": "kn-visas",
-      "quote": "Allow sufficient time for the visa procedure, as it can take several months.",
-      "note": {
-        "en": "Time for the visa: it can take several months.",
-        "uz": "Viza muddati: bir necha oy ketishi mumkin.",
-        "ru": "Срок оформления визы: может занять несколько месяцев."
-      }
-    },
-    {
-      "kind": "other",
-      "source": "kn-visas",
-      "quote": "Under no circumstances should you enter Germany with a tourist visa, as this cannot subsequently be converted into a visa for the purpose of studying or applying to study.",
-      "note": {
-        "en": "Never travel with a tourist visa: it cannot be changed into a student visa in Germany.",
-        "uz": "Hech qachon turist vizasi bilan bormang: Germaniyada uni talabalik vizasiga almashtirib bo'lmaydi.",
-        "ru": "Никогда не въезжайте по туристической визе: в Германии её нельзя поменять на учебную."
-      }
-    },
-    {
-      "kind": "other",
-      "levels": [
-        "language"
-      ],
-      "source": "kn-visas",
-      "quote": "Language course visa for educational activities from 3 months to 1 year for participation in German courses",
-      "note": {
-        "en": "Visa for a German course: for courses of 3 months to 1 year. The same page warns that it cannot later be turned into a student visa.",
-        "uz": "Nemis tili kursi vizasi: 3 oydan 1 yilgacha bo'lgan kurslar uchun. O'sha sahifada uni keyin talabalik vizasiga aylantirib bo'lmasligi aytilgan.",
-        "ru": "Виза на курс немецкого: для курсов от 3 месяцев до 1 года. Там же сказано, что позже её нельзя превратить в студенческую."
-      }
-    },
-    {
-      "kind": "other",
-      "levels": [
-        "foundation"
-      ],
-      "source": "kn-visas",
-      "quote": "Period of validity: three months. It gives you the opportunity to meet the requirements for admission (successful completion of the entrance test).The period of stay can be extended by a maximum of six months. If you are admitted to the Studienkolleg during this time, you can apply for a residence permit for study purposes.",
-      "note": {
-        "en": "Visa for applying to study: for people without an admission yet, for example before the entrance test of the Studienkolleg. Three months, at most six more; after admission a residence permit for study follows.",
-        "uz": "O'qishga ariza berish vizasi: hali qabul qilinmaganlar uchun, masalan Studienkolleg kirish testidan oldin. Uch oy, ko'pi bilan yana olti oy; qabuldan keyin o'qish uchun yashash ruxsatnomasi olinadi.",
-        "ru": "Виза для поступления: для тех, кто ещё не зачислен, например перед вступительным тестом Studienkolleg. Три месяца, продление не более чем на шесть; после зачисления оформляют вид на жительство для учёбы."
-      }
-    },
-    {
       "kind": "document",
       "source": "ks-visa",
       "quote": "usually required documents: Valid passport",
@@ -161,67 +70,6 @@
         "en": "Health insurance from the first day in Germany; travel insurance for the days before the semester begins.",
         "uz": "Germaniyadagi birinchi kundan tibbiy sug'urta; semestr boshlangunicha sayohat sug'urtasi.",
         "ru": "Медицинская страховка с первого дня в Германии; до начала семестра – туристическая."
-      }
-    },
-    {
-      "kind": "language",
-      "source": "kn-visas",
-      "quote": "Proof of any German language proficiency",
-      "note": {
-        "en": "Proof of German, if you have one, belongs to the papers for the visa.",
-        "uz": "Nemis tili hujjati, agar bo'lsa, viza hujjatlariga kiradi.",
-        "ru": "Подтверждение немецкого, если оно есть, входит в документы на визу."
-      }
-    },
-    {
-      "kind": "document",
-      "source": "kn-visas",
-      "quote": "Possibly a health certificate",
-      "note": {
-        "en": "Health certificate: it may be asked for.",
-        "uz": "Salomatlik haqida ma'lumotnoma: so'ralishi mumkin.",
-        "ru": "Медицинская справка: её могут попросить."
-      }
-    },
-    {
-      "kind": "fee",
-      "amount": 100,
-      "currency": "EUR",
-      "source": "hd-residence",
-      "quote": "100 € (new residence permit)",
-      "note": {
-        "en": "Fee for the first residence permit, which you ask for in Germany before the visa runs out. An extension costs 93 euros. The sums are those named by the page of Heidelberg University.",
-        "uz": "Birinchi yashash ruxsatnomasi to'lovi; u Germaniyada viza tugashidan oldin so'raladi. Uzaytirish 93 yevro. Summalar Heidelberg universiteti sahifasidan olingan.",
-        "ru": "Сбор за первый вид на жительство, его запрашивают в Германии до окончания визы. Продление стоит 93 евро. Суммы указаны по странице Гейдельбергского университета."
-      }
-    },
-    {
-      "kind": "work",
-      "levels": [
-        "bachelor",
-        "master"
-      ],
-      "source": "hd-jobs",
-      "quote": "Students holding a residence permit for study purposes (§16b) are permitted to undertake dependent employment (i.e. non-self-employed work) for up to 140 full days or 280 half days per year. … During the lecture period, only a job of up to 20 hours per week may be carried out.",
-      "note": {
-        "en": "Work beside studies: up to 140 full or 280 half days a year without a separate permit, and no more than 20 hours a week while lectures run.",
-        "uz": "O'qish bilan birga ishlash: alohida ruxsatsiz yiliga 140 to'liq yoki 280 yarim kun, darslar paytida haftasiga ko'pi bilan 20 soat.",
-        "ru": "Работа во время учёбы: до 140 полных или 280 половинных дней в год без отдельного разрешения, в период лекций не больше 20 часов в неделю."
-      }
-    },
-    {
-      "kind": "work",
-      "levels": [
-        "bachelor",
-        "master",
-        "phd"
-      ],
-      "source": "kn-degree",
-      "quote": "After successfully completing their studies, international graduates can also apply for a residence permit valid for up to 18 months to look for a job in Germany.",
-      "note": {
-        "en": "After the degree you may stay up to 18 months to look for work.",
-        "uz": "Diplomdan keyin ish izlash uchun 18 oygacha qolish mumkin.",
-        "ru": "После диплома можно остаться до 18 месяцев для поиска работы."
       }
     }
   ]

@@ -79,7 +79,6 @@ function Questionnaire() {
     <AskedBox value={asked}>
       <div className="an">
         <div className="an-main">
-          {at === 0 && <p className="page-lead">{t('lead')}</p>}
           <nav className="an-way" aria-label={t('steps')}>
             <ol>
               {ORDER.map((s, i) => <Station key={s} s={s} n={i + 1} here={s === step} done={tally.is !== 'loading' && isDone(s, p, asked, seen)} to={to({ step: s })} />)}
@@ -87,6 +86,7 @@ function Questionnaire() {
           </nav>
           <div className="an-form" onKeyDown={nextOnEnter}>
             <h2 ref={top} tabIndex={-1} className="h1 pf-top">{title(step)}<span className="sr">, {t('step_n', { n: at + 1, all: ORDER.length })}</span></h2>
+            {at === 0 && <p className="page-lead">{t('lead')}</p>}
             {questionsOf(step, p, asked, seen).map((q) => { const Ask = ASK[q]; return <Ask key={q} />; })}
           </div>
           {last && <Rest tally={tally} to={to} />}
@@ -104,7 +104,7 @@ function Questionnaire() {
             <TallyPanel tally={tally} action={<Btn kind="soft" full to={way.to}>{way.long}</Btn>}><Kept /></TallyPanel>
           </div>
         ) : (
-          <TallyBar tally={tally} action={<Btn kind={last || next ? 'main' : 'soft'} size="s" to={way.to}>{way.short}</Btn>}>
+          <TallyBar tally={tally} action={<Btn kind="soft" size="s" to={way.to}>{way.short}</Btn>}>
             {state === 'failed' && <Failed />}
           </TallyBar>
         )}

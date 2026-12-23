@@ -21,6 +21,7 @@
 .an-main { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); container-type: inline-size; }
 .an-form { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); padding-top: 4px; }
 .an-form > .h1 { margin-bottom: -12px; }
+.an-form > .page-lead { margin-block: -20px -8px; }
 .an-onward { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 24px; border-top: 1px solid var(--line); }
 .an-rest { display: grid; gap: 10px; }
 .an-rest li { padding-block: 6px; }

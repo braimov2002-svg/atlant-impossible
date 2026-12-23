@@ -38,7 +38,7 @@ export default function Settings() {
   return (
     <Page title={t('settings')} back={slim ? (student ? '/profile' : '/staff/more') : undefined}>
       <div className="stack g12">
-        <p className="answer">{me.name}</p>
+        <p className="h1">{me.name}</p>
         <Address />
       </div>
       <div>

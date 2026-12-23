@@ -51,7 +51,7 @@
 /* On a phone the last line touched would stay underlined. */
 @media (hover: hover) { .pa-row:has(.pa-whole):hover .row-title { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; } }
 @media (max-width: 599px) {
-  .btn.pa-do { width: 44px; padding: 0; }
+  .btn.pa-do { width: 48px; padding: 0; }
   .pa-do > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .route.pa-line > li { padding-left: 36px; }
 }
@@ -64,7 +64,8 @@
 .pa-mine[aria-current] { background: var(--tint); }
 /* Stays beside the list and ends where the window does, over the empty space below the page too. */
 .pa-shelf { max-height: calc(100dvh - 86px); margin: 14px -12px -72px; padding: 0 12px 20px; overflow-y: auto; scrollbar-width: thin; }
-.pa-shelf h3 { margin-bottom: 4px; }
+.section-head + .pa-all { margin-top: 18px; }
+:is(.pa-shelf, .pa-all) h3 { margin-bottom: 4px; }
 
 /* --- who asks for it ------------------------------------------------------ */
 .pa-asked, .pa-original { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; }

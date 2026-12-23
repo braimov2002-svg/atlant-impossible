@@ -95,6 +95,7 @@
 .rs-body.beside { grid-template-columns: minmax(0, 1fr) 288px; grid-template-rows: auto 1fr; column-gap: 48px; }
 .rs-side { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: calc(var(--top) + 24px); align-self: start; max-height: calc(100dvh - var(--top) - 48px); margin-right: -12px; padding: 2px 12px 40px 2px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; mask-image: linear-gradient(#000 calc(100% - 40px), transparent); }
 .rs-list { display: grid; align-content: start; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+.rs-list > p:first-child + .fr-list { margin-top: -14px; } /* its first line has room above it already */
 /* What was found is read aloud from here; with nothing to say it takes no room. */
 .rs-hits:empty { position: absolute; }
 .rs-filters { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
@@ -129,6 +130,8 @@
   .rs-chips { flex-wrap: nowrap; margin-inline: calc(var(--gap) * -1); padding: 4px var(--gap); overflow-x: auto; overscroll-behavior-x: contain; scroll-padding-inline: var(--gap); scrollbar-width: none; }
   .rs-chips > li { flex: none; }
   .rs-chip { white-space: nowrap; }
+  .rs-active > .split { margin-block: -8px; }
+  .rs-body { gap: 14px; }
 }
 @media (hover: hover) { .rs-chip:hover { background: var(--tint); } .rs-chip:hover > .icon { color: var(--ink); } }
 

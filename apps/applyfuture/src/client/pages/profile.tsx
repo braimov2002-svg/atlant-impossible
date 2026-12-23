@@ -24,7 +24,7 @@ import '../css/profile.css';
 export default function Profile({ params }: PageProps) {
   const q = useProfile();
   const wide = useMedia('(min-width: 1100px)'); // as in profile.css
-  const slim = useMedia('(max-width: 899px)');
+  const slim = useMedia('(max-width: 1023px)');
   const t = useT(profile);
   const name = useT(sections);
   const part = SECTIONS.find((s) => s === params.section);

@@ -22,7 +22,7 @@ export default function Settings() {
   const { lang, setLang, theme, setTheme, online, signOut, versions } = useApp();
   const me = useMe();
   const t = useT(settings);
-  const slim = useMedia('(max-width: 899px)');
+  const slim = useMedia('(max-width: 1023px)');
   const [sheet, setSheet] = useState<'name' | 'password' | 'delete' | null>(null);
   const out = useAction();
   const take = useAction();

@@ -113,6 +113,41 @@
       "kind": "official",
       "language": "en",
       "seen_at": "2026-12-23"
+    },
+    "lei": {
+      "url": "https://lei.pusan.ac.kr/page?menuCD=000000000000207",
+      "title": "언어교육원: 한국어강좌 정규과정 (Language Education Institute: regular Korean course, terms of 2027 and 2028, price)",
+      "kind": "official",
+      "language": "ko",
+      "seen_at": "2026-12-23"
+    },
+    "lei-apply": {
+      "url": "https://lei.pusan.ac.kr/page?menuCD=000000000000209",
+      "title": "언어교육원: 신청절차 및 환불규정, 제출서류 (how to apply, refunds, papers by nationality)",
+      "kind": "official",
+      "language": "ko",
+      "seen_at": "2026-12-23"
+    },
+    "lei-rules": {
+      "url": "https://lei.pusan.ac.kr/page?menuCD=000000000000210",
+      "title": "언어교육원: 시험과 성적평가, 장학 (marks, attendance, scholarships)",
+      "kind": "official",
+      "language": "ko",
+      "seen_at": "2026-12-23"
+    },
+    "lei-insurance": {
+      "url": "https://lei.pusan.ac.kr/page?menuCD=000000000000219",
+      "title": "언어교육원: 보험 및 의료기관 (insurance and medical care)",
+      "kind": "official",
+      "language": "ko",
+      "seen_at": "2026-12-23"
+    },
+    "lei-dorm": {
+      "url": "https://lei.pusan.ac.kr/page?menuCD=000000000000285",
+      "title": "언어교육원: 기숙사 소개, 입퇴사절차 (dormitories: prices, days for spring 2027)",
+      "kind": "official",
+      "language": "ko",
+      "seen_at": "2026-12-23"
     }
   },
   "accreditations": [],
@@ -132,14 +167,14 @@
         "languages"
       ],
       "method": "portal",
-      "apply_url": "https://international.pusan.ac.kr/international/15206/subview.do",
+      "apply_url": "https://lei.pusan.ac.kr/page?menuCD=000000000000211",
       "note": {
-        "en": "The page is short: it names terms, application days and the price. Papers and other conditions stand on the site of the Language Education Institute (+82-51-510-7143, interedu@pusan.ac.kr); ask there before you pay.",
-        "uz": "Sahifa qisqa: unda choraklar, ariza kunlari va narx bor. Hujjatlar va boshqa shartlar Til ta'limi institutining saytida (+82-51-510-7143, interedu@pusan.ac.kr); to'lashdan oldin o'sha yerdan so'rang.",
-        "ru": "Страница короткая: семестры, дни подачи и цена. Документы и другие условия – на сайте Института языкового образования (+82-51-510-7143, interedu@pusan.ac.kr); спросите там, прежде чем платить."
+        "en": "Applications for spring 2027 closed on 18 December 2026. For every term the original papers must reach the institute by post before the intake ends, and it may close early once the places are gone. An afternoon group costs 1,350,000 won instead of 1,500,000. Contact for Central Asia: kha7575@pusan.ac.kr, +82-51-510-3510.",
+        "uz": "2027-yil bahori uchun ariza qabuli 2026-yil 18-dekabrda yopilgan. Har chorakda hujjatlarning asl nusxalari qabul tugaguncha pochta orqali institutga yetib borishi kerak; joylar tugasa, qabul oldinroq yopilishi mumkin. Tushdan keyingi guruh narxi 1 500 000 emas, 1 350 000 von. Markaziy Osiyo uchun aloqa: kha7575@pusan.ac.kr, +82-51-510-3510.",
+        "ru": "Приём на весну 2027 года закрылся 18 декабря 2026 года. На каждый семестр оригиналы документов должны прийти в институт почтой до конца приёма; если места кончатся, его закроют раньше. Группа после обеда стоит 1 350 000 вон вместо 1 500 000. Контакт для Центральной Азии: kha7575@pusan.ac.kr, +82-51-510-3510."
       },
-      "source": "course",
-      "quote": "Regular Korean Language Course … Online Application Period",
+      "source": "lei",
+      "quote": "한국어강좌 정규과정 개요 … 10주(200시간) … 오후반 1,350,000원 … 봄 2. 22.(월) ~ 4. 30.(금) '26. 11. 30.(월) ~ '26. 12. 18.(금) [English: regular Korean course; 10 weeks (200 hours); afternoon class 1,350,000 won; spring: classes 22 February – 30 April, papers taken 30 November – 18 December 2026]",
       "intakes": [
         {
           "opens": "2027-03-02",
@@ -156,15 +191,16 @@
         },
         {
           "opens": "2027-05-31",
+          "closes": "2027-06-18",
           "starts_on": "2027-08-23",
           "term": "2027-08",
           "note": {
-            "en": "Autumn term, until 5 November 2027. The closing day on the page contradicts itself: it says Friday 18 July, but 18 July 2027 is a Sunday, while 18 June is a Friday. Ask the institute, and be ready before 18 June.",
-            "uz": "Kuzgi chorak, 2027-yil 5-noyabrgacha. Sahifadagi oxirgi kun o'ziga zid: 18-iyul, juma deyilgan, ammo 2027-yil 18-iyul yakshanba, 18-iyun esa juma. Institutdan so'rang va 18-iyungacha tayyor bo'ling.",
-            "ru": "Осенний семестр, до 5 ноября 2027 года. Последний день на странице противоречит сам себе: указана пятница, 18 июля, но 18 июля 2027 года – воскресенье, а пятница – 18 июня. Спросите институт и будьте готовы до 18 июня."
+            "en": "Autumn term, until 5 November 2027. The English page of the international office says 18 July, but the institute that runs the course says Friday, 18 June: go by that.",
+            "uz": "Kuzgi chorak, 2027-yil 5-noyabrgacha. Xalqaro bo'limning inglizcha sahifasida 18-iyul deyilgan, ammo kursni olib boradigan institutda 18-iyun, juma: shunga qarang.",
+            "ru": "Осенний семестр, до 5 ноября 2027 года. На английской странице международного отдела указано 18 июля, но у института, который ведёт курс, – пятница, 18 июня: ориентируйтесь на неё."
           },
-          "source": "course",
-          "quote": "Autumn … August 23(Mon) ~ Nov 5(Fri) … May 31(Mon) ~ July 18(Fri)"
+          "source": "lei",
+          "quote": "가을 8. 23.(월) ~ 11. 5.(금) 5. 31.(월) ~ 6. 18.(금) [English: autumn: classes 23 August – 5 November; papers taken 31 May – 18 June]"
         },
         {
           "opens": "2027-08-30",
@@ -183,20 +219,64 @@
       "admission_requirements": [
         {
           "kind": "education",
-          "said": false,
-          "source": "course"
+          "need": "school",
+          "note": {
+            "en": "The page asks for the diploma of the last school you finished; a high school is the lowest it names.",
+            "uz": "Sahifa oxirgi tugatilgan o'qish joyi diplomini so'raydi; eng quyi nomlangani – o'rta maktab.",
+            "ru": "Страница просит диплом последней оконченной ступени; самая низкая из названных – средняя школа."
+          },
+          "source": "lei-apply",
+          "quote": "(원본) 최종 학력 졸업증명서 … 고등학교 졸업자 고등학교 졸업 학위증 또는 졸업 증명서 [English: (original) graduation certificate of the highest level finished; those who finished high school: high-school diploma or graduation certificate]"
+        },
+        {
+          "kind": "foreign",
+          "source": "lei",
+          "quote": "외국인 및 재외동포를 대상으로 10주 간 집중적으로 한국어 및 한국문화와 역사 등을 가르칩니다. [English: foreigners and overseas Koreans are taught Korean, Korean culture and history intensively for ten weeks]"
         },
         {
           "kind": "funds",
-          "said": false,
-          "source": "course"
+          "amount": 8000000,
+          "currency": "KRW",
+          "note": {
+            "en": "Your own account or a parent's. This is the sum for those who need a study visa; who already has another visa shows 4,000,000 won.",
+            "uz": "O'zingizning yoki ota-onangizning hisobi. Bu summa o'quv vizasi kerak bo'lganlar uchun; boshqa vizasi borlar 4 000 000 von ko'rsatadi.",
+            "ru": "Ваш счёт или счёт родителя. Это сумма для тех, кому нужна учебная виза; у кого уже есть другая, показывает 4 000 000 вон."
+          },
+          "source": "lei-apply",
+          "quote": "(원본) 본인 또는 부모명의의 은행잔고증명서 (800만원 이상) [English: (original) bank balance certificate in your own or a parent's name (8 million won or more)]"
+        },
+        {
+          "kind": "other",
+          "citizenship": "UZ",
+          "note": {
+            "en": "From Uzbekistan you first ask by e-mail whether you may apply at all: kha7575@pusan.ac.kr. Do it before you pay for any papers.",
+            "uz": "O'zbekistondan avval e-pochta orqali umuman topshirish mumkinligini so'raysiz: kha7575@pusan.ac.kr. Buni hujjatlarga pul sarflashdan oldin qiling.",
+            "ru": "Из Узбекистана сначала спрашивают по почте, можно ли вообще подать: kha7575@pusan.ac.kr. Сделайте это до того, как тратиться на документы."
+          },
+          "source": "lei-apply",
+          "quote": "아프리카, 베트남, 몽골, 우즈베키스탄 국적자는 신청 가능 여부를 각 지역 담당자에게 사전에 이메일로 문의해주시기 바랍니다. … kha7575@pusan.ac.kr [English: citizens of African countries, Vietnam, Mongolia and Uzbekistan: please ask the person in charge of your region by e-mail beforehand whether you can apply]"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "For a visa you register and pay for at least two terms at once, 3,000,000 won.",
+            "uz": "Viza uchun birdaniga kamida ikki chorakka yozilasiz va to'laysiz, 3 000 000 von.",
+            "ru": "Для визы записываются и платят сразу минимум за два семестра, 3 000 000 вон."
+          },
+          "source": "lei-apply",
+          "quote": "수강료 : 1,500,000원(1학기), 3,000,000원(2학기) … 어학연수 비자 신청 시 최소 2개 학기 등록 필수 [English: tuition 1,500,000 won (one term), 3,000,000 won (two terms); for a language-study visa you must register for at least two terms]"
         }
       ],
       "language_routes": [
         {
-          "kind": "certificate",
-          "said": false,
-          "source": "course"
+          "kind": "none",
+          "note": {
+            "en": "You can start from zero. Who knows some Korean takes a placement test at the institute a week before the start.",
+            "uz": "Noldan boshlash mumkin. Koreyschani biroz bilganlar boshlanishidan bir hafta oldin institutda daraja testini topshiradi.",
+            "ru": "Можно начать с нуля. Кто немного знает корейский, за неделю до начала сдаёт в институте тест на уровень."
+          },
+          "source": "lei",
+          "quote": "한국어에 대한 기초적 지식이 없는 지원자는 분반시험 생략 가능하며 해당 학생은 1급으로 배정 [English: applicants without basic knowledge of Korean may skip the placement test and are put into level 1]"
         }
       ],
       "tuition_fees": [
@@ -216,26 +296,197 @@
         },
         {
           "kind": "application",
-          "said": false,
-          "source": "course"
+          "amount_min": 80000,
+          "currency": "KRW",
+          "per": "once",
+          "note": {
+            "en": "Paid after your papers have passed. It is not given back.",
+            "uz": "Hujjatlaringiz ko'rikdan o'tgach to'lanadi. U qaytarilmaydi.",
+            "ru": "Платят после проверки документов. Его не возвращают."
+          },
+          "source": "lei-apply",
+          "quote": "전형료 : 80,000원(환불 불가) [English: application fee 80,000 won (not refundable)]"
+        },
+        {
+          "kind": "insurance",
+          "amount_min": 120000,
+          "currency": "KRW",
+          "per": "once",
+          "note": {
+            "en": "For two terms, six months; one term costs 80,000 won. It is a must unless you show a policy of your own.",
+            "uz": "Ikki chorak, olti oy uchun; bir chorak 80 000 von. O'z sug'urtangizni ko'rsatmasangiz, shart.",
+            "ru": "За два семестра, шесть месяцев; один стоит 80 000 вон. Обязательна, если нет своего полиса."
+          },
+          "source": "lei-insurance",
+          "quote": "1학기(3개월): 80,000원 2학기(6개월): 120,000원 [English: one term (3 months): 80,000 won; two terms (6 months): 120,000 won]"
+        },
+        {
+          "kind": "dormitory",
+          "amount_min": 750000,
+          "amount_max": 1500000,
+          "currency": "KRW",
+          "per": "term",
+          "note": {
+            "en": "The institute's own house costs 750,000 in a room for two and 1,200,000 alone, without meals. The halls on campus cost about 1,400,000 for men and 1,500,000 for women, with three meals a day. New students come first, but places can run out. In the institute's house water, electricity and gas are paid extra.",
+            "uz": "Institutning o'z uyi ikki kishilik xonada 750 000, yolg'iz 1 200 000, ovqatsiz. Kampusdagi yotoqxonalar erkaklarga taxminan 1 400 000, ayollarga 1 500 000, kuniga uch mahal ovqat bilan. Yangi talabalar birinchi, lekin joy yetmasligi mumkin. Institut uyida suv, elektr va gaz alohida to'lanadi.",
+            "ru": "Свой дом института: 750 000 в комнате на двоих и 1 200 000 одному, без питания. Общежития на кампусе: около 1 400 000 для мужчин и 1 500 000 для женщин, с трёхразовым питанием. Новичкам – в первую очередь, но мест может не хватить. В доме института вода, электричество и газ оплачиваются отдельно."
+          },
+          "source": "lei-dorm",
+          "quote": "생활관비 약 150만원 (학기마다 상이함) 식비(1일 3식)포함 … 생활관비 약 140만원 (학기마다 상이함) … 2인실 : 1인 75만원 / 1인실 : 120만원 (1학기 기준) 식사 미제공 [English: hall on campus about 1.5 million won (women) or about 1.4 million (men), different each term, three meals a day included; Jinung Ville: 750,000 won a person in a double room, 1.2 million for a single room, per term, no meals]"
         }
       ],
       "scholarships": [
         {
-          "said": false,
-          "note": {
-            "en": "The page names only discounts for students (30%) and staff (20%) of the university itself.",
-            "uz": "Sahifada faqat universitetning o'z talabalari (30%) va xodimlari (20%) uchun chegirma yozilgan.",
-            "ru": "На странице есть только скидки для студентов (30%) и сотрудников (20%) самого вуза."
+          "name": {
+            "en": "Best marks of your class: 20% or 10% off the next term",
+            "uz": "Guruhingizdagi eng yaxshi baholar uchun: keyingi chorakka 20% yoki 10% chegirma",
+            "ru": "За лучшие оценки в группе: скидка 20% или 10% на следующий семестр"
           },
-          "source": "course"
+          "covers": "part",
+          "note": {
+            "en": "20% for the best of a class, 10% for the second. In a class of fewer than eight only the best gets it.",
+            "uz": "Guruhning birinchisiga 20%, ikkinchisiga 10%. Guruhda sakkiz kishidan kam bo'lsa, faqat birinchisi oladi.",
+            "ru": "20% первому в группе, 10% второму. Если в группе меньше восьми человек, скидку получает только первый."
+          },
+          "source": "lei-rules",
+          "quote": "성적우수장학금 각 반의 성적 우수자 1등 직후 학기 등록 시에 수강료의 20% 지급 … 각 반의 성적 우수자 2등 직후 학기 등록 시에 수강료의 10% 지급 [English: scholarship for good marks: the best of each class gets 20% of the tuition of the next term, the second 10%]"
+        },
+        {
+          "name": {
+            "en": "One term free after four perfect ones",
+            "uz": "To'rtta a'lo chorakdan keyin bittasi bepul",
+            "ru": "Один семестр бесплатно после четырёх отличных"
+          },
+          "covers": "full",
+          "note": {
+            "en": "Once, after four terms in a row without a single absence or with a scholarship. You buy the textbooks yourself.",
+            "uz": "Bir marta, ketma-ket to'rt chorak birorta dars qoldirmagan yoki stipendiya olgandan keyin. Darsliklarni o'zingiz olasiz.",
+            "ru": "Один раз, после четырёх семестров подряд без пропусков или со стипендией. Учебники покупаете сами."
+          },
+          "source": "lei-rules",
+          "quote": "특별장학증서 4학기 연속 개근생 혹은 4학기 연속 장학생 직후 학기 1회에 한해 수강료 전액 면제 [English: special scholarship: four terms in a row with full attendance or with a scholarship: the whole tuition of the next term is waived, once]"
         }
       ],
       "required_documents": [
         {
           "type": "application_form",
-          "said": false,
-          "source": "course"
+          "note": {
+            "en": "Filled in online on the institute's site. The original papers must arrive by post before the intake ends, or you may be refused.",
+            "uz": "Institut saytida onlayn to'ldiriladi. Hujjatlarning asl nusxalari qabul tugaguncha pochta bilan yetib borishi kerak, bo'lmasa rad etilishi mumkin.",
+            "ru": "Заполняется онлайн на сайте института. Оригиналы документов должны прийти почтой до конца приёма, иначе могут отказать."
+          },
+          "source": "lei-apply",
+          "quote": "온라인지원서 작성 및 원본서류 우편제출 [English: fill in the online application and send the original papers by post]"
+        },
+        {
+          "type": "photo",
+          "source": "lei-apply",
+          "quote": "사진스캔본 [English: scan of a photo]"
+        },
+        {
+          "type": "passport",
+          "source": "lei-apply",
+          "quote": "여권사본 1부 [English: one copy of the passport]"
+        },
+        {
+          "type": "bank_statement",
+          "original": "yes",
+          "note": {
+            "en": "In won or dollars, not older than a month when you apply. If the account is a parent's, add the paper that proves you are their child.",
+            "uz": "Vonda yoki dollarda, ariza kunida bir oydan eski emas. Hisob ota yoki onangizniki bo'lsa, qarindoshlik hujjatini qo'shing.",
+            "ru": "В вонах или долларах, на день подачи не старше месяца. Если счёт родителя, приложите документ о родстве."
+          },
+          "source": "lei-apply",
+          "quote": "잔고증명서 접수일로부터 1개월 이내 발급한 것만 유효 … (원본) 본인 또는 부모명의의 은행잔고증명서 (800만원 이상) 1) 원화 또는 달러로 발급 [English: the balance certificate is valid only if issued within one month of the application; (original) bank balance certificate in your own or a parent's name (8 million won or more), issued in won or dollars]"
+        },
+        {
+          "type": "school_diploma",
+          "apostille": "yes",
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "original": "yes",
+          "note": {
+            "en": "Nothing is given back: if you have only one original, put the apostille on a copy. The apostille may not be older than six months when you apply. A paper not in Korean or English needs a notarised translation as well.",
+            "uz": "Hech narsa qaytarilmaydi: asl nusxa bitta bo'lsa, apostilni nusxasiga oling. Ariza kunida apostilga olti oydan oshmagan bo'lsin. Koreys yoki ingliz tilida bo'lmagan hujjatga notarial tarjima ham kerak.",
+            "ru": "Ничего не возвращают: если оригинал один, ставьте апостиль на копию. На день подачи апостилю должно быть не больше шести месяцев. К бумаге не на корейском или английском нужен и нотариальный перевод."
+          },
+          "source": "lei-apply",
+          "quote": "아포스티유 또는 영사확인 서류는 접수일 기준 6개월 아내에 발급받은 것만 유효 … 아포스티유(Apostille) 확인을 받은 최종학력 졸업증명서 [English: papers with an apostille or a consular confirmation are valid only if issued within six months of the application; graduation certificate of the highest level finished, with an apostille]"
+        },
+        {
+          "type": "motivation",
+          "source": "lei-apply",
+          "quote": "자기소개서(수학계획 포함) 1부(자유 양식) [English: one personal statement with a study plan, in any form]"
+        },
+        {
+          "type": "school_transcript",
+          "citizenship": "UZ",
+          "apostille": "yes",
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "original": "yes",
+          "note": {
+            "en": "For all years.",
+            "uz": "Barcha yillar uchun.",
+            "ru": "За все годы."
+          },
+          "source": "lei-apply",
+          "quote": "아래 국적자는 아래 서류를 추가로 제출해야함. … 우즈베키스탄 … 1(원본) 최종학력 성적증명서(아래 1, 2 중 선택) *전체학기 1) 아포스티유(Apostille) 확인을 받은 최종학력 성적증명서 [English: citizens of these countries hand in more: Uzbekistan; (original) transcript of the highest level finished, all terms, with an apostille]"
+        },
+        {
+          "type": "birth_certificate",
+          "citizenship": "UZ",
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "original": "yes",
+          "source": "lei-apply",
+          "quote": "아래 국적자는 아래 서류를 추가로 제출해야함. … 우즈베키스탄 … 2(원본) 출생증명서 [English: citizens of these countries hand in more: Uzbekistan; (original) birth certificate]"
+        },
+        {
+          "type": "parents_income",
+          "citizenship": "UZ",
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "original": "yes",
+          "note": {
+            "en": "Two papers: one about their job, one about their income month by month for the last year. The address and contacts of the company have to stand in it.",
+            "uz": "Ikkita hujjat: biri ish joyi, ikkinchisi oxirgi bir yildagi oylik daromad haqida. Unda korxonaning manzili va aloqa ma'lumotlari bo'lishi kerak.",
+            "ru": "Две бумаги: о работе и о помесячном доходе за последний год. В них должны быть адрес и контакты организации."
+          },
+          "source": "lei-apply",
+          "quote": "아래 국적자는 아래 서류를 추가로 제출해야함. … 우즈베키스탄 … 3(원본) 부모 재직증명서 4(원본) 부모 월소득 증명서(최근1년간)(회사 연락처 및 주소 기재 필요) [English: citizens of these countries hand in more: Uzbekistan; (original) certificate of the parents' employment; (original) proof of their monthly income for the last year, with address and contacts of the company]"
+        },
+        {
+          "type": "other",
+          "citizenship": "UZ",
+          "required": false,
+          "original": "yes",
+          "note": {
+            "en": "Papers on what you did since your studies: only if you finished more than six months ago. From work or from another course, with address and contacts.",
+            "uz": "O'qishdan keyin nima qilganingiz haqida hujjat: faqat tugatganingizga olti oydan oshgan bo'lsa. Ish joyidan yoki boshqa kursdan, manzil va aloqa ma'lumotlari bilan.",
+            "ru": "Документы о том, что вы делали после учёбы: только если окончили больше полугода назад. С работы или других курсов, с адресом и контактами."
+          },
+          "source": "lei-apply",
+          "quote": "아래 국적자는 아래 서류를 추가로 제출해야함. … 우즈베키스탄 … 5(졸업 후 6개월 경과자) 재학, 재직, 경력 등 증명서류 원본 (기관 연락처 및 주소 기재 필요) [English: citizens of these countries hand in more: Uzbekistan; those who finished more than six months ago: originals that prove studies, work and the like, with address and contacts]"
+        },
+        {
+          "type": "parents_passport",
+          "citizenship": "UZ",
+          "note": {
+            "en": "Copies of their ID cards will do too.",
+            "uz": "ID kartalari nusxasi ham bo'ladi.",
+            "ru": "Подойдут и копии ID-карт."
+          },
+          "source": "lei-apply",
+          "quote": "아래 국적자는 아래 서류를 추가로 제출해야함. … 우즈베키스탄 … 6부모님 신분증 사본(여권으로 대체 가능) [English: citizens of these countries hand in more: Uzbekistan; copies of the parents' ID cards (passports will do)]"
         }
       ]
     },

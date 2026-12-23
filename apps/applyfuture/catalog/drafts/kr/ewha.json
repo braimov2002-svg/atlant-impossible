@@ -33,9 +33,9 @@
  ],
  "submit": "portal",
  "about": {
-  "en": "Private university for women in the Seodaemun district of Seoul. Men cannot apply. The Korean language course is run by its language centre on another site and is not described here.",
-  "uz": "Seulning Seodaemun tumanidagi xususiy ayollar universiteti. Erkaklar ariza bera olmaydi. Koreys tili kursini uning til markazi boshqa saytda olib boradi, bu yerda yozilmagan.",
-  "ru": "Частный женский университет в районе Содэмун города Сеул. Мужчины подать не могут. Курс корейского ведёт языковой центр вуза на другом сайте, здесь он не описан."
+  "en": "Private university for women in the Seodaemun district of Seoul. Men cannot apply for a degree. The Korean language course is run by its language centre (ELC).",
+  "uz": "Seulning Seodaemun tumanidagi xususiy ayollar universiteti. Bakalavr, magistratura va doktoranturaga erkaklar ariza bera olmaydi. Koreys tili kursini uning til markazi (ELC) olib boradi.",
+  "ru": "Частный женский университет в районе Содэмун города Сеул. На бакалавриат, в магистратуру и докторантуру мужчины подать не могут. Курс корейского ведёт языковой центр вуза (ELC)."
  },
  "sources": {
   "guide": {
@@ -62,6 +62,62 @@
   "faq": {
    "url": "https://isa.ewha.ac.kr/oisa/1446/subview.do",
    "title": "International Student Affairs Team: frequently asked questions on admission (answers of 2019)",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "lang": {
+   "url": "https://elc.ewha.ac.kr/elc_en/intensive/intro.do",
+   "title": "Ewha Language Center: Intensive Program, outline, schedule of 2027 and tuition fee",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "lang-apply": {
+   "url": "https://elc.ewha.ac.kr/elc_en/intensive/registration.do",
+   "title": "Ewha Language Center: Intensive Program, Registration Guide (papers by country, fees, refunds, visa)",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "lang-faq": {
+   "url": "https://elc.ewha.ac.kr/elc_en/intensive/faq.do",
+   "title": "Ewha Language Center: Intensive Program, FAQ",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "lang-insurance": {
+   "url": "https://elc.ewha.ac.kr/elc_en/life/insurance.do",
+   "title": "Ewha Language Center: Insurance & Medical",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "lang-dorm": {
+   "url": "https://elc.ewha.ac.kr/elc_en/life/dormitory.do",
+   "title": "Ewha Language Center: Dormitory",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "lang-short": {
+   "url": "https://elc.ewha.ac.kr/elc_en/shortterm/intro.do",
+   "title": "Ewha Language Center: Short-term Program, outline, schedule of 2027 and tuition fee",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "lang-short-apply": {
+   "url": "https://elc.ewha.ac.kr/elc_en/shortterm/registration.do",
+   "title": "Ewha Language Center: Short-term Program, Registration Guide",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "lang-short-dorm": {
+   "url": "https://elc.ewha.ac.kr/elc_en/kor/notice.do?mode=view&articleNo=799070",
+   "title": "Ewha Language Center: dormitory notice for the short-term course of February 2027",
    "kind": "official",
    "language": "en",
    "seen_at": "2026-12-23"
@@ -3253,6 +3309,595 @@
      },
      "source": "guide",
      "quote": "If you would like other supplemental materials to be considered during the evaluation process, you may submit them. (Maximum number of materials: 10, not mandatory)"
+    }
+   ]
+  },
+  {
+   "code": "language",
+   "level": "language",
+   "name": {
+    "en": "Korean language course",
+    "uz": "Koreys tili kursi",
+    "ru": "Курс корейского языка"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "languages"
+   ],
+   "method": "portal",
+   "apply_url": "http://atom.ewha.ac.kr",
+   "note": {
+    "en": "Ten weeks a term, mornings from 9:10 to 13:00, six levels. The pages do not say whether men are taken, although the degrees are for women only: ask first, kfl2@ewha.ac.kr. Give your own e-mail address in the form, not that of an agency.",
+    "uz": "Har mavsum o'n hafta, ertalab 9:10 dan 13:00 gacha, olti daraja. Universitetning o'zi faqat ayollar uchun, kursga erkaklar olinishi sahifalarda aytilmagan: avval so'rang, kfl2@ewha.ac.kr. Arizada agentlikning emas, o'zingizning e-pochtangizni yozing.",
+    "ru": "Десять недель в семестре, по утрам с 9:10 до 13:00, шесть уровней. Берут ли мужчин, на страницах не сказано, хотя сам вуз женский: сначала спросите, kfl2@ewha.ac.kr. В заявке укажите свою почту, а не почту агентства."
+   },
+   "source": "lang",
+   "quote": "Intensive Program is offered four times a year – spring, summer, fall and winter. Each semester is 10 weeks long.",
+   "intakes": [
+    {
+     "term": "2027-03",
+     "opens": "2026-12-07",
+     "closes": "2027-01-26",
+     "starts_on": "2027-03-05",
+     "note": {
+      "en": "New students also have to pay the tuition by this last day. For a D-4 visa the original papers must be at the centre at least two weeks before it. If many apply, it closes early.",
+      "uz": "Yangi talabalar o'qish pulini ham shu oxirgi kungacha to'laydi. D-4 vizasi uchun hujjatlarning asl nusxalari undan kamida ikki hafta oldin markazga yetib borishi kerak. Ariza ko'p bo'lsa, qabul oldinroq yopiladi.",
+      "ru": "До этого же последнего дня новички должны и оплатить учёбу. Для визы D-4 оригиналы документов должны быть в центре минимум за две недели до него. Если заявок много, приём закрывают раньше."
+     },
+     "source": "lang",
+     "quote": "2027 Spring 2027.03.05(Fri) ~ 2027.05.18(Tue) 2026.12.07(Mon) ~ 2027.01.26(Tue) 2027.01.26(Tue) … the original documents must arrive at the Ewha Language Center at least 2 weeks before the new student tuition payment deadline. … If there are many registrants, the registration may close early."
+    },
+    {
+     "term": "2027-06",
+     "opens": "2027-03-08",
+     "closes": "2027-04-27",
+     "starts_on": "2027-06-03",
+     "note": {
+      "en": "New students also have to pay the tuition by this last day. For a D-4 visa the original papers must be at the centre at least two weeks before it. If many apply, it closes early.",
+      "uz": "Yangi talabalar o'qish pulini ham shu oxirgi kungacha to'laydi. D-4 vizasi uchun hujjatlarning asl nusxalari undan kamida ikki hafta oldin markazga yetib borishi kerak. Ariza ko'p bo'lsa, qabul oldinroq yopiladi.",
+      "ru": "До этого же последнего дня новички должны и оплатить учёбу. Для визы D-4 оригиналы документов должны быть в центре минимум за две недели до него. Если заявок много, приём закрывают раньше."
+     },
+     "source": "lang",
+     "quote": "2027 Summer 2027.06.03(Thu) ~ 2027.08.12(Thu) 2027.03.08(Mon) ~ 2027.04.27(Tue) 2027.04.27(Tue) … the original documents must arrive at the Ewha Language Center at least 2 weeks before the new student tuition payment deadline. … If there are many registrants, the registration may close early."
+    },
+    {
+     "term": "2027-09",
+     "opens": "2027-06-07",
+     "closes": "2027-07-27",
+     "starts_on": "2027-09-02",
+     "note": {
+      "en": "New students also have to pay the tuition by this last day. For a D-4 visa the original papers must be at the centre at least two weeks before it. If many apply, it closes early.",
+      "uz": "Yangi talabalar o'qish pulini ham shu oxirgi kungacha to'laydi. D-4 vizasi uchun hujjatlarning asl nusxalari undan kamida ikki hafta oldin markazga yetib borishi kerak. Ariza ko'p bo'lsa, qabul oldinroq yopiladi.",
+      "ru": "До этого же последнего дня новички должны и оплатить учёбу. Для визы D-4 оригиналы документов должны быть в центре минимум за две недели до него. Если заявок много, приём закрывают раньше."
+     },
+     "source": "lang",
+     "quote": "2027 Fall 2027.09.02(Thu) ~ 2027.11.17(Wed) 2027.06.07(Mon) ~ 2027.07.27(Tue) 2027.07.27(Tue) … the original documents must arrive at the Ewha Language Center at least 2 weeks before the new student tuition payment deadline. … If there are many registrants, the registration may close early."
+    },
+    {
+     "term": "2027-12",
+     "opens": "2027-09-06",
+     "closes": "2027-10-26",
+     "starts_on": "2027-12-02",
+     "note": {
+      "en": "New students also have to pay the tuition by this last day. For a D-4 visa the original papers must be at the centre at least two weeks before it. If many apply, it closes early.",
+      "uz": "Yangi talabalar o'qish pulini ham shu oxirgi kungacha to'laydi. D-4 vizasi uchun hujjatlarning asl nusxalari undan kamida ikki hafta oldin markazga yetib borishi kerak. Ariza ko'p bo'lsa, qabul oldinroq yopiladi.",
+      "ru": "До этого же последнего дня новички должны и оплатить учёбу. Для визы D-4 оригиналы документов должны быть в центре минимум за две недели до него. Если заявок много, приём закрывают раньше."
+     },
+     "source": "lang",
+     "quote": "2027 Winter 2027.12.02(Thu) ~ 2028.02.15(Tue) 2027.09.06(Mon) ~ 2027.10.26(Tue) 2027.10.26(Tue) … the original documents must arrive at the Ewha Language Center at least 2 weeks before the new student tuition payment deadline. … If there are many registrants, the registration may close early."
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "source": "lang-apply",
+     "quote": "Foreigners or overseas Korean graduated from high school"
+    },
+    {
+     "kind": "foreign",
+     "source": "lang-apply",
+     "quote": "Foreigners or overseas Korean graduated from high school"
+    },
+    {
+     "kind": "funds",
+     "citizenship": "UZ",
+     "amount": 10000000,
+     "currency": "KRW",
+     "note": {
+      "en": "The money must have been on the account for three months or more, at a branch of a Korean bank in Uzbekistan. The account may be yours or a parent's.",
+      "uz": "Pul hisobda kamida uch oy turgan bo'lishi kerak, bank esa Koreya bankining O'zbekistondagi bo'limi. Hisob o'zingizniki yoki ota-onangizniki bo'lishi mumkin.",
+      "ru": "Деньги должны пролежать на счёте три месяца или дольше, в отделении корейского банка в Узбекистане. Счёт – ваш или родителя."
+     },
+     "source": "lang-apply",
+     "quote": "Uzbekistan … at least 10,000,000 KRW balance, per two terms. … It has to prove that the balance have been over 10,000,000 KRW for the last 3 months or more. *Consular confirmation required * Issued by a local branch of a Korean financial institution."
+    },
+    {
+     "kind": "other",
+     "citizenship": "UZ",
+     "note": {
+      "en": "You need a sponsor in Korea: a Korean citizen with a job there who signs a guarantee for you before a notary.",
+      "uz": "Koreyada kafil kerak: o'sha yerda ishlaydigan, siz uchun notarial kafillik xatini imzolaydigan Koreya fuqarosi.",
+      "ru": "Нужен поручитель в Корее: гражданин Кореи, который там работает и подпишет за вас поручительство у нотариуса."
+     },
+     "source": "lang-apply",
+     "quote": "Required Documents - Uzbekistan … A copy of Certificate of Korean Sponsorship Original Korean nationality, employed in Korea; Notarization needed"
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "You register for at least two terms at once. The page asks this of everybody whose country has no visa-free agreement with Korea.",
+      "uz": "Birdaniga kamida ikki mavsumga yozilasiz. Sahifa buni Koreya bilan vizasiz kelishuvi yo'q davlatlar fuqarolaridan so'raydi.",
+      "ru": "Записываются сразу минимум на два семестра. Это требуют от граждан стран, у которых нет с Кореей безвизового соглашения."
+     },
+     "source": "lang-apply",
+     "quote": "Students from non visa exempt countires must register for at least two semesters at once"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "none",
+     "note": {
+      "en": "You can start from zero. A test before the start, in writing and by talk, decides your level; for spring 2027 the online speaking part is on 23 February.",
+      "uz": "Noldan boshlash mumkin. Dars boshlanishidan oldingi yozma va og'zaki test darajangizni belgilaydi; 2027-yil bahori uchun onlayn og'zaki qismi 23-fevralda.",
+      "ru": "Можно начать с нуля. Ваш уровень определит тест до начала занятий, письменный и устный; для весны 2027 года устная онлайн-часть 23 февраля."
+     },
+     "source": "lang-faq",
+     "quote": "Even if you don’t know any Korean, you can start from learning Korean alphabets under ELC’s systematic curriculum."
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "amount_min": 1850000,
+     "currency": "KRW",
+     "per": "term",
+     "note": {
+      "en": "For one term of ten weeks. The page warns that the price may change without notice. Pay only when the centre asks you to.",
+      "uz": "O'n haftalik bitta mavsum uchun. Narx ogohlantirishsiz o'zgarishi mumkin, deyilgan. Faqat markaz so'raganda to'lang.",
+      "ru": "За один семестр в десять недель. Страница предупреждает: цена может измениться без объявления. Платите только по запросу центра."
+     },
+     "source": "lang-apply",
+     "quote": "from 2026 Winter Application fee: 120,000 KRW Tuition fee: 1,850,000 KRW"
+    },
+    {
+     "kind": "application",
+     "amount_min": 120000,
+     "currency": "KRW",
+     "per": "once",
+     "note": {
+      "en": "It is not given back. Who goes on to the next term without a break does not pay it again.",
+      "uz": "U qaytarilmaydi. Keyingi mavsumga tanaffussiz o'tgan uni qayta to'lamaydi.",
+      "ru": "Его не возвращают. Кто без перерыва продолжает следующий семестр, второй раз не платит."
+     },
+     "source": "lang-apply",
+     "quote": "from 2026 Winter Application fee: 120,000 KRW … Application fee cannot be refund."
+    },
+    {
+     "kind": "insurance",
+     "amount_min": 0,
+     "currency": "KRW",
+     "per": "term",
+     "note": {
+      "en": "The group insurance is part of the tuition. After six months in Korea on a D-4 visa the state health insurance is obligatory and comes on top; its price is not named.",
+      "uz": "Guruh sug'urtasi o'qish puliga kiradi. D-4 vizasi bilan Koreyada olti oy turgach, davlat tibbiy sug'urtasi ham majburiy bo'ladi va alohida to'lanadi; narxi yozilmagan.",
+      "ru": "Групповая страховка входит в плату за учёбу. Через полгода в Корее с визой D-4 обязательна и государственная медицинская, она оплачивается отдельно; цена не названа."
+     },
+     "source": "lang-apply",
+     "quote": "Students in the Intensive Program will be automatically enrolled in insurance (included in the tuition fee)."
+    },
+    {
+     "kind": "other",
+     "amount_min": 70000,
+     "amount_max": 80000,
+     "currency": "KRW",
+     "per": "term",
+     "note": {
+      "en": "Textbooks for a term. Another page of the centre says 53,000 to 60,000 won.",
+      "uz": "Bir mavsumlik darsliklar. Markazning boshqa sahifasida 53 000 – 60 000 von deyilgan.",
+      "ru": "Учебники на семестр. На другой странице центра указано 53 000–60 000 вон."
+     },
+     "source": "lang",
+     "quote": "Textbook Fee 70,000 ~ 80,000 KRW"
+    },
+    {
+     "kind": "dormitory",
+     "note": {
+      "en": "The price changes every term and stands in a notice two to three months before the start; the notice for spring 2027 is not out yet. You can stay for two terms at most, and places go in the order of application.",
+      "uz": "Narx har mavsum o'zgaradi va boshlanishidan 2–3 oy oldin e'londa chiqadi; 2027-yil bahori uchun e'lon hali yo'q. Ko'pi bilan ikki mavsum yashash mumkin, joylar ariza navbati bilan beriladi.",
+      "ru": "Цена меняется каждый семестр, её пишут в объявлении за 2–3 месяца до начала; для весны 2027 года его ещё нет. Жить можно не больше двух семестров, места дают в порядке заявок."
+     },
+     "source": "lang-dorm",
+     "said": false
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Best marks of your level: 50% off the next term",
+      "uz": "Darajangizdagi eng yaxshi baho uchun: keyingi mavsumga 50% chegirma",
+      "ru": "За лучшие оценки на уровне: скидка 50% на следующий семестр"
+     },
+     "covers": "part",
+     "note": {
+      "en": "For one or two students of a level, and only once.",
+      "uz": "Har darajada bir yoki ikki talabaga va faqat bir marta.",
+      "ru": "Одному или двум студентам уровня и только один раз."
+     },
+     "source": "lang-faq",
+     "quote": "50% of the next semester’s tuition fee will be supported by ELC for the students of Intensive Program who receive the best grade in each level and register for the next semester."
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "note": {
+      "en": "Filled in online; then tell the centre by e-mail, kfl2@ewha.ac.kr.",
+      "uz": "Onlayn to'ldiriladi; keyin markazga e-pochta orqali xabar bering, kfl2@ewha.ac.kr.",
+      "ru": "Заполняется онлайн; потом сообщите центру по почте, kfl2@ewha.ac.kr."
+     },
+     "source": "lang-apply",
+     "quote": "Required Documents - Uzbekistan … Application form Online registration"
+    },
+    {
+     "type": "photo",
+     "citizenship": "UZ",
+     "original": "yes",
+     "source": "lang-apply",
+     "quote": "Required Documents - Uzbekistan … 1 Photo Original"
+    },
+    {
+     "type": "passport",
+     "source": "lang-apply",
+     "quote": "Copy of passport"
+    },
+    {
+     "type": "school_diploma",
+     "citizenship": "UZ",
+     "apostille": "yes",
+     "translate": [
+      "en",
+      "ko"
+     ],
+     "original": "yes",
+     "note": {
+      "en": "Send a certified copy, not the diploma itself: nothing comes back. Only the apostille must be the original one, not older than six months.",
+      "uz": "Diplomning o'zini emas, tasdiqlangan nusxasini yuboring: hech narsa qaytarilmaydi. Faqat apostil asl bo'lishi va olti oydan oshmasligi kerak.",
+      "ru": "Отправляйте заверенную копию, а не сам диплом: ничего не возвращают. Оригиналом должен быть только апостиль, не старше шести месяцев."
+     },
+     "source": "lang-apply",
+     "quote": "Required Documents - Uzbekistan … A diploma Notarized Apostilled *The apostille or consular legalization must have been issued within the past six months."
+    },
+    {
+     "type": "bank_statement",
+     "citizenship": "UZ",
+     "original": "yes",
+     "note": {
+      "en": "From a branch of a Korean bank in Uzbekistan, confirmed by the consulate. If the account is a parent's, add a notarised birth certificate. You have to apply for the visa within 30 days of its date, so send a fresh one.",
+      "uz": "Koreya bankining O'zbekistondagi bo'limidan, konsullik tasdig'i bilan. Hisob ota yoki onangizniki bo'lsa, notarial tasdiqlangan tug'ilganlik guvohnomasini qo'shing. Vizaga u berilgan kundan 30 kun ichida topshirish kerak, shuning uchun yangisini yuboring.",
+      "ru": "Из отделения корейского банка в Узбекистане, с подтверждением консульства. Если счёт родителя, приложите нотариальное свидетельство о рождении. На визу нужно подать в течение 30 дней от даты справки, поэтому отправляйте свежую."
+     },
+     "source": "lang-apply",
+     "quote": "Uzbekistan … Bank balance confirmation letter Original … You must apply for a D-4 visa within 30 days of issuance of the bank balance statement letter."
+    },
+    {
+     "type": "parents_income",
+     "citizenship": "UZ",
+     "translate": [
+      "en",
+      "ko"
+     ],
+     "original": "yes",
+     "note": {
+      "en": "Two papers, about the job and about the income, each with a confirmation of the Korean consulate; a translation is notarised.",
+      "uz": "Ikkita hujjat, ish joyi va daromad haqida, har biri Koreya konsulligi tasdig'i bilan; tarjima notarial tasdiqlanadi.",
+      "ru": "Две бумаги, о работе и о доходе, каждая с подтверждением консульства Кореи; перевод заверяют у нотариуса."
+     },
+     "source": "lang-apply",
+     "quote": "Uzbekistan … A Certificate of Parent’s employment Original Consular confirmation required Translation Notarization is necessary … A Certificate of Income of Parents Original Consular confirmation required Translation Notarization is necessary"
+    },
+    {
+     "type": "family_certificate",
+     "citizenship": "UZ",
+     "translate": [
+      "en",
+      "ko"
+     ],
+     "original": "yes",
+     "note": {
+      "en": "With a confirmation of the Korean consulate; a translation is notarised.",
+      "uz": "Koreya konsulligi tasdig'i bilan; tarjima notarial tasdiqlanadi.",
+      "ru": "С подтверждением консульства Кореи; перевод заверяют у нотариуса."
+     },
+     "source": "lang-apply",
+     "quote": "Uzbekistan … Documented Proof of Family Relation Notarized Original Consular confirmation required Translation Notarization is necessary"
+    },
+    {
+     "type": "other",
+     "citizenship": "UZ",
+     "original": "yes",
+     "note": {
+      "en": "Papers of your sponsor in Korea: the notarised guarantee on the form of hikorea.go.kr, a copy of the ID card, and a certificate from work or a copy of the business licence.",
+      "uz": "Koreyadagi kafilingiz hujjatlari: hikorea.go.kr shaklidagi notarial kafillik xati, ID kartasi nusxasi va ish joyidan ma'lumotnoma yoki biznes guvohnomasi nusxasi.",
+      "ru": "Документы вашего поручителя в Корее: нотариальное поручительство на бланке hikorea.go.kr, копия ID-карты и справка с работы или копия свидетельства о бизнесе."
+     },
+     "source": "lang-apply",
+     "quote": "A copy of Certificate of Korean Sponsorship Original Korean nationality, employed in Korea; Notarization needed … Korean sponsor's ID Copy … A copy of the Certificate of Employment or Business License of Korean Sponsor Original Business License (Copy)"
+    },
+    {
+     "type": "other",
+     "citizenship": "UZ",
+     "required": false,
+     "original": "yes",
+     "note": {
+      "en": "Papers on what you did since your studies: only if you finished more than a year ago.",
+      "uz": "O'qishdan keyin nima qilganingiz haqida hujjat: faqat tugatganingizga bir yildan oshgan bo'lsa.",
+      "ru": "Документы о том, что вы делали после учёбы: только если окончили больше года назад."
+     },
+     "source": "lang-apply",
+     "quote": "If more than one year has passed since the applicant’s latest graduation, additional documents(original) that prove the applicant’s activities during the gap period must be submitted."
+    }
+   ]
+  },
+  {
+   "code": "language-short",
+   "level": "language",
+   "name": {
+    "en": "Short Korean course, three weeks",
+    "uz": "Qisqa koreys tili kursi, uch hafta",
+    "ru": "Короткий курс корейского, три недели"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "languages"
+   ],
+   "method": "portal",
+   "apply_url": "https://atom.ewha.ac.kr",
+   "note": {
+    "en": "Fifteen days, afternoons from 14:00 to 17:50, levels 1 to 4. It gives no papers for a visa: from Uzbekistan it suits only those who already have one. The pages do not say whether men are taken: ask, kfl2@ewha.ac.kr.",
+    "uz": "O'n besh kun, tushdan keyin 14:00 dan 17:50 gacha, 1–4-darajalar. Viza uchun hujjat berilmaydi: O'zbekistondan faqat vizasi borlarga to'g'ri keladi. Erkaklar olinishi sahifalarda aytilmagan: so'rang, kfl2@ewha.ac.kr.",
+    "ru": "Пятнадцать дней, после обеда с 14:00 до 17:50, уровни 1–4. Документов для визы не дают: из Узбекистана подходит только тем, у кого виза уже есть. Берут ли мужчин, на страницах не сказано: спросите, kfl2@ewha.ac.kr."
+   },
+   "source": "lang-short",
+   "quote": "Short-term program is offered 6 times a year. … Total 15 days, 2 days of Culture Classes(8 hours) included.",
+   "intakes": [
+    {
+     "term": "2027-02",
+     "opens": "2026-10-05",
+     "closes": "2027-01-04",
+     "starts_on": "2027-01-21",
+     "note": {
+      "en": "New students also pay by this last day. The dormitory can no longer be asked for: that ended on 6 November 2026.",
+      "uz": "Yangi talabalar pulni ham shu oxirgi kungacha to'laydi. Yotoqxonaga endi ariza berib bo'lmaydi: qabul 2026-yil 6-noyabrda tugagan.",
+      "ru": "Новички и платят до этого же дня. На общежитие подать уже нельзя: приём заявок закончился 6 ноября 2026 года."
+     },
+     "source": "lang-short",
+     "quote": "2026 Winter (February 2027) 2027.01.21(Thu)~02.12(Fri) 2026.10.05(Mon)~2027.01.04(Mon) 2027.01.04(Mon)"
+    },
+    {
+     "term": "2027-03",
+     "opens": "2026-11-04",
+     "closes": "2027-02-05",
+     "starts_on": "2027-03-03",
+     "note": {
+      "en": "New students also pay by this last day. There is no dormitory in this term.",
+      "uz": "Yangi talabalar pulni ham shu oxirgi kungacha to'laydi. Bu mavsumda yotoqxona yo'q.",
+      "ru": "Новички и платят до этого же дня. Общежития на этот курс нет."
+     },
+     "source": "lang-short",
+     "quote": "2027 Spring(March) 2027.03.03(Wed)~03.23(Tue) 2026.11.04(Wed)~2027.02.05(Fri) 2027.02.05(Fri)"
+    },
+    {
+     "term": "2027-04",
+     "opens": "2027-01-04",
+     "closes": "2027-03-15",
+     "starts_on": "2027-04-05",
+     "note": {
+      "en": "New students also pay by this last day. There is no dormitory in this term.",
+      "uz": "Yangi talabalar pulni ham shu oxirgi kungacha to'laydi. Bu mavsumda yotoqxona yo'q.",
+      "ru": "Новички и платят до этого же дня. Общежития на этот курс нет."
+     },
+     "source": "lang-short",
+     "quote": "2027 Spring(April) 2027.04.05(Mon)~04.23(Fri) 2027.01.04(Mon)~03.15(Mon) 2027.03.15(Mon)"
+    },
+    {
+     "term": "2027-07",
+     "opens": "2027-04-08",
+     "closes": "2027-06-10",
+     "starts_on": "2027-06-30",
+     "note": {
+      "en": "New students also pay by this last day. The dormitory is open for this term.",
+      "uz": "Yangi talabalar pulni ham shu oxirgi kungacha to'laydi. Bu mavsumda yotoqxona bor.",
+      "ru": "Новички и платят до этого же дня. На этот курс дают общежитие."
+     },
+     "source": "lang-short",
+     "quote": "2027 Summer(July) 2027.06.30(Wed)~07.21(Wed) 2027.04.08(Thu)~06.10(Thu) 2027.06.10(Thu)"
+    },
+    {
+     "term": "2027-08",
+     "opens": "2027-05-07",
+     "closes": "2027-07-09",
+     "starts_on": "2027-08-02",
+     "note": {
+      "en": "New students also pay by this last day. The dormitory is open for this term.",
+      "uz": "Yangi talabalar pulni ham shu oxirgi kungacha to'laydi. Bu mavsumda yotoqxona bor.",
+      "ru": "Новички и платят до этого же дня. На этот курс дают общежитие."
+     },
+     "source": "lang-short",
+     "quote": "2027 Summer(August) 2027.08.02(Mon)~08.20(Fri) 2027.05.07(Fri)~07.09(Fri) 2027.07.09(Fri)"
+    },
+    {
+     "term": "2027-09",
+     "opens": "2027-06-03",
+     "closes": "2027-08-10",
+     "starts_on": "2027-08-31",
+     "note": {
+      "en": "New students also pay by this last day. There is no dormitory in this term.",
+      "uz": "Yangi talabalar pulni ham shu oxirgi kungacha to'laydi. Bu mavsumda yotoqxona yo'q.",
+      "ru": "Новички и платят до этого же дня. Общежития на этот курс нет."
+     },
+     "source": "lang-short",
+     "quote": "2027 Fall(September) 2027.08.31(Tue)~09.23(Thu) 2027.06.03(Thu)~08.10(Tue) 2027.08.10(Tue)"
+    },
+    {
+     "term": "2028-02",
+     "opens": "2027-11-03",
+     "closes": "2028-01-07",
+     "starts_on": "2028-02-01",
+     "note": {
+      "en": "New students also pay by this last day. The dormitory is open for this term.",
+      "uz": "Yangi talabalar pulni ham shu oxirgi kungacha to'laydi. Bu mavsumda yotoqxona bor.",
+      "ru": "Новички и платят до этого же дня. На этот курс дают общежитие."
+     },
+     "source": "lang-short",
+     "quote": "2027 Winter (February 2028) 2028.02.01(Tue)~02.18(Fri) 2027.11.03(Wed)~2028.01.07(Fri) 2028.01.07(Fri)"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "expected": true,
+     "source": "lang-short-apply",
+     "quote": "Foreigners or overseas Koreans enrolled in OR graduated from high school."
+    },
+    {
+     "kind": "foreign",
+     "source": "lang-short-apply",
+     "quote": "Foreigners or overseas Koreans enrolled in OR graduated from high school."
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "You already have a visa to Korea for at least 30 days, or can get one on your own: the centre gives no papers for it.",
+      "uz": "Sizda Koreyaga kamida 30 kunlik viza bor yoki uni o'zingiz ola olasiz: markaz viza uchun hujjat bermaydi.",
+      "ru": "У вас уже есть виза в Корею минимум на 30 дней или вы можете получить её сами: центр документов для визы не даёт."
+     },
+     "source": "lang-short-apply",
+     "quote": "If you are from a Non Visa-Waiver country, please submit a copy of your visa as well. … A short-term visa of a minimum 30 days is needed. … ELC does not offer the required documents for Visa application."
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "none",
+     "note": {
+      "en": "A test before the start, in writing and by talk, decides your level.",
+      "uz": "Boshlanishidan oldingi yozma va og'zaki test darajangizni belgilaydi.",
+      "ru": "Уровень определит письменный и устный тест до начала."
+     },
+     "source": "lang-short",
+     "quote": "According to their Korean proficiency, students will be assigned to the beginning, intermediate levels each."
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "amount_min": 950000,
+     "currency": "KRW",
+     "per": "total",
+     "note": {
+      "en": "For the whole course of three weeks. Textbooks, 26,000 to 40,000 won, are not included. The price may change without notice.",
+      "uz": "Uch haftalik butun kurs uchun. Darsliklar (26 000 – 40 000 von) alohida. Narx ogohlantirishsiz o'zgarishi mumkin.",
+      "ru": "За весь трёхнедельный курс. Учебники, 26 000–40 000 вон, отдельно. Цена может измениться без объявления."
+     },
+     "source": "lang-short-apply",
+     "quote": "from 2026 Winter(2027.02~) Application fee: 120,000 KRW Tuition fee: 950,000 KRW"
+    },
+    {
+     "kind": "application",
+     "amount_min": 120000,
+     "currency": "KRW",
+     "per": "once",
+     "note": {
+      "en": "It is not given back.",
+      "uz": "U qaytarilmaydi.",
+      "ru": "Его не возвращают."
+     },
+     "source": "lang-short-apply",
+     "quote": "from 2026 Winter(2027.02~) Application fee: 120,000 KRW … Application fee is not refundable."
+    },
+    {
+     "kind": "dormitory",
+     "term": "2027-02",
+     "amount_min": 694000,
+     "currency": "KRW",
+     "per": "total",
+     "note": {
+      "en": "For the February course, 20 January to 13 February 2027, in a room for two with a shared bathroom outside it. Applications for a place closed on 6 November 2026.",
+      "uz": "Fevral kursi uchun, 2027-yil 20-yanvardan 13-fevralgacha, ikki kishilik xonada, hammomi tashqarida va umumiy. Joy uchun ariza qabuli 2026-yil 6-noyabrda yopilgan.",
+      "ru": "За курс в феврале, с 20 января по 13 февраля 2027 года, в комнате на двоих с общей ванной снаружи. Заявки на место принимали до 6 ноября 2026 года."
+     },
+     "source": "lang-short-dorm",
+     "quote": "2026 Winter(2027 February) Short-term Program Dormitory … Double Room (Shared bathroom outside the room) 694,000 won"
+    },
+    {
+     "kind": "dormitory",
+     "note": {
+      "en": "Only for the courses of February, July and August. The price stands in a notice of the centre before each course.",
+      "uz": "Faqat fevral, iyul va avgust kurslari uchun. Narx har kursdan oldin markaz e'lonida chiqadi.",
+      "ru": "Только для курсов февраля, июля и августа. Цену пишут в объявлении центра перед каждым курсом."
+     },
+     "source": "lang-dorm",
+     "said": false
+    }
+   ],
+   "scholarships": [],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "note": {
+      "en": "Your own e-mail address has to stand in it, not that of an agency.",
+      "uz": "Unda agentlikning emas, o'zingizning e-pochtangiz turishi kerak.",
+      "ru": "В ней должна стоять ваша почта, а не почта агентства."
+     },
+     "source": "lang-short-apply",
+     "quote": "Online application form (ELC format, 1 photo attached) filled out at ELC website (https://atom.ewha.ac.kr)"
+    },
+    {
+     "type": "passport",
+     "source": "lang-short-apply",
+     "quote": "A copy of passport"
+    },
+    {
+     "type": "photo",
+     "source": "lang-short-apply",
+     "quote": "Photo (only JPG format allowed; named after your passport name)"
+    },
+    {
+     "type": "school_diploma",
+     "note": {
+      "en": "A copy. Who is still at school sends the certificate of enrolment.",
+      "uz": "Nusxasi. Hali maktabda o'qiyotganlar o'qish joyidan ma'lumotnoma yuboradi.",
+      "ru": "Копия. Кто ещё учится, отправляет справку с места учёбы."
+     },
+     "source": "lang-short-apply",
+     "quote": "A copy of either the diploma or the certificate of enrollment from the most recently attended school"
+    },
+    {
+     "type": "other",
+     "citizenship": "UZ",
+     "note": {
+      "en": "A copy of your visa to Korea.",
+      "uz": "Koreya vizangiz nusxasi.",
+      "ru": "Копия вашей визы в Корею."
+     },
+     "source": "lang-short-apply",
+     "quote": "If you are from a Non Visa-Waiver country, please submit a copy of your visa as well."
+    },
+    {
+     "type": "other",
+     "required": false,
+     "note": {
+      "en": "Proof of insurance for illness and injury in Korea: recommended, not a must.",
+      "uz": "Koreyada kasallik va jarohatdan sug'urta hujjati: tavsiya qilinadi, shart emas.",
+      "ru": "Страховка на случай болезни и травмы в Корее: рекомендуется, не обязательна."
+     },
+     "source": "lang-short-apply",
+     "quote": "A certificate of insurance for international students (including the guarantee of illness and injury in Korea) recommended"
     }
    ]
   }

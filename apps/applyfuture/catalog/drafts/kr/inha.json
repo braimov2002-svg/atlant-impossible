@@ -69,6 +69,41 @@
    "kind": "official",
    "language": "en",
    "seen_at": "2026-12-23"
+  },
+  "ltc": {
+   "url": "https://ltc.inha.ac.kr/ltc/11118/subview.do",
+   "title": "Korean Language Education Center: Program Information, schedule of 2027",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "ltc-apply": {
+   "url": "https://ltc.inha.ac.kr/ltc/11120/subview.do",
+   "title": "Korean Language Education Center: Application Guide",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "ltc-grants": {
+   "url": "https://ltc.inha.ac.kr/ltc/11127/subview.do",
+   "title": "Korean Language Education Center: Privileges, scholarships",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "ltc-housing": {
+   "url": "https://ltc.inha.ac.kr/ltc/11132/subview.do",
+   "title": "Korean Language Education Center: Housing",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "ltc-pledge": {
+   "url": "https://ltc.inha.ac.kr/sites/ltc/file/2.%20%5B%EC%B5%9C%EC%8B%A0%5D%20%EC%84%9C%EC%95%BD%EC%84%9C(%ED%95%9C-%EC%98%81).pdf",
+   "title": "Korean Language Education Center: Pledge, rules on refunds and attendance (PDF)",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
   }
  },
  "programs": [
@@ -4300,6 +4335,237 @@
      "source": "grad",
      "quote": "applicants who have paid the tuition fee must submit one original bank balance certificate",
      "term": "2027-03"
+    }
+   ]
+  },
+  {
+   "code": "language",
+   "level": "language",
+   "name": {
+    "en": "Korean language course",
+    "uz": "Koreys tili kursi",
+    "ru": "Курс корейского языка"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "languages"
+   ],
+   "majors": [
+    "Korean language"
+   ],
+   "method": "email",
+   "apply_url": "https://ltc.inha.ac.kr/ltc/11120/subview.do",
+   "note": {
+    "en": "Four terms a year of ten weeks each, in six levels. You ask the centre first, in the Q&A section of its site, then e-mail scans and later send the papers by post. Students of the course can have an interview for the bachelor's of Inha while they still learn.",
+    "uz": "Yiliga to'rt semestr, har biri o'n hafta, olti daraja. Avval markaz saytining Q&A bo'limida so'raladi, keyin skanerlar elektron pochtaga, so'ng hujjatlar pochta bilan yuboriladi. Kurs talabalari o'qish davomida Inha bakalavriati uchun suhbatdan o'tishi mumkin.",
+    "ru": "Четыре семестра в год по десять недель, шесть уровней. Сначала спрашивают центр в разделе Q&A его сайта, потом шлют сканы на электронную почту, а затем документы почтой. Учащиеся курса могут ещё во время учёбы пройти собеседование в бакалавриат Inha."
+   },
+   "source": "ltc-apply",
+   "quote": "Schedule (Regular program) … Tuition : 1,400,000KRW(1 Semester, 10 Weeks) … Application form of INHA Korean Language Program",
+   "intakes": [
+    {
+     "term": "2027-03",
+     "note": {
+      "en": "Classes run from 15 March to 25 May. The page names no exact day: from abroad apply by the middle of January, from Korea by the middle of February. Write to LTC@inha.ac.kr now.",
+      "uz": "Darslar 15-martdan 25-maygacha. Aniq kun aytilmagan: chet eldan yanvar o'rtasigacha, Koreyadan fevral o'rtasigacha ariza beriladi. LTC@inha.ac.kr ga hozir yozing.",
+      "ru": "Занятия с 15 марта по 25 мая. Точного дня на странице нет: из-за границы подают до середины января, из Кореи до середины февраля. Напишите на LTC@inha.ac.kr сейчас."
+     },
+     "source": "ltc-apply",
+     "said": false
+    },
+    {
+     "term": "2027-06",
+     "note": {
+      "en": "Classes run from 14 June to 23 August. The page names no exact day: from abroad apply by the middle of April, from Korea by the middle of May.",
+      "uz": "Darslar 14-iyundan 23-avgustgacha. Aniq kun aytilmagan: chet eldan aprel o'rtasigacha, Koreyadan may o'rtasigacha ariza beriladi.",
+      "ru": "Занятия с 14 июня по 23 августа. Точного дня на странице нет: из-за границы подают до середины апреля, из Кореи до середины мая."
+     },
+     "source": "ltc-apply",
+     "said": false
+    },
+    {
+     "term": "2027-09",
+     "note": {
+      "en": "Classes run from 13 September to 25 November. The page names no exact day: from abroad apply by the middle of July, from Korea by the middle of August.",
+      "uz": "Darslar 13-sentabrdan 25-noyabrgacha. Aniq kun aytilmagan: chet eldan iyul o'rtasigacha, Koreyadan avgust o'rtasigacha ariza beriladi.",
+      "ru": "Занятия с 13 сентября по 25 ноября. Точного дня на странице нет: из-за границы подают до середины июля, из Кореи до середины августа."
+     },
+     "source": "ltc-apply",
+     "said": false
+    },
+    {
+     "term": "2027-12",
+     "note": {
+      "en": "Classes run from 13 December to 23 February 2028. The page names no exact day: from abroad apply by the middle of October, from Korea by the middle of November.",
+      "uz": "Darslar 13-dekabrdan 2028-yil 23-fevralgacha. Aniq kun aytilmagan: chet eldan oktabr o'rtasigacha, Koreyadan noyabr o'rtasigacha ariza beriladi.",
+      "ru": "Занятия с 13 декабря по 23 февраля 2028 года. Точного дня на странице нет: из-за границы подают до середины октября, из Кореи до середины ноября."
+     },
+     "source": "ltc-apply",
+     "said": false
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "source": "ltc-apply",
+     "quote": "The minimum requirement for registration is a high school diploma or an equivalent"
+    },
+    {
+     "kind": "funds",
+     "note": {
+      "en": "The page does not name the sum. The centre asks who pays for you and what this person earns: ask LTC@inha.ac.kr how much has to be in the bank.",
+      "uz": "Summa sahifada aytilmagan. Markaz siz uchun kim to'lashi va uning daromadini so'raydi: bankda qancha pul bo'lishi kerakligini LTC@inha.ac.kr dan so'rang.",
+      "ru": "Сумма на странице не названа. Центр спрашивает, кто за вас платит и сколько зарабатывает: узнайте на LTC@inha.ac.kr, сколько должно быть в банке."
+     },
+     "source": "ltc-apply",
+     "said": false
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "note": {
+      "en": "A level test puts you into a group, and there are classes for beginners. The page does not say outright that no certificate is needed.",
+      "uz": "Guruh daraja testi bilan belgilanadi, boshlovchilar uchun darslar bor. Sertifikat kerak emasligi ochiq aytilmagan.",
+      "ru": "Группу определяет тест на уровень, есть занятия для начинающих. Прямо не сказано, что сертификат не нужен."
+     },
+     "source": "ltc-apply",
+     "said": false
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "application",
+     "amount_min": 100000,
+     "currency": "KRW",
+     "per": "once",
+     "source": "ltc-apply",
+     "quote": "Application Fee : 100,000KRW"
+    },
+    {
+     "kind": "tuition",
+     "amount_min": 1400000,
+     "currency": "KRW",
+     "per": "term",
+     "note": {
+      "en": "For one term of ten weeks. All of it comes back before the first day, 80% in the first fifth of the term, 50% until its middle.",
+      "uz": "O'n haftalik bir semestr uchun. Birinchi darsgacha hammasi, semestrning birinchi beshdan birida 80%, yarmigacha 50% qaytariladi.",
+      "ru": "За один семестр из десяти недель. До первого дня вернут всё, в первую пятую часть семестра 80%, до середины 50%."
+     },
+     "source": "ltc-apply",
+     "quote": "Tuition : 1,400,000KRW(1 Semester, 10 Weeks)"
+    },
+    {
+     "kind": "insurance",
+     "note": {
+      "en": "Everybody has to buy it, and it is never paid back. The page does not name the price.",
+      "uz": "Hamma sotib olishi shart va u hech qachon qaytarilmaydi. Narxi aytilmagan.",
+      "ru": "Её обязаны купить все, и её не возвращают. Цена не названа."
+     },
+     "source": "ltc-pledge",
+     "said": false
+    },
+    {
+     "kind": "dormitory",
+     "note": {
+      "en": "The university has halls for students of the course within a kilometre and does not name the price. You stay at least six months, or the deposit is lost.",
+      "uz": "Universitetning kurs talabalari uchun bir kilometr ichida turar joyi bor, narxi aytilmagan. Kamida olti oy yashash kerak, aks holda garov puli qaytmaydi.",
+      "ru": "У вуза есть жильё для учащихся курса в пределах километра, цена не названа. Жить нужно не меньше шести месяцев, иначе залог не вернут."
+     },
+     "source": "ltc-housing",
+     "said": false
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "New students of the course",
+      "uz": "Kursning yangi talabalari",
+      "ru": "Новые учащиеся курса"
+     },
+     "covers": "part",
+     "note": {
+      "en": "A quarter of the tuition in the first term, with IELTS 7 or TOEFL 96 and TOPIK 5. The page does not say clearly whether one of the two is enough. Only if you sign up for two terms or more.",
+      "uz": "Birinchi semestrda o'qish pulining choragi, IELTS 7 yoki TOEFL 96 va TOPIK 5 bilan. Ikkisidan biri yetarlimi, aniq aytilmagan. Faqat ikki va undan ko'p semestrga yozilganlarga.",
+      "ru": "Четверть платы в первом семестре, с IELTS 7 или TOEFL 96 и TOPIK 5. Достаточно ли одного из них, ясно не сказано. Только если записаться на два семестра и больше."
+     },
+     "source": "ltc-grants",
+     "quote": "IELTS Level 7+ or … TOEFL IBT Score 96+ … Level 5+ … 1/4 of the tuition … (For the first semester only)"
+    },
+    {
+     "name": {
+      "en": "Best marks of a term",
+      "uz": "Semestrning eng yaxshi baholari",
+      "ru": "Лучшие оценки семестра"
+     },
+     "covers": "part",
+     "note": {
+      "en": "Up to half of the tuition for the best after the exams of each term.",
+      "uz": "Har semestr imtihonlaridan keyin eng yaxshilarga o'qish pulining yarmigacha.",
+      "ru": "До половины платы лучшим после экзаменов каждого семестра."
+     },
+     "source": "ltc-grants",
+     "quote": "the Inha LTC grants scholarships covering up to 50% of tuition fees maximum to the selected honors students."
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "required": true,
+     "original": "yes",
+     "note": {
+      "en": "The form is on the page. First by e-mail as a scan, after the check on paper by post.",
+      "uz": "Shakl sahifada bor. Avval skaneri elektron pochtaga, tekshiruvdan keyin qog'ozi oddiy pochta bilan yuboriladi.",
+      "ru": "Бланк на странице. Сначала скан по электронной почте, после проверки на бумаге почтой."
+     },
+     "source": "ltc-apply",
+     "quote": "Application form of INHA Korean Language Program … Email us a scanned copy of documents after admission consulting … Send us the hard copy of documents by post"
+    },
+    {
+     "type": "other",
+     "required": true,
+     "note": {
+      "en": "Pledge: a signed form on refunds, attendance and expulsion.",
+      "uz": "Majburiyat xati: pulni qaytarish, davomat va chetlatish qoidalari yozilgan, imzolanadigan shakl.",
+      "ru": "Обязательство: бланк с правилами возврата, посещения и отчисления, его подписывают."
+     },
+     "source": "ltc-apply",
+     "quote": "Pledge"
+    },
+    {
+     "type": "other",
+     "required": true,
+     "note": {
+      "en": "Questionnaire: what you did after school, why you learn Korean, who pays and what they earn, in English or Korean.",
+      "uz": "So'rovnoma: maktabdan keyin nima qilgansiz, nega koreys tilini o'rganasiz, kim to'laydi va daromadi qancha, ingliz yoki koreys tilida.",
+      "ru": "Анкета: чем вы занимались после школы, зачем учите корейский, кто платит и сколько зарабатывает, на английском или корейском."
+     },
+     "source": "ltc-apply",
+     "quote": "Questionnaire … Download(Korean_English)"
+    },
+    {
+     "type": "other",
+     "required": true,
+     "note": {
+      "en": "Agreement to the use of your personal data, on the form of the centre.",
+      "uz": "Shaxsiy ma'lumotlardan foydalanishga rozilik, markaz shaklida.",
+      "ru": "Согласие на использование личных данных, на бланке центра."
+     },
+     "source": "ltc-apply",
+     "quote": "Agreement of Collect and Use(disclose) Personal Inforamtion"
+    },
+    {
+     "type": "school_diploma",
+     "note": {
+      "en": "The page names only its own forms. Which school and bank papers go with them, the centre says when you write to it.",
+      "uz": "Sahifada faqat markaz shakllari bor. Maktab va bank hujjatlaridan qaysilari kerakligini markaz yozganingizda aytadi.",
+      "ru": "На странице названы только бланки центра. Какие школьные и банковские бумаги к ним нужны, центр говорит, когда вы ему напишете."
+     },
+     "source": "ltc-apply",
+     "said": false
     }
    ]
   }

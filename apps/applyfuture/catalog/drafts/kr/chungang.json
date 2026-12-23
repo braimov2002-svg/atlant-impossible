@@ -34,9 +34,9 @@
  ],
  "submit": "portal",
  "about": {
-  "en": "Private university in the Dongjak district of Seoul with a second campus, Da Vinci, in Anseong. The Korean language course and the professional and special graduate schools, such as the MBA, have sites of their own and are not described here.",
-  "uz": "Seulning Dongjak tumanidagi xususiy universitet, ikkinchi kampusi Da Vinci Anson shahrida. Koreys tili kursi hamda kasbiy va maxsus magistratura maktablari (masalan, MBA) o'z saytlariga ega, bu yerda yozilmagan.",
-  "ru": "Частный университет в районе Тонджак города Сеул, второй кампус Da Vinci – в Ансоне. У курса корейского и у профессиональных и специальных магистратур (например, MBA) свои сайты, здесь они не описаны."
+  "en": "Private university in the Dongjak district of Seoul with a second campus, Da Vinci, in Anseong. The professional and special graduate schools, such as the MBA, have sites of their own and are not described here.",
+  "uz": "Seulning Dongjak tumanidagi xususiy universitet, ikkinchi kampusi Da Vinci Anson shahrida. Kasbiy va maxsus magistratura maktablari (masalan, MBA) o'z saytlariga ega, bu yerda yozilmagan.",
+  "ru": "Частный университет в районе Тонджак города Сеул, второй кампус Da Vinci – в Ансоне. У профессиональных и специальных магистратур (например, MBA) свои сайты, здесь они не описаны."
  },
  "sources": {
   "ug": {
@@ -72,6 +72,55 @@
    "title": "국제처: 대학원 입학, 지원 이전 (graduate admission: before applying, with the yearly schedule)",
    "kind": "official",
    "language": "ko",
+   "seen_at": "2026-12-23"
+  },
+  "lang": {
+   "url": "https://korean.cau.ac.kr/english/course.php?mid=n02_01_01",
+   "title": "Institute of Language Education: Regular Course (outline and schedule of 2027)",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "lang-steps": {
+   "url": "https://korean.cau.ac.kr/english/registration.php?mid=n03_01_02",
+   "title": "Institute of Language Education: Registration, Procedure",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "lang-docs": {
+   "url": "https://korean.cau.ac.kr/english/registration.php?mid=n03_01_04",
+   "title": "Institute of Language Education: Registration, Required Documents",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "lang-fees": {
+   "url": "https://korean.cau.ac.kr/english/registration.php?mid=n03_01_05",
+   "title": "Institute of Language Education: Registration, Tuition and Fees",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "lang-dorm": {
+   "url": "https://korean.cau.ac.kr/english/registration.php?mid=n03_01_06",
+   "title": "Institute of Language Education: Registration, Dorm & Insurance",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "lang-rules": {
+   "url": "https://korean.cau.ac.kr/english/course.php?mid=n02_01_04",
+   "title": "Institute of Language Education: Academic Regulations (levels, scholarships)",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "lang-faq": {
+   "url": "https://korean.cau.ac.kr/english/community.php?mid=n04_05",
+   "title": "Institute of Language Education: FAQ",
+   "kind": "official",
+   "language": "en",
    "seen_at": "2026-12-23"
   }
  },
@@ -4618,6 +4667,766 @@
      "term": "2027-03",
      "source": "grad",
      "quote": "Bank balance certificate in the name of the applicant or a parent … Admitted students only"
+    }
+   ]
+  },
+  {
+   "code": "language",
+   "level": "language",
+   "name": {
+    "en": "Korean language course, Seoul",
+    "uz": "Koreys tili kursi, Seul",
+    "ru": "Курс корейского языка, Сеул"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "languages"
+   ],
+   "method": "portal",
+   "apply_url": "https://korean.cau.ac.kr/apply/index.php?mid=P00&lang=en",
+   "note": {
+    "en": "Ten weeks a term, four hours a day, mornings or afternoons, six levels. The campus is in the south of Seoul. You must be in Korea before the first day, or everything moves to the next term.",
+    "uz": "Har mavsum o'n hafta, kuniga to'rt soat, ertalab yoki tushdan keyin, olti daraja. Kampus Seul janubida. Birinchi dars kunidan oldin Koreyada bo'lishingiz kerak, aks holda hammasi keyingi mavsumga ko'chadi.",
+    "ru": "Десять недель в семестре, четыре часа в день, утром или после обеда, шесть уровней. Кампус на юге Сеула. Быть в Корее нужно до первого дня занятий, иначе всё переносится на следующий семестр."
+   },
+   "source": "lang",
+   "quote": "10 weeks / 4 academic semesters (spring, summer, fall and winter) in a year, 20 hours a week, totaling 200 hours … Seoul Campus",
+   "intakes": [
+    {
+     "term": "2027-03",
+     "citizenship": "UZ",
+     "opens": "2026-11-30",
+     "closes": "2027-01-08",
+     "starts_on": "2027-03-08",
+     "note": {
+      "en": "For citizens of Uzbekistan the intake ends two to three weeks earlier than for others. All papers have to be uploaded by then. The days may still change.",
+      "uz": "O'zbekiston fuqarolari uchun qabul boshqalarnikidan ikki-uch hafta oldin tugaydi. Shu kungacha hamma hujjat yuklangan bo'lishi kerak. Kunlar hali o'zgarishi mumkin.",
+      "ru": "Для граждан Узбекистана приём заканчивается на две-три недели раньше, чем для других. К этому дню должны быть загружены все документы. Даты ещё могут измениться."
+     },
+     "source": "lang",
+     "quote": "Application Period (Vietnam, Mongolia, Uzbekistan, Myanmar, and Bangladesh) … 2027 Spring 2026.11.30~2027.01.08 2026.11.30~2027.01.29 2026.11.30~2027.01.22 2027.03.08~2027.05.14"
+    },
+    {
+     "term": "2027-06",
+     "citizenship": "UZ",
+     "opens": "2027-03-02",
+     "closes": "2027-04-09",
+     "starts_on": "2027-06-07",
+     "note": {
+      "en": "For citizens of Uzbekistan the intake ends two to three weeks earlier than for others. All papers have to be uploaded by then. The days may still change.",
+      "uz": "O'zbekiston fuqarolari uchun qabul boshqalarnikidan ikki-uch hafta oldin tugaydi. Shu kungacha hamma hujjat yuklangan bo'lishi kerak. Kunlar hali o'zgarishi mumkin.",
+      "ru": "Для граждан Узбекистана приём заканчивается на две-три недели раньше, чем для других. К этому дню должны быть загружены все документы. Даты ещё могут измениться."
+     },
+     "source": "lang",
+     "quote": "Application Period (Vietnam, Mongolia, Uzbekistan, Myanmar, and Bangladesh) … Summer 2027.03.02~2027.04.09 2027.03.02~2027.04.30 2027.03.02~2027.04.23 2027.06.07~2027.08.13"
+    },
+    {
+     "term": "2027-09",
+     "citizenship": "UZ",
+     "opens": "2027-05-31",
+     "closes": "2027-07-09",
+     "starts_on": "2027-09-06",
+     "note": {
+      "en": "For citizens of Uzbekistan the intake ends two to three weeks earlier than for others. All papers have to be uploaded by then. The days may still change.",
+      "uz": "O'zbekiston fuqarolari uchun qabul boshqalarnikidan ikki-uch hafta oldin tugaydi. Shu kungacha hamma hujjat yuklangan bo'lishi kerak. Kunlar hali o'zgarishi mumkin.",
+      "ru": "Для граждан Узбекистана приём заканчивается на две-три недели раньше, чем для других. К этому дню должны быть загружены все документы. Даты ещё могут измениться."
+     },
+     "source": "lang",
+     "quote": "Application Period (Vietnam, Mongolia, Uzbekistan, Myanmar, and Bangladesh) … Fall 2027.05.31~2027.07.09 2027.05.31~2027.07.30 2027.05.31~2027.07.23 2027.09.06~2027.11.16"
+    },
+    {
+     "term": "2027-12",
+     "citizenship": "UZ",
+     "opens": "2027-08-30",
+     "closes": "2027-10-08",
+     "starts_on": "2027-12-06",
+     "note": {
+      "en": "For citizens of Uzbekistan the intake ends two to three weeks earlier than for others. All papers have to be uploaded by then. The days may still change.",
+      "uz": "O'zbekiston fuqarolari uchun qabul boshqalarnikidan ikki-uch hafta oldin tugaydi. Shu kungacha hamma hujjat yuklangan bo'lishi kerak. Kunlar hali o'zgarishi mumkin.",
+      "ru": "Для граждан Узбекистана приём заканчивается на две-три недели раньше, чем для других. К этому дню должны быть загружены все документы. Даты ещё могут измениться."
+     },
+     "source": "lang",
+     "quote": "Application Period (Vietnam, Mongolia, Uzbekistan, Myanmar, and Bangladesh) … Winter 2027.08.30~2027.10.08 2027.08.30~2027.10.29 2027.08.30~2027.10.22 2027.12.06~2028.02.15"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "source": "lang",
+     "quote": "Overseas Koreans or international citizens with a high school diploma or equivalent academic ability"
+    },
+    {
+     "kind": "foreign",
+     "source": "lang",
+     "quote": "Overseas Koreans or international citizens with a high school diploma or equivalent academic ability"
+    },
+    {
+     "kind": "funds",
+     "citizenship": "UZ",
+     "amount": 10000000,
+     "currency": "KRW",
+     "note": {
+      "en": "The account must be at a Korean bank in Uzbekistan, and the money must have been there for more than three months. A parent's account will do.",
+      "uz": "Hisob O'zbekistondagi Koreya bankida bo'lishi, pul esa unda uch oydan ko'proq turgan bo'lishi kerak. Ota-onangizning hisobi ham bo'ladi.",
+      "ru": "Счёт должен быть в корейском банке в Узбекистане, а деньги – пролежать там больше трёх месяцев. Подойдёт и счёт родителя."
+     },
+     "source": "lang-docs",
+     "quote": "Uzbekistan: a bank statement issued by a Korean financial institution in Uzbekistan and the balance of KRW 10,000,000 (or more) must have been maintained for more than 3 months."
+    },
+    {
+     "kind": "other",
+     "citizenship": "UZ",
+     "note": {
+      "en": "You register for four terms, a whole year, and pay for all four in one sum once you are accepted. Only who already has a visa to stay in Korea may take one term.",
+      "uz": "Birdaniga to'rt mavsumga, ya'ni bir yilga yozilasiz va qabul qilingach, to'rttasining pulini bir yo'la to'laysiz. Faqat Koreyada yashash vizasi borlar bitta mavsumga yozilishi mumkin.",
+      "ru": "Записываются сразу на четыре семестра, то есть на год, и после зачисления платят за все четыре одной суммой. На один семестр можно только тем, у кого уже есть виза для проживания в Корее."
+     },
+     "source": "lang-fees",
+     "quote": "Applicants from Vietnam, Myanmar, Mongolia, and Uzbekistan must register for 4 terms (one year). … After acceptance, the application fee payment and tuition payment for the number of registered terms should be made in one installment."
+    },
+    {
+     "kind": "interview",
+     "mandatory": false,
+     "note": {
+      "en": "Only if the institute asks for one: look at 'Application Status' and your e-mail.",
+      "uz": "Faqat institut so'rasa: 'Application Status' bo'limi va pochtangizni kuzatib boring.",
+      "ru": "Только если институт попросит: следите за разделом «Application Status» и почтой."
+     },
+     "source": "lang-steps",
+     "quote": "Additional documents and interview may be requested"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "none",
+     "note": {
+      "en": "You can start from zero. A test before the term decides your level.",
+      "uz": "Noldan boshlash mumkin. Mavsum oldidagi test darajangizni belgilaydi.",
+      "ru": "Можно начать с нуля. Тест перед семестром определит ваш уровень."
+     },
+     "source": "lang-faq",
+     "quote": "Can I take classes even if I don’t speak a word of Korean? All classes are held in Korean. After the placement test held before the term starts, students will be placed in the class that is appropriate to their skill level."
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "amount_min": 1700000,
+     "currency": "KRW",
+     "per": "term",
+     "note": {
+      "en": "For one term of ten weeks. From Uzbekistan you pay for four terms at once.",
+      "uz": "O'n haftalik bitta mavsum uchun. O'zbekistondan birdaniga to'rt mavsum uchun to'lanadi.",
+      "ru": "За один семестр в десять недель. Из Узбекистана платят сразу за четыре семестра."
+     },
+     "source": "lang-fees",
+     "quote": "Campus Tuition (10week/1term) Application Fee Regular Course Seoul 1,700,000 KRW 100,000 KRW"
+    },
+    {
+     "kind": "application",
+     "amount_min": 100000,
+     "currency": "KRW",
+     "per": "once",
+     "note": {
+      "en": "Paid only once you are accepted, together with the tuition.",
+      "uz": "Faqat qabul qilingach, o'qish puli bilan birga to'lanadi.",
+      "ru": "Платят только после зачисления, вместе с учёбой."
+     },
+     "source": "lang-fees",
+     "quote": "Tuition (10week/1term) Application Fee … Seoul 1,700,000 KRW 100,000 KRW"
+    },
+    {
+     "kind": "insurance",
+     "amount_min": 60000,
+     "amount_max": 70000,
+     "currency": "KRW",
+     "per": "once",
+     "note": {
+      "en": "For the first seven months; a policy from home counts only if it covers all medical costs abroad. After six months in Korea the state insurance follows, about 60,000 won a month.",
+      "uz": "Dastlabki yetti oy uchun; vatandan olingan sug'urta faqat chet eldagi barcha tibbiy xarajatni qoplasa o'tadi. Koreyada olti oydan keyin davlat sug'urtasi boshlanadi, oyiga taxminan 60 000 von.",
+      "ru": "За первые семь месяцев; полис из дома подойдёт, только если покрывает все медицинские расходы за границей. Через полгода в Корее начинается государственная страховка, около 60 000 вон в месяц."
+     },
+     "source": "lang-dorm",
+     "quote": "Subscription Period Until 7 months from the very first term class opening date … Insurance Fee 60,000 ~ 70,000 KRW (The fixed amount will be announced before the start of the semester.)"
+    },
+    {
+     "kind": "dormitory",
+     "amount_min": 800000,
+     "currency": "KRW",
+     "per": "term",
+     "note": {
+      "en": "About this much for ten weeks in a room for two, without meals; you may not cook. Places go in the order of application. Staying on costs about 1,000,000 won for 13 weeks.",
+      "uz": "Ikki kishilik xonada o'n hafta uchun taxminan shuncha, ovqatsiz; ovqat pishirib bo'lmaydi. Joylar ariza navbati bilan beriladi. Keyin qolish 13 hafta uchun taxminan 1 000 000 von.",
+      "ru": "Примерно столько за десять недель в комнате на двоих, без питания; готовить нельзя. Места дают в порядке заявок. Продление – около 1 000 000 вон за 13 недель."
+     },
+     "source": "lang-dorm",
+     "quote": "Seoul Campus … Shared room (2 occupants per room) … Newly enrolled students : approx. 800,000 KRW per term (10 weeks)"
+    },
+    {
+     "kind": "other",
+     "amount_min": 60000,
+     "currency": "KRW",
+     "per": "term",
+     "note": {
+      "en": "Textbooks for one level, about this much.",
+      "uz": "Bitta daraja darsliklari, taxminan shuncha.",
+      "ru": "Учебники на один уровень, примерно столько."
+     },
+     "source": "lang-fees",
+     "quote": "Textbooks (Approx. 60,000 KRW per level)"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "For the best marks of a level",
+      "uz": "Darajadagi eng yaxshi baholar uchun",
+      "ru": "За лучшие оценки на уровне"
+     },
+     "note": {
+      "en": "300,000, 200,000 and 100,000 won for the three best of each level, with more than 90 points and at least 90% attendance.",
+      "uz": "Har darajaning eng yaxshi uch talabasiga 300 000, 200 000 va 100 000 von: o'rtacha ball 90 dan yuqori, davomat kamida 90%.",
+      "ru": "300 000, 200 000 и 100 000 вон трём лучшим на каждом уровне: средний балл выше 90 и посещаемость не ниже 90%."
+     },
+     "source": "lang-rules",
+     "quote": "High Achiever's Scholarship For 3 students with the highest score at each level (Level 1~6) with an average score above 90 points and 90% or higher in attendance rate 1st place – 300,000 KRW 2nd place – 200,000 KRW 3rd place - 100,000 KRW"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "note": {
+      "en": "Filled in online; applications by e-mail are not taken.",
+      "uz": "Onlayn to'ldiriladi; e-pochta orqali qabul qilinmaydi.",
+      "ru": "Заполняется онлайн; по почте заявки не принимают."
+     },
+     "source": "lang-docs",
+     "quote": "Apply and upload the required documents on the application website within the application period."
+    },
+    {
+     "type": "photo",
+     "source": "lang-docs",
+     "quote": "Identification photo O O - A clear photo (passport photo size is recommended)"
+    },
+    {
+     "type": "passport",
+     "note": {
+      "en": "It must be valid for at least six months more.",
+      "uz": "Yana kamida olti oy amal qilishi kerak.",
+      "ru": "Должен действовать ещё минимум полгода."
+     },
+     "source": "lang-docs",
+     "quote": "Check if your passport has at least 6 months’ validity remaining."
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "Your national ID card.",
+      "uz": "Shaxsiy guvohnomangiz (ID karta).",
+      "ru": "Ваша ID-карта."
+     },
+     "source": "lang-docs",
+     "quote": "ID card O O - Applicants from countries that do not issue national ID cards can submit a copy of their passport."
+    },
+    {
+     "type": "school_diploma",
+     "apostille": "yes",
+     "translate": [
+      "en",
+      "ko"
+     ],
+     "original": "after",
+     "note": {
+      "en": "Of the last school you finished. The apostille may not be older than six months when you apply for the visa; the FAQ of the institute says three. Make a copy first, then the apostille, then the notarised translation. The original apostille goes by post after acceptance and does not come back.",
+      "uz": "Oxirgi tugatgan maktab yoki universitetingizniki. Vizaga topshirganda apostilga olti oydan oshmagan bo'lsin; institutning savol-javobida uch oy deyilgan. Avval nusxa, keyin apostil, keyin notarial tarjima. Asl apostil qabuldan keyin pochta bilan yuboriladi va qaytarilmaydi.",
+      "ru": "Последней оконченной школы или вуза. К подаче на визу апостилю должно быть не больше шести месяцев; в вопросах и ответах института сказано три. Сначала копия, потом апостиль, потом нотариальный перевод. Оригинал апостиля отправляют почтой после зачисления, его не возвращают."
+     },
+     "source": "lang-docs",
+     "quote": "Graduation certificate O O - From the last school you graduated (high school or higher level of education you have) - Submit an Apostille or consular legalization issued within 6 months before the expected visa application date."
+    },
+    {
+     "type": "school_transcript",
+     "apostille": "yes",
+     "translate": [
+      "en",
+      "ko"
+     ],
+     "original": "after",
+     "note": {
+      "en": "Marks of the last three full school years, with an apostille not older than six months when you apply for the visa.",
+      "uz": "Maktabning oxirgi uch to'liq yili baholari, vizaga topshirganda olti oydan oshmagan apostil bilan.",
+      "ru": "Оценки за последние три полных школьных года, с апостилем, которому к подаче на визу не больше шести месяцев."
+     },
+     "source": "lang-docs",
+     "quote": "For high school graduates, the record of full 3 academic years (Grade 9~11 or 10~12) is required. - Submit an Apostille or consular legalization issued within 6 months before the expected visa application date."
+    },
+    {
+     "type": "bank_statement",
+     "citizenship": "UZ",
+     "original": "after",
+     "note": {
+      "en": "With the stamp or signature of the bank, not a printout, and not older than 30 days when you apply for the visa. The original goes by post after acceptance.",
+      "uz": "Bank muhri yoki imzosi bilan, oddiy chop etilgani o'tmaydi; vizaga topshirganda 30 kundan oshmagan bo'lsin. Asl nusxa qabuldan keyin pochta bilan yuboriladi.",
+      "ru": "С печатью или подписью банка, распечатка не подойдёт; к подаче на визу не старше 30 дней. Оригинал отправляют почтой после зачисления."
+     },
+     "source": "lang-docs",
+     "quote": "A minimum balance of 10,000,000 KRW or equivalent in the bank account -Submit the statement issued within 30 days before the expected visa application date. - Uzbekistan: a bank statement issued by a Korean financial institution in Uzbekistan"
+    },
+    {
+     "type": "parents_income",
+     "citizenship": "UZ",
+     "translate": [
+      "en",
+      "ko"
+     ],
+     "original": "after",
+     "note": {
+      "en": "It has to name their income for a month or a year. A paper written by yourself or your parents does not count.",
+      "uz": "Unda oylik yoki yillik daromad yozilgan bo'lishi kerak. O'zingiz yoki ota-onangiz yozgan qog'oz o'tmaydi.",
+      "ru": "В справке должен быть указан доход за месяц или год. Бумага, составленная вами или родителями, не подойдёт."
+     },
+     "source": "lang-docs",
+     "quote": "Proof of parent’s financial status X O - Employment certificate, income certificate, payslip, business registration certificate, etc. - It should state your parent's monthly or annual income amount. … Applicants from Vietnam, Mongolia, Myanmar, and Uzbekistan should apply for 4 terms(about 1 year) for a visa and send original documents of all the uploaded documents by post."
+    },
+    {
+     "type": "parents_passport",
+     "citizenship": "UZ",
+     "note": {
+      "en": "Passports or ID cards of both. If a parent has died or they are divorced, add the paper that proves it.",
+      "uz": "Ikkalasining pasporti yoki ID kartasi. Ota yoki ona vafot etgan yoki ajrashgan bo'lsa, shuni tasdiqlovchi hujjatni qo'shing.",
+      "ru": "Паспорта или ID-карты обоих. Если родитель умер или они в разводе, приложите подтверждение."
+     },
+     "source": "lang-docs",
+     "quote": "Both of your parents' identification (mother and father) is required."
+    },
+    {
+     "type": "birth_certificate",
+     "citizenship": "UZ",
+     "translate": [
+      "en",
+      "ko"
+     ],
+     "original": "after",
+     "source": "lang-docs",
+     "quote": "Proof of family relationship Submit if the bank statement is under your parent’s name O - Birth certificate, etc. … Applicants from Vietnam, Mongolia, Myanmar, and Uzbekistan should apply for 4 terms(about 1 year) for a visa and send original documents of all the uploaded documents by post."
+    },
+    {
+     "type": "other",
+     "citizenship": "UZ",
+     "required": false,
+     "note": {
+      "en": "Papers on what you did since your studies: only if you finished more than a year ago. A certificate from work or from a course, for example.",
+      "uz": "O'qishdan keyin nima qilganingiz haqida hujjat: faqat tugatganingizga bir yildan oshgan bo'lsa. Masalan, ish joyidan yoki kursdan ma'lumotnoma.",
+      "ru": "Документы о том, что вы делали после учёбы: только если окончили больше года назад. Например, справка с работы или с курсов."
+     },
+     "source": "lang-docs",
+     "quote": "Submit if it has been more than a year since your last school graduation."
+    },
+    {
+     "type": "language_cert",
+     "required": false,
+     "note": {
+      "en": "Only if you have one.",
+      "uz": "Faqat bo'lsa.",
+      "ru": "Только если есть."
+     },
+     "source": "lang-docs",
+     "quote": "Submit if you hold a TOPIK certificate."
+    },
+    {
+     "type": "other",
+     "citizenship": "UZ",
+     "required": false,
+     "note": {
+      "en": "Residence card of a close relative in Korea, both sides: only if one lives there.",
+      "uz": "Koreyada yashaydigan yaqin qarindoshingizning ID kartasi, ikki tomoni: faqat shunday qarindosh bo'lsa.",
+      "ru": "ID-карта близкого родственника в Корее с двух сторон: только если он там живёт."
+     },
+     "source": "lang-docs",
+     "quote": "Submit if you have a family member residing in Korea."
+    }
+   ]
+  },
+  {
+   "code": "language-davinci",
+   "level": "language",
+   "name": {
+    "en": "Korean language course, Da Vinci campus (Anseong)",
+    "uz": "Koreys tili kursi, Da Vinci kampusi (Anson)",
+    "ru": "Курс корейского языка, кампус Da Vinci (Ансон)"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "languages"
+   ],
+   "method": "portal",
+   "apply_url": "https://korean.cau.ac.kr/apply/index.php?mid=P00&lang=en",
+   "note": {
+    "en": "Ten weeks a term, four hours a day, mornings or afternoons. The campus is in Anseong, outside Seoul. Levels 5 and 6 may not open there if too few apply. You must be in Korea before the first day, or everything moves to the next term.",
+    "uz": "Har mavsum o'n hafta, kuniga to'rt soat, ertalab yoki tushdan keyin. Kampus Seulda emas, Anson shahrida. Kam odam yozilsa, 5- va 6-darajalar ochilmasligi mumkin. Birinchi dars kunidan oldin Koreyada bo'lishingiz kerak, aks holda hammasi keyingi mavsumga ko'chadi.",
+    "ru": "Десять недель в семестре, четыре часа в день, утром или после обеда. Кампус не в Сеуле, а в Ансоне. Уровни 5 и 6 там могут не открыть, если мало желающих. Быть в Корее нужно до первого дня занятий, иначе всё переносится на следующий семестр."
+   },
+   "source": "lang",
+   "quote": "10 weeks / 4 academic semesters (spring, summer, fall and winter) in a year, 20 hours a week, totaling 200 hours … da Vinci(Anseong) Campus … Please note that classes 5 and 6 of Anseong Campus may not be opened if the minimum number of people is insufficient.",
+   "intakes": [
+    {
+     "term": "2027-03",
+     "citizenship": "UZ",
+     "opens": "2026-11-30",
+     "closes": "2027-01-08",
+     "starts_on": "2027-03-08",
+     "note": {
+      "en": "For citizens of Uzbekistan the intake ends two to three weeks earlier than for others. All papers have to be uploaded by then. The days may still change.",
+      "uz": "O'zbekiston fuqarolari uchun qabul boshqalarnikidan ikki-uch hafta oldin tugaydi. Shu kungacha hamma hujjat yuklangan bo'lishi kerak. Kunlar hali o'zgarishi mumkin.",
+      "ru": "Для граждан Узбекистана приём заканчивается на две-три недели раньше, чем для других. К этому дню должны быть загружены все документы. Даты ещё могут измениться."
+     },
+     "source": "lang",
+     "quote": "Application Period (Vietnam, Mongolia, Uzbekistan, Myanmar, and Bangladesh) … 2027 Spring 2026.11.30~2027.01.08 2026.11.30~2027.01.29 2026.11.30~2027.01.22 2027.03.08~2027.05.14"
+    },
+    {
+     "term": "2027-06",
+     "citizenship": "UZ",
+     "opens": "2027-03-02",
+     "closes": "2027-04-09",
+     "starts_on": "2027-06-07",
+     "note": {
+      "en": "For citizens of Uzbekistan the intake ends two to three weeks earlier than for others. All papers have to be uploaded by then. The days may still change.",
+      "uz": "O'zbekiston fuqarolari uchun qabul boshqalarnikidan ikki-uch hafta oldin tugaydi. Shu kungacha hamma hujjat yuklangan bo'lishi kerak. Kunlar hali o'zgarishi mumkin.",
+      "ru": "Для граждан Узбекистана приём заканчивается на две-три недели раньше, чем для других. К этому дню должны быть загружены все документы. Даты ещё могут измениться."
+     },
+     "source": "lang",
+     "quote": "Application Period (Vietnam, Mongolia, Uzbekistan, Myanmar, and Bangladesh) … Summer 2027.03.02~2027.04.09 2027.03.02~2027.04.30 2027.03.02~2027.04.23 2027.06.07~2027.08.13"
+    },
+    {
+     "term": "2027-09",
+     "citizenship": "UZ",
+     "opens": "2027-05-31",
+     "closes": "2027-07-09",
+     "starts_on": "2027-09-06",
+     "note": {
+      "en": "For citizens of Uzbekistan the intake ends two to three weeks earlier than for others. All papers have to be uploaded by then. The days may still change.",
+      "uz": "O'zbekiston fuqarolari uchun qabul boshqalarnikidan ikki-uch hafta oldin tugaydi. Shu kungacha hamma hujjat yuklangan bo'lishi kerak. Kunlar hali o'zgarishi mumkin.",
+      "ru": "Для граждан Узбекистана приём заканчивается на две-три недели раньше, чем для других. К этому дню должны быть загружены все документы. Даты ещё могут измениться."
+     },
+     "source": "lang",
+     "quote": "Application Period (Vietnam, Mongolia, Uzbekistan, Myanmar, and Bangladesh) … Fall 2027.05.31~2027.07.09 2027.05.31~2027.07.30 2027.05.31~2027.07.23 2027.09.06~2027.11.16"
+    },
+    {
+     "term": "2027-12",
+     "citizenship": "UZ",
+     "opens": "2027-08-30",
+     "closes": "2027-10-08",
+     "starts_on": "2027-12-06",
+     "note": {
+      "en": "For citizens of Uzbekistan the intake ends two to three weeks earlier than for others. All papers have to be uploaded by then. The days may still change.",
+      "uz": "O'zbekiston fuqarolari uchun qabul boshqalarnikidan ikki-uch hafta oldin tugaydi. Shu kungacha hamma hujjat yuklangan bo'lishi kerak. Kunlar hali o'zgarishi mumkin.",
+      "ru": "Для граждан Узбекистана приём заканчивается на две-три недели раньше, чем для других. К этому дню должны быть загружены все документы. Даты ещё могут измениться."
+     },
+     "source": "lang",
+     "quote": "Application Period (Vietnam, Mongolia, Uzbekistan, Myanmar, and Bangladesh) … Winter 2027.08.30~2027.10.08 2027.08.30~2027.10.29 2027.08.30~2027.10.22 2027.12.06~2028.02.15"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "source": "lang",
+     "quote": "Overseas Koreans or international citizens with a high school diploma or equivalent academic ability"
+    },
+    {
+     "kind": "foreign",
+     "source": "lang",
+     "quote": "Overseas Koreans or international citizens with a high school diploma or equivalent academic ability"
+    },
+    {
+     "kind": "funds",
+     "citizenship": "UZ",
+     "amount": 10000000,
+     "currency": "KRW",
+     "note": {
+      "en": "The account must be at a Korean bank in Uzbekistan, and the money must have been there for more than three months. A parent's account will do.",
+      "uz": "Hisob O'zbekistondagi Koreya bankida bo'lishi, pul esa unda uch oydan ko'proq turgan bo'lishi kerak. Ota-onangizning hisobi ham bo'ladi.",
+      "ru": "Счёт должен быть в корейском банке в Узбекистане, а деньги – пролежать там больше трёх месяцев. Подойдёт и счёт родителя."
+     },
+     "source": "lang-docs",
+     "quote": "Uzbekistan: a bank statement issued by a Korean financial institution in Uzbekistan and the balance of KRW 10,000,000 (or more) must have been maintained for more than 3 months."
+    },
+    {
+     "kind": "other",
+     "citizenship": "UZ",
+     "note": {
+      "en": "You register for four terms, a whole year, and pay for all four in one sum once you are accepted. Only who already has a visa to stay in Korea may take one term.",
+      "uz": "Birdaniga to'rt mavsumga, ya'ni bir yilga yozilasiz va qabul qilingach, to'rttasining pulini bir yo'la to'laysiz. Faqat Koreyada yashash vizasi borlar bitta mavsumga yozilishi mumkin.",
+      "ru": "Записываются сразу на четыре семестра, то есть на год, и после зачисления платят за все четыре одной суммой. На один семестр можно только тем, у кого уже есть виза для проживания в Корее."
+     },
+     "source": "lang-fees",
+     "quote": "Applicants from Vietnam, Myanmar, Mongolia, and Uzbekistan must register for 4 terms (one year). … After acceptance, the application fee payment and tuition payment for the number of registered terms should be made in one installment."
+    },
+    {
+     "kind": "interview",
+     "mandatory": false,
+     "note": {
+      "en": "Only if the institute asks for one: look at 'Application Status' and your e-mail.",
+      "uz": "Faqat institut so'rasa: 'Application Status' bo'limi va pochtangizni kuzatib boring.",
+      "ru": "Только если институт попросит: следите за разделом «Application Status» и почтой."
+     },
+     "source": "lang-steps",
+     "quote": "Additional documents and interview may be requested"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "none",
+     "note": {
+      "en": "You can start from zero. A test before the term decides your level.",
+      "uz": "Noldan boshlash mumkin. Mavsum oldidagi test darajangizni belgilaydi.",
+      "ru": "Можно начать с нуля. Тест перед семестром определит ваш уровень."
+     },
+     "source": "lang-faq",
+     "quote": "Can I take classes even if I don’t speak a word of Korean? All classes are held in Korean. After the placement test held before the term starts, students will be placed in the class that is appropriate to their skill level."
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "amount_min": 1500000,
+     "currency": "KRW",
+     "per": "term",
+     "note": {
+      "en": "For one term of ten weeks. From Uzbekistan you pay for four terms at once.",
+      "uz": "O'n haftalik bitta mavsum uchun. O'zbekistondan birdaniga to'rt mavsum uchun to'lanadi.",
+      "ru": "За один семестр в десять недель. Из Узбекистана платят сразу за четыре семестра."
+     },
+     "source": "lang-fees",
+     "quote": "Tuition (10week/1term) Application Fee … Da Vinci 1,500,000 KRW 100,000 KRW"
+    },
+    {
+     "kind": "application",
+     "amount_min": 100000,
+     "currency": "KRW",
+     "per": "once",
+     "note": {
+      "en": "Paid only once you are accepted, together with the tuition.",
+      "uz": "Faqat qabul qilingach, o'qish puli bilan birga to'lanadi.",
+      "ru": "Платят только после зачисления, вместе с учёбой."
+     },
+     "source": "lang-fees",
+     "quote": "Tuition (10week/1term) Application Fee … Da Vinci 1,500,000 KRW 100,000 KRW"
+    },
+    {
+     "kind": "insurance",
+     "amount_min": 60000,
+     "amount_max": 70000,
+     "currency": "KRW",
+     "per": "once",
+     "note": {
+      "en": "For the first seven months; a policy from home counts only if it covers all medical costs abroad. After six months in Korea the state insurance follows, about 60,000 won a month.",
+      "uz": "Dastlabki yetti oy uchun; vatandan olingan sug'urta faqat chet eldagi barcha tibbiy xarajatni qoplasa o'tadi. Koreyada olti oydan keyin davlat sug'urtasi boshlanadi, oyiga taxminan 60 000 von.",
+      "ru": "За первые семь месяцев; полис из дома подойдёт, только если покрывает все медицинские расходы за границей. Через полгода в Корее начинается государственная страховка, около 60 000 вон в месяц."
+     },
+     "source": "lang-dorm",
+     "quote": "Subscription Period Until 7 months from the very first term class opening date … Insurance Fee 60,000 ~ 70,000 KRW (The fixed amount will be announced before the start of the semester.)"
+    },
+    {
+     "kind": "dormitory",
+     "amount_min": 860000,
+     "currency": "KRW",
+     "per": "term",
+     "note": {
+      "en": "For about 16 weeks in a room for two, without meals; you may not cook. How to apply has to be asked separately. The price may change; staying on costs 11,000 won a day.",
+      "uz": "Ikki kishilik xonada taxminan 16 hafta uchun, ovqatsiz; ovqat pishirib bo'lmaydi. Qanday topshirishni alohida so'rash kerak. Narx o'zgarishi mumkin; keyin qolish kuniga 11 000 von.",
+      "ru": "Примерно за 16 недель в комнате на двоих, без питания; готовить нельзя. Как подать заявку, нужно спросить отдельно. Цена может измениться; продление – 11 000 вон в день."
+     },
+     "source": "lang-dorm",
+     "quote": "Da Vinci Campus (Anseong) … Shared room (2 occupants per room) … Newly enrolled students : 860,000 KRW per term (approx. 16 weeks) (Rate subject to change)"
+    },
+    {
+     "kind": "other",
+     "amount_min": 60000,
+     "currency": "KRW",
+     "per": "term",
+     "note": {
+      "en": "Textbooks for one level, about this much.",
+      "uz": "Bitta daraja darsliklari, taxminan shuncha.",
+      "ru": "Учебники на один уровень, примерно столько."
+     },
+     "source": "lang-fees",
+     "quote": "Textbooks (Approx. 60,000 KRW per level)"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "For the best marks of a level",
+      "uz": "Darajadagi eng yaxshi baholar uchun",
+      "ru": "За лучшие оценки на уровне"
+     },
+     "note": {
+      "en": "300,000, 200,000 and 100,000 won for the three best of each level, with more than 90 points and at least 90% attendance.",
+      "uz": "Har darajaning eng yaxshi uch talabasiga 300 000, 200 000 va 100 000 von: o'rtacha ball 90 dan yuqori, davomat kamida 90%.",
+      "ru": "300 000, 200 000 и 100 000 вон трём лучшим на каждом уровне: средний балл выше 90 и посещаемость не ниже 90%."
+     },
+     "source": "lang-rules",
+     "quote": "High Achiever's Scholarship For 3 students with the highest score at each level (Level 1~6) with an average score above 90 points and 90% or higher in attendance rate 1st place – 300,000 KRW 2nd place – 200,000 KRW 3rd place - 100,000 KRW"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "note": {
+      "en": "Filled in online; applications by e-mail are not taken.",
+      "uz": "Onlayn to'ldiriladi; e-pochta orqali qabul qilinmaydi.",
+      "ru": "Заполняется онлайн; по почте заявки не принимают."
+     },
+     "source": "lang-docs",
+     "quote": "Apply and upload the required documents on the application website within the application period."
+    },
+    {
+     "type": "photo",
+     "source": "lang-docs",
+     "quote": "Identification photo O O - A clear photo (passport photo size is recommended)"
+    },
+    {
+     "type": "passport",
+     "note": {
+      "en": "It must be valid for at least six months more.",
+      "uz": "Yana kamida olti oy amal qilishi kerak.",
+      "ru": "Должен действовать ещё минимум полгода."
+     },
+     "source": "lang-docs",
+     "quote": "Check if your passport has at least 6 months’ validity remaining."
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "Your national ID card.",
+      "uz": "Shaxsiy guvohnomangiz (ID karta).",
+      "ru": "Ваша ID-карта."
+     },
+     "source": "lang-docs",
+     "quote": "ID card O O - Applicants from countries that do not issue national ID cards can submit a copy of their passport."
+    },
+    {
+     "type": "school_diploma",
+     "apostille": "yes",
+     "translate": [
+      "en",
+      "ko"
+     ],
+     "original": "after",
+     "note": {
+      "en": "Of the last school you finished. The apostille may not be older than six months when you apply for the visa; the FAQ of the institute says three. Make a copy first, then the apostille, then the notarised translation. The original apostille goes by post after acceptance and does not come back.",
+      "uz": "Oxirgi tugatgan maktab yoki universitetingizniki. Vizaga topshirganda apostilga olti oydan oshmagan bo'lsin; institutning savol-javobida uch oy deyilgan. Avval nusxa, keyin apostil, keyin notarial tarjima. Asl apostil qabuldan keyin pochta bilan yuboriladi va qaytarilmaydi.",
+      "ru": "Последней оконченной школы или вуза. К подаче на визу апостилю должно быть не больше шести месяцев; в вопросах и ответах института сказано три. Сначала копия, потом апостиль, потом нотариальный перевод. Оригинал апостиля отправляют почтой после зачисления, его не возвращают."
+     },
+     "source": "lang-docs",
+     "quote": "Graduation certificate O O - From the last school you graduated (high school or higher level of education you have) - Submit an Apostille or consular legalization issued within 6 months before the expected visa application date."
+    },
+    {
+     "type": "school_transcript",
+     "apostille": "yes",
+     "translate": [
+      "en",
+      "ko"
+     ],
+     "original": "after",
+     "note": {
+      "en": "Marks of the last three full school years, with an apostille not older than six months when you apply for the visa.",
+      "uz": "Maktabning oxirgi uch to'liq yili baholari, vizaga topshirganda olti oydan oshmagan apostil bilan.",
+      "ru": "Оценки за последние три полных школьных года, с апостилем, которому к подаче на визу не больше шести месяцев."
+     },
+     "source": "lang-docs",
+     "quote": "For high school graduates, the record of full 3 academic years (Grade 9~11 or 10~12) is required. - Submit an Apostille or consular legalization issued within 6 months before the expected visa application date."
+    },
+    {
+     "type": "bank_statement",
+     "citizenship": "UZ",
+     "original": "after",
+     "note": {
+      "en": "With the stamp or signature of the bank, not a printout, and not older than 30 days when you apply for the visa. The original goes by post after acceptance.",
+      "uz": "Bank muhri yoki imzosi bilan, oddiy chop etilgani o'tmaydi; vizaga topshirganda 30 kundan oshmagan bo'lsin. Asl nusxa qabuldan keyin pochta bilan yuboriladi.",
+      "ru": "С печатью или подписью банка, распечатка не подойдёт; к подаче на визу не старше 30 дней. Оригинал отправляют почтой после зачисления."
+     },
+     "source": "lang-docs",
+     "quote": "A minimum balance of 10,000,000 KRW or equivalent in the bank account -Submit the statement issued within 30 days before the expected visa application date. - Uzbekistan: a bank statement issued by a Korean financial institution in Uzbekistan"
+    },
+    {
+     "type": "parents_income",
+     "citizenship": "UZ",
+     "translate": [
+      "en",
+      "ko"
+     ],
+     "original": "after",
+     "note": {
+      "en": "It has to name their income for a month or a year. A paper written by yourself or your parents does not count.",
+      "uz": "Unda oylik yoki yillik daromad yozilgan bo'lishi kerak. O'zingiz yoki ota-onangiz yozgan qog'oz o'tmaydi.",
+      "ru": "В справке должен быть указан доход за месяц или год. Бумага, составленная вами или родителями, не подойдёт."
+     },
+     "source": "lang-docs",
+     "quote": "Proof of parent’s financial status X O - Employment certificate, income certificate, payslip, business registration certificate, etc. - It should state your parent's monthly or annual income amount. … Applicants from Vietnam, Mongolia, Myanmar, and Uzbekistan should apply for 4 terms(about 1 year) for a visa and send original documents of all the uploaded documents by post."
+    },
+    {
+     "type": "parents_passport",
+     "citizenship": "UZ",
+     "note": {
+      "en": "Passports or ID cards of both. If a parent has died or they are divorced, add the paper that proves it.",
+      "uz": "Ikkalasining pasporti yoki ID kartasi. Ota yoki ona vafot etgan yoki ajrashgan bo'lsa, shuni tasdiqlovchi hujjatni qo'shing.",
+      "ru": "Паспорта или ID-карты обоих. Если родитель умер или они в разводе, приложите подтверждение."
+     },
+     "source": "lang-docs",
+     "quote": "Both of your parents' identification (mother and father) is required."
+    },
+    {
+     "type": "birth_certificate",
+     "citizenship": "UZ",
+     "translate": [
+      "en",
+      "ko"
+     ],
+     "original": "after",
+     "source": "lang-docs",
+     "quote": "Proof of family relationship Submit if the bank statement is under your parent’s name O - Birth certificate, etc. … Applicants from Vietnam, Mongolia, Myanmar, and Uzbekistan should apply for 4 terms(about 1 year) for a visa and send original documents of all the uploaded documents by post."
+    },
+    {
+     "type": "other",
+     "citizenship": "UZ",
+     "required": false,
+     "note": {
+      "en": "Papers on what you did since your studies: only if you finished more than a year ago. A certificate from work or from a course, for example.",
+      "uz": "O'qishdan keyin nima qilganingiz haqida hujjat: faqat tugatganingizga bir yildan oshgan bo'lsa. Masalan, ish joyidan yoki kursdan ma'lumotnoma.",
+      "ru": "Документы о том, что вы делали после учёбы: только если окончили больше года назад. Например, справка с работы или с курсов."
+     },
+     "source": "lang-docs",
+     "quote": "Submit if it has been more than a year since your last school graduation."
+    },
+    {
+     "type": "language_cert",
+     "required": false,
+     "note": {
+      "en": "Only if you have one.",
+      "uz": "Faqat bo'lsa.",
+      "ru": "Только если есть."
+     },
+     "source": "lang-docs",
+     "quote": "Submit if you hold a TOPIK certificate."
+    },
+    {
+     "type": "other",
+     "citizenship": "UZ",
+     "required": false,
+     "note": {
+      "en": "Residence card of a close relative in Korea, both sides: only if one lives there.",
+      "uz": "Koreyada yashaydigan yaqin qarindoshingizning ID kartasi, ikki tomoni: faqat shunday qarindosh bo'lsa.",
+      "ru": "ID-карта близкого родственника в Корее с двух сторон: только если он там живёт."
+     },
+     "source": "lang-docs",
+     "quote": "Submit if you have a family member residing in Korea."
     }
    ]
   }

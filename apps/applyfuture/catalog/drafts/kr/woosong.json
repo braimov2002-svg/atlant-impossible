@@ -83,6 +83,27 @@
       "kind": "official",
       "language": "en",
       "seen_at": "2026-12-23"
+    },
+    "wkli": {
+      "url": "https://wkli.wsu.ac.kr/story/page/index.jsp?code=wkli020101b",
+      "title": "Woosong Korean Language Institute: Language Course (schedule of 2027 and 2028, papers, prices)",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-23"
+    },
+    "wkli-ko": {
+      "url": "https://wkli.wsu.ac.kr/story/page/index.jsp?code=wkli020101a",
+      "title": "우송한국어교육원: 어학연수, 커리큘럼 (language course: levels, tests, schedule, dormitory rules)",
+      "kind": "official",
+      "language": "ko",
+      "seen_at": "2026-12-23"
+    },
+    "wkli-apply-ko": {
+      "url": "https://wkli.wsu.ac.kr/story/page/index.jsp?code=wkli020102",
+      "title": "우송한국어교육원: 어학연수, 등록안내 (language course: papers for a D-4 visa, prices, refunds)",
+      "kind": "official",
+      "language": "ko",
+      "seen_at": "2026-12-23"
     }
   },
   "accreditations": [],
@@ -4559,43 +4580,227 @@
         "languages"
       ],
       "method": "",
+      "apply_url": "https://wkli.wsu.ac.kr/story/page/index.jsp?code=wkli020101b",
       "note": {
-        "en": "Ten weeks a level, mornings, six levels. Days, price and papers stand only on the institute's own site, wkli.wsu.ac.kr, which we could not open. A year here opens the bachelor's in Korean and cuts its tuition by 60%.",
-        "uz": "Har daraja o'n hafta, ertalab, olti daraja. Kunlar, narx va hujjatlar faqat institutning o'z sayti wkli.wsu.ac.kr da, uni ocha olmadik. Bu yerda bir yil o'qish koreys tilidagi bakalavrga yo'l ochadi va o'qish pulini 60% kamaytiradi.",
-        "ru": "Десять недель на уровень, по утрам, шесть уровней. Даты, цена и документы есть только на сайте института wkli.wsu.ac.kr, открыть его мы не смогли. Год здесь открывает бакалавриат на корейском и снижает его цену на 60%."
+        "en": "Ten weeks a level, mornings, six levels. The page does not say how papers are handed in: ask first, wkli.wsu.ad@gmail.com, +82-42-629-6697. A year here opens the bachelor's in Korean and cuts its tuition by 60%.",
+        "uz": "Har daraja o'n hafta, ertalab, olti daraja. Hujjatlar qanday topshirilishi sahifada aytilmagan: avval so'rang, wkli.wsu.ad@gmail.com, +82-42-629-6697. Bu yerda bir yil o'qish koreys tilidagi bakalavrga yo'l ochadi va o'qish pulini 60% kamaytiradi.",
+        "ru": "Десять недель на уровень, по утрам, шесть уровней. Как сдают документы, на странице не сказано: сначала спросите, wkli.wsu.ad@gmail.com, +82-42-629-6697. Год здесь открывает бакалавриат на корейском и снижает его цену на 60%."
       },
       "source": "language",
       "quote": "Period: 10 Weeks … Morning class: 4 Hours (9am~1pm) × 5 days × 10 weeks = Total 200 Hours … Graded class: Beginner1·2, Intermediate1·2, advanced1·2",
       "intakes": [
         {
           "term": "2027-03",
-          "source": "language",
-          "said": false
+          "opens": "2026-12-01",
+          "closes": "2026-12-31",
+          "starts_on": "2027-03-02",
+          "note": {
+            "en": "The days may still change. You must be in Korea before the first day of classes.",
+            "uz": "Kunlar hali o'zgarishi mumkin. Birinchi dars kunidan oldin Koreyada bo'lishingiz kerak.",
+            "ru": "Даты ещё могут измениться. Быть в Корее нужно до первого дня занятий."
+          },
+          "source": "wkli",
+          "quote": "Application Period … 2027 Spring 2027. 3. 2 - 2027. 5. 12 26.12.01 ~ 26.12.31"
+        },
+        {
+          "term": "2027-06",
+          "opens": "2027-03-02",
+          "closes": "2027-03-31",
+          "starts_on": "2027-06-01",
+          "note": {
+            "en": "The days may still change. You must be in Korea before the first day of classes.",
+            "uz": "Kunlar hali o'zgarishi mumkin. Birinchi dars kunidan oldin Koreyada bo'lishingiz kerak.",
+            "ru": "Даты ещё могут измениться. Быть в Корее нужно до первого дня занятий."
+          },
+          "source": "wkli",
+          "quote": "Application Period … Summer 2027. 6. 1 - 2027. 8. 10 03.02 ~ 03.31"
+        },
+        {
+          "term": "2027-09",
+          "opens": "2027-06-01",
+          "closes": "2027-06-30",
+          "starts_on": "2027-09-01",
+          "note": {
+            "en": "The days may still change. You must be in Korea before the first day of classes.",
+            "uz": "Kunlar hali o'zgarishi mumkin. Birinchi dars kunidan oldin Koreyada bo'lishingiz kerak.",
+            "ru": "Даты ещё могут измениться. Быть в Корее нужно до первого дня занятий."
+          },
+          "source": "wkli",
+          "quote": "Application Period … Fall 2027. 9. 1 - 2027. 11. 14 06.01 ~ 06.30"
+        },
+        {
+          "term": "2027-12",
+          "opens": "2027-09-01",
+          "closes": "2027-09-30",
+          "starts_on": "2027-12-01",
+          "note": {
+            "en": "The days may still change. You must be in Korea before the first day of classes.",
+            "uz": "Kunlar hali o'zgarishi mumkin. Birinchi dars kunidan oldin Koreyada bo'lishingiz kerak.",
+            "ru": "Даты ещё могут измениться. Быть в Корее нужно до первого дня занятий."
+          },
+          "source": "wkli",
+          "quote": "Application Period … Winter 2027. 12. 1 - 2028. 2. 12 09.01 ~ 09.30"
         }
       ],
       "admission_requirements": [
         {
           "kind": "education",
-          "source": "language",
-          "said": false
+          "need": "school",
+          "expected": false,
+          "source": "wkli-ko",
+          "quote": "고등학교 졸업 이상의 학력 소지자(고등학교 졸업예정자 지원불가) [English: those who have finished high school or more (who is still to finish high school cannot apply)]"
+        },
+        {
+          "kind": "funds",
+          "amount": 10000000,
+          "currency": "KRW",
+          "note": {
+            "en": "The registration page of the institute and its brochure ask for 10,000 US dollars or more instead. Ask which sum holds, and be ready for the higher one.",
+            "uz": "Institutning ro'yxatdan o'tish sahifasi va risolasida esa 10 000 AQSH dollari yoki undan ko'p deyilgan. Qaysi summa to'g'riligini so'rang va kattarog'iga tayyor turing.",
+            "ru": "На странице института о записи и в его брошюре вместо этого указано 10 000 долларов США или больше. Спросите, какая сумма верна, и готовьтесь к большей."
+          },
+          "source": "wkli",
+          "quote": "Bank Statement (KRW 10,000,000)"
+        },
+        {
+          "kind": "interview",
+          "note": {
+            "en": "Online, after your papers have been looked at.",
+            "uz": "Onlayn, hujjatlaringiz ko'rib chiqilgandan keyin.",
+            "ru": "Онлайн, после проверки документов."
+          },
+          "source": "wkli-ko",
+          "quote": "①지원서 접수 → ②서류심사 → ③온라인 면접 → ④합격통보 [English: application – check of the papers – online interview – notice of admission]"
         }
       ],
       "language_routes": [
         {
-          "kind": "certificate",
-          "source": "language",
-          "said": false
+          "kind": "none",
+          "note": {
+            "en": "No certificate is among the papers. A placement test, 50 minutes in writing and 10 of talk, decides your level.",
+            "uz": "Hujjatlar orasida til sertifikati yo'q. 50 daqiqalik yozma va 10 daqiqalik og'zaki test darajangizni belgilaydi.",
+            "ru": "Сертификата среди документов нет. Уровень определит тест: 50 минут письменно и 10 минут беседы."
+          },
+          "source": "wkli-ko",
+          "quote": "지원자는 지정된 날짜에 분반시험(필기시험 50분, 면접 10분)를 보고 반을 배정받아야 한다. 한국어실력에 따라 1급에서 6급으로 나뉘어 교육이 이루어진다. [English: on a set day applicants take a placement test (50 minutes in writing, 10 minutes of interview) and are put into a class; by their Korean they are taught in levels 1 to 6]"
         }
       ],
       "tuition_fees": [
         {
           "kind": "tuition",
-          "source": "language",
+          "amount_min": 1300000,
+          "currency": "KRW",
+          "per": "term",
+          "note": {
+            "en": "For one term of ten weeks.",
+            "uz": "O'n haftalik bitta mavsum uchun.",
+            "ru": "За один семестр в десять недель."
+          },
+          "source": "wkli",
+          "quote": "Tuition ₩1,300,000 … The table above is based upon a single quarter and expenses may change."
+        },
+        {
+          "kind": "application",
+          "amount_min": 60000,
+          "currency": "KRW",
+          "per": "once",
+          "note": {
+            "en": "It is not given back.",
+            "uz": "U qaytarilmaydi.",
+            "ru": "Его не возвращают."
+          },
+          "source": "wkli",
+          "quote": "Application ₩60,000 … the insurance fee and application fee are non-refundable"
+        },
+        {
+          "kind": "dormitory",
+          "amount_min": 770000,
+          "currency": "KRW",
+          "per": "term",
+          "note": {
+            "en": "With meals, for 70 days, in a room for two or four; if the term runs longer, you pay for the extra meals. The registration page and the brochure say 1,000,000 won, and that page wants two terms paid on entry: ask which holds. The first two terms you live in the dormitory as a rule.",
+            "uz": "Ovqat bilan, 70 kun uchun, ikki yoki to'rt kishilik xonada; mavsum cho'zilsa, ortiqcha kunlar ovqati uchun o'zingiz to'laysiz. Ro'yxatdan o'tish sahifasi va risolada 1 000 000 von, o'sha sahifada yana kirishda ikki mavsum uchun to'lanadi deyilgan: qaysi biri to'g'ri, so'rang. Dastlabki ikki mavsum odatda yotoqxonada yashash shart.",
+            "ru": "С питанием, за 70 дней, в комнате на двоих или четверых; если семестр длиннее, за лишние дни питания платите сами. На странице о записи и в брошюре – 1 000 000 вон, а на этой странице ещё и оплата сразу за два семестра при поступлении: спросите, что верно. Первые два семестра, как правило, живут в общежитии."
+          },
+          "source": "wkli",
+          "quote": "Boarding Expenses (including meals) ₩770,000 … The dormitory and meal fee (770,000 KRW) covers a total of 70 days."
+        },
+        {
+          "kind": "other",
+          "amount_min": 20000,
+          "currency": "KRW",
+          "per": "term",
+          "note": {
+            "en": "A handling charge; the English page calls it only 'Fee'.",
+            "uz": "Xizmat uchun yig'im; inglizcha sahifada shunchaki «Fee» deb yozilgan.",
+            "ru": "Сбор за обслуживание; на английской странице он назван просто «Fee»."
+          },
+          "source": "wkli",
+          "quote": "Fee ₩20,000 … Total ₩2,150,000"
+        },
+        {
+          "kind": "insurance",
+          "note": {
+            "en": "Insurance and textbooks are not in the sum; the page does not name their price.",
+            "uz": "Sug'urta va darsliklar summaga kirmaydi; narxi sahifada yozilmagan.",
+            "ru": "Страховка и учебники в сумму не входят; цена на странице не названа."
+          },
+          "source": "wkli",
           "said": false
         }
       ],
       "scholarships": [],
-      "required_documents": []
+      "required_documents": [
+        {
+          "type": "application_form",
+          "source": "wkli",
+          "quote": "Application Form (Application Fee : 60.000 KRW)"
+        },
+        {
+          "type": "passport",
+          "source": "wkli",
+          "quote": "Copy of passport"
+        },
+        {
+          "type": "school_diploma",
+          "apostille": "yes",
+          "note": {
+            "en": "The papers are not given back.",
+            "uz": "Hujjatlar qaytarilmaydi.",
+            "ru": "Документы не возвращают."
+          },
+          "source": "wkli-ko",
+          "quote": "중국 외 국가지원자 … 4) 최종학력 졸업증명서 … 위의 4),5)는 각국 외교부에서 아포스티유(APOSTILE) 또는 영사확인을 받은 원본서류 제출 [English: other countries than China: graduation certificate of the highest level finished; 4) and 5) are handed in as originals with an apostille or a consular confirmation]",
+          "original": "yes"
+        },
+        {
+          "type": "school_transcript",
+          "apostille": "yes",
+          "source": "wkli-ko",
+          "quote": "중국 외 국가지원자 … 5) 최종학력 성적증명서 … 위의 4),5)는 각국 외교부에서 아포스티유(APOSTILE) 또는 영사확인을 받은 원본서류 제출 [English: other countries than China: transcript of the highest level finished; 4) and 5) are handed in as originals with an apostille or a consular confirmation]",
+          "original": "yes"
+        },
+        {
+          "type": "family_certificate",
+          "source": "wkli",
+          "quote": "Certificate of Family Relations"
+        },
+        {
+          "type": "bank_statement",
+          "source": "wkli",
+          "quote": "Bank Statement (KRW 10,000,000)"
+        },
+        {
+          "type": "photo",
+          "note": {
+            "en": "3.5 × 4.5 cm.",
+            "uz": "3,5 × 4,5 sm.",
+            "ru": "3,5 × 4,5 см."
+          },
+          "source": "wkli-apply-ko",
+          "quote": "기타 국가 … 증명사진 3.5×4.5 [English: other countries: ID photo 3.5×4.5]"
+        }
+      ]
     }
   ]
 }

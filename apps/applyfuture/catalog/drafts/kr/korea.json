@@ -96,6 +96,55 @@
    "kind": "official",
    "language": "en",
    "seen_at": "2026-12-23"
+  },
+  "gr-schedule": {
+   "url": "https://graduate2.korea.ac.kr/admission/schedule.html",
+   "title": "Graduate School: Admission Schedule",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "gr-procedure": {
+   "url": "https://graduate2.korea.ac.kr/admission/procedure.html",
+   "title": "Graduate School: Admission Procedure",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "gr-eligibility": {
+   "url": "https://graduate2.korea.ac.kr/admission/eligibility.html",
+   "title": "Graduate School: Eligibility, language requirements",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "gr-guide": {
+   "url": "https://graduate2.korea.ac.kr/admission/guide.html",
+   "title": "Graduate School: Application Guideline, online application",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "gr-tuition": {
+   "url": "https://graduate2.korea.ac.kr/admission/tuition.html",
+   "title": "Graduate School: Tuition Fee, academic year 2026",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "gr-scholarships": {
+   "url": "https://graduate2.korea.ac.kr/scholarship/scholarships.html",
+   "title": "Graduate School: KU Scholarships for international students",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "gr-funds": {
+   "url": "https://graduate2.korea.ac.kr/community/notice_view.html?no=440",
+   "title": "Graduate School: notice of 22 December 2026 to newly admitted students, bank balance",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
   }
  },
  "accreditations": [],
@@ -2141,6 +2190,614 @@
      },
      "source": "guide",
      "quote": "Optional documents for submission (maximum 10 items) … Standardized international admissions qualifications tests (ACT, A-level, AP, IB, SAT,"
+    }
+   ]
+  },
+  {
+   "code": "master",
+   "level": "master",
+   "name": {
+    "en": "Master's",
+    "uz": "Magistratura",
+    "ru": "Магистратура"
+   },
+   "teach": [
+    "ko",
+    "en"
+   ],
+   "fields": [
+    "humanities",
+    "languages",
+    "law",
+    "social",
+    "media",
+    "business",
+    "education",
+    "science",
+    "agriculture",
+    "engineering",
+    "it",
+    "design",
+    "sport",
+    "health"
+   ],
+   "method": "portal",
+   "apply_url": "https://graduate2.korea.ac.kr/admission/guide.html",
+   "note": {
+    "en": "You apply with Korean or with English. The pages do not say which courses are taught in English: ask the department before you pay. The online form opens only on a Windows computer.",
+    "uz": "Koreys yoki ingliz tili bilan ariza beriladi. Qaysi darslar ingliz tilida o'tishi sahifalarda aytilmagan: to'lashdan oldin kafedradan so'rang. Onlayn shakl faqat Windows kompyuterida ochiladi.",
+    "ru": "Подают с корейским или с английским. Какие занятия идут на английском, на страницах не сказано: до оплаты спросите кафедру. Онлайн-форма открывается только на компьютере с Windows."
+   },
+   "source": "gr-eligibility",
+   "quote": "Language Proficiency Requirements: Please submit one or more of the following documents. … A. Korean … B. English … Applicants who have completed their degree program(BA, MA, and Ph.D) in Korea",
+   "intakes": [
+    {
+     "term": "2027-09",
+     "note": {
+      "en": "Applications for autumn are taken in March, the result comes in the middle of June. The exact days are not out yet.",
+      "uz": "Kuzgi qabul arizalari martda olinadi, natija iyun o'rtasida chiqadi. Aniq kunlar hali e'lon qilinmagan.",
+      "ru": "Заявки на осень принимают в марте, результат в середине июня. Точных дней ещё нет."
+     },
+     "said": false,
+     "source": "gr-procedure"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "foreign",
+     "parents": true,
+     "note": {
+      "en": "If one of you used to be a Korean citizen, papers on giving that up are needed. The page has a separate way in for overseas Koreans who did all their schooling and their degree outside Korea.",
+      "uz": "Biringiz ilgari Koreya fuqarosi bo'lgan bo'lsa, undan voz kechilgani haqida hujjat kerak. Butun maktab va universitetni Koreyadan tashqarida o'qigan xorijdagi koreyslar uchun sahifada alohida yo'l bor.",
+      "ru": "Если кто-то из вас раньше был гражданином Кореи, нужны документы об отказе. Для зарубежных корейцев, которые всю школу и вуз прошли вне Кореи, на странице есть отдельный путь."
+     },
+     "source": "gr-eligibility",
+     "quote": "Both the applicant and applicant’s parent(s) must be non-Korean citizens."
+    },
+    {
+     "kind": "education",
+     "said": false,
+     "note": {
+      "en": "The page does not spell out which degree is needed; it is in the guideline, a file that has not been read here.",
+      "uz": "Qaysi daraja kerakligi sahifada yozilmagan; u qo'llanmada, bu fayl bu yerda o'qilmagan.",
+      "ru": "Какая степень нужна, на странице не написано; это есть в правилах, файл здесь не прочитан."
+     },
+     "source": "gr-eligibility"
+    },
+    {
+     "kind": "funds",
+     "amount": 20000000,
+     "currency": "KRW",
+     "term": "2027-03",
+     "note": {
+      "en": "After admission: the original bank certificate. The Seoul campus wants 20,000,000 won, the Sejong campus 16,000,000. For spring 2027 it had to be issued in December 2026 or later.",
+      "uz": "Qabuldan keyin: bank ma'lumotnomasining asli. Seul kampusi 20 000 000, Sejong kampusi 16 000 000 von so'raydi. 2027-yil bahori uchun u 2026-yil dekabrda yoki keyin berilgan bo'lishi kerak edi.",
+      "ru": "После зачисления: оригинал справки из банка. Кампус в Сеуле просит 20 000 000 вон, в Седжоне 16 000 000. Для весны 2027 года её должны были выдать в декабре 2026 года или позже."
+     },
+     "source": "gr-funds",
+     "quote": "All admitted students SHOULD submit the original copy of their bank balance statement with minimum KRW20,000,000(Seoul Campus) KRW 16,000,000(Sejong Campus)"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "topik",
+     "min_total": 3,
+     "note": {
+      "en": "Some ask for more: TOPIK 5 for Global Korean Language and Culture, Humanities and East Asian Cultural Industry, Future Science and Technology Business; TOPIK 6 for Creative Writing. In business administration management, finance, marketing, accounting and other majors take only English; economics wants both English and Korean.",
+      "uz": "Ayrimlari ko'proq so'raydi: Global Korean Language and Culture, Humanities and East Asian Cultural Industry, Future Science and Technology Business uchun TOPIK 5; adabiy ijod uchun TOPIK 6. Biznes boshqaruvida menejment, moliya, marketing, buxgalteriya va boshqa yo'nalishlar faqat ingliz tilini oladi; iqtisodiyot inglizcha va koreyschani ham so'raydi.",
+      "ru": "Некоторым нужно больше: TOPIK 5 для Global Korean Language and Culture, Humanities and East Asian Cultural Industry, Future Science and Technology Business; TOPIK 6 для литературного творчества. В бизнес-администрировании менеджмент, финансы, маркетинг, учёт и другие берут только английский; экономике нужны и английский, и корейский."
+     },
+     "source": "gr-eligibility",
+     "quote": "A score report of the Test of Proficiency in Korean (TOPIK / TOPIK IBT regular test) level 3 or higher"
+    },
+    {
+     "kind": "certificate",
+     "test": "ielts",
+     "min_total": 5.5,
+     "note": {
+      "en": "IELTS Academic; IELTS Indicator is not accepted. Business Analytics, Creative Writing and three programmes that want TOPIK 5 do not take English instead of Korean. New TEPS 326 counts as well. Economics wants Korean as well.",
+      "uz": "IELTS Academic; IELTS Indicator qabul qilinmaydi. Business Analytics, adabiy ijod va TOPIK 5 so'raydigan uch dastur koreyscha o'rniga inglizchani olmaydi. New TEPS 326 ham qabul qilinadi. Iqtisodiyot koreyschani ham so'raydi.",
+      "ru": "IELTS Academic; IELTS Indicator не принимают. Business Analytics, литературное творчество и три программы с TOPIK 5 не берут английский вместо корейского. Засчитывают и New TEPS 326. Экономике нужен и корейский."
+     },
+     "source": "gr-eligibility",
+     "quote": "Academic IELTS 5.5 or higher … The IELTS Indicator is NOT acceptable. … New TEPS 326 or higher"
+    },
+    {
+     "kind": "certificate",
+     "test": "toefl",
+     "min_total": 71,
+     "note": {
+      "en": "The scale up to 120. The Home Edition is accepted, MyBest scores are not. English is not enough for economics, which wants Korean as well, nor for Business Analytics, Creative Writing and three programmes that want TOPIK 5.",
+      "uz": "120 ballik shkala. Home Edition qabul qilinadi, MyBest ballari yo'q. Iqtisodiyot uchun inglizchaning o'zi yetmaydi, koreyscha ham kerak; Business Analytics, adabiy ijod va TOPIK 5 so'raydigan uch dastur uchun ham yetmaydi.",
+      "ru": "Шкала до 120. Home Edition принимают, баллы MyBest нет. Одного английского мало для экономики, там нужен и корейский, а также для Business Analytics, литературного творчества и трёх программ с TOPIK 5."
+     },
+     "source": "gr-eligibility",
+     "quote": "TOEFL iBT 71(including Home Edition, a score of 3.5 for tests taken on or after Jan 21. 2026) or higher … TOEFL My Best Scores is NOT acceptable"
+    },
+    {
+     "kind": "certificate",
+     "test": "toefl6",
+     "min_total": 3.5,
+     "note": {
+      "en": "The new scale up to 6, for tests from 21 January 2026. The Home Edition is accepted, MyBest scores are not. English is not enough for economics, which wants Korean as well, nor for Business Analytics, Creative Writing and three programmes that want TOPIK 5.",
+      "uz": "Yangi 6 ballik shkala, 2026-yil 21-yanvardan boshlab topshirilgan testlar uchun. Home Edition qabul qilinadi, MyBest ballari yo'q. Iqtisodiyot uchun inglizchaning o'zi yetmaydi, koreyscha ham kerak; Business Analytics, adabiy ijod va TOPIK 5 so'raydigan uch dastur uchun ham yetmaydi.",
+      "ru": "Новая шкала до 6, для тестов с 21 января 2026 года. Home Edition принимают, баллы MyBest нет. Одного английского мало для экономики, там нужен и корейский, а также для Business Analytics, литературного творчества и трёх программ с TOPIK 5."
+     },
+     "source": "gr-eligibility",
+     "quote": "TOEFL iBT 71(including Home Edition, a score of 3.5 for tests taken on or after Jan 21. 2026) or higher … TOEFL My Best Scores is NOT acceptable"
+    },
+    {
+     "kind": "certificate",
+     "test": "cefr_en",
+     "min_total": 4,
+     "source": "gr-eligibility",
+     "quote": "CEFR B2 or higher",
+     "note": {
+      "en": "English is not enough for economics, which wants Korean as well, nor for Business Analytics, Creative Writing and three programmes that want TOPIK 5.",
+      "uz": "Iqtisodiyot uchun inglizchaning o'zi yetmaydi, koreyscha ham kerak; Business Analytics, adabiy ijod va TOPIK 5 so'raydigan uch dastur uchun ham yetmaydi.",
+      "ru": "Одного английского мало для экономики, там нужен и корейский, а также для Business Analytics, литературного творчества и трёх программ с TOPIK 5."
+     }
+    },
+    {
+     "kind": "moi",
+     "language": "en",
+     "note": {
+      "en": "Only if all of your degree was taught in English. Whoever took a degree in Korea or in an English-speaking country, or studied Korean abroad as the main subject, needs no score either. For a scholarship you still need a certificate.",
+      "uz": "Faqat butun darajangiz ingliz tilida o'qilgan bo'lsa. Koreyada yoki ingliz tilli davlatda daraja olganlarga, chet elda koreys tilini asosiy yo'nalish qilib o'qiganlarga ham ball kerak emas. Grant uchun sertifikat baribir kerak.",
+      "ru": "Только если вся ваша степень была на английском. Балл не нужен и тем, кто получил степень в Корее или англоязычной стране или изучал за рубежом корейский как специальность. Для стипендии сертификат всё равно нужен."
+     },
+     "source": "gr-eligibility",
+     "quote": "Applicants who have completed their degree program(BA, MA, and Ph.D) 100% in English"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "application",
+     "amount_min": 127000,
+     "currency": "KRW",
+     "per": "once",
+     "term": "2027-03",
+     "note": {
+      "en": "120,000 won for the application and 7,000 for the online service.",
+      "uz": "Ariza uchun 120 000 va onlayn xizmat uchun 7 000 von.",
+      "ru": "120 000 вон за заявление и 7 000 за онлайн-сервис."
+     },
+     "source": "gr-schedule",
+     "quote": "Total payment: KRW 127,000 … (Application fee: KRW 120,000 + commission fee: KRW 7,000)"
+    },
+    {
+     "kind": "admission",
+     "amount_min": 1142000,
+     "amount_max": 1206000,
+     "currency": "KRW",
+     "per": "once",
+     "year": 2026,
+     "note": {
+      "en": "1,206,000 won in medicine and in the group \"others\", else 1,142,000.",
+      "uz": "Tibbiyot va \"others\" guruhida 1 206 000, boshqalarida 1 142 000 von.",
+      "ru": "1 206 000 вон в медицине и группе «others», в остальных 1 142 000."
+     },
+     "source": "gr-tuition",
+     "quote": "Tuition fees (Academic Year of 2026) … Entrance Fee … Humanities and Social Sciences … 1,142,000 … Medicine … 1,206,000"
+    },
+    {
+     "kind": "tuition",
+     "amount_min": 5237000,
+     "amount_max": 13399000,
+     "currency": "KRW",
+     "per": "semester",
+     "year": 2026,
+     "note": {
+      "en": "Humanities and social sciences 5,237,000; natural sciences and sport 6,339,000; health science 6,866,000; engineering and art 7,392,000; pharmacy 8,340,000; mathematical data science 8,452,000; medicine 9,267,000; others 6,731,000 won. Only Business Analytics costs 13,399,000. A student fee of 37,500 won is optional. The table is headed 2026, but a line under it still says spring 2024: ask before you count on it.",
+      "uz": "Gumanitar va ijtimoiy fanlar 5 237 000; tabiiy fanlar va sport 6 339 000; sog'liqni saqlash 6 866 000; muhandislik va san'at 7 392 000; farmatsiya 8 340 000; matematik ma'lumotlar fani 8 452 000; tibbiyot 9 267 000; boshqalar 6 731 000 von. Faqat Business Analytics 13 399 000 turadi. 37 500 vonlik talabalar badali ixtiyoriy. Jadval sarlavhasida 2026-yil, ostidagi qatorda esa hali 2024-yil bahori yozilgan: ishonishdan oldin so'rang.",
+      "ru": "Гуманитарные и социальные науки 5 237 000; естественные науки и спорт 6 339 000; науки о здоровье 6 866 000; инженерия и искусство 7 392 000; фармация 8 340 000; математика данных 8 452 000; медицина 9 267 000; прочие 6 731 000 вон. Только Business Analytics стоит 13 399 000. Студенческий взнос 37 500 вон по желанию. Над таблицей стоит 2026 год, но строка под ней ещё говорит о весне 2024 года: уточните, прежде чем рассчитывать на неё."
+     },
+     "source": "gr-tuition",
+     "quote": "Tuition fees (Academic Year of 2026) … Master's … 5,237,000 … 6,339,000 … 7,392,000 … 6,866,000 … 9,267,000 … 8,340,000 … 6,731,000 … Tuition fee for Business Analytics(BA) is KRW 13,399,000 per semester. … Tuition fee for Mathematical Data Science is KRW 8,452,000 per semester."
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Global Leader Scholarship (type A)",
+      "uz": "Global Leader Scholarship (A turi)",
+      "ru": "Global Leader Scholarship (тип A)"
+     },
+     "covers": "full",
+     "note": {
+      "en": "Admission fee and tuition in full and money to live on for the four months of the semester. Needed: an average of 90 of 100 or 3.57 of 4.0, and IELTS 7, TOEFL 90 or TOPIK 6. You ask for it in the application; it is for the first semester, after that marks decide. The places go to the best of those who qualify, not to everybody. TOEFL Home Edition does not count here, and Business Analytics has no such scholarship.",
+      "uz": "Kirish va o'qish puli to'liq hamda semestrning to'rt oyi uchun yashash puli. Kerak: o'rtacha 100 dan 90 yoki 4.0 dan 3.57, va IELTS 7, TOEFL 90 yoki TOPIK 6. Arizada so'raladi; birinchi semestr uchun, keyin baholar hal qiladi. Joylar talabga javob berganlarning eng yaxshilariga beriladi, hammaga emas. Bu yerda TOEFL Home Edition hisobga olinmaydi, Business Analytics uchun bunday grant yo'q.",
+      "ru": "Вступительный взнос и плата полностью и деньги на жизнь на четыре месяца семестра. Нужны средний балл 90 из 100 или 3.57 из 4.0 и IELTS 7, TOEFL 90 или TOPIK 6. Просят в заявке; дают на первый семестр, дальше решают оценки. Места получают лучшие из подходящих, а не все. TOEFL Home Edition здесь не засчитывают, а для Business Analytics такой стипендии нет."
+     },
+     "source": "gr-scholarships",
+     "quote": "3.57 or higher (out of 4.0), or 90 or higher (out of 100) … TOEFL (iBT) 90 or higher (My Best Score accepted), New TEPS 386 or higher, Academic IELTS 7.0 or higher, or TOPIK level 6 … 100% of entrance fee and tuition fee"
+    },
+    {
+     "name": {
+      "en": "Humanities and Social Sciences Scholarship (type B)",
+      "uz": "Humanities and Social Sciences Scholarship (B turi)",
+      "ru": "Humanities and Social Sciences Scholarship (тип B)"
+     },
+     "covers": "part",
+     "note": {
+      "en": "60% of the tuition in humanities and social sciences. Needed: an average of 85 of 100 or 3.14 of 4.0, and IELTS 6, TOEFL 82 or TOPIK 4. For the first semester, after that marks decide. The places go to the best of those who qualify, not to everybody. TOEFL Home Edition does not count here, and Business Analytics has no such scholarship.",
+      "uz": "Gumanitar va ijtimoiy fanlarda o'qish pulining 60%. Kerak: o'rtacha 100 dan 85 yoki 4.0 dan 3.14, va IELTS 6, TOEFL 82 yoki TOPIK 4. Birinchi semestr uchun, keyin baholar hal qiladi. Joylar talabga javob berganlarning eng yaxshilariga beriladi, hammaga emas. Bu yerda TOEFL Home Edition hisobga olinmaydi, Business Analytics uchun bunday grant yo'q.",
+      "ru": "60% платы в гуманитарных и социальных науках. Нужны средний балл 85 из 100 или 3.14 из 4.0 и IELTS 6, TOEFL 82 или TOPIK 4. На первый семестр, дальше решают оценки. Места получают лучшие из подходящих, а не все. TOEFL Home Edition здесь не засчитывают, а для Business Analytics такой стипендии нет."
+     },
+     "source": "gr-scholarships",
+     "quote": "Humanities and Social Sciences Scholarship (Scholarship Type B) … 3.14 or higher (out of 4.0), or 85 or higher (out of 100) … Academic IELTS 6.0 or higher, or TOPIK level 4 or higher … 60% of tuition fee"
+    },
+    {
+     "name": {
+      "en": "Natural Science and Engineering Scholarship (type C)",
+      "uz": "Natural Science and Engineering Scholarship (C turi)",
+      "ru": "Natural Science and Engineering Scholarship (тип C)"
+     },
+     "covers": "part",
+     "note": {
+      "en": "65% of the tuition and 500,000 won a month in natural sciences, engineering and medicine. Needed: an average of 85 of 100 or 3.14 of 4.0, and IELTS 6, TOEFL 82 or TOPIK 4. For the first semester, after that marks decide. The places go to the best of those who qualify, not to everybody. TOEFL Home Edition does not count here, and Business Analytics has no such scholarship.",
+      "uz": "Tabiiy fanlar, muhandislik va tibbiyotda o'qish pulining 65% va oyiga 500 000 von. Kerak: o'rtacha 100 dan 85 yoki 4.0 dan 3.14, va IELTS 6, TOEFL 82 yoki TOPIK 4. Birinchi semestr uchun, keyin baholar hal qiladi. Joylar talabga javob berganlarning eng yaxshilariga beriladi, hammaga emas. Bu yerda TOEFL Home Edition hisobga olinmaydi, Business Analytics uchun bunday grant yo'q.",
+      "ru": "65% платы и 500 000 вон в месяц в естественных науках, инженерии и медицине. Нужны средний балл 85 из 100 или 3.14 из 4.0 и IELTS 6, TOEFL 82 или TOPIK 4. На первый семестр, дальше решают оценки. Места получают лучшие из подходящих, а не все. TOEFL Home Edition здесь не засчитывают, а для Business Analytics такой стипендии нет."
+     },
+     "source": "gr-scholarships",
+     "quote": "Natural Science and Engineering Scholarship (Scholarship Type C) … 65% of tuition fee … Living support fee (KRW500,000 per month)"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "original": "yes",
+     "note": {
+      "en": "Printed from the online form with the confirmation sheet; everything goes by express mail or by hand.",
+      "uz": "Onlayn shakldan tasdiq varag'i bilan chop etiladi; hammasi tezkor pochta bilan yoki qo'lda topshiriladi.",
+      "ru": "Печатают из онлайн-формы вместе с подтверждением; всё шлют экспресс-почтой или приносят."
+     },
+     "source": "gr-schedule",
+     "quote": "You need to print out the application form, application confirmation … sheet, and consent form for a review of your academic records … Please send your application documents via express mail or in person."
+    },
+    {
+     "type": "consent_form",
+     "original": "yes",
+     "source": "gr-schedule",
+     "quote": "consent form for a review of your academic records"
+    },
+    {
+     "type": "language_cert",
+     "source": "gr-eligibility",
+     "quote": "Language Proficiency Requirements: Please submit one or more of the following documents."
+    },
+    {
+     "type": "recommendation",
+     "said": false,
+     "source": "gr-guide",
+     "note": {
+      "en": "The page offers a form for a recommendation letter and does not say who must hand it in.",
+      "uz": "Sahifada tavsiyanoma shakli bor, uni kim topshirishi shartligi aytilmagan.",
+      "ru": "На странице есть бланк рекомендательного письма, но не сказано, кто обязан его сдать."
+     }
+    },
+    {
+     "type": "bank_statement",
+     "original": "after",
+     "later": true,
+     "term": "2027-03",
+     "source": "gr-funds",
+     "quote": "All admitted students SHOULD submit the original copy of their bank balance statement"
+    },
+    {
+     "type": "uni_diploma",
+     "said": false,
+     "note": {
+      "en": "The full list of papers is in the guideline, a file that has not been read here. The page advises to begin at least a month early.",
+      "uz": "Hujjatlarning to'liq ro'yxati qo'llanmada, bu fayl bu yerda o'qilmagan. Sahifa kamida bir oy oldin boshlashni maslahat beradi.",
+      "ru": "Полный список документов в правилах, файл здесь не прочитан. Страница советует начать не меньше чем за месяц."
+     },
+     "source": "gr-schedule"
+    }
+   ]
+  },
+  {
+   "code": "phd",
+   "level": "phd",
+   "name": {
+    "en": "Doctorate",
+    "uz": "Doktorantura",
+    "ru": "Докторантура"
+   },
+   "teach": [
+    "ko",
+    "en"
+   ],
+   "fields": [
+    "humanities",
+    "languages",
+    "law",
+    "social",
+    "media",
+    "business",
+    "education",
+    "science",
+    "agriculture",
+    "engineering",
+    "it",
+    "design",
+    "sport",
+    "health"
+   ],
+   "method": "portal",
+   "apply_url": "https://graduate2.korea.ac.kr/admission/guide.html",
+   "note": {
+    "en": "You apply with Korean or with English. The pages do not say which courses are taught in English: ask the department before you pay. The online form opens only on a Windows computer.",
+    "uz": "Koreys yoki ingliz tili bilan ariza beriladi. Qaysi darslar ingliz tilida o'tishi sahifalarda aytilmagan: to'lashdan oldin kafedradan so'rang. Onlayn shakl faqat Windows kompyuterida ochiladi.",
+    "ru": "Подают с корейским или с английским. Какие занятия идут на английском, на страницах не сказано: до оплаты спросите кафедру. Онлайн-форма открывается только на компьютере с Windows."
+   },
+   "source": "gr-eligibility",
+   "quote": "Language Proficiency Requirements: Please submit one or more of the following documents. … A. Korean … B. English … Applicants who have completed their degree program(BA, MA, and Ph.D) in Korea",
+   "intakes": [
+    {
+     "term": "2027-09",
+     "note": {
+      "en": "Applications for autumn are taken in March, the result comes in the middle of June. The exact days are not out yet.",
+      "uz": "Kuzgi qabul arizalari martda olinadi, natija iyun o'rtasida chiqadi. Aniq kunlar hali e'lon qilinmagan.",
+      "ru": "Заявки на осень принимают в марте, результат в середине июня. Точных дней ещё нет."
+     },
+     "said": false,
+     "source": "gr-procedure"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "foreign",
+     "parents": true,
+     "note": {
+      "en": "If one of you used to be a Korean citizen, papers on giving that up are needed. The page has a separate way in for overseas Koreans who did all their schooling and their degree outside Korea.",
+      "uz": "Biringiz ilgari Koreya fuqarosi bo'lgan bo'lsa, undan voz kechilgani haqida hujjat kerak. Butun maktab va universitetni Koreyadan tashqarida o'qigan xorijdagi koreyslar uchun sahifada alohida yo'l bor.",
+      "ru": "Если кто-то из вас раньше был гражданином Кореи, нужны документы об отказе. Для зарубежных корейцев, которые всю школу и вуз прошли вне Кореи, на странице есть отдельный путь."
+     },
+     "source": "gr-eligibility",
+     "quote": "Both the applicant and applicant’s parent(s) must be non-Korean citizens."
+    },
+    {
+     "kind": "education",
+     "said": false,
+     "note": {
+      "en": "The page does not spell out which degree is needed; it is in the guideline, a file that has not been read here.",
+      "uz": "Qaysi daraja kerakligi sahifada yozilmagan; u qo'llanmada, bu fayl bu yerda o'qilmagan.",
+      "ru": "Какая степень нужна, на странице не написано; это есть в правилах, файл здесь не прочитан."
+     },
+     "source": "gr-eligibility"
+    },
+    {
+     "kind": "funds",
+     "amount": 20000000,
+     "currency": "KRW",
+     "term": "2027-03",
+     "note": {
+      "en": "After admission: the original bank certificate. The Seoul campus wants 20,000,000 won, the Sejong campus 16,000,000. For spring 2027 it had to be issued in December 2026 or later.",
+      "uz": "Qabuldan keyin: bank ma'lumotnomasining asli. Seul kampusi 20 000 000, Sejong kampusi 16 000 000 von so'raydi. 2027-yil bahori uchun u 2026-yil dekabrda yoki keyin berilgan bo'lishi kerak edi.",
+      "ru": "После зачисления: оригинал справки из банка. Кампус в Сеуле просит 20 000 000 вон, в Седжоне 16 000 000. Для весны 2027 года её должны были выдать в декабре 2026 года или позже."
+     },
+     "source": "gr-funds",
+     "quote": "All admitted students SHOULD submit the original copy of their bank balance statement with minimum KRW20,000,000(Seoul Campus) KRW 16,000,000(Sejong Campus)"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "topik",
+     "min_total": 3,
+     "note": {
+      "en": "Some ask for more: TOPIK 5 for Global Korean Language and Culture, Humanities and East Asian Cultural Industry, Future Science and Technology Business; TOPIK 6 for Creative Writing. In business administration management, finance, marketing, accounting and other majors take only English; economics wants both English and Korean.",
+      "uz": "Ayrimlari ko'proq so'raydi: Global Korean Language and Culture, Humanities and East Asian Cultural Industry, Future Science and Technology Business uchun TOPIK 5; adabiy ijod uchun TOPIK 6. Biznes boshqaruvida menejment, moliya, marketing, buxgalteriya va boshqa yo'nalishlar faqat ingliz tilini oladi; iqtisodiyot inglizcha va koreyschani ham so'raydi.",
+      "ru": "Некоторым нужно больше: TOPIK 5 для Global Korean Language and Culture, Humanities and East Asian Cultural Industry, Future Science and Technology Business; TOPIK 6 для литературного творчества. В бизнес-администрировании менеджмент, финансы, маркетинг, учёт и другие берут только английский; экономике нужны и английский, и корейский."
+     },
+     "source": "gr-eligibility",
+     "quote": "A score report of the Test of Proficiency in Korean (TOPIK / TOPIK IBT regular test) level 3 or higher"
+    },
+    {
+     "kind": "certificate",
+     "test": "ielts",
+     "min_total": 5.5,
+     "note": {
+      "en": "IELTS Academic; IELTS Indicator is not accepted. Business Analytics, Creative Writing and three programmes that want TOPIK 5 do not take English instead of Korean. New TEPS 326 counts as well. Economics wants Korean as well.",
+      "uz": "IELTS Academic; IELTS Indicator qabul qilinmaydi. Business Analytics, adabiy ijod va TOPIK 5 so'raydigan uch dastur koreyscha o'rniga inglizchani olmaydi. New TEPS 326 ham qabul qilinadi. Iqtisodiyot koreyschani ham so'raydi.",
+      "ru": "IELTS Academic; IELTS Indicator не принимают. Business Analytics, литературное творчество и три программы с TOPIK 5 не берут английский вместо корейского. Засчитывают и New TEPS 326. Экономике нужен и корейский."
+     },
+     "source": "gr-eligibility",
+     "quote": "Academic IELTS 5.5 or higher … The IELTS Indicator is NOT acceptable. … New TEPS 326 or higher"
+    },
+    {
+     "kind": "certificate",
+     "test": "toefl",
+     "min_total": 71,
+     "note": {
+      "en": "The scale up to 120. The Home Edition is accepted, MyBest scores are not. English is not enough for economics, which wants Korean as well, nor for Business Analytics, Creative Writing and three programmes that want TOPIK 5.",
+      "uz": "120 ballik shkala. Home Edition qabul qilinadi, MyBest ballari yo'q. Iqtisodiyot uchun inglizchaning o'zi yetmaydi, koreyscha ham kerak; Business Analytics, adabiy ijod va TOPIK 5 so'raydigan uch dastur uchun ham yetmaydi.",
+      "ru": "Шкала до 120. Home Edition принимают, баллы MyBest нет. Одного английского мало для экономики, там нужен и корейский, а также для Business Analytics, литературного творчества и трёх программ с TOPIK 5."
+     },
+     "source": "gr-eligibility",
+     "quote": "TOEFL iBT 71(including Home Edition, a score of 3.5 for tests taken on or after Jan 21. 2026) or higher … TOEFL My Best Scores is NOT acceptable"
+    },
+    {
+     "kind": "certificate",
+     "test": "toefl6",
+     "min_total": 3.5,
+     "note": {
+      "en": "The new scale up to 6, for tests from 21 January 2026. The Home Edition is accepted, MyBest scores are not. English is not enough for economics, which wants Korean as well, nor for Business Analytics, Creative Writing and three programmes that want TOPIK 5.",
+      "uz": "Yangi 6 ballik shkala, 2026-yil 21-yanvardan boshlab topshirilgan testlar uchun. Home Edition qabul qilinadi, MyBest ballari yo'q. Iqtisodiyot uchun inglizchaning o'zi yetmaydi, koreyscha ham kerak; Business Analytics, adabiy ijod va TOPIK 5 so'raydigan uch dastur uchun ham yetmaydi.",
+      "ru": "Новая шкала до 6, для тестов с 21 января 2026 года. Home Edition принимают, баллы MyBest нет. Одного английского мало для экономики, там нужен и корейский, а также для Business Analytics, литературного творчества и трёх программ с TOPIK 5."
+     },
+     "source": "gr-eligibility",
+     "quote": "TOEFL iBT 71(including Home Edition, a score of 3.5 for tests taken on or after Jan 21. 2026) or higher … TOEFL My Best Scores is NOT acceptable"
+    },
+    {
+     "kind": "certificate",
+     "test": "cefr_en",
+     "min_total": 4,
+     "source": "gr-eligibility",
+     "quote": "CEFR B2 or higher",
+     "note": {
+      "en": "English is not enough for economics, which wants Korean as well, nor for Business Analytics, Creative Writing and three programmes that want TOPIK 5.",
+      "uz": "Iqtisodiyot uchun inglizchaning o'zi yetmaydi, koreyscha ham kerak; Business Analytics, adabiy ijod va TOPIK 5 so'raydigan uch dastur uchun ham yetmaydi.",
+      "ru": "Одного английского мало для экономики, там нужен и корейский, а также для Business Analytics, литературного творчества и трёх программ с TOPIK 5."
+     }
+    },
+    {
+     "kind": "moi",
+     "language": "en",
+     "note": {
+      "en": "Only if all of your degree was taught in English. Whoever took a degree in Korea or in an English-speaking country, or studied Korean abroad as the main subject, needs no score either. For a scholarship you still need a certificate.",
+      "uz": "Faqat butun darajangiz ingliz tilida o'qilgan bo'lsa. Koreyada yoki ingliz tilli davlatda daraja olganlarga, chet elda koreys tilini asosiy yo'nalish qilib o'qiganlarga ham ball kerak emas. Grant uchun sertifikat baribir kerak.",
+      "ru": "Только если вся ваша степень была на английском. Балл не нужен и тем, кто получил степень в Корее или англоязычной стране или изучал за рубежом корейский как специальность. Для стипендии сертификат всё равно нужен."
+     },
+     "source": "gr-eligibility",
+     "quote": "Applicants who have completed their degree program(BA, MA, and Ph.D) 100% in English"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "application",
+     "amount_min": 127000,
+     "currency": "KRW",
+     "per": "once",
+     "term": "2027-03",
+     "note": {
+      "en": "120,000 won for the application and 7,000 for the online service.",
+      "uz": "Ariza uchun 120 000 va onlayn xizmat uchun 7 000 von.",
+      "ru": "120 000 вон за заявление и 7 000 за онлайн-сервис."
+     },
+     "source": "gr-schedule",
+     "quote": "Total payment: KRW 127,000 … (Application fee: KRW 120,000 + commission fee: KRW 7,000)"
+    },
+    {
+     "kind": "admission",
+     "amount_min": 1142000,
+     "amount_max": 1206000,
+     "currency": "KRW",
+     "per": "once",
+     "year": 2026,
+     "note": {
+      "en": "1,206,000 won in medicine and in the group \"others\", else 1,142,000.",
+      "uz": "Tibbiyot va \"others\" guruhida 1 206 000, boshqalarida 1 142 000 von.",
+      "ru": "1 206 000 вон в медицине и группе «others», в остальных 1 142 000."
+     },
+     "source": "gr-tuition",
+     "quote": "Tuition fees (Academic Year of 2026) … Entrance Fee … Humanities and Social Sciences … 1,142,000 … Medicine … 1,206,000"
+    },
+    {
+     "kind": "tuition",
+     "amount_min": 5237000,
+     "amount_max": 13399000,
+     "currency": "KRW",
+     "per": "semester",
+     "year": 2026,
+     "note": {
+      "en": "Humanities and social sciences 5,237,000; natural sciences and sport 6,339,000; health science 6,866,000; engineering and art 7,392,000; pharmacy 8,340,000; mathematical data science 8,452,000; medicine 9,267,000; others 6,731,000 won. Only Business Analytics costs 13,399,000. A student fee of 37,500 won is optional. The table is headed 2026, but a line under it still says spring 2024: ask before you count on it.",
+      "uz": "Gumanitar va ijtimoiy fanlar 5 237 000; tabiiy fanlar va sport 6 339 000; sog'liqni saqlash 6 866 000; muhandislik va san'at 7 392 000; farmatsiya 8 340 000; matematik ma'lumotlar fani 8 452 000; tibbiyot 9 267 000; boshqalar 6 731 000 von. Faqat Business Analytics 13 399 000 turadi. 37 500 vonlik talabalar badali ixtiyoriy. Jadval sarlavhasida 2026-yil, ostidagi qatorda esa hali 2024-yil bahori yozilgan: ishonishdan oldin so'rang.",
+      "ru": "Гуманитарные и социальные науки 5 237 000; естественные науки и спорт 6 339 000; науки о здоровье 6 866 000; инженерия и искусство 7 392 000; фармация 8 340 000; математика данных 8 452 000; медицина 9 267 000; прочие 6 731 000 вон. Только Business Analytics стоит 13 399 000. Студенческий взнос 37 500 вон по желанию. Над таблицей стоит 2026 год, но строка под ней ещё говорит о весне 2024 года: уточните, прежде чем рассчитывать на неё."
+     },
+     "source": "gr-tuition",
+     "quote": "Tuition fees (Academic Year of 2026) … Doctoral … 5,237,000 … 6,339,000 … 7,392,000 … 6,866,000 … 9,267,000 … 8,340,000 … 6,731,000 … Tuition fee for Business Analytics(BA) is KRW 13,399,000 per semester. … Tuition fee for Mathematical Data Science is KRW 8,452,000 per semester."
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Global Leader Scholarship (type A)",
+      "uz": "Global Leader Scholarship (A turi)",
+      "ru": "Global Leader Scholarship (тип A)"
+     },
+     "covers": "full",
+     "note": {
+      "en": "Admission fee and tuition in full and money to live on for the four months of the semester. Needed: an average of 90 of 100 or 3.57 of 4.0, and IELTS 7, TOEFL 90 or TOPIK 6. You ask for it in the application; it is for the first semester, after that marks decide. The places go to the best of those who qualify, not to everybody. TOEFL Home Edition does not count here, and Business Analytics has no such scholarship.",
+      "uz": "Kirish va o'qish puli to'liq hamda semestrning to'rt oyi uchun yashash puli. Kerak: o'rtacha 100 dan 90 yoki 4.0 dan 3.57, va IELTS 7, TOEFL 90 yoki TOPIK 6. Arizada so'raladi; birinchi semestr uchun, keyin baholar hal qiladi. Joylar talabga javob berganlarning eng yaxshilariga beriladi, hammaga emas. Bu yerda TOEFL Home Edition hisobga olinmaydi, Business Analytics uchun bunday grant yo'q.",
+      "ru": "Вступительный взнос и плата полностью и деньги на жизнь на четыре месяца семестра. Нужны средний балл 90 из 100 или 3.57 из 4.0 и IELTS 7, TOEFL 90 или TOPIK 6. Просят в заявке; дают на первый семестр, дальше решают оценки. Места получают лучшие из подходящих, а не все. TOEFL Home Edition здесь не засчитывают, а для Business Analytics такой стипендии нет."
+     },
+     "source": "gr-scholarships",
+     "quote": "3.57 or higher (out of 4.0), or 90 or higher (out of 100) … TOEFL (iBT) 90 or higher (My Best Score accepted), New TEPS 386 or higher, Academic IELTS 7.0 or higher, or TOPIK level 6 … 100% of entrance fee and tuition fee"
+    },
+    {
+     "name": {
+      "en": "Humanities and Social Sciences Scholarship (type B)",
+      "uz": "Humanities and Social Sciences Scholarship (B turi)",
+      "ru": "Humanities and Social Sciences Scholarship (тип B)"
+     },
+     "covers": "part",
+     "note": {
+      "en": "60% of the tuition in humanities and social sciences. Needed: an average of 85 of 100 or 3.14 of 4.0, and IELTS 6, TOEFL 82 or TOPIK 4. For the first semester, after that marks decide. The places go to the best of those who qualify, not to everybody. TOEFL Home Edition does not count here, and Business Analytics has no such scholarship.",
+      "uz": "Gumanitar va ijtimoiy fanlarda o'qish pulining 60%. Kerak: o'rtacha 100 dan 85 yoki 4.0 dan 3.14, va IELTS 6, TOEFL 82 yoki TOPIK 4. Birinchi semestr uchun, keyin baholar hal qiladi. Joylar talabga javob berganlarning eng yaxshilariga beriladi, hammaga emas. Bu yerda TOEFL Home Edition hisobga olinmaydi, Business Analytics uchun bunday grant yo'q.",
+      "ru": "60% платы в гуманитарных и социальных науках. Нужны средний балл 85 из 100 или 3.14 из 4.0 и IELTS 6, TOEFL 82 или TOPIK 4. На первый семестр, дальше решают оценки. Места получают лучшие из подходящих, а не все. TOEFL Home Edition здесь не засчитывают, а для Business Analytics такой стипендии нет."
+     },
+     "source": "gr-scholarships",
+     "quote": "Humanities and Social Sciences Scholarship (Scholarship Type B) … 3.14 or higher (out of 4.0), or 85 or higher (out of 100) … Academic IELTS 6.0 or higher, or TOPIK level 4 or higher … 60% of tuition fee"
+    },
+    {
+     "name": {
+      "en": "Natural Science and Engineering Scholarship (type C)",
+      "uz": "Natural Science and Engineering Scholarship (C turi)",
+      "ru": "Natural Science and Engineering Scholarship (тип C)"
+     },
+     "covers": "part",
+     "note": {
+      "en": "65% of the tuition and 500,000 won a month in natural sciences, engineering and medicine. Needed: an average of 85 of 100 or 3.14 of 4.0, and IELTS 6, TOEFL 82 or TOPIK 4. For the first semester, after that marks decide. The places go to the best of those who qualify, not to everybody. TOEFL Home Edition does not count here, and Business Analytics has no such scholarship.",
+      "uz": "Tabiiy fanlar, muhandislik va tibbiyotda o'qish pulining 65% va oyiga 500 000 von. Kerak: o'rtacha 100 dan 85 yoki 4.0 dan 3.14, va IELTS 6, TOEFL 82 yoki TOPIK 4. Birinchi semestr uchun, keyin baholar hal qiladi. Joylar talabga javob berganlarning eng yaxshilariga beriladi, hammaga emas. Bu yerda TOEFL Home Edition hisobga olinmaydi, Business Analytics uchun bunday grant yo'q.",
+      "ru": "65% платы и 500 000 вон в месяц в естественных науках, инженерии и медицине. Нужны средний балл 85 из 100 или 3.14 из 4.0 и IELTS 6, TOEFL 82 или TOPIK 4. На первый семестр, дальше решают оценки. Места получают лучшие из подходящих, а не все. TOEFL Home Edition здесь не засчитывают, а для Business Analytics такой стипендии нет."
+     },
+     "source": "gr-scholarships",
+     "quote": "Natural Science and Engineering Scholarship (Scholarship Type C) … 65% of tuition fee … Living support fee (KRW500,000 per month)"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "original": "yes",
+     "note": {
+      "en": "Printed from the online form with the confirmation sheet; everything goes by express mail or by hand.",
+      "uz": "Onlayn shakldan tasdiq varag'i bilan chop etiladi; hammasi tezkor pochta bilan yoki qo'lda topshiriladi.",
+      "ru": "Печатают из онлайн-формы вместе с подтверждением; всё шлют экспресс-почтой или приносят."
+     },
+     "source": "gr-schedule",
+     "quote": "You need to print out the application form, application confirmation … sheet, and consent form for a review of your academic records … Please send your application documents via express mail or in person."
+    },
+    {
+     "type": "consent_form",
+     "original": "yes",
+     "source": "gr-schedule",
+     "quote": "consent form for a review of your academic records"
+    },
+    {
+     "type": "language_cert",
+     "source": "gr-eligibility",
+     "quote": "Language Proficiency Requirements: Please submit one or more of the following documents."
+    },
+    {
+     "type": "recommendation",
+     "said": false,
+     "source": "gr-guide",
+     "note": {
+      "en": "The page offers a form for a recommendation letter and does not say who must hand it in.",
+      "uz": "Sahifada tavsiyanoma shakli bor, uni kim topshirishi shartligi aytilmagan.",
+      "ru": "На странице есть бланк рекомендательного письма, но не сказано, кто обязан его сдать."
+     }
+    },
+    {
+     "type": "bank_statement",
+     "original": "after",
+     "later": true,
+     "term": "2027-03",
+     "source": "gr-funds",
+     "quote": "All admitted students SHOULD submit the original copy of their bank balance statement"
+    },
+    {
+     "type": "uni_diploma",
+     "said": false,
+     "note": {
+      "en": "The full list of papers is in the guideline, a file that has not been read here. The page advises to begin at least a month early.",
+      "uz": "Hujjatlarning to'liq ro'yxati qo'llanmada, bu fayl bu yerda o'qilmagan. Sahifa kamida bir oy oldin boshlashni maslahat beradi.",
+      "ru": "Полный список документов в правилах, файл здесь не прочитан. Страница советует начать не меньше чем за месяц."
+     },
+     "source": "gr-schedule"
     }
    ]
   }

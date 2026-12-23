@@ -148,7 +148,7 @@
 .rs-ways > li + li { border-top: 1px solid var(--line); }
 .rs-ways > li > .icon { color: var(--muted); }
 .rs-ways p { display: grid; flex: 1 1 168px; gap: 2px; }
-.rs-rest { margin-left: -12px; }
+.rs-rest { margin: 4px 0 0 -12px; }
 .rs-ways p > span { color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
 
 /* --- countries */

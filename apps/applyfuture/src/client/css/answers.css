@@ -26,6 +26,7 @@
 .an-rest { display: grid; gap: 10px; }
 .an-rest li { padding-block: 6px; }
 .an-keep { display: grid; gap: 16px; justify-items: start; }
+@media (max-width: 599px) { .an-keep .btn.quiet { margin-left: -12px; } } /* its words begin where the column does */
 .an .pf-saved { font-size: 0.875rem; font-weight: 400; }
 .an-lost { display: flex; gap: 8px; color: var(--warn); font-weight: 600; }
 

@@ -359,13 +359,18 @@ select.input {
 .switch input:checked::before { translate: 20px 0; }
 
 /* --- tabs --------------------------------------------------------------- */
-.tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); margin-inline: calc(var(--gap) * -1); padding-inline: var(--gap); }
+/* The words begin with the column, what can be pressed 12px before it. */
+.tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); margin-inline: calc(var(--gap) * -1); padding-inline: calc(var(--gap) - 12px) var(--gap); }
 .tabs > * { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 12px; color: var(--muted); font-weight: 600; white-space: nowrap; text-decoration: none; }
-.tabs > :first-child { padding-left: 0; }
+.tabs > :focus-visible { outline-offset: -3px; }
 .tabs > [aria-current='page'], .tabs > [aria-selected='true'] { color: var(--link); font-weight: 650; }
 .tabs > [aria-current='page']::after, .tabs > [aria-selected='true']::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--path); }
-.tabs > :first-child::after { left: 0 !important; }
 .tabs small { font-size: 0.875rem; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+/* On a computer all of them are in sight: with a mouse nobody finds out that a row goes on beyond the column. */
+@media (min-width: 1024px) {
+  .tabs { position: relative; flex-wrap: wrap; overflow: visible; margin-inline: -12px 0; padding-inline: 0; border: 0; }
+  .tabs::before { content: ''; position: absolute; inset: auto 0 0 12px; height: 1px; background: var(--line); }
+}
 
 /* --- things that float -------------------------------------------------- */
 dialog.sheet {

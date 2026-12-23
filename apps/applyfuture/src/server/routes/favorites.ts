@@ -6,12 +6,14 @@ const app = new Hono<Env>();
 app.use(studentOnly);
 
 app.get('/', async (c) => {
-  const rows = await all<{ id: number }>(
+  const rows = await all<{ id: number; active: number }>(
     c.env.DB,
-    'SELECT u.id FROM favorites f JOIN institutions u ON u.id = f.university_id AND u.active = 1 WHERE f.user_id = ? ORDER BY f.created_at, u.id',
+    'SELECT u.id, u.active FROM favorites f JOIN institutions u ON u.id = f.university_id WHERE f.user_id = ? ORDER BY f.created_at, u.id',
     c.get('user').id,
   );
-  return c.json({ ids: rows.map((r) => r.id) });
+  const ids = rows.filter((r) => r.active).map((r) => r.id);
+  // Those that are not shown at the moment stay kept.
+  return c.json({ ids, away: rows.length - ids.length || undefined });
 });
 
 app.put('/:id', async (c) => {

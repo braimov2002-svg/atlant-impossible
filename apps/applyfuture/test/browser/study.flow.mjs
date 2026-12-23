@@ -382,6 +382,18 @@ export default {
     await s.press('Put back');
     await star(s, before[1], true).waitFor();
     t.check(String(await titles(s)) === String(before), `put back: ${await titles(s)}`);
+
+    // Those whose university is not shown at the moment are kept: that is said, not that there are none.
+    const only = async (body) => {
+      await s.page.unroute(/\/api\/favorites$/).catch(() => {});
+      await s.page.route(/\/api\/favorites$/, (r) => r.fulfill({ json: body }));
+      await s.open('/study?saved=1');
+      await s.sees(/^1.university you saved is not shown at the moment/);
+    };
+    await only({ ids: [], away: 1 });
+    await s.seesNot('Nothing saved yet');
+    await only({ ids: [universities.find((u) => u.country === 'IT').id], away: 1 });
+    t.check((await titles(s)).length > 0, 'the others are gone too');
   },
 
   'without a connection the list can still be filtered, and a star goes back': async (t) => {

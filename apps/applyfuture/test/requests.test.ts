@@ -55,7 +55,7 @@ describe('favourites', () => {
     const id = await uni();
     await s.c('PUT', `/favorites/${id}`);
     await hide(id);
-    expect((await s.c('GET', '/favorites')).body).toEqual({ ids: [] });
+    expect((await s.c('GET', '/favorites')).body).toEqual({ ids: [], away: 1 });
     for (const path of [id, 999999, 'abc']) expect(await s.c('PUT', `/favorites/${path}`)).toEqual({ status: 404, body: { error: 'not_found' } });
   });
 

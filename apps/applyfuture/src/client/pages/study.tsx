@@ -69,7 +69,7 @@ function Results({ all, catalog, profile, told }: { all: Found[]; catalog: Catal
     return { ...v, saved: v.saved && !!saved, unlock: plain ? null : v.unlock };
   }, [query, wishes, !saved, plain]);
   const { f, unlock } = view;
-  const ids = saved?.ids;
+  const { ids, away = 0 } = saved ?? {};
   const poolOf = (w: Wanted, from = all) => {
     const kept = w.saved ? from.filter((x) => ids?.includes(x.university.id)) : from;
     return w.unlock ? opensWith(kept, w.unlock) : kept;
@@ -119,7 +119,7 @@ function Results({ all, catalog, profile, told }: { all: Found[]; catalog: Catal
   }
   if (view.saved && !ids) return saved?.error ? <Show q={{ data: undefined, error: saved.error, loading: false, reload: saved.reload }}>{() => null}</Show> : <Loading />;
   if (view.saved && !ids!.length) {
-    return <Empty icon="star" title={t('no_saved')} action={<Btn kind="line" onClick={() => change({ saved: false })}>{t('show_all')}</Btn>}>{t('no_saved_text')}</Empty>;
+    return <Empty icon="star" title={away ? t('away', { n: away }) : t('no_saved')} action={<Btn kind="line" onClick={() => change({ saved: false })}>{t('show_all')}</Btn>}>{t(away ? 'away_text' : 'no_saved_text')}</Empty>;
   }
 
   const group = view.group || (GROUPS.find((g) => groups[g].length) ?? 'a');
@@ -156,7 +156,7 @@ function Results({ all, catalog, profile, told }: { all: Found[]; catalog: Catal
     setTimeout(() => document.querySelectorAll<HTMLElement>(`#${LIST} .fr-title`)[part.length]?.focus({ preventScroll: true }));
   };
   const clear = () => change({ f: { ...NO_FILTER, q: f.q }, saved: false, unlock: null });
-  const controls = <Filters w={view} all={all} change={change} saved={saved ? ids?.length ?? 0 : null} nameOf={nameOf} />;
+  const controls = <Filters w={view} all={all} change={change} saved={saved ? (ids?.length ?? 0) + away : null} nameOf={nameOf} />;
   const steps = !none && group === 'c';
   /** Nothing to apply to now, and only because of the start they chose. */
   const elsewhen = !groups.a.length && !!start?.a;
@@ -192,6 +192,7 @@ function Results({ all, catalog, profile, told }: { all: Found[]; catalog: Catal
             )}
           </Active>
           {outside > 0 && <p>{t('outside', { n: outside })} <button type="button" className="link" onClick={() => change({ f: { ...NO_FILTER, q: f.q }, saved: false, unlock: null })}>{t('search_all')}</button></p>}
+          {view.saved && away > 0 && <p className="muted">{t('away', { n: away })}. {t('away_text')}</p>}
         </div>
         {beside && <aside className="rs-side" aria-label={t('filters')}>{controls}</aside>}
         <div id={LIST} className="rs-list" {...(plain || !total ? {} : { role: 'tabpanel', 'aria-labelledby': tabOf(group) })}>

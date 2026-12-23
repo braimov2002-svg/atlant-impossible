@@ -171,6 +171,16 @@ export const study = dict({
   save: ['Saqlab qo\'yish: {name}', 'Сохранить: {name}', 'Save: {name}'],
   star_off: ['{name} saqlanganlardan olindi', '{name} убран из сохранённых', '{name} is no longer saved'],
   star_back: ['Qaytarish', 'Вернуть', 'Put back'],
+  away: [
+    "Saqlaganlaringizdan {n}\u00a0tasi hozircha ko'rsatilmayapti",
+    '{n}\u00a0{n:сохранённый университет сейчас не показывается|сохранённых университета сейчас не показываются|сохранённых университетов сейчас не показываются}',
+    '{n}\u00a0{n:university you saved is|universities you saved are} not shown at the moment',
+  ],
+  away_text: [
+    "Universitetni ma'lumoti tasdiqlangan paytdagina ko'rsatamiz. U qaytishi bilan yana shu yerda turadi.",
+    'Мы показываем университет, только пока данные о нём подтверждены. Когда он вернётся, он снова будет здесь.',
+    'We show a university only while its details are confirmed. When it is back, you will find it here again.',
+  ],
   no_saved: ['Hali hech narsa saqlamagansiz', 'Вы пока ничего не сохранили', 'Nothing saved yet'],
   no_saved_text: ["Universitet yonidagi yulduzchani bossangiz, u shu yerda turadi.", 'Нажмите на звёздочку рядом с университетом, и он появится здесь.', 'Press the star next to a university and it will be kept here.'],
 

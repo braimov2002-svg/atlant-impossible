@@ -56,7 +56,8 @@ export async function api<T = any>(method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'D
     throw new ApiError('network', 0);
   }
   if (res.ok && isPage(res.headers.get('content-type'))) throw new ApiError('network', 0);
-  const at = Date.parse(res.headers.get('date') ?? '');
+  // Not from an answer that a cache may have kept: it tells the time of another day.
+  const at = /no-store/.test(res.headers.get('cache-control') ?? '') && Date.parse(res.headers.get('date') ?? '');
   if (at) setClock(at - Date.now());
   const data = (await res.json().catch(() => {
     // Cut off on the way: what was to be read is as good as not there; what was to be done is done.

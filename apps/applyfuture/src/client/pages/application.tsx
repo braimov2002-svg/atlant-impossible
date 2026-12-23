@@ -130,7 +130,7 @@ function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
     can.withdraw && { label: t('withdraw'), icon: 'x-circle' as const, bad: true, run: () => setOver('withdraw') },
   ];
   return (
-    <Page title={a.university.name} back="/apps" actions={items.some(Boolean) && <Menu label={t('more')} items={items} />} aside={beside && <>{way}{about}{people}</>}>
+    <><Page title={a.university.name} back="/apps" actions={items.some(Boolean) && <Menu label={t('more')} items={items} />} aside={beside && <>{way}{about}{people}</>}>
       <div className={`stack g24 ${just ? 'ap-moved' : ''}`}>
         <Link className="ap-head" to={cardOf(a)}><Programme a={a} /></Link>
         {failed === a.status && <Banner tone="bad" title={t('not_sent')}>{t('not_sent_text')}</Banner>}
@@ -161,10 +161,12 @@ function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
       {a.events.length > 0 && <Section title={t('history')}><History events={a.events} /></Section>}
       {!beside && people}
       {sheets}
+    </Page>
+      {/* Not inside the page: that is built anew when its side column comes, and an open question would forget what was asked. */}
       {now === 'send' ? <SendSheet a={a} onClose={close} onSent={moved} onRefused={refused} />
         : now === 'ask' ? <Ask a={a} onClose={close} />
         : now === 'sent' || now === 'mailed' || now === 'answer' || now === 'change' ? <TellSheet a={a} what={now} onClose={close} onDone={told} />
         : now && <Sure a={a} step={now} onClose={close} onDone={now === 'drop' ? dropped : moved} />}
-    </Page>
+    </>
   );
 }

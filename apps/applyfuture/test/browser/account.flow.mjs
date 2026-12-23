@@ -65,6 +65,22 @@ export default {
     t.check((await later.api('GET', '/auth/state')).user.email === email, 'somebody else is signed in');
   },
 
+  'whoever has signed up and not heard the answer gets in with the second press': async (t) => {
+    t.allow(/net::ERR_FAILED|409 POST \/api\/auth\/register/);
+    const g = await t.guest();
+    await g.open('/register');
+    await g.type('Ism va familiya', 'Malika Karimova');
+    await g.type('Email', anybody());
+    await g.type('Parol', t.PASSWORD);
+    await g.page.getByRole('checkbox').check();
+    let left = 1;
+    await g.page.route('**/api/auth/register', async (r) => (left-- > 0 ? (await r.fetch(), await r.abort()) : r.fallback()));
+    await g.press('Ro‘yxatdan o‘tish');
+    await g.sees('Internetga ulanib bo‘lmadi.');
+    await g.press('Ro‘yxatdan o‘tish');
+    await g.at('/');
+  },
+
   'an email that has an account already leads to signing in with it': async (t) => {
     t.allow(/^409 POST \/api\/auth\/register/);
     const s = await t.student();

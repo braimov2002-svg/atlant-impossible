@@ -422,6 +422,12 @@ export default {
     const day = (from) => new Date(later + from * 864e5).toISOString().slice(0, 10);
     const s = await t.student({ profile: { certs: [] } });
     await sends(s.api, { type: 'language_cert', about: 'ielts', file: pdf('IELTS', s.person), expires_on: day(-5) });
+    // The server would say what day it really is.
+    await s.page.route('**/api/**', async (r) => {
+      const response = await r.fetch();
+      const { date: _, ...headers } = response.headers();
+      await r.fulfill({ response, headers });
+    });
     await s.page.clock.setSystemTime(later);
     await s.open('/docs');
     await s.press('Til sertifikati: Almashtirish');

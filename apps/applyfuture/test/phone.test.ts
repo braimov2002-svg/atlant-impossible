@@ -84,8 +84,8 @@ describe('the screens inside the phone app', () => {
     expect((await call('GET', '/nothing')).headers.get('access-control-allow-origin')).toBe(ANDROID);
   });
 
-  it('see where a piece of a file ends', async () => {
-    expect((await call('GET', '/auth/state')).headers.get('access-control-expose-headers')).toBe('content-range, content-disposition');
+  it('see where a piece of a file ends, and what time it is', async () => {
+    expect((await call('GET', '/auth/state')).headers.get('access-control-expose-headers')).toBe('content-range, content-disposition, date');
   });
 
   it('on our own computers come from http://localhost', async () => {

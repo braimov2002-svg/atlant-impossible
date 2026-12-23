@@ -222,6 +222,29 @@ export default {
     await m.seesNot('Ota-onasining fuqaroligi'); // never asked, so nothing is claimed
   },
 
+  'a message whose answer was lost stands there once, and the page of a wifi is no answer': async (t) => {
+    t.allow(/net::ERR_FAILED/);
+    const s = await t.student();
+    const box = s.page.getByRole('textbox', { name: 'Xabar yozing' });
+    const once = (answer, left = 1) => s.page.route('**/api/messages', (r) => (r.request().method() === 'POST' && left-- > 0 ? answer(r) : r.fallback()));
+    await s.open('/messages');
+    await once(async (r) => (await r.fetch(), await r.abort()));
+    await box.fill('Pasportim tayyor');
+    await s.press('Yuborish');
+    // What has arrived bears its time, what is on its way does not.
+    await s.page.locator('.chat-msg', { hasText: 'Pasportim tayyor' }).locator('time').waitFor();
+    await s.page.locator('.chat-msg.going, .chat-msg.failed').waitFor({ state: 'detached' });
+    t.check((await s.page.getByText('Pasportim tayyor').count()) === 1, 'it stands there twice');
+    await once((r) => r.fulfill({ contentType: 'text/html', body: '<h1>WiFi</h1>' }));
+    await box.fill('Apostil qachon kerak?');
+    await s.press('Yuborish');
+    await s.sees('Yuborilmadi.');
+    await s.press('Qayta urinish');
+    await s.page.getByText('Yuborilmadi.').waitFor({ state: 'detached' });
+    const { messages } = await s.api('GET', '/messages');
+    t.check(messages.map((m) => m.body).join() === 'Pasportim tayyor,Apostil qachon kerak?', `our staff got: ${JSON.stringify(messages.map((m) => m.body))}`);
+  },
+
   'a half-written message is still there on the way back, and one that could not be sent goes later': async (t) => {
     t.allow(/net::ERR_FAILED/);
     const s = await t.student();

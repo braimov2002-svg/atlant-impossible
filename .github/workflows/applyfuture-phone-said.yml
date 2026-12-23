@@ -29,14 +29,12 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --no-audit --no-fund
-      - run: gh run download "$RUN" --name "$NAME" --dir out && find out -type f | head -40
-      - run: cat out/shots/steps.txt
+      - run: gh run download "$RUN" --name "$NAME" --dir out && ls -l out out/shots
+      - run: for f in out/shots/*.png; do file "$f"; head -c 160 "$f" | xxd | head -6; done
         if: always()
-      - run: tail -60 out/finger.log | cut -c1-300
+      - name: The web process and the browser over the app
+        run: grep -aiE "suspend|throttl|assertion|visib|SafariView|SFSafari|foreground|background" out/app.log | awk '$2 >= "02:09:50" && $2 < "02:12:30"' | cut -c1-330 | head -120
         if: always()
-      - run: tail -25 out/demo.log | cut -c1-300
-        if: always()
-      - run: wc -l out/app.log; grep -iE "error|fault|jetsam|terminat|memory" out/app.log | tail -40 | cut -c1-300
-        if: always()
-      - run: node apps/applyfuture-mobile/test/pictures.mjs out/shots
+      - name: What the finger did in the minutes it was silent
+        run: awk '$2 >= "02:10:11.5" && $2 < "02:27:46"' out/finger.log | cut -c1-300 | head -60; grep -anE "t = +[0-9.]+s" out/finger.log | cut -c1-200 | head -80
         if: always()

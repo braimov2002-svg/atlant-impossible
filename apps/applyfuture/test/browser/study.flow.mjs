@@ -317,6 +317,11 @@ export default {
     // From the first page and the certificates one comes with the test alone.
     await s.open('/study?unlock=ielts');
     t.check(/^IELTS would open \d+ programmes?$/.test(await answer(s)), await answer(s));
+
+    // Ready for an interview: an answer that is missing and a filter stand side by side.
+    await s.api('PATCH', '/profile', { goals: { fields: [], teach: [], budget: null }, extra: { interview: ['en'], levels: {} } });
+    await s.open('/study');
+    for (const text of [/^Tell us which languages you know/, /^Without “Bachelor/]) await s.page.locator('.rs-ways li').filter({ hasText: text }).waitFor();
   },
 
   'the start they wish for keeps programmes away: the page says so, and speaks of that start alone': async (t) => {

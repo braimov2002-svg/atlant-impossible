@@ -21,7 +21,7 @@ export interface Found extends Judged {
   fee: number | null;
   /** Applications are taken today, for whichever start. */
   open: boolean;
-  /** Until that closes, or until the start they aim for does; null – no such day. */
+  /** Until the start they aim for closes, or, without one, that; null – no such day. */
   days: number | null;
   effort: number;
 }
@@ -36,7 +36,7 @@ export function findAll(c: Pick<Catalog, 'universities' | 'countries' | 'rates' 
       const live = j.program.intakes
         .filter((i) => isSolid(i.proof, today) && isOpen(i, today) && (i.open ? i.open <= today : !!i.rolling))
         .sort((a, b) => (closeOf(a, today) ?? '9999').localeCompare(closeOf(b, today) ?? '9999'))[0];
-      const close = closeOf(live ?? j.intake, today);
+      const close = closeOf(j.intake ?? live, today);
       return {
         ...j, university, base: university.programs[nth], price: yearlyUsd(j.program, c.rates), fee: fee && (fee.amount === 0 ? 0 : inUsd(fee.amount, fee.currency, c.rates)),
         open: !!live, days: close && close >= today ? daysBetween(today, close) : null, effort: effortOf(j, profile),
@@ -64,6 +64,7 @@ export interface Filter {
   interview: boolean;
   /** Dollars a year, at most. */
   price: number | null;
+  /** There is a grant, or nothing to pay: either will do for whoever cannot pay. */
   grant: boolean;
   /** now – applications are taken today; month – and they close within thirty days. */
   open: '' | 'now' | 'month';
@@ -113,7 +114,7 @@ const RULES: { [K in FilterKey]: (x: Found, v: Filter[K], found: Set<Findable> |
   no_ielts: (x) => x.program.routes.some((r) => r.kind !== 'any' && !english(r.test)),
   interview: (x) => ways(x).includes('interview'),
   price: (x, v) => x.price !== null && x.price.min <= v!,
-  grant: (x) => x.program.grants.length > 0,
+  grant: (x) => x.program.grants.length > 0 || x.price?.max === 0,
   open: (x, v) => x.open && (v === 'now' || (x.days !== null && x.days <= 30)),
   term: (x, v) => x.program.intakes.some((i) => i.term === v),
   fee: (x, v) => x.fee !== null && x.fee <= v!,

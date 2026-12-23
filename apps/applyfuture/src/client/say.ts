@@ -36,7 +36,8 @@ type Where = Pick<University, 'sources' | 'website' | 'country'>;
 /** The questionnaire, opened at one question; it leads back to the page that lacked the answer. */
 export const askFor = (q: Question) => `/study/answers?${new URLSearchParams({ q, ...(typeof location === 'undefined' ? {} : { next: location.pathname + location.search }) })}`;
 const TELLING: Check['key'][] = ['language', 'grade', 'exam', 'funds', 'window', 'education'];
-const small = (s: string) => s[0].toLowerCase() + s.slice(1);
+/** Not "cV" and not "iELTS". */
+export const small = (s: string) => (/^.\p{Lu}/u.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
 
 /**
  * A remark that has to say by itself what it is about, as its name and the rest: the first sentence names it or, where
@@ -169,7 +170,8 @@ export function makeSay(lang: Lang) {
     if (c.key === 'complete') return t('s_not_all');
     if (c.why === 'last') return t('s_last', { term: f.term(c.proof!.term!) });
     if (c.why === 'doubt') return t(c.doubt === 'old' ? 's_old' : 's_unknown', { x: topic });
-    if (c.why === 'untold') return t('s_untold', { x: topic });
+    if (c.why === 'untold') return t('s_untold', { x: c.question === 'parents' ? t('s_parents') : topic });
+    if (c.why === 'cert_ended') return t('s_ended', { x: wanted(c) });
     if (c.why === 'note') return t('s_fit');
     if (c.why === 'refused') return t('s_unfit');
     switch (c.key) {

@@ -390,6 +390,30 @@ export default {
     t.check(docs.done === docs.total, `the application should have everything: ${JSON.stringify(docs)}`);
   },
 
+  'a new passport is asked for its own last day, and the page leads to the number in the profile': async (t) => {
+    const day = (from) => new Date(Date.now() + from * 864e5).toISOString().slice(0, 10);
+    const s = await t.student({ profile: true });
+    await s.api('PATCH', '/profile', { person: { passport_expires: day(60) } });
+    await sends(s.api, { type: 'passport', file: pdf('Passport', s.person) });
+    const [d] = await papers(s);
+    await s.open(`/docs?${t.phone ? 'tab=mine&' : ''}doc=${d.id}`);
+    await s.press('Almashtirish');
+    await choose(s, await pdfFile('Passport'));
+    await s.sees(/^Pasport yangi bo‘lsa, raqami va sanalarini profilda ham almashtiring/);
+    // The day of the old one would say at once that the new one ends too soon.
+    await s.press('Yuklash');
+    await s.sees('Yangi hujjatda yozilgan muddatni kiriting.');
+    const [y, m, n] = day(3600).split('-').map(Number);
+    await s.page.getByLabel('Kun').fill(String(n));
+    await s.page.getByLabel('Oy').selectOption(String(m));
+    await s.page.getByLabel('Yil').fill(String(y));
+    await sent(s);
+    t.check((await papers(s))[0].expires_on === day(3600), 'another last day than the one typed');
+    await s.press('Profilni ochish');
+    await s.at('/profile/person');
+    await s.sees('Pasport raqami');
+  },
+
   'an application already sent asks for nothing, one that the university sent back comes before all others': async (t) => {
     // Whoever still goes to school brings the certificate later.
     const s = await t.student({ profile: { school: { name: 'School No. 17', city: 'Tashkent', end_year: LEFT_SCHOOL + 1, years: 11, finished: false, grade: 4.6, scale: '5' } } });

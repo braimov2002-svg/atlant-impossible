@@ -121,6 +121,23 @@ describe('a draft', () => {
     await put([live({ code: 'other' })]);
     expect((await get(s.c, id)).blocks).toEqual(['program_gone']);
   });
+
+  it('waits while its university is not shown, and goes on when that is back', async () => {
+    const s = await ready();
+    const u = await uni();
+    const id = await apply(s.c, u);
+    const { blocks, close_on } = await get(s.c, id);
+    const show = (active: number) => env.DB.prepare('UPDATE institutions SET active = ? WHERE id = ?').bind(active, u).run();
+    await show(0);
+    expect(await get(s.c, id)).toMatchObject({ shut: 'hidden', blocks: ['hidden'], listed: false, intakes: [] });
+    expect((await s.c('GET', '/applications')).body.applications[0].shut).toBe('hidden');
+    expect((await s.c('POST', `/applications/${id}/submit`)).status).toBe(409);
+    await env.DB.prepare(`UPDATE institutions SET data = json_set(data, '$.programs', json('[]')) WHERE id = ?`).bind(u).run();
+    expect(await get(s.c, id)).toMatchObject({ shut: 'gone', blocks: ['program_gone'], listed: false });
+    await env.DB.prepare(`UPDATE institutions SET data = json_set(data, '$.programs', json(?)) WHERE id = ?`).bind(JSON.stringify([live()]), u).run();
+    await show(1);
+    expect(await get(s.c, id)).toMatchObject({ blocks, close_on, listed: true });
+  });
 });
 
 describe('a start that has closed', () => {

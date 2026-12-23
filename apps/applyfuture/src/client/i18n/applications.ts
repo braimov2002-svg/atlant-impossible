@@ -37,6 +37,7 @@ export const applications = dict({
   w_offer: ['Taklifga javob bering', 'Ответьте на предложение', 'Answer the offer'],
   w_closed: ['Keyingi qabulni kutyapmiz', 'Ждём следующего набора', 'Waiting for the next intake'],
   w_gone: ['Boshqa dastur tanlang', 'Выберите другую программу', 'Choose another programme'],
+  w_hidden: ["Universitet hozircha ko'rsatilmayapti", 'Университет сейчас не показывается', 'The university is not shown at the moment'],
 
   // --- the day that matters
   d_send_late: ['Yuborish muddati {day} edi', 'Отправить нужно было до {day}', 'It was due on {day}'],
@@ -83,6 +84,8 @@ export const applications = dict({
   ],
   no_day: ["Universitet qabul muddatini hali e'lon qilmagan. Hujjatlarni hozirdan tayyorlab turing.", 'Университет ещё не объявил сроки приёма. Готовьте документы уже сейчас.', 'The university has not announced its deadline yet. Get your documents ready now.'],
   no_day_ready: ["Universitet qabul muddatini hali e'lon qilmagan, lekin kutish shart emas.", 'Университет ещё не объявил сроки приёма, но ждать их не нужно.', 'The university has not announced its deadline yet, but there is no need to wait.'],
+  unmet: ["Javoblaringizga ko'ra, hali bajarilmagan: {list}", 'По вашим ответам пока не выполнено: {list}', 'By your answers you do not meet this yet: {list}'],
+  unmet_text: ["Shu sabab universitet arizani rad etishi mumkin. Javobingiz eskirgan bo'lsa, uni to'g'rilang.", 'Из-за этого университет может отказать. Если ответ устарел, исправьте его.', 'The university may turn the application down because of it. If your answer is out of date, correct it.'],
   fill_in: ["Profilni to'ldirish", 'Заполнить профиль', 'Fill in the profile'],
   send_btn: ['Arizani yuborish', 'Отправить заявку', 'Send the application'],
 
@@ -90,6 +93,11 @@ export const applications = dict({
   gone_big: ["Bu dastur endi yo'q", 'Этой программы больше нет', 'This programme is no longer listed'],
   gone_text: ['U katalogimizdan olib tashlandi. Boshqasini tanlang: yuklagan hujjatlaringiz joyida qoladi.', 'Мы убрали её из каталога. Выберите другую: загруженные документы останутся.', 'We took it out of our catalogue. Choose another one: your uploaded documents stay.'],
   gone_btn: ['Shu universitetning dasturlari', 'Программы этого университета', "This university's programmes"],
+  hidden_text: [
+    "Universitetni ma'lumoti tasdiqlangan paytdagina ko'rsatamiz. Arizangiz va hujjatlaringiz saqlangan: universitet qaytishi bilan shu yerdan davom etasiz.",
+    'Мы показываем университет, только пока данные о нём подтверждены. Заявка и документы сохранены: когда он вернётся, вы продолжите отсюда.',
+    'We show a university only while its details are confirmed. Your application and documents are kept: when it is back, you go on from here.',
+  ],
   others_btn: ["Boshqa universitetlarni ko'rish", 'Другие университеты', 'See other universities'],
   closed_big: ['Bu qabul yopilgan', 'Этот набор закрыт', 'This intake is closed'],
   no_intake_big: ["Bu mavsumga qabul yo'q", 'На это время набора нет', 'No intake for this start date'],

@@ -423,7 +423,10 @@ describe('reminders', () => {
     await insertApp({ program_code: 'phd-ko', status: 'submitted', term: '2027-09' });
     await run();
     await run(addDays(DAY, 1));
-    expect(await given('gone')).toEqual([off, away].map((id) => ({ user_id: student, params: { uni: 'Sejong University' }, link: `/apps/${id}`, mail: 1 })));
+    // Of a university that is only not shown for a while it says so.
+    expect(await given('gone')).toEqual([[off, {}], [away, { hidden: 1 }]].map(([id, more]) => ({ user_id: student, params: { uni: 'Sejong University', ...(more as object) }, link: `/apps/${id}`, mail: 1 })));
+    const [, waits] = await given('gone');
+    expect(noticeText('gone', waits.params, 'en').title).toBe('Sejong University: the university is not shown at the moment');
   });
 
   it('an interview today or tomorrow, by the clock of Tashkent', async () => {

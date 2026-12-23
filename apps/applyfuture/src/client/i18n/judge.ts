@@ -203,6 +203,7 @@ export const judge = dict({
 
   // in a few words, for lists
   s_cert: ['{x} yetarli', '{x} засчитывается', '{x} is enough'],
+  s_ended: ["{x} (sizniki muddati o'tgan)", '{x} (срок вашего истёк)', '{x} (yours has expired)'],
   s_fit: ['shartlarga javob', 'ответ на условия', 'an answer to the conditions'],
   s_unfit: ["to'g'ri kelmaydigan shart bor", 'есть условие, которое не подходит', 'a condition that does not suit'],
   s_interview: ['{in} suhbat', 'собеседование {in}', 'an interview {in}'],
@@ -236,6 +237,7 @@ export const judge = dict({
   s_old: ['{x} (eskirgan)', '{x} (устарело)', '{x} (out of date)'],
   s_papers: ['{n} ta hujjat', '{n} {n:документ|документа|документов}', '{n} {n:document|documents}'],
   s_untold: ["{x} (javob yo'q)", '{x} (нет ответа)', '{x} (no answer yet)'],
+  s_parents: ["ota-onaning fuqaroligi", 'гражданство родителей', "your parents' citizenship"],
   s_foreigners: ['faqat chet elliklar uchun', 'только для иностранцев', 'for foreign citizens only'],
   s_foreign_parents: ["ota-ona ham chet ellik bo'lishi kerak", 'родители тоже должны быть иностранцами', 'the parents must be foreign citizens too'],
   s_not_all: ['talablar hali to\'liq solishtirilmagan', 'требования ещё не сверены полностью', 'requirements not fully compared yet'],

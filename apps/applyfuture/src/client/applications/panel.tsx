@@ -47,7 +47,7 @@ export function Panel({ a, heading, line, tell, title, text, quiet, bare, classN
         {children}
         {!bare && (
           <ul className="ap-strip">
-            <li><b>{t(a.shut === 'closed' && !a.intakes.length ? 'w_closed' : `turn_${turnOf(a)}`)}</b><span>{f.status(a.status)}</span></li>
+            <li><b>{t(a.shut === 'hidden' ? 'shut' : a.shut === 'closed' && !a.intakes.length ? 'w_closed' : `turn_${turnOf(a)}`)}</b><span>{f.status(a.status)}</span></li>
             {when && <li><b>{when.left || when.short}</b>{when.left && <span>{when.short}</span>}</li>}
             {a.number ? <li><b className="ap-number"><span className="tab-num">{a.number}</span><CopyBtn text={a.number} label={`${t('app_number')}: ${t('copy')}`} /></b><span>{t('app_number')}</span></li>
               : isOut(a) && a.status !== 'accepted' && a.status !== 'rejected' && <li><button type="button" className="link" onClick={() => tell('sent')}>{t('number_add')}</button></li>}

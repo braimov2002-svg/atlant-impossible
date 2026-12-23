@@ -5,7 +5,7 @@ import type { Rates } from '../shared/rounds';
 import { CURRENCIES, type Currency } from '../shared/names';
 import type { NoticeKind } from '../shared/notify';
 import { eraseStudent } from './accounts';
-import { byStudent, ownParam, refreshDrafts, startsFor, withUs } from './apps';
+import { byStudent, hasProgram, ownParam, refreshDrafts, startsFor, withUs } from './apps';
 import { outdateStmts, renewLate } from './catalog';
 import { all, first, parse, run, stamp, stmt, type Bindings } from './db';
 import { dropFiles, type FileRow } from './files';
@@ -194,6 +194,8 @@ const missed = `x.sent_at IS NULL AND x.close_on < p.today AND x.close_on >= dat
 /** The programme of the application is in the catalog today (as `p`, which hides the one of today and now: there ?1 is the day). */
 const listed = (what = '1') =>
   `EXISTS (SELECT 1 FROM institutions n, json_each(n.data, '$.programs') p WHERE n.id = x.university_id AND n.active = 1 AND json_extract(p.value, '$.code') = x.program_code AND ${what})`;
+/** Its university is only not shown for a while. */
+const hidden = `EXISTS (SELECT 1 FROM institutions n WHERE n.id = x.university_id AND n.active = 0 AND ${hasProgram('n', 'x')})`;
 const { stands, goes, twin } = startsFor('x');
 
 /** The most urgent first: that is also the order in which mails go out. */
@@ -247,7 +249,7 @@ const REMINDERS: Reminder[] = [
     from: `applications x ${OWNER} LEFT JOIN profiles s ON s.user_id = x.user_id WHERE x.status = 'draft' AND x.close_on IS NULL AND ${toStart.soon} AND ${listed(stands)}`,
   },
   {
-    kind: 'gone', params: UNI, link: PAGE, once: 'x.id',
+    kind: 'gone', params: `${UNI}, 'hidden', CASE WHEN ${hidden} THEN 1 END`, link: PAGE, once: `x.id || CASE WHEN ${hidden} THEN ':hidden' ELSE '' END`,
     from: `applications x ${OWNER} WHERE x.status = 'draft' AND NOT ${listed()}`,
   },
   {

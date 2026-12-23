@@ -24,7 +24,7 @@ export function AppLine({ a }: { a: AppRow }) {
   const lacks = profile ? missingFor(profile, { level: a.program.level, country: a.university.country }).length : 0;
   const late = when?.tone === 'late';
   // Where somebody else is at work, its state and the day say enough.
-  const what = a.shut ? t(a.shut === 'gone' ? 'w_gone' : a.status === 'fix' ? 'closed_big' : 'w_closed')
+  const what = a.shut ? t(a.shut === 'gone' ? 'w_gone' : a.shut === 'hidden' ? 'w_hidden' : a.status === 'fix' ? 'closed_big' : 'w_closed')
     : early ? t('early_big')
     : a.status === 'draft' ? t(left ? 'w_papers' : lacks ? 'fields_big' : 'w_send', { n: left || lacks })
     : turnOf(a) === 'student' && t(late && a.status === 'accepted' ? 'offer_late_big' : late && a.status !== 'fix' ? 'w_missed' : isOwn(a) && a.status === 'fix' && wasSent(a) ? 'w_asked' : WHAT[a.status]!);

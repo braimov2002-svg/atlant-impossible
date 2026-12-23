@@ -93,8 +93,8 @@ export function useWhen() {
 /** What waits for the student comes first, then a place that is theirs, then the others by whose turn it is. */
 const GROUPS = ['student', 'won', 'staff', 'university', 'shut', 'nobody'] as const;
 export type Group = (typeof GROUPS)[number];
-/** A draft for a closed intake is moved to the next one by itself; what came back waits for the student's choice. */
-export const groupOf = (a: AppRow): Group => (a.shut === 'closed' && a.status === 'draft' ? 'shut' : a.status === 'enrolled' ? 'won' : turnOf(a));
+/** A draft for a closed intake is moved to the next one by itself, one of a hidden university goes on when that is back; what came back waits for the student's choice. */
+export const groupOf = (a: AppRow): Group => (a.shut === 'hidden' || (a.shut === 'closed' && a.status === 'draft') ? 'shut' : a.status === 'enrolled' ? 'won' : turnOf(a));
 /** The order in which applications matter: by those groups, and in each an offer before everything else, then what is wanted at once, then the nearest day. */
 export function useOrder() {
   const when = useWhen();

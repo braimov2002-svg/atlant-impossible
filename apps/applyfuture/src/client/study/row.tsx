@@ -27,8 +27,8 @@ export function FoundRow({ f, plain, inside, end }: FoundRowProps) {
   const name = fmt.text(f.program.name);
   const open = f.checks.find((c) => c.key === 'window');
   const ways = f.checks.find((c) => c.key === 'language')?.ways ?? [];
-  // Whoever takes a course first applies for a later start: the closing day of today's is not theirs.
-  const days = f.open && open?.why !== 'after_course' ? f.days : null;
+  // Beside «open until», and not beside the day on which it opens, or a later start after a course.
+  const days = open?.why === 'open' ? f.days : null;
   // Two weeks are little time for papers.
   const soon = days !== null && days <= 14;
   const first = say.acts(f, u)[0];

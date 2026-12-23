@@ -6,7 +6,6 @@ import { api } from '../api';
 import { useApp, useFmt, useMe, useT } from '../context';
 import { invalidate } from '../data';
 import { fields, type FieldPath } from '../i18n/fields';
-import { useCatalog } from '../matches';
 import { isBroken } from '../papers/plan';
 import { sectionOf } from '../sections';
 import { toast } from '../ui/float';
@@ -134,8 +133,8 @@ function Working({ fixed, acts, ...frame }: Frame & { fixed: boolean; acts: Acts
 /** The programme has left the catalog, and its university maybe with it. */
 function Gone(frame: Frame) {
   const { a } = frame;
+  const { listed } = a;
   const t = useWords()(a);
-  const listed = useCatalog().data?.universities.some((u) => u.id === a.university.id);
   return (
     <Panel {...frame} title={t('gone_big')} text={t('gone_text')}>
       <div className="ap-do">
@@ -147,7 +146,7 @@ function Gone(frame: Frame) {
   );
 }
 
-/** Not a matter of papers: this start is not to be had. */
+/** Not a matter of papers: this start is not to be had, or its university is not shown for a while. */
 function Stopped({ stop, ...frame }: Frame & { stop: SendBlock }) {
   const { a } = frame;
   const t = useWords()(a);
@@ -157,8 +156,8 @@ function Stopped({ stop, ...frame }: Frame & { stop: SendBlock }) {
   const early = stop === 'too_early';
   return (
     <Panel
-      {...frame} title={t(early ? 'early_big' : stop === 'closed' ? 'closed_big' : 'no_intake_big')}
-      text={early ? `${t('early_text', { term: f.term(a.term) })} ${t(more ? 'early_pick' : 'closed_text')}` : t(more ? 'closed_pick' : a.status === 'fix' ? 'closed_wait' : 'closed_text')}
+      {...frame} title={t(early ? 'early_big' : stop === 'hidden' ? 'w_hidden' : stop === 'closed' ? 'closed_big' : 'no_intake_big')}
+      text={stop === 'hidden' ? t('hidden_text') : early ? `${t('early_text', { term: f.term(a.term) })} ${t(more ? 'early_pick' : 'closed_text')}` : t(more ? 'closed_pick' : a.status === 'fix' ? 'closed_wait' : 'closed_text')}
     >
       {said && <Said e={said} />}
       {more && <Starts a={a} />}

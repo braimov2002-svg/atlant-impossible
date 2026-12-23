@@ -28,7 +28,8 @@ describe('the filters', () => {
     expect(seen({ rank: 500 })).toEqual(['bachelor-en', 'bachelor-ko', 'language-ko', 'master-en']);
     expect(seen({ fee: 0 })).toEqual(['bachelor-economia', 'bachelor-hospitality', 'college-culinary', 'foundation-t']);
     expect(seen({ fee: 50 })).toEqual(['bachelor-economia', 'bachelor-hospitality', 'college-culinary', 'foundation-t', 'language-ko', 'master-data']);
-    expect(seen({ grant: true })).toEqual(['bachelor-hospitality', 'bachelor-ko', 'master-data']);
+    // The other three cost nothing: whoever cannot pay needs no grant there.
+    expect(seen({ grant: true })).toEqual(['bachelor-business', 'bachelor-hospitality', 'bachelor-ko', 'bachelor-maschinenbau', 'foundation-t', 'master-data']);
     expect(seen({ q: 'hanganskiy' })).toEqual([]);
     expect(seen({ q: 'ханган' })).toEqual(['bachelor-en', 'bachelor-ko', 'language-ko', 'master-en']);
     expect(seen({ term: '2027-09', countries: ['KR'] })).toEqual(['bachelor-en', 'bachelor-hospitality', 'bachelor-ko', 'master-en']);
@@ -42,6 +43,11 @@ describe('the filters', () => {
   it('open now, and closing within a month', () => {
     expect(seen({ open: 'now', countries: ['KR'] })).toEqual(['bachelor-en', 'bachelor-hospitality', 'bachelor-ko', 'college-culinary', 'language-ko']);
     expect(seen({ open: 'month', countries: ['KR'] })).toEqual(['bachelor-en', 'bachelor-ko']);
+  });
+  it('the days left are those of the start they aim for, not of another that is open today', () => {
+    const later = findAll(catalog, cleanProfile({ goals: { term: '2027-09' } }, p), NOW).filter((x) => x.open && x.checks.some((c) => c.why === 'opens'));
+    expect(later.map((x) => [x.intake!.term, x.days! > 60])).toEqual(later.map(() => ['2027-09', true]));
+    expect(later.length).toBeGreaterThan(0);
   });
   it('a price nobody has confirmed is not a low price', () => {
     const none = demoCatalog((t, r) => (t === 'tuition_fees' && r.kind === 'tuition' ? { state: 'draft' } : {}));

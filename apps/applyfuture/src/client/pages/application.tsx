@@ -16,6 +16,7 @@ import { OwedPapers, Papers, SentPapers, usePapers } from '../applications/paper
 import { Ask, People } from '../applications/people';
 import { SendSheet } from '../applications/send';
 import { Sure, type Step } from '../applications/sure';
+import { Unmet } from '../applications/unmet';
 import { isOut, isPressing, msOf } from '../applications/when';
 import { useWords } from '../applications/words';
 import { useT } from '../context';
@@ -137,8 +138,9 @@ function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
   return (
     <><Page title={a.university.name} back="/apps" actions={items.some(Boolean) && <Menu label={t('more')} items={items} />} aside={beside && <>{way}{about}{people}</>}>
       <div className={`stack g24 ${just ? 'ap-moved' : ''}`}>
-        <Link className="ap-head" to={cardOf(a)}><Programme a={a} /></Link>
+        {a.listed ? <Link className="ap-head" to={cardOf(a)}><Programme a={a} /></Link> : <div className="ap-head"><Programme a={a} /></div>}
         {failed === a.status && <Banner tone="bad" title={t('not_sent')}>{t('not_sent_text')}</Banner>}
+        {open && !a.shut && a.listed && <Unmet a={a} />}
         {guide ? <SubmitGuide a={a} heading={heading} line ask={ask} tell={setOver} acts={acts} /> : (
           <Answer
             a={a} heading={heading} line={!wide} just={just} fixed={fixed} ask={ask} sure={setOver} tell={setOver} done={moved}
@@ -157,7 +159,7 @@ function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
       {!open && a.turn !== 'nobody' && <OwedPapers a={a} acts={acts} />}
       {a.turn !== 'nobody' && a.shut !== 'gone' && <OthersSend items={a.items.filter((i) => i.direct)} ask={ask} />}
       {a.status === 'enrolled' && <Afterwards a={a} />}
-      {(a.status === 'rejected' || a.status === 'waitlist' || a.shut === 'gone' || (a.shut === 'closed' && !a.intakes.length)) && <Others />}
+      {(a.status === 'rejected' || a.status === 'waitlist' || a.shut === 'gone' || a.shut === 'hidden' || (a.shut === 'closed' && !a.intakes.length)) && <Others />}
       {!beside && way}
       <Mail a={a} />
       {a.status !== 'mailed' && <Post a={a} />}

@@ -22,10 +22,12 @@ function certificates(list: Found[]): (Key & { min: number; count: number; less?
 }
 
 /** What would show more than there is. `pool`: what the filters choose from; `list`: what they have left. */
-export function More({ pool, list, w, plain, steps, first, change, nameOf }: {
+export function More({ pool, list, w, plain, steps, start, first, change, nameOf }: {
   pool: Found[]; list: Found[]; w: Wanted; plain: boolean;
   /** Somebody looks at what is missing: then the certificates come first, not the filters. */
   steps?: boolean;
+  /** How many more there would be with another start than the one they chose. */
+  start?: { a: number; b: number };
   /** It stands above the list, which should not have to wait for all of it. */
   first?: boolean;
   change: Change; nameOf: NameOf;
@@ -60,8 +62,12 @@ export function More({ pool, list, w, plain, steps, first, change, nameOf }: {
     id: question, icon: 'question', good: true, title: say.t(`q_${question}`), text: t('open_n', { n: count }),
     end: <Btn size="s" kind="line" aria-label={`${say.t('t_answer')}: ${say.t(`q_${question}`)}`} to={askFor(question)}>{say.t('t_answer')}</Btn>,
   }));
+  const begin: Way[] = !start || !(start.a + start.b) ? [] : [{
+    id: 'start', icon: 'calendar-blank', good: true, title: t('other_start'), text: gain({ ...start, c: 0 }),
+    end: <Btn size="s" kind="line" aria-label={`${t('edit')}: ${t('term')}`} to={askFor('term')}>{t('edit')}</Btn>,
+  }];
   const [good, rest] = [filters.filter((x) => x.good), filters.filter((x) => !x.good)];
-  const ways = (steps ? [...asked, ...certs, ...good] : [...asked, ...good, ...certs, ...rest]).slice(0, 5);
+  const ways = (steps ? [...asked, ...begin, ...certs, ...good] : [...begin, ...asked, ...good, ...certs, ...rest]).slice(0, 5);
   if (!ways.length) return null;
   const shown = first && !all ? ways.slice(0, 3) : ways;
   return (

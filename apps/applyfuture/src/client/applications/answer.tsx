@@ -206,7 +206,9 @@ function Waiting({ just, ...frame }: Frame & { just: boolean }) {
     const due = dueOf(a);
     const late = !!due && due < today;
     const check = a.status === 'submitted';
-    const text = t(late ? 'ours_late' : check ? (just ? 'sent_text' : 'check_text') : wasSent(a) ? 'again_text' : 'prepare_text', { day: f.day(due), where: whereOf(t, a) });
+    // What comes after our check has its day as well.
+    const close = !late && a.marks.includes('sent') && a.close_on && a.close_sure && t('uni_until', { close: f.day(a.close_on) });
+    const text = [t(late ? 'ours_late' : check ? (just ? 'sent_text' : 'check_text') : wasSent(a) ? 'again_text' : 'prepare_text', { day: f.day(due), where: whereOf(t, a) }), close].filter(Boolean).join(' ');
     return (
       <Panel {...frame} title={t(just ? 'sent_big' : check ? 'check_big' : 'prepare_big')} text={text}>
         <div className="ap-do">

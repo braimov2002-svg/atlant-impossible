@@ -24,7 +24,7 @@ export interface NoticeParams {
   count?: number;
   /** Start of studies, 'YYYY-MM'. */
   term?: string;
-  /** 1: our own last day has passed, `date` is the one of the university. */
+  /** 1: our own last day has passed, `date` is the one of the university; where the student submits it, that one has passed too. */
   late?: number;
   /** 1: the university has not announced its day yet, `date` and `days` go by last year. */
   about?: number;
@@ -34,8 +34,9 @@ export interface NoticeParams {
 /** `own` for an application that has reached `to`; once we have checked it, also by when the student has to submit it. */
 export function ownParams(submit: University['submit'] | undefined, method: Program['method'], to: Status, close?: { on: string | null; sure: boolean } | null): NoticeParams {
   if (senderOf(submit) === 'us') return {};
-  const by = to === 'preparing' && close?.on && close.on >= tashkentToday() ? close : null;
-  return { own: method === 'portal' ? 2 : 1, ...(by && { date: by.on!, ...(by.sure ? {} : { about: 1 }) }) };
+  const over = !!close?.on && close.on < tashkentToday();
+  const by = to === 'preparing' && close?.on && (!over || close.sure) ? close.on : null;
+  return { own: method === 'portal' ? 2 : 1, ...(by && { date: by, ...(over ? { late: 1 } : close!.sure ? {} : { about: 1 }) }) };
 }
 
 const MONTHS: Record<Lang, string[]> = {
@@ -128,11 +129,17 @@ const STATUS_NEXT: Partial<Record<Status, readonly [Line, Line, Line]>> = {
 };
 
 const EXACT: Names = [" Aniq muddatni universitet hali e'lon qilmagan.", ' Точный срок университет ещё не объявил.', ' The university has not announced the exact day yet.'];
-/** Checked by us, and now it is up to the student: where, if it has a site for that, and by when, if anybody knows. */
+/** Checked by us, or not yet while the last day is near, and now it is up to the student: where, if it has a site for that, and by when, if anybody knows. */
 const HAND_IN = t(
-  (p) => `Hujjatlaringiz tekshirildi. Endi arizani${p.own === 2 ? ' universitet saytida' : ''}${p.date ? ` ${p.dateText} kunigacha` : ''} o'zingiz topshiring va buni ilovada belgilang.${p.about ? EXACT[0] : ''}`,
-  (p) => `Документы проверены. Теперь подайте заявку сами${p.own === 2 ? ' на сайте университета' : ''}${p.date ? ` до ${p.dateText}` : ''} и отметьте это в приложении.${p.about ? EXACT[1] : ''}`,
-  (p) => `Your documents are checked. Now submit the application yourself${p.own === 2 ? ' on the university website' : ''}${p.date ? ` by ${p.dateText}` : ''}, then mark it in the app.${p.about ? EXACT[2] : ''}`,
+  (p) => (p.late
+    ? `Hujjatlaringiz tekshirildi. ${OVER[0](p)}`
+    : `${p.status === 'submitted' ? "Hujjatlaringizni hali tekshiryapmiz, lekin vaqt oz qoldi. Bizni kutmang: arizani" : 'Hujjatlaringiz tekshirildi. Endi arizani'}${p.own === 2 ? ' universitet saytida' : ''}${p.date ? ` ${p.dateText} kunigacha` : ''} o'zingiz topshiring va buni ilovada belgilang.${p.about ? EXACT[0] : ''}`),
+  (p) => (p.late
+    ? `Документы проверены. ${OVER[1](p)}`
+    : `${p.status === 'submitted' ? 'Мы ещё проверяем документы, но времени осталось мало. Не ждите нас:' : 'Документы проверены. Теперь'} подайте заявку сами${p.own === 2 ? ' на сайте университета' : ''}${p.date ? ` до ${p.dateText}` : ''} и отметьте это в приложении.${p.about ? EXACT[1] : ''}`),
+  (p) => (p.late
+    ? `Your documents are checked. ${OVER[2](p)}`
+    : `${p.status === 'submitted' ? 'We are still checking your documents, but there is little time left. Do not wait for us:' : 'Your documents are checked. Now'} submit the application yourself${p.own === 2 ? ' on the university website' : ''}${p.date ? ` by ${p.dateText}` : ''}, then mark it in the app.${p.about ? EXACT[2] : ''}`),
 );
 /** Instead of the two above where the student submits it themselves: the university deals with them and not with us. */
 const OWN_STATUS: Partial<Record<Status, readonly [Line, Line, Line]>> = {
@@ -158,12 +165,20 @@ const OWN_STATUS: Partial<Record<Status, readonly [Line, Line, Line]>> = {
     (p) => `Congratulations, you are admitted! ${p.date ? `Confirm your place with the university by ${p.dateText}, or it may go to someone else. Then mark that in the app.` : 'Now confirm your place with the university, then mark that in the app.'}`,
   ),
 };
+/** Their own to submit, checked or not. */
+const LATE: Names = ["Ulgurmagan bo'lsangiz, «Xabarlar» bo'limida bizga yozing: keyingi qabulni birga tanlaymiz.", 'Если не успели, напишите нам в разделе «Сообщения»: вместе выберем следующий набор.', 'If you did not make it, write to us in Messages and we will choose the next intake together.'];
 /** What to do when the last day has gone by with it. */
 const CLOSED: Partial<Record<Status, Names>> = {
   draft: ["Keyingi qabul e'lon qilinishi bilan arizangizni o'zimiz o'tkazamiz va xabar beramiz.", 'Как только объявят следующий набор, мы сами перенесём заявку и сообщим вам.', 'As soon as the next intake is announced we will move your application and tell you.'],
   fix: ["Arizani ochib, keyingi qabulni tanlang yoki «Xabarlar» bo'limida bizga yozing.", 'Откройте заявку и выберите следующий набор или напишите нам в разделе «Сообщения».', 'Open the application and choose the next intake, or write to us in Messages.'],
-  preparing: ["Ulgurmagan bo'lsangiz, «Xabarlar» bo'limida bizga yozing: keyingi qabulni birga tanlaymiz.", 'Если не успели, напишите нам в разделе «Сообщения»: вместе выберем следующий набор.', 'If you did not make it, write to us in Messages and we will choose the next intake together.'],
+  submitted: LATE,
+  preparing: LATE,
 };
+const OVER = t(
+  (p) => `Oxirgi kun ${p.dateText} edi. ${(CLOSED[p.status] ?? CLOSED.draft!)[0]}${p.own ? " Uni o'zingiz topshirib bo'lgan bo'lsangiz, buni ilovada belgilang." : ''}`,
+  (p) => `Последний день был ${p.dateText}. ${(CLOSED[p.status] ?? CLOSED.draft!)[1]}${p.own ? ' Если вы уже подали её сами, отметьте это в приложении.' : ''}`,
+  (p) => `The last day was ${p.dateText}. ${(CLOSED[p.status] ?? CLOSED.draft!)[2]}${p.own ? ' If you have already submitted it yourself, mark that in the app.' : ''}`,
+);
 const statusLine = (i: 0 | 1 | 2, clock: string): Line => (p) => {
   const own = p.own ? OWN_STATUS[p.status]?.[i](p) : '';
   return (own ? [own, p.note] : [STATUS_BODY[p.status][i], p.at && `${p.atText} (${clock}).`, STATUS_NEXT[p.status]?.[i](p), p.note]).filter(Boolean).join(' ');
@@ -208,7 +223,7 @@ const TEXTS = {
         : `Send us the application by ${p.dateText} so that we can ${p.own ? 'check it and you can submit it in time' : 'submit it in time'}.${p.about ? EXACT[2] : ''}`),
     ),
   },
-  // Where the student submits it themselves, once we have checked it.
+  // Where the student submits it themselves: once we have checked it, and in the last days without waiting for that.
   submit: {
     title: t(
       (p) => (p.about && !p.days ? `${p.uni}: topshirish vaqti keldi` : p.days ? `${p.uni}: topshirishga ${p.daysText} qoldi` : `${p.uni}: topshirish uchun oxirgi kun bugun`),
@@ -235,13 +250,13 @@ const TEXTS = {
     body: t(
       (p) => (p.student
         ? `${p.student}: ${p.own ? "ariza topshirilgani belgilanmagan. Talabadan so'rang, topshirmagan bo'lsa, keyingi qabulni kelishing." : 'ariza topshirilmay qoldi. Talaba bilan keyingi qabulni kelishing.'}`
-        : `Oxirgi kun ${p.dateText} edi. ${CLOSED[p.status]?.[0] ?? CLOSED.draft![0]}${p.own ? " Uni o'zingiz topshirib bo'lgan bo'lsangiz, buni ilovada belgilang." : ''}`),
+        : OVER[0](p)),
       (p) => (p.student
         ? `${p.student}: ${p.own ? 'заявка не отмечена как поданная. Спросите студента и, если он её не подал, договоритесь о следующем наборе.' : 'заявка осталась неподанной. Договоритесь со студентом о следующем наборе.'}`
-        : `Последний день был ${p.dateText}. ${CLOSED[p.status]?.[1] ?? CLOSED.draft![1]}${p.own ? ' Если вы уже подали её сами, отметьте это в приложении.' : ''}`),
+        : OVER[1](p)),
       (p) => (p.student
         ? `${p.student}: ${p.own ? 'the application is not marked as submitted. Ask the student, and if it was not, agree on the next intake.' : 'the application was not submitted. Agree on the next intake with the student.'}`
-        : `The last day was ${p.dateText}. ${CLOSED[p.status]?.[2] ?? CLOSED.draft![2]}${p.own ? ' If you have already submitted it yourself, mark that in the app.' : ''}`),
+        : OVER[2](p)),
     ),
   },
   gone: {

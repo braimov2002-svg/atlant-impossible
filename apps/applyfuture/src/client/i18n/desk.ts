@@ -176,6 +176,12 @@ export const desk = dict({
   // Where the student submits it themselves.
   n_right_own: ["Bu arizani universitetga talabaning o'zi topshiradi. Unga tayyorligini aytamiz.", 'Эту заявку студент подаёт в университет сам. Мы сообщим ему, что всё готово.', 'The student submits this application to the university. We tell them that it is ready.'],
   n_right_own_btn: ['Tekshirildi: talabaga qaytarish', 'Проверено: вернуть студенту', 'Checked: hand back to the student'],
+  n_shut: ['Qabul {day}da yopilgan', 'Приём закрылся {day}', 'Applications closed on {day}'],
+  n_shut_text: [
+    "Talabadan o'z vaqtida topshirgan-topshirmaganini so'rang. Topshirmagan bo'lsa, tuzatish so'rang: shunda keyingi qabulni tanlay oladi.",
+    'Спросите студента, успел ли он подать заявку. Если нет, попросите исправить: тогда он сможет выбрать следующий набор.',
+    'Ask the student whether they submitted it in time. If they did not, ask for a fix: then they can choose the next intake.',
+  ],
   n_own: ["Endi arizani talabaning o'zi topshiradi", 'Теперь заявку подаёт сам студент', 'The student submits it now'],
   n_own_back: ['Talabaga qaytarildi: {who}.', 'Вернули студенту: {who}.', 'Handed back to the student: {who}.'],
   n_own_yet: ['Hali topshirildi deb belgilanmagan.', 'Отметки о подаче пока нет.', 'It is not marked as submitted yet.'],

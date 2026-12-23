@@ -2,6 +2,7 @@
 import type { ReactNode, RefObject } from 'react';
 import { blockers } from '../../../shared/checklist';
 import { daysBetween, tashkentToday } from '../../../shared/dates';
+import { cannotWait } from '../../../shared/next';
 import { senderOf } from '../../../shared/status';
 import type { AppDetail, StudentDetail } from '../../../shared/types';
 import { Lines } from '../../applications/typing';
@@ -98,6 +99,9 @@ function useSay({ a, who, open }: Props): Say {
       btns: btn(t('n_letter_btn'), () => open({ do: 'letter', id: letter.id }), 'main', 'envelope-open'),
     };
   }
+
+  // The university has closed while we were still checking: whether the student was there in time only they can say.
+  if (cannotWait(a, today) && a.close_on! < today) return { act: true, title: t('n_shut', { day: f.day(a.close_on) }), text: <p>{t('n_shut_text')}</p>, btns: write() };
 
   switch (a.status) {
     case 'draft': {

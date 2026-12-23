@@ -73,6 +73,10 @@ describe('texts', () => {
     const ready = 'Your documents are checked. Now submit the application yourself on the university website by 15 January 2027, then mark it in the app.';
     expect(step('preparing')).toBe(ready);
     expect(step('preparing', { own: 1, date: undefined })).toBe('Your documents are checked. Now submit the application yourself, then mark it in the app.');
+    // Our check came too late: nobody is told to submit it to a closed door.
+    const late = 'The last day was 15 January 2027. If you did not make it, write to us in Messages and we will choose the next intake together. If you have already submitted it yourself, mark that in the app.';
+    expect(step('preparing', { late: 1 })).toBe(`Your documents are checked. ${late}`);
+    expect(noticeText('closed', { ...day, status: 'submitted' }, 'en').body).toBe(late);
     expect(noticeText('submit', { ...day, days: 3 }, 'en')).toEqual({ title: 'Sejong: 3 days left to submit', body: ready });
     expect(noticeText('submit', { ...day, days: 0 }, 'en').title).toBe('Sejong: today is the last day to submit');
     expect(noticeText('submit', { ...day, about: 1 }, 'ru').body).toMatch(/^Документы проверены\. Теперь подайте заявку сами на сайте университета примерно до 15 января 2027 и /);

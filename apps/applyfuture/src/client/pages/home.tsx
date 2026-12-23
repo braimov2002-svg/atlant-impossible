@@ -109,7 +109,7 @@ function NextPanel({ now }: { now: Now }) {
       case 'interview': return [t('interview'), app.interview_at ? t('interview_text', { uni, when: f.moment(app.interview_at) }) : t('interview_text_no_day', { uni })];
       case 'submit': {
         const { close_on: day, close_sure: sure } = app;
-        return [t(!day || day < today ? 'submit_soon' : !sure ? 'submit_about' : day === today ? 'submit_today' : 'submit', { day: f.day(day) }), t('submit_text', { uni, where })];
+        return [t(!day || day < today ? 'submit_soon' : !sure ? 'submit_about' : day === today ? 'submit_today' : 'submit', { day: f.day(day) }), t(app.status === 'submitted' ? 'submit_early' : 'submit_text', { uni, where })];
       }
       case 'papers': return [t('papers', { n: app.docs.total - app.docs.done }), by('papers_text'), 'upload-simple'];
       case 'fields': return [t('fields', { n: now.fields }), by('send_text'), 'note-pencil'];

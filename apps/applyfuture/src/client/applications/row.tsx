@@ -12,7 +12,7 @@ import { Tile } from '../ui/tile';
 import { Day, turnOf, useWhen, wasSent } from './when';
 import { isOwn, useWords } from './words';
 
-const WHAT: Partial<Record<Status, keyof typeof applications>> = { fix: 'w_fix', preparing: 'w_own', interview: 'w_interview', accepted: 'w_offer' };
+const WHAT: Partial<Record<Status, keyof typeof applications>> = { fix: 'w_fix', submitted: 'w_own', preparing: 'w_own', interview: 'w_interview', accepted: 'w_offer' };
 
 export function AppLine({ a }: { a: AppRow }) {
   const t = useWords()(a);

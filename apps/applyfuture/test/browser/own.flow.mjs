@@ -323,6 +323,42 @@ export default {
     await says(s, 'Universitetga topshirildi');
   },
 
+  'the university closes while we are still checking: nobody has to wait for us, and afterwards our staff ask': async (t) => {
+    const [s, m] = [await t.student({ profile: true }), await t.member()];
+    const a = await apply(t, s, { sent: true });
+    await s.open(`/apps/${a.id}`);
+    await says(s, 'Arizangizni tekshiryapmiz');
+    await s.sees(/Universitet arizalarni .+gacha qabul qiladi\.$/);
+    const closes = async (close_on) => {
+      for (const p of [s, m]) {
+        await p.page.unrouteAll();
+        await stands(p, a.id, () => ({ close_on }));
+        await p.page.route('**/api/applications', async (r) => {
+          const response = await r.fetch();
+          const { applications } = await response.json();
+          await r.fulfill({ response, json: { applications: applications.map((x) => ({ ...x, close_on })) } });
+        });
+      }
+    };
+    await closes(day(1));
+    await s.open('/apps');
+    await s.press(/Endi o‘zingiz topshiring/);
+    await says(s, /^Arizani .+gacha topshiring ertaga oxirgi kun$/);
+    await s.sees(/^Hujjatlaringizni hali tekshiryapmiz.+ bizni kutmay, arizani universitet saytida o‘zingiz topshiring/);
+    await step(s, 'Rasmiy sahifani oching');
+    await s.open('/');
+    await says(s, /^Arizani .+gacha topshiring$/);
+    await s.sees(/hali tekshiryapmiz.+ bizni kutmay/);
+
+    await closes(day(-1));
+    await s.open('/');
+    await s.press(/Arizani topshirdingizmi\?/);
+    await says(s, /^Qabul .+ yopilgan$/);
+    await m.open(`/staff/queue/${a.id}`);
+    await m.sees(/^Qabul .+ yopilgan$/);
+    await m.sees(/^Talabadan o‘z vaqtida topshirgan-topshirmaganini so‘rang/);
+  },
+
   'by email, by post and on a national portal the steps are others': async (t) => {
     const s = await t.student({ profile: true });
     const mail = await ready(t, s, 'email');

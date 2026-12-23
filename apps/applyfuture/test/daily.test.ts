@@ -331,21 +331,30 @@ describe('reminders', () => {
     const id = await addApp({ ...OWN, status: 'preparing', close_on, staff_id: keeper });
     // From before it was written down who submits it, and in what way.
     const old = await addApp({ uni: '{"name":"Sejong University"}', status: 'preparing', close_on });
-    // We submit it; it is not checked yet; the university has it.
-    await addApp({ status: 'preparing', close_on });
-    for (const status of ['submitted', 'fix', 'sent', 'withdrawn']) await addApp({ ...OWN, status, close_on });
+    // Not checked yet: in the last days nobody has to wait for that.
+    const early = await addApp({ ...OWN, status: 'submitted', close_on });
+    // We submit it; it is not ours to hand back; the university has it.
+    for (const status of ['submitted', 'preparing']) await addApp({ status, close_on });
+    for (const status of ['fix', 'sent', 'withdrawn']) await addApp({ ...OWN, status, close_on });
     await addApp({ ...OWN, status: 'preparing', close_on, sent_at: '2027-01-02 08:00:00' });
     for (let left = 16; left >= -1; left--) {
       await run(addDays(close_on, -left));
       await run(addDays(close_on, -left), '09:07');
     }
     const told = await given('submit');
-    const word = (app: number, own: number) => [14, 7, 3, 1, 0].map((days) => ({ user_id: student, params: { uni: 'Sejong University', days, date: close_on, own }, link: `/apps/${app}`, mail: 1 }));
-    expect(told.filter((x) => x.link === `/apps/${id}`)).toEqual(word(id, 2));
-    expect(told.filter((x) => x.link !== `/apps/${id}`)).toEqual(word(old, 1));
-    expect(noticeText('submit', told[0].params, 'en')).toEqual({
+    const word = (app: number, more: object, steps = [14, 7, 3, 1, 0]) => steps.map((days) => ({ user_id: student, params: { uni: 'Sejong University', days, date: close_on, ...more }, link: `/apps/${app}`, mail: 1 }));
+    const of = (app: number) => told.filter((x) => x.link === `/apps/${app}`);
+    expect(of(id)).toEqual(word(id, { own: 2 }));
+    expect(of(old)).toEqual(word(old, { own: 1 }));
+    expect(of(early)).toEqual(word(early, { own: 2, status: 'submitted' }, [3, 1, 0]));
+    expect(told).toHaveLength(13);
+    expect(noticeText('submit', of(id)[0].params, 'en')).toEqual({
       title: 'Sejong University: 14 days left to submit',
       body: 'Your documents are checked. Now submit the application yourself on the university website by 10 February 2027, then mark it in the app.',
+    });
+    expect(noticeText('submit', of(early)[2].params, 'en')).toEqual({
+      title: 'Sejong University: today is the last day to submit',
+      body: 'We are still checking your documents, but there is little time left. Do not wait for us: submit the application yourself on the university website by 10 February 2027, then mark it in the app.',
     });
   });
 

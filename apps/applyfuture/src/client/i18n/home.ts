@@ -115,6 +115,11 @@ export const homeOwn = dict({
   submit_today: ['Arizani bugun topshiring', 'Подайте заявку сегодня', 'Submit your application today'],
   submit_soon: ['Arizani imkon qadar tezroq topshiring', 'Подайте заявку как можно скорее', 'Submit your application as soon as you can'],
   submit_text: ["{uni} uchun hujjatlaringiz tekshirildi. Endi arizani {where} o'zingiz topshiring.", 'Документы для {uni} проверены. Теперь сами подайте заявку {where}.', 'Your documents for {uni} are checked. Now submit the application yourself {where}.'],
+  submit_early: [
+    "{uni} uchun hujjatlaringizni hali tekshiryapmiz, lekin vaqt oz qoldi: bizni kutmay, arizani {where} o'zingiz topshiring.",
+    'Мы ещё проверяем документы для {uni}, но времени осталось мало: подайте заявку {where} сами, не дожидаясь нас.',
+    'We are still checking your documents for {uni}, but there is little time left: submit the application {where} yourself, without waiting for us.',
+  ],
   submit_btn: ["Qanday topshirishni ko'rish", 'Посмотреть, как подать', 'See how to submit it'],
   send: ['Arizani tekshiruvga yuboring', 'Отправьте заявку на проверку', 'Send your application for checking'],
   send_text: [

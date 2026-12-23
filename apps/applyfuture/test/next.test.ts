@@ -62,6 +62,11 @@ describe('the next step', () => {
     expect(next([app('preparing', { close_on: '2026-12-01' })])).toEqual(['choose']);
     expect(next([app('submitted', { close_on: '2026-12-01' })])).toEqual(['choose']);
     expect(next([app('submitted', { close_on: '2026-12-01' }, 'us')])[0]).toBe('wait');
+    // While we are still checking, it waits for us only as long as there is time.
+    const with_us = (close_on: string, sender?: Sender) => next([app('submitted', { close_on }, sender)])[0];
+    expect(['2026-12-25', '2026-12-24', TODAY].map((d) => with_us(d))).toEqual(['submit', 'submit', 'submit']);
+    expect(with_us('2026-12-26')).toBe('wait');
+    expect(with_us(TODAY, 'us')).toBe('wait');
     // A day that was only expected shuts nothing.
     expect(next([app('preparing', { close_on: '2026-12-01', close_sure: false })])[0]).toBe('submit');
     // To a partner we hand it in ourselves.

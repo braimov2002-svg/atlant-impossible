@@ -1,6 +1,6 @@
 // The day that matters to an application now, in the same words in the list and on its own page.
 import { daysBetween, tashkentToday } from '../../shared/dates';
-import { isMissed } from '../../shared/next';
+import { cannotWait } from '../../shared/next';
 import type { AppDetail, AppRow } from '../../shared/types';
 import { useFmt } from '../context';
 import type { applications } from '../i18n/applications';
@@ -39,8 +39,8 @@ export function isPressing(a: AppDetail) {
   const ours = a.status === 'submitted' ? dueOf(a) : a.send_by;
   return a.marks.includes('sent') && !isOut(a) && !a.shut && ((!!ours && ours < today) || (!!a.close_on && daysBetween(today, a.close_on) <= 7));
 }
-/** After an interview everybody waits for the university's word; whether something was submitted without us only the student can say. */
-export const turnOf = (a: AppRow) => (a.status === 'interview' && isOver(a) ? 'university' : isMissed(a, tashkentToday()) ? 'student' : a.turn);
+/** After an interview everybody waits for the university's word; what the university takes only for some days more, or no longer, does not wait for our check. */
+export const turnOf = (a: AppRow) => (a.status === 'interview' && isOver(a) ? 'university' : cannotWait(a, tashkentToday()) ? 'student' : a.turn);
 
 export function useWhen() {
   const words = useWords();
@@ -63,7 +63,9 @@ export function useWhen() {
         // Our own last day has passed, but whoever submits it themselves may still do so until the university's.
         if (isOwn(a) && a.send_by && a.send_by < today && a.close_on && a.close_on >= today) return say(a.close_on, 'd_send_late', { ahead: a.close_sure ? 'd_close' : 'd_close_about', short: a.close_sure ? 'until' : 'until_about' });
         return say(a.send_by, 'd_send_late', { ahead: a.close_sure ? 'until' : 'until_about' });
-      case 'submitted': return mine ? say(a.close_on, 'd_send_late') : say(dueOf(a), 'd_check_late', { ahead: 'd_check', short: 'until' });
+      case 'submitted':
+        if (!mine) return say(dueOf(a), 'd_check_late', { ahead: 'd_check', short: 'until' });
+        return say(a.close_on, 'd_send_late', { ahead: a.close_sure ? 'until' : 'until_about' });
       case 'preparing':
         if (!mine) return say(dueOf(a), 'd_submit_late', { ahead: 'd_submit', short: 'until' });
         // A day that is only expected and has passed says nothing any more.

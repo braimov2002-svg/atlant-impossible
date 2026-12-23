@@ -219,9 +219,9 @@ const REMINDERS: Reminder[] = [
     kind: 'closing', ...keeper(`${UNI}, 'date', x.close_on, ${ABOUT}, ${HAND}`, toHandIn.step, `${withUs('x')} AND x.sent_at IS NULL AND ${toHandIn.soon} ORDER BY x.close_on`),
   },
   {
-    // It is checked, and the student submits it themselves.
-    kind: 'submit', params: `${UNI}, 'days', ${toSubmit.left}, 'date', x.close_on, ${ABOUT}, ${HAND}`, link: PAGE, once: `x.id || ':' || ${toSubmit.step}`,
-    from: `applications x ${OWNER} WHERE x.status = 'preparing' AND x.sent_at IS NULL AND ${own} AND ${toSubmit.soon} ORDER BY x.close_on`,
+    // It is checked, and the student submits it themselves; in the last days they need not wait for our check (`cannotWait`).
+    kind: 'submit', params: `${UNI}, 'days', ${toSubmit.left}, 'date', x.close_on, ${ABOUT}, ${HAND}, 'status', CASE x.status WHEN 'submitted' THEN x.status END`, link: PAGE, once: `x.id || ':' || ${toSubmit.step}`,
+    from: `applications x ${OWNER} WHERE x.sent_at IS NULL AND ${own} AND ((x.status = 'preparing' AND ${toSubmit.soon}) OR (x.status = 'submitted' AND ${toHandIn.soon})) ORDER BY x.close_on`,
   },
   {
     kind: 'deadline', params: `${UNI}, 'days', ${toSend.left}, 'date', ${LAST}, 'late', CASE WHEN x.send_by < p.today THEN 1 END, ${ABOUT}, ${HAND}`, link: PAGE, once: `x.id || ':' || ${toSend.step}`,
@@ -238,7 +238,7 @@ const REMINDERS: Reminder[] = [
   {
     // Drafts with another start to go to have gone there already, or go tomorrow (refreshDrafts).
     kind: 'closed', params: `${UNI}, 'date', x.close_on, 'status', x.status, ${ABOUT}, ${HAND}`, link: PAGE, once: `x.id || ':' || x.close_on`,
-    from: `applications x ${OWNER} LEFT JOIN profiles s ON s.user_id = x.user_id WHERE (x.status IN ('draft', 'fix') OR (x.status = 'preparing' AND ${own})) AND ${missed} AND NOT (x.status = 'draft' AND NOT ${twin} AND ${listed(goes)})`,
+    from: `applications x ${OWNER} LEFT JOIN profiles s ON s.user_id = x.user_id WHERE (x.status IN ('draft', 'fix') OR (x.status IN ('submitted', 'preparing') AND ${own})) AND ${missed} AND NOT (x.status = 'draft' AND NOT ${twin} AND ${listed(goes)})`,
     keeper: keeper(`${UNI}, 'date', x.close_on, 'status', x.status, ${ABOUT}, ${HAND}`, 'x.close_on', `(x.status = 'fix' OR ${withUs('x')}) AND ${missed}`),
   },
   {

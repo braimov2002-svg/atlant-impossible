@@ -27,6 +27,7 @@ export const own = dict({
   lead_national: ["Hujjatlaringiz tekshirildi. Endi arizani davlatning umumiy qabul portalida o'zingiz topshiring.", 'Документы проверены. Теперь подайте заявку сами, на общем государственном портале приёма.', 'Your documents are checked. Now submit the application yourself, on the national admissions portal.'],
   lead_email: ["Hujjatlaringiz tekshirildi. Endi arizani email orqali o'zingiz yuboring.", 'Документы проверены. Теперь отправьте заявку сами, по электронной почте.', 'Your documents are checked. Now send the application yourself, by email.'],
   lead_post: ["Hujjatlaringiz tekshirildi. Endi arizani pochta orqali o'zingiz yuboring.", 'Документы проверены. Теперь отправьте заявку сами, обычной почтой.', 'Your documents are checked. Now send the application yourself, by post.'],
+  lead_early: ["Hujjatlaringizni hali tekshiryapmiz, lekin vaqt oz qoldi: bizni kutmay, arizani {where} o'zingiz topshiring.", 'Мы ещё проверяем документы, но времени осталось мало: подайте заявку {where} сами, не дожидаясь нас.', 'We are still checking your documents, but there is little time left: submit the application {where} yourself, without waiting for us.'],
   lead_open: ["Hujjatlaringiz tekshirildi. Endi arizani o'zingiz topshiring: qanday topshirish rasmiy sahifada yozilgan.", 'Документы проверены. Теперь подайте заявку сами: как это сделать, написано на официальной странице.', 'Your documents are checked. Now submit the application yourself: the official page says how.'],
 
   // --- the guide: its steps

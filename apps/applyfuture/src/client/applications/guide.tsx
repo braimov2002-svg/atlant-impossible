@@ -1,4 +1,4 @@
-// Checked, and now it is up to the student: how to submit the application at the university's own door. First the day,
+// Checked, or no time is left for that, and now it is up to the student: how to submit the application at the university's own door. First the day,
 // then the steps; the next one stands open, the others are a press away.
 import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
@@ -10,7 +10,7 @@ import { Panel, type Frame } from './panel';
 import type { PaperActs } from './papers';
 import { useSteps, type StepKey } from './steps';
 import { useTicks } from './ticks';
-import { useWords } from './words';
+import { useWords, whereOf } from './words';
 import '../css/guide.css';
 
 type Props = Omit<Frame, 'sure'> & { acts: Pick<PaperActs, 'open'> };
@@ -49,7 +49,7 @@ export function SubmitGuide({ acts, ...frame }: Props) {
   const opens = (rounds.find((i) => i.close === a.close_on) ?? rounds[0])?.open;
   const title = !known ? t('by_soon') : near && !left ? t('by_today') : t(a.close_sure ? 'by' : 'by_about', { day });
   const text = [
-    t(`lead_${a.program.method || 'open'}`), known && a.program.method === 'post' && t('post_note'), opens && opens > today && t('opens_note', { day: f.day(opens) }),
+    a.status === 'submitted' ? t('lead_early', { where: whereOf(t, a) }) : t(`lead_${a.program.method || 'open'}`), known && a.program.method === 'post' && t('post_note'), opens && opens > today && t('opens_note', { day: f.day(opens) }),
     !known ? t('no_day_note') : !a.close_sure ? t('about_note') : near && t('hurry_note'),
   ];
   return (

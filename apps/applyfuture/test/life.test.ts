@@ -686,6 +686,18 @@ describe('an application of the student\'s own hand', () => {
     expect((await many('SELECT DISTINCT kind FROM notifications WHERE user_id = ? AND link = ? ORDER BY kind', staff.id, `/staff/queue/${w.id}`)).map((x) => x.kind)).toEqual(['new_application', 'student_step']);
   });
 
+  it('does not wait for us when the university closes: they hear of its last day while we are still checking, and after it', async () => {
+    const w = await story(live([at(200, 5)]), {}, 'portal');
+    await w.submit();
+    for (const d of [1, 2, 3, 4, 5]) await later(d, morning);
+    expect((await w.told('submit')).map((x) => [x.params.days, x.params.status])).toEqual([[3, 'submitted'], [1, 'submitted'], [0, 'submitted']]);
+    for (const d of [6, 7]) await later(d, morning);
+    expect((await w.told('closed')).map((x) => [x.params.status, x.params.own, x.params.date])).toEqual([['submitted', 2, day(5)]]);
+    // Our check comes too late: nobody is told to submit it now.
+    await later(7, async () => expect(await w.step('preparing')).toBe(200));
+    expect((await w.told('status')).at(-1)?.params).toMatchObject({ status: 'preparing', own: 2, date: day(5), late: 1 });
+  });
+
   it('is still theirs to mark after the door has closed: they may have been there in time and forgotten to say so', async () => {
     const w = await story(live([at(200, 10)]), {}, 'portal');
     await w.submit();

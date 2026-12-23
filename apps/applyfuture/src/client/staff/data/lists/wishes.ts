@@ -1,8 +1,9 @@
 // Institutions students ask for: who wants the same one, and whether it has been entered meanwhile.
 import { useMemo } from 'react';
 import { fold } from '../../../../shared/search';
-import type { DataCountry, DataDesk, DataPlace, UniRequest } from '../../../../shared/types';
+import type { DataCountry, DataPlace, UniRequest } from '../../../../shared/types';
 import { useGet, useMany, type Query } from '../../../data';
+import { useDataDesk } from './country';
 
 /** Students who want the same institution. `here`: it is entered by now, which does not mean that students see it. */
 export interface Wish { name: string; here?: DataPlace; requests: UniRequest[] }
@@ -19,7 +20,7 @@ export const askers = (requests: UniRequest[]) => new Set(requests.map((r) => r.
 
 /** Every institution that is entered, whatever its state: nothing before all of them are read, or one of them would be called missing. */
 export function useEntered(): Query<{ countries: DataCountry[]; places: DataPlace[] }> {
-  const desk = useGet<DataDesk>('/data');
+  const desk = useDataDesk();
   const lists = useMany<{ institutions: DataPlace[] }>(desk.data?.countries.filter((c) => c.institutions).map((c) => `/data/institutions?country=${c.code}`) ?? []);
   const data = useMemo(
     () => (desk.data && lists.data.every(Boolean) ? { countries: desk.data.countries, places: lists.data.flatMap((d) => d!.institutions) } : undefined),

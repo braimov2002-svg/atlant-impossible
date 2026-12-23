@@ -60,6 +60,7 @@ const keep = (s: string) => s.replace(/(\d)-(?=\p{L})/gu, '$1\u2011').replace(/(
 export function makeFmt(lang: Lang) {
   const t = translator<typeof common>(lang, common);
   const name = (n: Names) => (lang === 'uz' ? uzText(nameOf(n, lang)) : nameOf(n, lang));
+  const text = (x: Text3 | null | undefined) => keep(lang === 'uz' || !x?.[lang] ? uzText(text3(x, lang)) : text3(x, lang));
   const inDays = (n: number) => (n === 0 ? t('today') : n === 1 ? t('tomorrow') : n > 1 ? t('days_left', { n }) : n === -1 ? t('yesterday') : t('days_ago', { n: -n }));
   const number = (n: number, digits = 0) => num(n, digits, lang);
   /** "4 300 000 KRW", "320 USD"; in English "4,300,000 KRW", "$320" */
@@ -109,8 +110,8 @@ export function makeFmt(lang: Lang) {
     name,
     /** For the beginning of a sentence. */
     upper: (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s),
-    text: (x: Text3 | null | undefined) => keep(lang === 'uz' || !x?.[lang] ? uzText(text3(x, lang)) : text3(x, lang)),
-    country: (c: Country) => (lang === 'uz' ? uzText(countryName(c, lang)) : countryName(c, lang)),
+    text,
+    country: (c: Country) => text(called.get(c)) || (lang === 'uz' ? uzText(countryName(c, lang)) : countryName(c, lang)),
     level: (l: Level) => name(LEVELS[l]),
     field: (f: Field) => name(FIELDS[f]),
     teach: (l: TeachLang) => name(TEACH_LANGS[l]),
@@ -128,6 +129,9 @@ export function makeFmt(lang: Lang) {
   };
 }
 export type Fmt = ReturnType<typeof makeFmt>;
+/** The countries of the catalog as an administrator has named them. */
+const called = new Map<string, Text3>();
+export const callCountries = (all: { code: string; name: Text3 }[] = []) => all.forEach((k) => called.set(k.code, k.name));
 export function useFmt(): Fmt {
   const { lang } = useApp();
   return useMemo(() => makeFmt(lang), [lang]);

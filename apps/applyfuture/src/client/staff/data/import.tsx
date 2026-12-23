@@ -1,7 +1,7 @@
 // Draft files (catalog/FORMAT.md) into the catalog: what is in each, what is wrong with it, and what became of it.
 import { useRef, useState } from 'react';
 import type { Text3 } from '../../../shared/names';
-import type { DataDesk, DataImport, DataPlace } from '../../../shared/types';
+import type { DataImport, DataPlace } from '../../../shared/types';
 import { api, qs } from '../../api';
 import { useMe } from '../../context';
 import { useAction, useGet } from '../../data';
@@ -13,6 +13,7 @@ import { hostOf, useWords } from './facts';
 import { readFile, sizeOf, wrongOf, type FileRead, type Wrong } from './institution/file';
 import { settle } from './institution/publish';
 import { deskOf } from './institution/way';
+import { useDataDesk } from './lists/country';
 
 interface Chosen {
   /** The name of the file: one that was corrected and is chosen again takes the place of the first. */
@@ -31,7 +32,7 @@ export default function Import() {
   const { busy, run } = useAction();
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
-  const known = useGet<DataDesk>('/data').data?.countries;
+  const known = useDataDesk().data?.countries;
 
   const take = async (chosen: File[]) => {
     if (busy) return;

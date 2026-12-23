@@ -242,7 +242,7 @@ describe('a file nobody would write', () => {
         for (const x of [d.institution, ...Object.values(d.sources), ...d.accreditations.map((f) => f.row), ...d.programs.flatMap((q) => [q.row, ...Object.values(q.facts).flat().map((f) => f.row)])]) sound(x);
       }
     }
-  });
+  }, 180_000); // thousands of files, one after the other
 
   it('is refused as a whole, and nothing of it is there', async () => {
     const before = await rows();

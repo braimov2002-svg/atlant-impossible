@@ -1,6 +1,7 @@
 // How far a country has come, for every list it stands in: its state, how much of its official list is entered, what it still lacks.
 import { tashkentToday } from '../../../../shared/dates';
 import type { DataCountry, DataDesk } from '../../../../shared/types';
+import { callCountries } from '../../../context';
 import { useGet } from '../../../data';
 import { line } from '../../../places/words';
 import { Mark } from '../../../ui/kit';
@@ -12,11 +13,16 @@ export function StateMark({ state }: { state: DataCountry['state'] }) {
   return <Mark tone={state === 'open' ? 'ok' : 'off'} icon={ICON[state]}>{t(`v_state.${state}`)}</Mark>;
 }
 
-/** What the catalog calls a country: administrators may have given it another name than the one we know it by. */
-export function useLand() {
+/** The first page of the desk; with it `f.country` knows the names administrators have given. */
+export function useDataDesk() {
+  const desk = useGet<DataDesk>('/data');
+  callCountries(desk.data?.countries);
+  return desk;
+}
+export function useLand(): (code: string) => string {
   const { f } = useWords();
-  const all = useGet<DataDesk>('/data').data?.countries;
-  return (code: string) => f.text(all?.find((c) => c.code === code)?.name) || f.country(code);
+  useDataDesk();
+  return f.country as (code: string) => string;
 }
 
 /** Institutions of the official list that are not entered, as far as anybody can tell. */

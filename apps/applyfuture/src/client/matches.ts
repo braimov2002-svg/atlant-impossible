@@ -7,14 +7,18 @@ import { cleanProfile, emptyProfile, type Profile } from '../shared/profile';
 import { findAll, type Found } from '../shared/find';
 import type { Catalog, CatalogCountry, CatalogHead, DocInfo, ProfileInfo } from '../shared/types';
 import { api } from './api';
-import { useApp } from './context';
+import { callCountries, useApp } from './context';
 import { invalidate, put, stillHere, useGet, useMany, type Query } from './data';
 import { tellGuest, useGuest, type Answers } from './guest';
 
 /** Large and seldom changed: asked again after ten minutes, or by `reload()` when an institution is not found in it. */
 const FRESH = 600_000;
 /** Which countries there are, open and coming, and the names of all institutions. */
-export const useHead = () => useGet<CatalogHead>('/catalog', FRESH);
+export function useHead() {
+  const head = useGet<CatalogHead>('/catalog', FRESH);
+  callCountries(head.data?.countries);
+  return head;
+}
 
 /**
  * The institutions of all open countries, or of those in `only`. There is something to show as soon as every

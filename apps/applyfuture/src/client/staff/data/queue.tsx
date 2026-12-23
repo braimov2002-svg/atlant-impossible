@@ -1,6 +1,6 @@
 // What waits to be compared with its page, by institution and page: what is new, then what has grown old, the oldest first.
 import { useMemo } from 'react';
-import type { DataDesk, DataGroup } from '../../../shared/types';
+import type { DataGroup } from '../../../shared/types';
 import { qs } from '../../api';
 import { useApp } from '../../context';
 import { useGet } from '../../data';
@@ -10,7 +10,7 @@ import { Btn, Empty, Flag, Page, Row, Rows, Select, Show, Tabs } from '../../ui/
 import { useMedia } from '../../ui/media';
 import { hostOf, useWords } from './facts';
 import { deskOf, NOWHERE } from './institution/way';
-import { useLand } from './lists/country';
+import { useDataDesk, useLand } from './lists/country';
 import { press } from './lists/table';
 
 type Kind = 'drafts' | 'old';
@@ -21,7 +21,7 @@ export default function Queue() {
   const { t, f } = useWords();
   const { lang } = useApp();
   const { query } = useRoute();
-  const desk = useGet<DataDesk>('/data');
+  const desk = useDataDesk();
   const count = desk.data?.queue;
   const asked = query.get('kind');
   const country = query.get('country') ?? '';

@@ -1,5 +1,6 @@
 // One institution on the desk, from its draft file to the visitor who finds it: /staff/data/import and /staff/data/u/:id.
 // Each walk brings in something of its own and takes it away again at the end.
+import { moved } from '../../scripts/calendar.mjs';
 import { demoFiles } from '../../scripts/invent.mjs';
 
 const PRICE = 'Tuition 3100000 KRW per semester';
@@ -226,7 +227,7 @@ export default {
   'the visa rules of a country come in the same way': async (t) => {
     const { slug } = college();
     const rule = { source: 'visa', kind: 'document', citizenship: 'UZ', levels: ['phd'], note: { uz: `Hujjat ${slug}`, ru: `Документ ${slug}`, en: `A paper ${slug}` }, quote: 'One more paper is needed' };
-    const file = { country: 'KR', sources: { visa: { url: `https://${slug}.example/visa`, title: `Visa ${slug}`, kind: 'official', lang: 'en', seen_at: '2026-12-01' } }, country_visa_rules: [rule, { ...rule, quote: '' }] };
+    const file = { country: 'KR', sources: { visa: { url: `https://${slug}.example/visa`, title: `Visa ${slug}`, kind: 'official', lang: 'en', seen_at: moved('2026-12-01') } }, country_visa_rules: [rule, { ...rule, quote: '' }] };
     const p = await member(t, 'staff');
     await p.open('/staff/data/import');
     await chooses(p, ['country.json', file]);

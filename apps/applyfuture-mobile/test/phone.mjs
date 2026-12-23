@@ -154,7 +154,7 @@ const ios = {
     await sim('io', 'booted', 'screenshot', '--type=png', screenFile);
     return readFileSync(screenFile);
   },
-  back: () => axe('gesture', 'swipe-from-left-edge'),
+  back: () => axe('swipe', '--start-x', '1', '--start-y', '420', '--end-x', '330', '--end-y', '420', '--duration', '0.4'),
   /** All that has a name on the screen, whichever program shows it, in points. */
   async screen() {
     const all = [];

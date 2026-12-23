@@ -105,13 +105,14 @@ jobs:
             demo.log
           retention-days: 14
 
-  iphone:
-    name: iPhone
-    # Capacitor 9 wants Xcode 27. There are few such machines: one that is being waited for is not given up for a newer push.
+  iphone-app:
+    name: The iPhone app is built
+    # Capacitor 9 wants Xcode 27.
     runs-on: xcode-27
-    timeout-minutes: 70
+    timeout-minutes: 30
+    # There are few such machines: one that is being waited for is not given up for a newer push.
     concurrency:
-      group: applyfuture-iphone-${{ github.ref }}
+      group: applyfuture-iphone-app-${{ github.ref }}
       cancel-in-progress: false
     env:
       APPLY_SITE: http://127.0.0.1:8790
@@ -126,6 +127,59 @@ jobs:
           npm run build -w @applyfuture/app
           node apps/applyfuture-mobile/scripts/www.mjs --check
           cd apps/applyfuture-mobile && npx cap sync ios
+      - name: Build the app
+        working-directory: apps/applyfuture-mobile/ios/App
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcrun simctl list devices available | grep -i "iphone\|-- ios"
+          # The server on this machine has no certificate. The app people get makes no such exception.
+          /usr/libexec/PlistBuddy -c 'Add :NSAppTransportSecurity dict' -c 'Add :NSAppTransportSecurity:NSAllowsArbitraryLoads bool true' App/Info.plist
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/app" 'ARCHS=arm64 x86_64' ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- build > "$RUNNER_TEMP/build.log" 2>&1 || { grep -n "error:\|warning: .*App/App" "$RUNNER_TEMP/build.log" | head -40; tail -40 "$RUNNER_TEMP/build.log"; exit 1; }
+          grep "warning:" "$RUNNER_TEMP/build.log" | grep "App/App" | sort -u | head -20 || true
+      - run: tar -C "$RUNNER_TEMP/app/Build/Products/Debug-iphonesimulator" -czf App.tgz App.app
+      - uses: actions/upload-artifact@v7
+        with:
+          name: app-for-iphone
+          path: App.tgz
+          retention-days: 3
+
+  iphone:
+    name: iPhone
+    needs: iphone-app
+    # The machines with Xcode 27 have half the memory: server and phone together have made them stop answering.
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    concurrency:
+      group: applyfuture-iphone-${{ github.ref }}
+      cancel-in-progress: true
+    env:
+      APPLY_SITE: http://127.0.0.1:8790
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/download-artifact@v8
+        with:
+          name: app-for-iphone
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build -w @applyfuture/app
+      - name: The newest phone this machine has
+        run: |
+          ls -d /Applications/Xcode_*.app
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+          xcodebuild -version
+          xcrun simctl list runtimes | grep -i ios
+      - name: What touches the phone and reads its screen
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: 1
+          HOMEBREW_NO_INSTALL_CLEANUP: 1
+        run: |
+          brew install cameroncooke/axe/axe > "$RUNNER_TEMP/brew.log" 2>&1 || tail -20 "$RUNNER_TEMP/brew.log"
+          axe --version
+        timeout-minutes: 10
       - name: Start the server with invented people
         # Before the phone is switched on: filling it at the same time is too much for this small machine.
         run: |
@@ -137,32 +191,14 @@ jobs:
           done
           cat demo.log; exit 1
         timeout-minutes: 6
-      - name: Build the app
-        working-directory: apps/applyfuture-mobile/ios/App
-        run: |
-          set -o pipefail
-          xcodebuild -version
-          xcrun simctl list devices available | grep -i "iphone\|-- ios"
-          # The server on this machine has no certificate. The app people get makes no such exception.
-          /usr/libexec/PlistBuddy -c 'Add :NSAppTransportSecurity dict' -c 'Add :NSAppTransportSecurity:NSAllowsArbitraryLoads bool true' App/Info.plist
-          xcodebuild -project App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/app" ARCHS=arm64 CODE_SIGN_IDENTITY=- build > "$RUNNER_TEMP/build.log" 2>&1 || { grep -n "error:\|warning: .*App/App" "$RUNNER_TEMP/build.log" | head -40; tail -40 "$RUNNER_TEMP/build.log"; exit 1; }
-          grep "warning:" "$RUNNER_TEMP/build.log" | grep "App/App" | sort -u | head -20 || true
-      - name: What touches the phone and reads its screen
-        # A test program of Xcode's own does it too, but beside server and phone it was too much for this small machine.
-        env:
-          HOMEBREW_NO_AUTO_UPDATE: 1
-          HOMEBREW_NO_INSTALL_CLEANUP: 1
-        run: |
-          brew install cameroncooke/axe/axe > "$RUNNER_TEMP/brew.log" 2>&1 || tail -20 "$RUNNER_TEMP/brew.log"
-          axe --version
-        timeout-minutes: 10
       - name: Switch a phone on
         run: |
           id=$(xcrun simctl list devices available -j | node -e 'const d = JSON.parse(require("fs").readFileSync(0)).devices; const all = Object.entries(d).filter(([k]) => k.includes("iOS")).sort(([a], [b]) => a.localeCompare(b, "en", { numeric: true })).at(-1)[1].filter((x) => /^iPhone \d+$/.test(x.name)); console.log((all.at(-1) ?? Object.values(d).flat().find((x) => x.name.startsWith("iPhone"))).udid)')
           echo "PHONE=$id" >> "$GITHUB_ENV"
           xcrun simctl boot "$id"
           xcrun simctl bootstatus "$id"
-          xcrun simctl install "$id" "$RUNNER_TEMP/app/Build/Products/Debug-iphonesimulator/App.app"
+          tar -xzf App.tgz -C "$RUNNER_TEMP"
+          xcrun simctl install "$id" "$RUNNER_TEMP/App.app"
           echo "::notice title=The machine with server and phone::$(memory_pressure -Q | tail -1), load $(sysctl -n vm.loadavg), disk $(df -h / | tail -1 | awk '{print $4}') free"
       # The walk goes on beside these steps, and each waits for some of it: how far it has come
       # can be read in the list of steps while the machine is still working.

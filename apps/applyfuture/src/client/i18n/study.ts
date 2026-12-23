@@ -5,7 +5,7 @@ export const study = dict({
   // --- the answer on top; a number and its word stay on one line
   can: ['Hozir {n}\u00a0ta dasturga topshira olasiz', 'Сейчас вы можете подать заявку на {n}\u00a0{n:программу|программы|программ}', 'You can apply to {n}\u00a0{n:programme|programmes} now'],
   can_b: ['{n}\u00a0ta dasturga shart bilan topshira olasiz', 'С условием вам {n:доступна|доступны|доступно} {n}\u00a0{n:программа|программы|программ}', '{n}\u00a0{n:programme is|programmes are} possible with a condition'],
-  can_c: ["Hozircha mos dastur yo'q: eng yaqiniga {n}\u00a0qadam qoldi", 'Пока ничего не подходит: до ближайшей программы {n}\u00a0{n:шаг|шага|шагов}', 'No programme fits yet: the nearest is {n}\u00a0{n:step|steps} away'],
+  can_c: ["Hozir topshirsa bo'ladigan dastur yo'q: eng yaqiniga {n}\u00a0qadam qoldi", 'Подать заявку пока некуда: до ближайшей программы {n}\u00a0{n:шаг|шага|шагов}', 'Nothing to apply to yet: the nearest is {n}\u00a0{n:step|steps} away'],
   ripe: ['Sizga {n}\u00a0ta dastur mos, faqat qabuli hozir ochiq emas', 'Вам {n:подходит|подходят|подходят} {n}\u00a0{n:программа|программы|программ}, но приём сейчас закрыт', '{n}\u00a0{n:programme fits|programmes fit} you, but applications are not open now'],
   ripe_day: ["Birinchisi {day}da ochiladi. Arizani hozirdan tayyorlab qo'yish mumkin.", 'Первый откроется {day}. Заявку можно подготовить уже сейчас.', 'The first ones open on {day}. You can already prepare your application.'],
   can_no: ["Bu dasturlarning hech biriga hozircha topshirib bo'lmaydi", 'Ни на одну из этих программ пока нельзя подать заявку', 'None of these programmes is possible for you now'],

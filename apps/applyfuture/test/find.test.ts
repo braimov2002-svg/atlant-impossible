@@ -85,15 +85,17 @@ describe('nobody comes back with nothing', () => {
       expect(opened, `${u.test} ${u.min}`).toBeGreaterThanOrEqual(u.count);
     }
   });
-  it('and how many fit when only their intake is not open, and when the first of them opens', () => {
+  it('and how many fit where only their intake is not open, and when the first of them opens', () => {
     const on = (day: string) => findAll(catalog, p, new Date(`${day}T06:00:00Z`));
     const before = on('2027-03-01');
-    const { n, day } = ripe(before.filter((x) => x.group === 'c'))!;
+    const shut = before.filter((x) => x.group === 'c' && !x.open);
+    const { n, day } = ripe(shut)!;
     const then = on(day!);
-    const opened = then.filter((x, i) => (x.group === 'a' || x.group === 'b') && before[i].group === 'c').length;
+    const opened = then.filter((x, i) => (x.group === 'a' || x.group === 'b') && shut.includes(before[i])).length;
     expect(opened).toBeGreaterThan(0);
     expect(opened).toBeLessThanOrEqual(n);
-    // Who still has something to do, or to answer, is told that instead.
+    // Beside one that is open, or where something is still to be done or answered, that comes first.
+    expect(ripe([...shut, before.find((x) => x.open)!])).toBeNull();
     expect(ripe(findAll(catalog, emptyProfile(), NOW))).toBeNull();
   });
   it('and which answers are still missing', () => {

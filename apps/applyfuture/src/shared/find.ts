@@ -185,9 +185,9 @@ export function unlocks(list: Found[]): Unlock[] {
 
 /** Everything it asks for is there: only its intake is not open, or its days are not known yet. */
 export const onlyDays = (x: Found): boolean => x.steps.every((s) => s.kind === 'wait' || s.kind === 'next_round');
-/** How many of these wait for nothing else, and the first day that is known. */
+/** Where none of these is open: how many wait for nothing else, and the first day that is known. */
 export function ripe(list: Found[]): { n: number; day?: string } | null {
-  const some = list.filter(onlyDays);
+  const some = list.some((x) => x.open) ? [] : list.filter(onlyDays);
   return some.length ? { n: some.length, day: some.flatMap((x) => x.steps.flatMap((s) => s.day ?? [])).sort()[0] } : null;
 }
 

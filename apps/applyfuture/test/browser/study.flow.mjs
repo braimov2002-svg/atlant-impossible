@@ -292,7 +292,7 @@ export default {
     await s.open('/study');
     const n = await counts(s);
     t.check(!n.a && !n.b && n.c > 0 && (await open(s)) === 'results-c', JSON.stringify(n));
-    t.check(/^No programme fits yet: the nearest is \d steps? away$/.test(await answer(s)), await answer(s));
+    t.check(/^Nothing to apply to yet: the nearest is \d steps? away$/.test(await answer(s)), await answer(s));
     await s.sees('What would open more programmes');
     // A filter that keeps something away says how much, and comes off right there.
     const way = s.page.locator('.rs-ways li', { hasText: 'Without any filter' });

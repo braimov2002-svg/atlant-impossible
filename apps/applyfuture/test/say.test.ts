@@ -125,6 +125,11 @@ describe('what the screens say', () => {
       expect(say.lacks(BEFORE.all)).toEqual(['the dates and requirements of the next intake (not published yet)']);
       expect(say.acts(BEFORE.all, university()).map((a) => a.title)).toEqual(['Wait for the next intake']);
     });
+    it('with the condition on which it was met', () => {
+      const met = (kind: 'interview' | 'conditional') => say.fits(one({ intakes: [next], routes: [{ kind, lang: 'en', ...before }] }, student({ certs: [], no_certs: true, extra: { levels: { en: 2 }, interview: ['en'] } })));
+      expect(met('interview')).toEqual(['all requirements of the September 2026 intake are met', 'an interview in English']);
+      expect(met('conditional')).toEqual(['all requirements of the September 2026 intake are met', 'a language course first']);
+    });
     it('the rule itself is still told, with the intake it was for', () => {
       expect(say.need(of(BEFORE.all, 'foreign'), BEFORE.all, 'KR')).toBe(say.need({ key: 'foreign', state: 'met', why: 'parents', proof: null }, BEFORE.all, 'KR'));
       expect(say.need(of(BEFORE.all, 'language'))).toBe('IELTS 6.0 or higher');

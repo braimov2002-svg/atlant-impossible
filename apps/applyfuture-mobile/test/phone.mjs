@@ -6,8 +6,9 @@
 // Between the app and the server stands a desk on port 8790. It passes everything on, shows the pages of the site to the phone's
 // browser, and gives out the work: test/inside.js does it on the pages, a finger on what the phone itself puts over them.
 import { execFile } from 'node:child_process';
-import { appendFileSync, createReadStream, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { appendFileSync, createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer, request } from 'node:http';
+import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
@@ -34,6 +35,8 @@ const check = (is, what) => {
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json' };
 const queues = { inside: [], finger: [] };
+/** The pages of the site the phone's browser has asked for: those of the app lie in the app. */
+const browsed = [];
 const waiting = new Map();
 let last = 0;
 createServer((req, res) => {
@@ -53,6 +56,7 @@ createServer((req, res) => {
   if (!url.pathname.startsWith('/api/')) {
     const file = join(dist, url.pathname);
     const real = extname(file) && existsSync(file) ? file : join(dist, 'index.html');
+    if (!extname(file)) browsed.push(url.pathname);
     return void createReadStream(real).pipe(res.writeHead(200, { 'content-type': TYPES[extname(real)] ?? 'application/octet-stream' }));
   }
   const on = request({ host: API.hostname, port: API.port, path: req.url, method: req.method, headers: req.headers }, (r) => r.pipe(res.writeHead(r.statusCode, r.headers)));
@@ -126,14 +130,20 @@ const android = {
   },
 };
 const sim = (...a) => say('xcrun', 'simctl', ...a);
-const finger = (what, ...names) => give('finger', { do: what, names }, 60);
+/** A picture of the screen takes it up to a minute. */
+const finger = async (what, ...names) => {
+  const did = await give('finger', { do: what, names }, 240);
+  if (names.length) told(`  the finger: ${what} ${names.join(' or ')}: ${did}`);
+};
 const ios = {
   opens: () => sim('launch', 'booted', APP),
   closes: () => sim('terminate', 'booted', APP),
   link: (url) => sim('openurl', 'booted', url),
   dark: (on) => sim('ui', 'booted', 'appearance', on ? 'dark' : 'light'),
   async shot() {
-    return sh('xcrun', 'simctl', 'io', 'booted', 'screenshot', '--type=png', '-');
+    const file = join(tmpdir(), 'apply-screen.png');
+    await sim('io', 'booted', 'screenshot', '--type=png', file);
+    return readFileSync(file);
   },
   back: () => finger('back'),
   waits: (names) => finger('sees', ...names),
@@ -145,6 +155,11 @@ check(phone, 'Which phone? android or ios');
 // --- the walk ---------------------------------------------------------------------------------------------------------------
 
 mkdirSync(SHOTS, { recursive: true });
+// The log of a machine that is given up is lost; what was seen until then is written down at once.
+const told = (line) => {
+  console.log(line);
+  appendFileSync(join(SHOTS, 'steps.txt'), `${line}\n`);
+};
 let picture = 0;
 const shot = async (name) => writeFileSync(join(SHOTS, `${KIND}-${String(++picture).padStart(2, '0')}-${name}.png`), await phone.shot());
 
@@ -161,17 +176,31 @@ const steps = {
   async 'the words to read before registering open beside the form'() {
     await app('go', { path: '/register' });
     await app('type', { label: 'First name and surname', value: PERSON.name });
-    await app('press', { name: 'Terms of use' });
-    if (KIND === 'ios') await phone.waits(['Done', 'Close']);
-    else await until('a browser over the app', async () => (await phone.front()) !== APP);
-    await sleep(3000);
-    await shot('beside-the-app');
-    if (KIND === 'ios') await phone.taps('Done', 'Close');
-    else await phone.back();
+    // One after the other: the second opens only when the first has gone.
+    for (const [name, path] of [['Terms of use', '/terms'], ['Personal data', '/privacy']]) {
+      await app('press', { name });
+      await until(`the browser of the phone with ${path}`, () => browsed.includes(path));
+      if (KIND === 'android') await until('a browser over the app', async () => (await phone.front()) !== APP);
+      await sleep(4000);
+      await shot(`beside-the-app${path.replace('/', '-')}`);
+      if (KIND === 'android') {
+        await phone.back();
+        await until('the app again', async () => (await phone.front()) === APP);
+        continue;
+      }
+      await phone.taps('Done', 'Close').catch(async (e) => {
+        told(`  the button that closes it was not found, so it is pushed away: ${e.message}`);
+        await finger('down');
+      });
+      await sleep(1500);
+    }
+    await shot('beside-the-app-closed');
     await app('at', { path: '/register' });
     check((await app('state')).typed.includes(PERSON.name), 'the name typed before is gone');
   },
   async 'somebody registers, and the key lies in the phone\'s safe'() {
+    await app('go', { path: '/register' });
+    await app('type', { label: 'First name and surname', value: PERSON.name });
     await app('type', { label: 'Email', value: PERSON.email });
     await app('type', { label: 'Password', value: PERSON.password });
     await app('press', { name: 'I accept the terms and agree' });
@@ -315,12 +344,7 @@ const steps = {
 
 let failed = 0;
 const names = Object.keys(steps);
-const end = Date.now() + 25 * 60_000;
-// The log of a machine that is given up is lost; what was seen until then is written down at once.
-const told = (line) => {
-  console.log(line);
-  appendFileSync(join(SHOTS, 'steps.txt'), `${line}\n`);
-};
+const end = Date.now() + (KIND === 'ios' ? 40 : 25) * 60_000;
 for (const [name, step] of Object.entries(steps)) {
   // A machine for this is waited for by others too: where the app does not even open, or everything takes for ever, there is nothing more to learn.
   if ((failed && name === names[1]) || Date.now() > end) {
@@ -334,7 +358,10 @@ for (const [name, step] of Object.entries(steps)) {
   } catch (e) {
     failed++;
     told(`✗ ${name}\n  ${e.stack}`);
-    await shot('failed').catch(() => {});
+    await shot('failed').catch((why) => told(`  no picture of it: ${why.message}`));
+    // The next step is not to stumble over what this one has left behind.
+    await phone.closes().catch(() => {});
+    await phone.opens().catch((why) => told(`  the app does not open again: ${why.message}`));
   }
 }
 if (KIND === 'ios') await finger('end').catch(() => {});

@@ -14,7 +14,9 @@ if (first === '--from') {
   console.log([...pieces.keys()].join('\n'));
 } else if (existsSync(first)) {
   for (const name of readdirSync(first).filter((x) => /^(android|ios)-.*\.png$/.test(x)).sort()) {
-    const text = (await sharp(join(first, name)).resize({ width: 480 }).jpeg({ quality: 78 }).toBuffer()).toString('base64');
+    const small = await sharp(join(first, name)).resize({ width: 480 }).jpeg({ quality: 78 }).toBuffer().catch((e) => console.log(`${name}: ${e.message}`));
+    if (!small) continue;
+    const text = small.toString('base64');
     for (let at = 0; at < text.length; at += 4000) console.log(`PICTURE ${name.replace('.png', '.jpg')} ${text.slice(at, at + 4000)}`);
   }
 }

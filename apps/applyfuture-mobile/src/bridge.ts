@@ -43,7 +43,8 @@ const phone: Phone = {
   site: SITE,
   get: async (name) => (await native.get({ name })).value,
   set: (name, value) => native.set({ name, value }),
-  browse: (url) => Browser.open({ url }),
+  // On an iPhone as a card over the page, which stays awake under it and is seen behind it.
+  browse: (url) => Browser.open({ url, presentationStyle: innerWidth < 600 ? 'popover' : 'fullscreen' }),
   async hand(file, name, keep) {
     let path: string | undefined;
     for (let at = 0; !path || at < file.size; at += PIECE) ({ path } = await native.write({ path, name, data: await base64(file.slice(at, at + PIECE)) }));

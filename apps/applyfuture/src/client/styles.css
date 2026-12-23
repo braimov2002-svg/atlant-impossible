@@ -379,6 +379,7 @@ dialog.sheet::backdrop { background: var(--veil); }
 .sheet-head { display: flex; align-items: center; gap: 8px; padding: 14px 8px 8px 20px; }
 .sheet-head h2 { flex: 1; min-width: 0; outline: 0; /* only the place where reading begins */ }
 .sheet-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px 20px 24px; }
+.sheet-body:empty { padding-block: 0 8px; } /* a question that needs no more words */
 .sheet-foot { display: flex; flex-direction: column-reverse; gap: 10px; padding: 12px 20px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
 @media (min-width: 600px) {
   dialog.sheet { width: min(560px, calc(100vw - 48px)); margin: auto; border-radius: var(--r-panel); box-shadow: var(--lift); }

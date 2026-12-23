@@ -1,5 +1,6 @@
 // The first page of the catalog's desk: what waits, how far we are in all, and country by country in the order of their waves.
 import { useState } from 'react';
+import { isCountry } from '../../../shared/names';
 import type { DataCountry, DataDesk } from '../../../shared/types';
 import { useApp, useMe } from '../../context';
 import { line } from '../../places/words';
@@ -19,7 +20,7 @@ export default function Overview() {
   /** Somebody comes from a wish of a student with the country it needs. */
   const asked = query.get('add');
   const [adding, setAdding] = useState(false);
-  const code = asked && !q.data?.countries.some((c) => c.code === asked) ? asked : '';
+  const code = isCountry(asked) && !q.data?.countries.some((c) => c.code === asked) ? asked : '';
   return (
     <Page title={t('catalog')} actions={<Btn kind="line" size="s" icon="clipboard-text" to="/staff/data/log">{t('dl_log')}</Btn>}>
       <Show q={q} lines={10}>

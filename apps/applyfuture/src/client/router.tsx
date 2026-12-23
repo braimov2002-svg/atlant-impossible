@@ -87,7 +87,7 @@ export function setQuery(changes: Record<string, string | null | undefined>) {
   const url = new URL(location.href);
   for (const [k, v] of Object.entries(changes)) v ? url.searchParams.set(k, v) : url.searchParams.delete(k);
   here = url.pathname + url.search;
-  history.replaceState(history.state, '', here);
+  history.replaceState(history.state, '', url); // all of it: '//study' alone would be another host
   tell();
 }
 

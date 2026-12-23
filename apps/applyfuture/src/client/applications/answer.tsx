@@ -6,6 +6,7 @@ import { api } from '../api';
 import { useApp, useFmt, useMe, useT } from '../context';
 import { invalidate } from '../data';
 import { fields, type FieldPath } from '../i18n/fields';
+import { useCatalog } from '../matches';
 import { isBroken } from '../papers/plan';
 import { sectionOf } from '../sections';
 import { toast } from '../ui/float';
@@ -101,7 +102,7 @@ function Working({ fixed, acts, ...frame }: Frame & { fixed: boolean; acts: Acts
   const back = a.status === 'fix';
   const said = saidOf(a);
   const stop = a.blocks.find((b) => b !== 'documents' && b !== 'profile');
-  if (stop) return <Stopped {...frame} stop={stop} />;
+  if (stop) return stop === 'program_gone' ? <Gone {...frame} /> : <Stopped {...frame} stop={stop} />;
 
   const ready = !n && !m;
   const title = n ? t(papers.every(isBroken) ? 'replace_big' : 'w_papers', { n }) : m ? t(wrong.size === m ? 'correct_big' : 'fields_big', { n: m }) : back ? t(fixed ? 'fix_done_big' : 'w_fix') : t('ready_big');
@@ -130,21 +131,29 @@ function Working({ fixed, acts, ...frame }: Frame & { fixed: boolean; acts: Acts
   );
 }
 
-/** Not a matter of papers: this start or this programme is not to be had. */
+/** The programme has left the catalog, and its university maybe with it. */
+function Gone(frame: Frame) {
+  const { a } = frame;
+  const t = useWords()(a);
+  const listed = useCatalog().data?.universities.some((u) => u.id === a.university.id);
+  return (
+    <Panel {...frame} title={t('gone_big')} text={t('gone_text')}>
+      <div className="ap-do">
+        {listed && <Btn size="l" to={`/u/${a.university.slug}`}>{t('gone_btn')}</Btn>}
+        <Btn size="l" kind={listed ? 'line' : 'main'} to="/study">{t('others_btn')}</Btn>
+        <Already {...frame} />
+      </div>
+    </Panel>
+  );
+}
+
+/** Not a matter of papers: this start is not to be had. */
 function Stopped({ stop, ...frame }: Frame & { stop: SendBlock }) {
   const { a } = frame;
   const t = useWords()(a);
   const f = useFmt();
   const said = saidOf(a);
   const more = a.intakes.length > 0;
-  const others = <Btn size="l" kind={stop === 'program_gone' ? 'line' : 'main'} to="/study">{t('others_btn')}</Btn>;
-  if (stop === 'program_gone') {
-    return (
-      <Panel {...frame} title={t('gone_big')} text={t('gone_text')}>
-        <div className="ap-do"><Btn size="l" to={`/u/${a.university.slug}`}>{t('gone_btn')}</Btn>{others}<Already {...frame} /></div>
-      </Panel>
-    );
-  }
   const early = stop === 'too_early';
   return (
     <Panel
@@ -154,7 +163,7 @@ function Stopped({ stop, ...frame }: Frame & { stop: SendBlock }) {
       {said && <Said e={said} />}
       {more && <Starts a={a} />}
       <div className="ap-do">
-        {!more && others}
+        {!more && <Btn size="l" to="/study">{t('others_btn')}</Btn>}
         {early && <Btn size={more ? 'm' : 'l'} kind="line" to={fillIn('study', a.id)}>{t('early_btn')}</Btn>}
         <Already {...frame} />
       </div>

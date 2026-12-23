@@ -213,6 +213,27 @@ export default {
     await dialog(s, 'Savol berish').waitFor();
   },
 
+  'a programme that is no longer listed leads to others, at its university only while that is listed': async (t) => {
+    const s = await t.student({ profile: true });
+    const a = await t.application(s);
+    const gone = { shut: 'gone', blocks: ['program_gone'] };
+    await stands(s, a.id, gone);
+    await s.open(`/apps/${a.id}`);
+    await says(s, 'Bu dastur endi yo‘q');
+    await s.sees('Boshqa universitetlarni ko‘rish');
+    await s.sees('Shu universitetning dasturlari');
+    await s.page.unrouteAll();
+    const { university } = await s.api('GET', `/applications/${a.id}`);
+    await stands(s, a.id, { ...gone, university: { ...university, id: 0 } });
+    await s.open(`/apps/${a.id}`);
+    await says(s, 'Bu dastur endi yo‘q');
+    // The programmes that can be had stand below as soon as the catalog has come.
+    await s.page.getByRole('link', { name: 'Hammasini ko‘rish' }).waitFor();
+    await s.seesNot('Shu universitetning dasturlari');
+    await s.press('Boshqa universitetlarni ko‘rish');
+    await s.at('/study');
+  },
+
   'a place is offered and accepted': async (t) => {
     const [s, staff] = [await t.student({ profile: true }), await t.member()];
     const a = await t.application(s, { sent: true });

@@ -641,6 +641,8 @@ export interface StudentRow extends Person {
   phone: string;
   percent: number;
   manager: Person | null;
+  /** Who of us keeps an application of theirs that is not over yet. */
+  staff: Person[];
   applications: number;
   /** The status that needs attention soonest. */
   status: Status | null;

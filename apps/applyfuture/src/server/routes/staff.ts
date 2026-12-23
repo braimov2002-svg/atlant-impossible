@@ -200,6 +200,7 @@ interface Row {
   percent: number | null;
   manager_id: number | null;
   manager: string | null;
+  staff: string;
   applications: number;
   status: Status | null;
   created_at: string;
@@ -209,16 +210,17 @@ function studentRows(me: User): { sql: string; params: P[] } {
   const may = openable(me);
   return {
     sql: `SELECT u.id, u.name, u.email, u.find, p.percent, u.manager_id, w.name AS manager, u.created_at, u.seen_at,
+                 (SELECT json_group_array(json_object('id', k.id, 'name', k.name)) FROM users k WHERE k.id IN (SELECT a.staff_id FROM applications a WHERE a.user_id = u.id AND ${BUSY} AND ${may.sql})) AS staff,
                  (SELECT count(*) FROM applications a WHERE a.user_id = u.id AND ${may.sql}) AS applications,
                  (SELECT a.status FROM applications a WHERE a.user_id = u.id AND ${may.sql} ORDER BY ${ATTENTION} LIMIT 1) AS status
             FROM users u LEFT JOIN profiles p ON p.user_id = u.id LEFT JOIN users w ON w.id = u.manager_id`,
-    params: [...may.params, ...may.params],
+    params: [...may.params, ...may.params, ...may.params],
   };
 }
-const studentRow = ({ find, manager_id, manager, percent, ...r }: Row): StudentRow => {
+const studentRow = ({ find, manager_id, manager, staff, percent, ...r }: Row): StudentRow => {
   // The profile is sealed; the digits at the end of users.find are the same number.
   const phone = / (\d+)$/.exec(find)?.[1];
-  return { ...r, phone: phone ? `+${phone}` : '', percent: percent ?? 0, manager: manager_id ? { id: manager_id, name: manager ?? '' } : null };
+  return { ...r, phone: phone ? `+${phone}` : '', percent: percent ?? 0, manager: manager_id ? { id: manager_id, name: manager ?? '' } : null, staff: JSON.parse(staff) };
 };
 
 app.get('/students', async (c) => {

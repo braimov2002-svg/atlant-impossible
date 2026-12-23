@@ -19,7 +19,12 @@ export function Interview(frame: Frame) {
   if (!a.interview_at) {
     return (
       <Panel {...frame} title={t('interview_none_big')} text={t('interview_none_text')}>
-        {out && <div className="ap-do"><Btn size="l" icon="calendar-plus" onClick={() => tell('change')}>{t('day_add')}</Btn></div>}
+        {out && (
+          <div className="ap-do">
+            <Btn size="l" icon="calendar-plus" onClick={() => tell('change')}>{t('day_add')}</Btn>
+            <Btn size="l" kind="line" onClick={() => tell('answer')}>{t('answered')}</Btn>
+          </div>
+        )}
       </Panel>
     );
   }

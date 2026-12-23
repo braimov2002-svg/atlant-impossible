@@ -180,6 +180,12 @@ export default {
     await says(s, 'Bu safar qabul qilinmadingiz');
     await answers(s, 'Kutish ro‘yxatiga qo‘ydi', null, 'Javobni o‘zgartirish');
     await says(s, 'Siz kutish ro‘yxatidasiz');
+    // An interview without a day, and the answer that came after it all the same.
+    await answers(s, 'Suhbatga taklif qildi');
+    await says(s, 'Sizni suhbat kutmoqda');
+    await button(s, 'Kun va soatni qo‘shish').waitFor();
+    await answers(s, 'Kutish ro‘yxatiga qo‘ydi');
+    await says(s, 'Siz kutish ro‘yxatidasiz');
     // Nothing has come yet after all.
     await s.press('Yana');
     await answers(s, 'Hali javob yo‘q', null, 'Javobni o‘zgartirish');

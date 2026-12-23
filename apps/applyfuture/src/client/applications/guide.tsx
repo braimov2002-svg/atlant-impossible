@@ -70,7 +70,7 @@ export function Ahead({ a, acts, ask, tell }: Pick<Props, 'a' | 'acts' | 'ask' |
 function Steps({ a, acts, ask, sent, narrow }: Pick<Props, 'a' | 'acts' | 'ask'> & { sent: () => void; narrow?: boolean }) {
   const t = useWords()(a);
   const { online } = useApp();
-  const beside = useMedia('(min-width: 1024px)') && !narrow;
+  const beside = useMedia('(min-width: 1280px)') && !narrow;
   const done = useTicks(`steps ${a.id}`);
   /** The step they opened themselves; '' closes them all. */
   const [picked, pick] = useState<StepKey | ''>();

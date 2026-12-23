@@ -1,5 +1,5 @@
 // Walks through the app like a person: a real browser, on a phone and on a computer.
-//   node apps/applyfuture/scripts/demo.mjs --port 8790 --web 5174 --dir <folder> --fresh     (leave it running)
+//   node apps/applyfuture/scripts/demo.mjs --port 8790 --web 5174 --dir <folder> --fresh --many     (leave it running)
 //   node apps/applyfuture/test/browser/run.mjs --web 5174 [--only papers,account] [--flow "a forgotten password|somebody leaves"] [--size phone,desktop] [--jobs 2] [--shots <folder>]
 // --app http://127.0.0.1:8790  the pages believe they are in the app for iPhone and Android: they speak to this server as to
 //                              another site, with a key instead of cookies, and a stand-in for the phone notes what it is given
@@ -216,6 +216,8 @@ function tools(size, trouble) {
 /** Sessions of our staff that no flow uses at the moment: the server lets the same person sign in only so many times an hour. */
 const free = {};
 const flows = [];
+/** Those that enter, publish and delete institutions go last: the others count what is in the catalog. */
+const CHANGE = ['data', 'desklists', 'facts'];
 for (const file of readdirSync(here).filter((f) => f.endsWith('.flow.mjs')).sort()) {
   const area = file.replace('.flow.mjs', '');
   if (only.length && !only.includes(area)) continue;
@@ -226,7 +228,7 @@ for (const file of readdirSync(here).filter((f) => f.endsWith('.flow.mjs')).sort
 
 let failed = 0;
 const began = Date.now();
-const next = async () => {
+const next = async (flows) => {
   for (let f = flows.shift(); f; f = flows.shift()) {
     const trouble = [];
     const t = tools(f.size, trouble);
@@ -247,7 +249,10 @@ const next = async () => {
     await Promise.all(t.people.map((p) => p.ctx.close()));
   }
 };
-await Promise.all(Array.from({ length: Number(opt('jobs', '2')) }, next));
+for (const last of [false, true]) {
+  const round = flows.filter((f) => CHANGE.includes(f.area) === last);
+  await Promise.all(Array.from({ length: Number(opt('jobs', '2')) }, () => next(round)));
+}
 await browser.close();
 console.log(`${failed ? `${failed} failed` : 'all passed'} in ${Math.round((Date.now() - began) / 1000)} s`);
 process.exit(failed ? 1 : 0);

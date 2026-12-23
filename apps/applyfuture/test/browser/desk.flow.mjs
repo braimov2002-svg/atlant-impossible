@@ -209,6 +209,7 @@ export default {
   },
 
   'a colleague was quicker: nothing typed is lost, and the new state is shown': async (t) => {
+    t.allow(/^409 POST \/api\/applications\/\d+\/status/);
     const s = await t.student({ name: named('Umida'), profile: true });
     const a = await t.application(s, { sent: true });
     const [m, admin] = [await t.member(), await t.member('admin')];

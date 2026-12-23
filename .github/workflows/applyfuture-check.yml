@@ -36,7 +36,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Start the app with invented people
         run: |
-          node apps/applyfuture/scripts/demo.mjs --port 8790 --web 5174 --dir "$RUNNER_TEMP/demo" --fresh > demo.log 2>&1 &
+          node apps/applyfuture/scripts/demo.mjs --port 8790 --web 5174 --dir "$RUNNER_TEMP/demo" --fresh --many > demo.log 2>&1 &
           timeout 240 bash -c 'until grep -q READY demo.log; do sleep 2; done' || { cat demo.log; exit 1; }
       - run: node apps/applyfuture/test/browser/run.mjs --web 5174 --size ${{ matrix.size }} --jobs 3 --shots failed
       - uses: actions/upload-artifact@v7

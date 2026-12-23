@@ -2,8 +2,9 @@ name: ApplyFuture browser walks
 
 # Starts ApplyFuture with invented people and walks through it in a real browser the way
 # a person does, on phone and on desktop size and as inside the app for iPhone and Android
-# (apps/applyfuture/test/browser). The rules and the server are tested in CI. On a Windows
-# computer it starts it with the command of the README.
+# (apps/applyfuture/test/browser): in Chrome's engine, in Safari's, which every browser and
+# every app on an iPhone has to use, and in Firefox. The rules and the server are tested in
+# CI. On a Windows computer it starts it with the command of the README.
 
 on:
   push:
@@ -30,6 +31,12 @@ jobs:
           - { where: on phone size, how: --size phone }
           - { where: on desktop size, how: --size desktop }
           - { where: inside the phone app, how: '--size phone --app http://127.0.0.1:8790' }
+          - { where: 'on phone size, as Safari', browser: webkit, how: --size phone }
+          - { where: 'on desktop size, as Safari', browser: webkit, how: --size desktop }
+          - { where: 'inside the phone app, as an iPhone', browser: webkit, how: '--size phone --app http://127.0.0.1:8790' }
+          - { where: 'on desktop size, as Firefox', browser: firefox, how: --size desktop }
+    env:
+      BROWSER: ${{ matrix.browser || 'chromium' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -37,12 +44,15 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --no-audit --no-fund
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps "$BROWSER"
       - name: Start the app with invented people
         run: |
           node apps/applyfuture/scripts/demo.mjs --port 8790 --web 5174 --dir "$RUNNER_TEMP/demo" --fresh --many > demo.log 2>&1 &
           timeout 240 bash -c 'until grep -q READY demo.log; do sleep 2; done' || { cat demo.log; exit 1; }
-      - run: node apps/applyfuture/test/browser/run.mjs --web 5174 ${{ matrix.how }} --jobs 3 --shots failed
+      - run: node apps/applyfuture/test/browser/run.mjs --web 5174 --browser "$BROWSER" ${{ matrix.how }} --jobs 3 --shots failed
+      - name: Where it went wrong, for whoever can only read this log
+        if: failure()
+        run: node apps/applyfuture-mobile/test/pictures.mjs failed 40
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
@@ -51,6 +61,27 @@ jobs:
             failed
             demo.log
           retention-days: 7
+
+  looks:
+    name: How Safari draws the pages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps webkit
+      - name: Start the app with invented people
+        run: |
+          node apps/applyfuture/scripts/demo.mjs --port 8790 --web 5174 --dir "$RUNNER_TEMP/demo" --fresh --many > demo.log 2>&1 &
+          timeout 240 bash -c 'until grep -q READY demo.log; do sleep 2; done' || { cat demo.log; exit 1; }
+      - run: bash apps/applyfuture/test/browser/looks.sh 5174 webkit looks
+      - name: The pictures, for whoever can only read this log
+        if: always()
+        run: node apps/applyfuture-mobile/test/pictures.mjs looks
 
   program:
     name: The Windows program, installed and used

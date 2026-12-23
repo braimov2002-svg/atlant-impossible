@@ -2,6 +2,7 @@
 //   node apps/applyfuture/scripts/shot.mjs --web 5173 --as student --size phone,desktop --theme light,dark --lang en,uz --out /tmp/shots /apps /docs
 // --as     student | new_student | no_certificate | staff | admin | nobody
 // --size   phone (390×844), small (360×640), tablet (820×1180), desktop (1440×900), or any other as 1150x800; --full takes the whole page
+// --browser webkit: as Safari and every iPhone draw it (or firefox), if Playwright has it here
 // --click  a CSS selector or text=… to press before the picture (may repeat); --wait ms after that
 // Says what went wrong on each page: errors in the console, refused requests, a page wider than the screen.
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
@@ -9,10 +10,10 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const { chromium } = createRequire(import.meta.url)('playwright');
+const playwright = createRequire(import.meta.url)('playwright');
 const root = fileURLToPath(new URL('..', import.meta.url));
 const args = process.argv.slice(2);
-const flags = { web: '5173', as: 'student', size: 'phone,desktop', theme: 'light', lang: 'en', out: '.', wait: '400', port: '', scale: '1' };
+const flags = { web: '5173', as: 'student', size: 'phone,desktop', theme: 'light', lang: 'en', out: '.', wait: '400', port: '', scale: '1', browser: 'chromium' };
 const clicks = [];
 const paths = [];
 let full = false;
@@ -25,7 +26,7 @@ for (let i = 0; i < args.length; i++) {
 const SIZES = { phone: [390, 844], small: [360, 640], tablet: [820, 1180], desktop: [1440, 900] };
 const web = `http://127.0.0.1:${flags.web}`;
 const CHROME = process.env.CHROME_PATH ?? '/opt/pw-browsers/chromium';
-const browser = await chromium.launch(existsSync(CHROME) ? { executablePath: CHROME } : {});
+const browser = await playwright[flags.browser].launch(flags.browser === 'chromium' && existsSync(CHROME) ? { executablePath: CHROME } : {});
 mkdirSync(flags.out, { recursive: true });
 
 const people = flags.port ? JSON.parse(readFileSync(join(root, `.wrangler/demo-${flags.port}/people.json`), 'utf8')) : { password: 'namuna-parol', student: 'talaba@example.com', new_student: 'yangi@example.com', no_certificate: 'sertifikatsiz@example.com', staff: 'xodim@example.com', admin: 'admin@example.com' };
@@ -44,7 +45,7 @@ if (flags.as !== 'nobody') {
 const looks = flags.lang.split(',').flatMap((lang) => flags.size.split(',').flatMap((size) => flags.theme.split(',').map((theme) => ({ lang, size, theme }))));
 for (const { lang, size, theme } of looks) {
   const [width, height] = SIZES[size] ?? size.split('x').map(Number);
-  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: Number(flags.scale), hasTouch: width < 900, isMobile: width < 900 });
+  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: Number(flags.scale), hasTouch: width < 900, ...(flags.browser !== 'firefox' && { isMobile: width < 900 }) });
   await ctx.addCookies(cookies);
   // Somebody signed in has their language in the account.
   if (cookies.length) await ctx.request.post(`${web}/api/auth/me`, { data: { lang }, headers: { origin: web } });

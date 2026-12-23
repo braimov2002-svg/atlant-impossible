@@ -22,6 +22,15 @@
   const named = (name, kinds) =>
     [...document.querySelectorAll(kinds)].filter((el) => el.getClientRects().length && !el.closest('[inert]') && (words(el) === name || words(el).startsWith(`${name} `))).at(-1);
   const CLICKS = 'a[href], button, [role=button], [role=tab], label, summary';
+  /** What opens over a page shows what it holds. A script could press there what no finger reaches. */
+  const flat = () => {
+    for (const sheet of document.querySelectorAll('dialog[open]')) {
+      const body = sheet.querySelector('.sheet-body');
+      if (body && body.clientHeight + 4 < Math.min(body.scrollHeight, 200) && sheet.offsetHeight < innerHeight * 0.85) {
+        throw new Error(`«${sheet.querySelector('h2')?.innerText}» shows ${body.clientHeight} of ${body.scrollHeight} points although there is room`);
+      }
+    }
+  };
   /** A real document of exactly this many bytes: the phone's own reader is to open it. */
   const paper = (size) => {
     const page = 'BT /F1 24 Tf 40 110 Td (A document for trying out) Tj ET';
@@ -64,7 +73,9 @@
     at: ({ path }) => until(path, () => location.pathname === path).then(() => true),
     left: ({ path }) => until(`Another page than ${path}`, () => location.pathname !== path).then(() => true),
     async press({ name }) {
-      (await until(name, () => named(name, CLICKS))).click();
+      const el = await until(name, () => named(name, CLICKS));
+      flat();
+      el.click();
       return true;
     },
     /** For a real finger: in points of the page. */

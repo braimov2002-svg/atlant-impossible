@@ -1,6 +1,7 @@
 // Walks through the app like a person: a real browser, on a phone and on a computer.
 //   node apps/applyfuture/scripts/demo.mjs --port 8790 --web 5174 --dir <folder> --fresh --many     (leave it running)
 //   node apps/applyfuture/test/browser/run.mjs --web 5174 [--only papers,account] [--flow "a forgotten password|somebody leaves"] [--size phone,desktop] [--jobs 2] [--shots <folder>]
+// --browser webkit             in the engine of Safari, which everything on an iPhone uses (or firefox), if Playwright has it here
 // --app http://127.0.0.1:8790  the pages believe they are in the app for iPhone and Android: they speak to this server as to
 //                              another site, with a key instead of cookies, and a stand-in for the phone notes what it is given
 // Every *.flow.mjs here gives { 'what somebody does': async (t) => { … } }. A flow makes the
@@ -14,7 +15,7 @@ import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { hands, openPlaces, profileOf } from '../../scripts/people.mjs';
 
-const { chromium } = createRequire(import.meta.url)('playwright');
+const playwright = createRequire(import.meta.url)('playwright');
 const here = fileURLToPath(new URL('.', import.meta.url));
 const args = process.argv.slice(2);
 const opt = (name, other) => (args.includes(`--${name}`) ? args[args.indexOf(`--${name}`) + 1] : other);
@@ -24,12 +25,13 @@ const only = opt('only', '').split(',').filter(Boolean);
 const named = new RegExp(opt('flow', ''));
 const sizes = opt('size', 'phone,desktop').split(',');
 const shots = opt('shots', '');
+const engine = opt('browser', 'chromium');
 const SIZES = { phone: [390, 844], small: [360, 640], tablet: [820, 1180], desktop: [1440, 900] };
 const PASSWORD = 'namuna-parol';
 const CHROME = process.env.CHROME_PATH ?? '/opt/pw-browsers/chromium';
 if (shots) mkdirSync(shots, { recursive: true });
 
-const browser = await chromium.launch(existsSync(CHROME) ? { executablePath: CHROME } : {});
+const browser = await playwright[engine].launch(engine === 'chromium' && existsSync(CHROME) ? { executablePath: CHROME } : {});
 let last = Date.now() % 1e9;
 
 /**
@@ -49,6 +51,23 @@ async function doorOf(ip) {
   return door;
 }
 
+/** What opens over a page shows what it holds. Engines do not agree on the height of a column that has none of its own. */
+function pressedFlat() {
+  setInterval(() => {
+    for (const sheet of document.querySelectorAll('dialog[open]')) {
+      const body = sheet.querySelector('.sheet-body');
+      if (!body || body.clientHeight + 4 > Math.min(body.scrollHeight, 200) || sheet.offsetHeight > innerHeight * 0.85 || sheet.dataset.told) continue;
+      sheet.dataset.told = 'yes';
+      console.error(`${location.pathname}: a sheet shows ${body.clientHeight} of ${body.scrollHeight} px although there is room: ${sheet.querySelector('h2')?.innerText}`);
+    }
+    for (const list of document.querySelectorAll('.chat-list')) {
+      if (!list.clientHeight || list.clientHeight > 100 || list.scrollHeight < list.clientHeight + 40 || innerHeight < 600 || list.dataset.told) continue;
+      list.dataset.told = 'yes';
+      console.error(`${location.pathname}: a conversation shows ${list.clientHeight} of ${list.scrollHeight} px`);
+    }
+  }, 300);
+}
+
 /** The stand-in for the phone around the pages (src/client/phone.ts). It outlives them, as a real one does. */
 async function phoneAround(ctx, ip) {
   const door = await doorOf(ip);
@@ -62,7 +81,7 @@ async function phoneAround(ctx, ip) {
     look: (theme) => void it.themes.push(theme),
   };
   await ctx.exposeFunction('phoneDoes', (what, ...rest) => does[what](...rest));
-  await ctx.addInitScript(({ site }) => {
+  await ctx.addInitScript(({ site, platform }) => {
     if (window !== window.top || location.protocol === 'about:') return; // a letter inside the page, or no page at all
     const base64 = (file) => new Promise((done) => {
       const r = new FileReader();
@@ -71,7 +90,7 @@ async function phoneAround(ctx, ip) {
     });
     const does = window.phoneDoes;
     window.applyFuturePhone = {
-      platform: 'android', version: localStorage.getItem('test_version') ?? '1.0.0', site,
+      platform, version: localStorage.getItem('test_version') ?? '1.0.0', site,
       get: (name) => does('get', name),
       set: (name, value) => does('set', name, value),
       browse: (url) => does('browse', url),
@@ -82,7 +101,7 @@ async function phoneAround(ctx, ip) {
       onBack: (fn) => void (window.phoneBack = fn),
       onShared: (fn) => void (window.phoneShared = fn),
     };
-  }, { site: it.site });
+  }, { site: it.site, platform: engine === 'webkit' ? 'ios' : 'android' });
   return it;
 }
 
@@ -98,12 +117,19 @@ function tools(size, trouble) {
     const n = ++last;
     const ip = `10.${(n >> 16) & 255}.${(n >> 8) & 255}.${n & 255}`;
     const ctx = await browser.newContext({
-      viewport: { width, height }, hasTouch: phone, isMobile: phone, permissions: ['clipboard-read', 'clipboard-write'],
+      viewport: { width, height }, hasTouch: phone, ...(engine !== 'firefox' && { isMobile: phone }),
+      ...(engine === 'chromium' && { permissions: ['clipboard-read', 'clipboard-write'] }),
       ...(!site && { extraHTTPHeaders: { 'cf-connecting-ip': ip } }),
     });
     const around = site ? await phoneAround(ctx, ip) : undefined;
     // Not in frames without a storage of their own (letters).
     await ctx.addInitScript((l) => { try { localStorage.getItem('apply_lang') ?? localStorage.setItem('apply_lang', l); } catch { /* fine */ } }, lang);
+    await ctx.addInitScript(pressedFlat);
+    // Only Chromium lets a test read what was copied.
+    if (engine !== 'chromium') await ctx.addInitScript(() => {
+      let copied = '';
+      if (navigator.clipboard) Object.assign(navigator.clipboard, { writeText: async (x) => void (copied = x), readText: async () => copied });
+    });
     ctx.setDefaultTimeout(10_000);
     // A file saved meanwhile must not reload the page under somebody's hands.
     await ctx.routeWebSocket(/./, () => {});
@@ -185,7 +211,7 @@ function tools(size, trouble) {
   }
 
   return {
-    size, phone, web, app: !!site, people, PASSWORD, hands, openPlaces, catalog, profileOf,
+    size, phone, web, engine, app: !!site, people, PASSWORD, hands, openPlaces, catalog, profileOf,
     /** A refusal or console error that belongs to the flow: t.allow(/409 POST/). */
     allow: (what) => void allowed.push(what),
     check: (ok, what) => {

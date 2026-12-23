@@ -61,9 +61,9 @@ export function SubmitGuide({ acts, ...frame }: Props) {
 }
 
 /** Not checked yet, and little time is left: the same steps for those who will not wait for us. */
-export function Ahead({ a, acts, ask, tell }: Pick<Props, 'a' | 'acts' | 'ask' | 'tell'>) {
+export function Ahead({ a, acts, ask, tell, open }: Pick<Props, 'a' | 'acts' | 'ask' | 'tell'> & { open: boolean }) {
   const t = useWords()(a);
-  return <div className="gd gd-late"><Fold title={t('ahead')}><Steps {...{ a, acts, ask }} sent={() => tell('sent')} narrow /></Fold></div>;
+  return <div className="gd gd-late" id="ap-ahead"><Fold title={t('ahead')} open={open}><Steps {...{ a, acts, ask }} sent={() => tell('sent')} narrow /></Fold></div>;
 }
 
 /** `sent` asks for the day and the number, and marks it. `narrow`: there is no room beside the steps. */

@@ -18,7 +18,7 @@ import { useMark } from './mark';
 import { Offer } from './offer';
 import { Panel, Two, type Frame } from './panel';
 import { postOf, useItemName } from './papers';
-import { dueOf, isOut, wasSent } from './when';
+import { dueOf, isLastDay, isOut, wasSent } from './when';
 import { useWords, whereOf } from './words';
 
 export interface Acts {
@@ -27,6 +27,8 @@ export interface Acts {
   /** Goes to the list of papers. */
   look: () => void;
   send: () => void;
+  /** Goes to the steps for submitting it oneself. */
+  steps: () => void;
 }
 export function Answer({ just, fixed, acts, done, ...frame }: Frame & {
   /** Sent a moment ago. */
@@ -108,8 +110,9 @@ function Working({ fixed, acts, ...frame }: Frame & { fixed: boolean; acts: Acts
   const days = { day: f.day(a.send_by), close: f.day(a.close_on) };
   const late = !!a.send_by && a.send_by < today && !wasSent(a);
   // What came back has its day in the strip below; only a day that has passed is worth more words.
-  const time = late ? t('send_late', days) : back ? '' : !a.send_by ? t(ready ? 'no_day_ready' : 'no_day') : !ready ? t(a.close_sure ? 'send_by' : 'send_by_about', days) : a.close_sure && t('uni_until', days);
-  const text = back ? t(fixed && ready ? 'fix_done_text' : 'fix_text') : ready ? t('ready_text', { where: whereOf(t, a) }) : '';
+  const time = ready && isLastDay(a) ? '' : late ? t('send_late', days) : back ? '' : !a.send_by ? t(ready ? 'no_day_ready' : 'no_day') : !ready ? t(a.close_sure ? 'send_by' : 'send_by_about', days) : a.close_sure && t('uni_until', days);
+  const last = ready && isLastDay(a);
+  const text = last ? t('last_day', { where: whereOf(t, a) }) : back ? t(fixed && ready ? 'fix_done_text' : 'fix_text') : ready ? t('ready_text', { where: whereOf(t, a) }) : '';
   return (
     <Panel {...frame} title={title} text={[text, n > 0 && m > 0 && t(wrong.size === m ? 'also_wrong' : 'also_fields', { n: m }), time].filter(Boolean).join(' ')}>
       {said && <Said e={said} />}
@@ -118,6 +121,11 @@ function Working({ fixed, acts, ...frame }: Frame & { fixed: boolean; acts: Acts
           <Btn size="l" icon={isBroken(first) ? 'swap' : 'upload-simple'} onClick={() => acts.paper(first)}><Two title={t(isBroken(first) ? 'replace' : 'upload')} text={name(first)} /></Btn>
         ) : m ? (
           <Btn size="l" icon="note-pencil" to={fillIn(sectionOf(a.missing[0]), a.id)}><Two title={t(wrong.has(a.missing[0]) ? 'correct' : 'fill_in')} text={field(a.missing[0] as FieldPath)} /></Btn>
+        ) : last ? (
+          <>
+            <Btn size="l" onClick={acts.steps}>{t('steps_btn')}</Btn>
+            <Btn size="l" kind="line" icon="paper-plane-tilt" onClick={acts.send}>{t(back ? 'resend' : 'send_btn')}</Btn>
+          </>
         ) : back && !fixed ? (
           <>
             <Btn size="l" onClick={acts.look}>{t('see_papers')}</Btn>

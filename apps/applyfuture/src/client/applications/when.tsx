@@ -39,6 +39,8 @@ export function isPressing(a: AppDetail) {
   const ours = a.status === 'submitted' ? dueOf(a) : a.send_by;
   return a.marks.includes('sent') && !isOut(a) && !a.shut && ((!!ours && ours < today) || (!!a.close_on && daysBetween(today, a.close_on) <= 7));
 }
+/** Not sent for checking yet, and the university closes today: nobody can wait for us any more. */
+export const isLastDay = (a: AppRow) => (a.status === 'draft' || a.status === 'fix') && isOwn(a) && !wasSent(a) && !a.shut && a.close_sure && a.close_on === tashkentToday();
 /** After an interview everybody waits for the university's word; what the university takes only for some days more, or no longer, does not wait for our check. */
 export const turnOf = (a: AppRow) => (a.status === 'interview' && isOver(a) ? 'university' : cannotWait(a, tashkentToday()) ? 'student' : a.turn);
 
@@ -102,7 +104,8 @@ export function useOrder() {
     const w = when(a);
     return `${GROUPS.indexOf(groupOf(a))}${a.status === 'accepted' ? 0 : 1}${w?.day ?? (w?.tone ? '' : '9')}`;
   };
-  return (list: AppRow[]) => [...list].sort((a, b) => rank(a).localeCompare(rank(b)));
+  // Of two with the same day the older one: they come in the order in which they were changed last, and would jump.
+  return (list: AppRow[]) => [...list].sort((a, b) => rank(a).localeCompare(rank(b)) || a.id - b.id);
 }
 
 const ICON = { soon: 'clock-countdown', late: 'warning-circle/fill', slow: 'hourglass-medium' } as const;

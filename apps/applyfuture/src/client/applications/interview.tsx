@@ -59,6 +59,7 @@ export function Interview(frame: Frame) {
         {link && <Btn size="l" icon="video-camera" href={a.interview_place}>{t('interview_join')}</Btn>}
         {ahead && <Btn size="l" kind={link ? 'line' : 'main'} icon="calendar-check" onClick={add}>{t('interview_add')}</Btn>}
         {out && <Btn size="l" kind="quiet" icon="pencil-simple" onClick={() => tell('change')}>{t('day_change')}</Btn>}
+        {out && <Btn size="l" kind="quiet" onClick={() => tell('answer')}>{t('answered_early')}</Btn>}
       </div>
     </Panel>
   );

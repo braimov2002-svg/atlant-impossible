@@ -17,7 +17,7 @@ import { Ask, People } from '../applications/people';
 import { SendSheet } from '../applications/send';
 import { Sure, type Step } from '../applications/sure';
 import { Unmet } from '../applications/unmet';
-import { isOut, isPressing, msOf } from '../applications/when';
+import { isLastDay, isOut, isPressing, msOf } from '../applications/when';
 import { useWords } from '../applications/words';
 import { useT } from '../context';
 import { invalidate, useGet } from '../data';
@@ -118,6 +118,12 @@ function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
   const fixed = !!said && a.items.some((i) => docs.some((d) => d.id === i.doc_id && d.created_at > said.at));
   const just = to === a.status;
   const ask = () => setOver('ask');
+  const steps = () => {
+    const fold = document.querySelector('#ap-ahead > details') as HTMLDetailsElement;
+    fold.open = true;
+    fold.querySelector('summary')!.focus({ preventScroll: true });
+    fold.scrollIntoView({ behavior: smooth() });
+  };
   const close = () => setOver(null);
 
   // The guide needs the whole width: what else there is to know stands below it.
@@ -145,10 +151,10 @@ function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
         {guide ? <SubmitGuide a={a} heading={heading} line ask={ask} tell={setOver} acts={acts} /> : (
           <Answer
             a={a} heading={heading} line={!wide} just={just} fixed={fixed} ask={ask} sure={setOver} tell={setOver} done={moved}
-            acts={{ paper: acts.upload, send: () => { setFailed(''); setOver('send'); }, look: () => document.getElementById('ap-papers')?.scrollIntoView({ behavior: smooth() }) }}
+            acts={{ paper: acts.upload, send: () => { setFailed(''); setOver('send'); }, steps, look: () => document.getElementById('ap-papers')?.scrollIntoView({ behavior: smooth() }) }}
           />
         )}
-        {!guide && isPressing(a) && <Ahead a={a} acts={acts} ask={ask} tell={setOver} />}
+        {!guide && isPressing(a) && <Ahead a={a} open={isLastDay(a)} acts={acts} ask={ask} tell={setOver} />}
       </div>
       {open && a.shut !== 'gone' && (
         <>

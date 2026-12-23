@@ -127,6 +127,11 @@ export const homeOwn = dict({
     'Мы ещё проверяем документы для {uni}, но времени осталось мало: подайте заявку {where} сами, не дожидаясь нас.',
     'We are still checking your documents for {uni}, but there is little time left: submit the application {where} yourself, without waiting for us.',
   ],
+  submit_last: [
+    "{uni}: bugun oxirgi kun, tekshirib ulgurmasligimiz mumkin. Bizni kutmay, arizani {where} o'zingiz topshiring.",
+    '{uni}: сегодня последний день, и проверить заявку мы можем не успеть. Подайте её {where} сами, не дожидаясь нас.',
+    '{uni}: today is the last day, and we may not have time to check the application. Submit it {where} yourself, without waiting for us.',
+  ],
   submit_btn: ["Qanday topshirishni ko'rish", 'Посмотреть, как подать', 'See how to submit it'],
   send: ['Arizani tekshiruvga yuboring', 'Отправьте заявку на проверку', 'Send your application for checking'],
   send_text: [

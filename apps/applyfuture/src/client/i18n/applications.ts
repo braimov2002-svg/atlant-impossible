@@ -11,6 +11,7 @@ export const applications = dict({
   nothing_now_own: ["O'zingiz topshirgan arizalarga universitet o'zingizga javob beradi: emailingizni tekshirib turing va javobni arizada belgilang.", 'На заявки, которые вы подали сами, университет отвечает вам: проверяйте почту и отмечайте ответ в заявке.', 'Where you applied yourself, the university answers you: check your email, and mark the answer in the application.'],
   none_open: ["Ochiq arizangiz yo'q", 'Открытых заявок нет', 'You have no open applications'],
   won: ["O'rningiz tasdiqlangan", 'Ваше место подтверждено', 'Your place is confirmed'],
+  shut_big: ["{n}\u00a0ta arizani hozir yuborib bo'lmaydi", '{n}\u00a0{n:заявку|заявки|заявок} сейчас отправить нельзя', '{n}\u00a0{n:application|applications} cannot be sent now'],
   shut: ["Hozir yuborib bo'lmaydi", 'Сейчас отправить нельзя', 'Cannot be sent now'],
   over: ['Yakunlangan arizalar: {n} ta', 'Завершённые заявки: {n}', 'Finished applications: {n}'],
   empty: ["Hali arizangiz yo'q", 'У вас пока нет заявок', 'You have no applications yet'],
@@ -91,6 +92,7 @@ export const applications = dict({
   no_day_ready: ["Universitet qabul muddatini hali e'lon qilmagan, lekin kutish shart emas.", 'Университет ещё не объявил сроки приёма, но ждать их не нужно.', 'The university has not announced its deadline yet, but there is no need to wait.'],
   unmet: ["Javoblaringizga ko'ra, hali bajarilmagan: {list}", 'По вашим ответам пока не выполнено: {list}', 'By your answers you do not meet this yet: {list}'],
   unmet_text: ["Shu sabab universitet arizani rad etishi mumkin. Javobingiz eskirgan bo'lsa, uni to'g'rilang.", 'Из-за этого университет может отказать. Если ответ устарел, исправьте его.', 'The university may turn the application down because of it. If your answer is out of date, correct it.'],
+  unmet_btn: ["Javoblarni to'g'rilash", 'Исправить ответы', 'Correct your answers'],
   fill_in: ["Profilni to'ldirish", 'Заполнить профиль', 'Fill in the profile'],
   send_btn: ['Arizani yuborish', 'Отправить заявку', 'Send the application'],
 

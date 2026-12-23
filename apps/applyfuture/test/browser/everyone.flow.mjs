@@ -14,12 +14,16 @@ const ROUTES = {
     '/study', '/study?group=c', '/study/answers', UNI, `${UNI}/bachelor-en`, '/profile', '/profile/goals', '/profile/study', '/profile/certs', '/profile/person', '/profile/family',
     '/docs', '/docs?tab=mine', '/share', '/apps', '/requests', '/messages', '/notifications', '/settings', '/verify/nothing', '/welcome',
   ],
-  staff: ['/study', `${UNI}/bachelor-en`, '/settings', '/nowhere'],
+  staff: [
+    '/staff', '/staff/queue', '/staff/queue?mine=1', '/staff/students', '/staff/messages', '/staff/requests', '/staff/more',
+    '/staff/data', '/staff/data/KR', '/staff/data/queue', '/staff/data/reports', '/staff/data/log', '/staff/data/import', '/study', `${UNI}/bachelor-en`, '/settings', '/nowhere',
+  ],
+  admin: ['/staff', '/staff/data', '/staff/data/KR', '/staff/team', '/staff/log', '/staff/office'],
 };
 /** An application looks different in each of its states: a walk of its own goes through them. */
-const STATES = ['/apps/:id', '/staff/queue', '/staff/queue/:id'];
-/** The other pages of our staff are still being rebuilt, and come into the lists above afterwards. */
-const LATER = /^\/staff/;
+const STATES = ['/apps/:id', '/staff/queue/:id'];
+/** One student, one institution: `pagesOf` finds out which. */
+const ONE = ['/staff/students/:id', '/staff/data/u/:id'];
 /** What opens on top of a page: where, and the button that opens it. */
 const SHEETS = {
   guest: [[`${UNI}/bachelor-en`, '.pg-report'], ['/study/answers?step=languages', '[data-q=certs] .btn'], ['/study', '.rs-order .btn']],
@@ -232,7 +236,7 @@ const dead = (t) => t.allow(/^40\d (GET|POST) \/api\/(auth\/(reset|verify)|catal
 const every = async (t, p, who) => {
   dead(t);
   await opened(p);
-  await through(t, p, ROUTES[who], () => look(t, p));
+  await through(t, p, who === 'staff' ? await pagesOf(t, p, who) : ROUTES[who], () => look(t, p));
 };
 const sheets = async (t, p, who) => {
   const found = [];
@@ -253,8 +257,14 @@ const sheets = async (t, p, who) => {
   }
   t.check(!found.length, [`${found.length} in all`, ...found].join('\n'));
 };
-/** Every page of theirs; for a student also the one that says how to submit an application oneself. */
+/** Every page of theirs; for a student also the one that says how to submit an application oneself, for our staff a student and an institution. */
 const pagesOf = async (t, p, who) => {
+  if (who === 'staff') {
+    const { students } = await p.api('GET', '/staff/students?q=talaba');
+    const { institutions } = await p.api('GET', '/data/institutions?country=KR');
+    const place = `/staff/data/u/${institutions.find((x) => x.slug === 'demo-hangang').id}`;
+    return [...ROUTES.staff, `/staff/students/${students[0].id}`, place, `${place}?view=general`, `${place}?view=programs`];
+  }
   if (who !== 'student') return ROUTES[who];
   const { id } = await t.application(p, { by: 'student', sent: true });
   await (await t.member()).api('POST', `/applications/${id}/status`, { status: 'preparing' });
@@ -269,7 +279,7 @@ export default {
     const listed = Object.values(ROUTES).flat().map((x) => x.split('?')[0]);
     const lost = [...table.matchAll(/^ {2}page\('([^']+)'/gm)].map(([, path]) => path).filter((path) => {
       const like = new RegExp(`^${path.replace(/:\w+/g, '[^/]+')}$`);
-      return !STATES.includes(path) && !LATER.test(path) && !listed.some((x) => like.test(x));
+      return ![...STATES, ...ONE].includes(path) && !listed.some((x) => like.test(x));
     });
     t.check(!lost.length, `not in the lists of this file: ${lost.join(', ')}`);
   },
@@ -321,6 +331,7 @@ export default {
     await through(t, m, ['/staff/queue', '/notifications'], () => look(t, m));
   }),
   'our staff: every page can be read, heard and pressed': long(async (t) => every(t, await t.member('staff', 'en'), 'staff')),
+  'an administrator: every page can be read, heard and pressed': long(async (t) => every(t, await t.member('admin', 'ru'), 'admin')),
   'what opens on top of a page takes the focus, gives it back, and can be read, heard and pressed': long(async (t) => {
     await sheets(t, await t.guest('en'), 'guest');
     await sheets(t, await t.student({ profile: true, lang: 'ru' }), 'student');

@@ -57,7 +57,39 @@ describe('statuses', () => {
     expect(row(own('review', { dates: { ...checked.dates, sent: '2026-12-24 10:00:00' } }))).toBe('draft:done submitted:done preparing:done sent:done review:now decision:next');
     // Sent without waiting for us: we have checked nothing.
     expect(row(own('sent', { dates: { sent: '2026-12-24 10:00:00' } }))).toBe('draft:done sent:now mailed:next review:next decision:next');
-    expect(row(own('sent', { dates: { submitted: '2026-12-22 10:00:00', sent: '2026-12-24 10:00:00' } }))).toBe('draft:done submitted:done sent:now mailed:next review:next decision:next');
+    // Nor when we had it and were not done.
+    expect(row(own('sent', { dates: { submitted: '2026-12-22 10:00:00', sent: '2026-12-24 10:00:00' } }))).toBe('draft:done sent:now mailed:next review:next decision:next');
+    expect(row(own('withdrawn', { dates: { submitted: '2026-12-22 10:00:00', withdrawn: '2026-12-24 10:00:00' } }))).toBe('draft:done submitted:done decision:now');
+  });
+
+  it('what is behind bears the day on which it was over, not the one on which it began', () => {
+    const days = (l: ReturnType<typeof stations>) => l.filter((x) => x.state === 'done').map((x) => `${x.key} ${x.at?.slice(5, 10) ?? '–'}`).join(', ');
+    const dates = {
+      draft: '2026-12-01 09:00:00', submitted: '2026-12-16 09:00:00', preparing: '2026-12-22 09:00:00', sent: '2026-12-23 09:00:00',
+      review: '2027-01-08 09:00:00', interview: '2027-01-12 09:00:00', accepted: '2027-01-30 09:00:00',
+    };
+    expect(days(own('accepted', { dates, interview_at: '2027-01-19 05:00:00' }))).toBe('draft 12-16, submitted 12-22, preparing 12-22, sent 12-23, review 01-12, interview 01-19');
+    expect(days(at('enrolled', { dates: { ...dates, interview: undefined } }))).toBe('draft 12-16, submitted 12-22, sent 12-23, review 01-30, decision 01-30');
+    // Nobody has written down when the interview was.
+    expect(days(own('accepted', { dates }))).toContain('interview –');
+    // Our staff may go on from the check to the university in one step.
+    expect(days(at('sent', { dates: { submitted: dates.submitted, sent: dates.sent } }))).toBe('draft 12-16, submitted 12-23');
+    // Taken back in the middle of the review: that is not over.
+    expect(days(at('withdrawn', { dates: { ...dates, interview: undefined, withdrawn: '2027-01-10 09:00:00' } }))).toBe('draft 12-16, submitted 12-22, sent 12-23, review 01-08');
+  });
+
+  it('only days that follow one another are told', () => {
+    const days = (l: ReturnType<typeof stations>) => l.map((x) => `${x.key} ${x.at?.slice(5, 10) ?? '–'}`).join(', ');
+    // It came back from the university and is with us again.
+    expect(days(at('submitted', { originals: false, dates: { submitted: '2027-01-12 09:00:00', preparing: '2026-12-22 09:00:00', sent: '2026-12-23 09:00:00' } })))
+      .toBe('draft –, submitted 12-22, sent 12-23, review 01-12, decision –');
+    // Submitted before we had checked it, and marked only afterwards; on the day of the check itself nothing is wrong.
+    const late = (sent: string) => days(own('sent', { originals: false, dates: { submitted: '2026-12-16 09:00:00', preparing: '2026-12-22 09:00:00', sent } }));
+    expect(late('2026-12-20 07:00:00')).toBe('draft 12-16, submitted –, preparing –, sent 12-20, review –, decision –');
+    expect(late('2026-12-22 07:00:00')).toBe('draft 12-16, submitted 12-22, preparing 12-22, sent 12-22, review –, decision –');
+    // The originals may have gone first: the day it was sent is needed elsewhere and stays.
+    expect(days(own('review', { dates: { submitted: '2026-12-16 09:00:00', preparing: '2026-12-22 09:00:00', mailed: '2026-12-24 09:00:00', sent: '2026-12-26 07:00:00', review: '2027-01-08 09:00:00' } })))
+      .toBe('draft 12-16, submitted 12-22, preparing 12-22, sent 12-26, mailed 12-24, review 01-08, decision –');
   });
 
   it('its day there is the last day of the university, not one of ours', () => {

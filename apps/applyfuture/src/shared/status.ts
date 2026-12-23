@@ -81,7 +81,7 @@ export interface Station {
   status: Status | 'decision';
   state: 'done' | 'now' | 'next';
   tone: 'plain' | 'ok' | 'bad' | 'warn' | 'off';
-  /** When it was reached (a server timestamp). */
+  /** When it was reached, or once it is behind, when it was over (a server timestamp). */
   at?: string;
   /** When it is expected: a day, or the hour of the interview. */
   due?: string;
@@ -115,6 +115,14 @@ const TONE: Partial<Record<Status, Station['tone']>> = {
   fix: 'warn', waitlist: 'warn', accepted: 'ok', enrolled: 'ok', rejected: 'bad', declined: 'off', withdrawn: 'off',
 };
 
+/** What is behind is named by its end, «Checked» or «Interview held», and bears the day of that. */
+const endOf = (key: StationKey, { status, dates, interview_at }: LineInput) =>
+  key === 'draft' ? (dates.submitted ?? dates.sent)
+  : key === 'submitted' ? (dates.preparing ?? dates.sent)
+  : key === 'review' ? (dates.interview ?? dates[status === 'enrolled' || status === 'declined' ? 'accepted' : status])
+  : key === 'interview' ? interview_at
+  : dates[key === 'decision' ? 'accepted' : key];
+
 export function stations(a: LineInput): Station[] {
   const { status, dates } = a;
   const own = a.sender === 'student';
@@ -134,12 +142,15 @@ export function stations(a: LineInput): Station[] {
   // Nobody posted anything, there was no interview after all, or the student did not wait for our check: what was passed over is not shown as done.
   const at = keys.indexOf(here);
   const maybe: StationKey[] = own ? ['submitted', 'preparing', 'mailed', 'interview'] : ['mailed', 'interview'];
-  keys = keys.filter((k, i) => i >= at || !maybe.includes(k) || !!dates[k as Status]);
+  const been = (k: StationKey) => !!dates[k === 'submitted' && status !== 'withdrawn' ? 'preparing' : (k as Status)];
+  keys = keys.filter((k, i) => i >= at || !maybe.includes(k) || been(k));
   const now = keys.indexOf(here);
-  return keys.map((key, i): Station => {
+  const line = keys.map((key, i): Station => {
     const state = i < now ? 'done' : i === now ? 'now' : 'next';
     const st: Station['status'] = state === 'now' ? status : key === 'decision' ? (state === 'done' && dates.accepted ? 'accepted' : 'decision') : (key as Status);
-    const at = state === 'next' ? undefined : st === 'decision' ? undefined : (dates[st] ?? (key === 'draft' ? dates.draft : undefined));
+    // Where it was taken back nothing came to its end.
+    const over = state === 'done' && !(status === 'withdrawn' && i === now - 1);
+    const at = state === 'next' || st === 'decision' ? undefined : over ? endOf(key, a) : dates[st];
     const due =
       state === 'done' ? undefined
       : key === 'submitted' ? (status === 'preparing' ? a.send_due : status === 'fix' ? null : a.check_due)
@@ -151,4 +162,11 @@ export function stations(a: LineInput): Station[] {
       : null;
     return { key, status: st, state, tone: state === 'now' ? (TONE[status] ?? 'plain') : 'plain', ...(at ? { at } : {}), ...(due ? { due } : {}), ...(due && key === 'preparing' && !a.close_sure ? { about: true } : {}) };
   });
+  // Some of the way is gone twice when it comes back, or marked late: only days that follow one another are told, and always the one on which it was sent.
+  let later = '9999';
+  for (const s of line.slice(0, now + 1).reverse()) {
+    if (s.key !== 'sent' && s.at && s.at.slice(0, 10) > later) delete s.at;
+    later = s.at?.slice(0, 10) ?? later;
+  }
+  return line;
 }

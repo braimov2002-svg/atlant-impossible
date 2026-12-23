@@ -26,8 +26,8 @@ export const settings = dict({
   google_sub: ['Shu hisob orqali ham kirasiz', 'Через этот аккаунт тоже можно войти', 'You can also sign in with this account'],
 
   // where notifications come
-  tell_student: ['Muddatlar va arizangiz holati haqida xabar beramiz.', 'Сообщаем о сроках и статусе заявки.', 'We tell you about deadlines and your applications.'],
-  tell_staff: ['Yangi arizalar, xatlar va muddatlar haqida xabar beramiz.', 'Сообщаем о новых заявках, письмах и сроках.', 'We tell you about new applications, letters and deadlines.'],
+  tell_student: ['Muddatlar va arizangiz holati haqida xabar beramiz.', 'Сообщаем о сроках и статусе заявки.', 'We tell you about closing days and your applications.'],
+  tell_staff: ['Yangi arizalar, xatlar va muddatlar haqida xabar beramiz.', 'Сообщаем о новых заявках, письмах и сроках.', 'We tell you about new applications, letters and closing days.'],
   in_app: ["Ular ilovaning o'zida, qo'ng'iroqcha belgisi ostida turadi.", 'Они собираются в самом приложении, под значком колокольчика.', 'They are kept in the app itself, under the bell.'],
   in_app_open: ["Bildirishnomalarni ko'rish", 'Открыть уведомления', 'See the notifications'],
   by_email: ['Email orqali', 'По электронной почте', 'By email'],
@@ -75,7 +75,7 @@ export const settings = dict({
   read_all: ["Hammasini o'qilgan qilish", 'Отметить всё прочитанным', 'Mark all as read'],
   new: ['Yangi', 'Новое', 'New'],
   none: ["Hozircha bildirishnoma yo'q", 'Уведомлений пока нет', 'No notifications yet'],
-  none_student: ["Ariza holati o'zgarsa yoki muddat yaqinlashsa, shu yerda ko'rasiz.", 'Здесь появится новость, если изменится статус заявки или подойдёт срок.', 'News will appear here when an application moves on or a deadline comes close.'],
+  none_student: ["Ariza holati o'zgarsa yoki muddat yaqinlashsa, shu yerda ko'rasiz.", 'Здесь появится новость, если изменится статус заявки или подойдёт срок.', 'News will appear here when an application moves on or a closing day comes near.'],
   none_staff: ["Yangi ariza, universitet xati yoki o'tib ketgan muddat haqida shu yerda bilasiz.", 'Здесь вы узнаете о новых заявках, письмах университетов и просроченных делах.', 'New applications, letters from universities and overdue work will appear here.'],
   where: ['Bildirishnoma sozlamalari', 'Настройки уведомлений', 'Notification settings'],
 });

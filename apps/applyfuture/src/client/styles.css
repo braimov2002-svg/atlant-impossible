@@ -505,7 +505,7 @@ dialog.sheet > .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: aut
 .letter-body { overflow-wrap: anywhere; }
 
 /* --- a conversation ------------------------------------------------------ */
-.chat { display: flex; flex-direction: column; gap: 10px; height: calc(100dvh - var(--head) - var(--bar) - 28px - env(safe-area-inset-bottom)); min-height: 320px; }
+.chat { display: flex; flex-direction: column; gap: 10px; height: calc(100dvh - var(--head) - var(--bar) - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); min-height: 320px; }
 .chat-list { position: relative; /* holds the .sr words, or the page grows with them */ flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 6px; padding: 4px 0; }
 .chat-list > :first-child { margin-top: auto; }
 .chat-day { align-self: center; margin: 10px 0 4px; color: var(--muted); font-size: 0.875rem; font-weight: 600; }

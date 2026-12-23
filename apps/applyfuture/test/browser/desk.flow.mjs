@@ -262,7 +262,7 @@ export default {
     // No invented university wants the papers themselves.
     await pretend(m, `**/api/applications/${a.id}`, (x) => ({
       ...x, items: x.items.map((i) => ({ ...i, original: i.type === 'school_diploma' })),
-      line: x.line.flatMap((step) => (step.key === 'sent' && x.status === 'sent' ? [step, { key: 'mailed', state: 'next' }] : [step])),
+      line: x.line.flatMap((step) => (step.key === 'sent' && x.status === 'sent' && !x.line.some((s) => s.key === 'mailed') ? [step, { key: 'mailed', state: 'next' }] : [step])),
     }));
     await m.open(caseOf(a));
     await m.sees('Asl hujjatlarni pochta bilan jo‘nating');

@@ -188,6 +188,7 @@ export default {
     await s.open('/docs');
     const fold = s.page.locator('.pa-line .fold');
     if (await fold.count()) await fold.locator('summary').click();
+    await s.page.locator('.pa-line a[href^="/apps/"]').first().waitFor();
     const links = await s.page.locator('.pa-line a[href^="/apps/"]').evaluateAll((all) => [...new Set(all.filter((x) => x.checkVisibility()).map((x) => x.getAttribute('href')))].sort());
     t.check(links.join() === (await rows(s)).map((x) => `/apps/${x.id}`).sort().join(), `links: ${links}`);
     for (const x of twice) await s.sees(new RegExp(`^${x.says.replace(/['()]/g, '.')}, `));

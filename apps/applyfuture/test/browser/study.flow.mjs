@@ -220,8 +220,8 @@ export default {
       await filters(t, s, choice);
       await s.page.locator('.rs-chip', { hasText: chip }).waitFor();
       t.check(param(s, key), `${key} is not in ${s.page.url()}`);
-      const now = await counts(s);
-      t.check(sum(now) < sum(all) || key === 'fee', `${chip} leaves out nothing: ${JSON.stringify(now)}`);
+      let now;
+      if (key !== 'fee') await t.until(async () => sum((now = await counts(s))) < sum(all), '').catch(() => t.check(false, `${chip} leaves out nothing: ${JSON.stringify(now)}`));
       // On a phone the chips stand in one line that runs off the edge.
       await s.press(`Remove: ${chip}`);
       await s.sees('No filters on');

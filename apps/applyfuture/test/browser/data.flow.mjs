@@ -549,6 +549,7 @@ export default {
     const opens = async () => {
       const [tab] = await Promise.all([p.ctx.waitForEvent('page'), key('o')]);
       await tab.close();
+      await p.page.bringToFront();
       await p.sees(/^You opened it/);
     };
     await p.page.getByRole('link', { name: /^International admission/ }).press('Enter');

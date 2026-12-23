@@ -34,8 +34,8 @@ if (shots) mkdirSync(shots, { recursive: true });
 // Without a window Firefox thinks that there is no mouse, and the pages take the computer for a phone: 6 is «fine, and can hover».
 const MOUSE = { 'ui.primaryPointerCapabilities': 6, 'ui.allPointerCapabilities': 6 };
 const browser = await playwright[engine].launch(engine === 'firefox' && sizes.includes('desktop') ? { firefoxUserPrefs: MOUSE } : engine === 'chromium' && existsSync(CHROME) ? { executablePath: CHROME } : {});
-/** What an engine remarks by itself although all is well: a key it does not know, a request or a font that ended with its page. */
-const REMARKS = { webkit: /"interactive-widget" not recognized|due to access control checks/, firefox: /downloadable font: download failed/ }[engine];
+/** What an engine remarks by itself although all is well: a key it does not know, a request, a font or a piece of code that ended with its page (one that is really missing leaves the walk without its page). */
+const REMARKS = { webkit: /"interactive-widget" not recognized|due to access control checks|Importing a module script failed/, firefox: /downloadable font: download failed|error loading dynamically imported module/ }[engine];
 let last = Date.now() % 1e9;
 
 /**
@@ -74,6 +74,7 @@ function pressedFlat() {
 
 /** Only Chromium writes down which error it was; the others say «%o». */
 function inWords() {
+  addEventListener('pageshow', () => (window.leaving = false)); // `guided` below: a page that was kept comes back as it was left
   const say = console.error.bind(console);
   console.error = (first, ...rest) => {
     const words = rest.map((x) => (x instanceof Error ? `${x.name}: ${x.message}` : typeof x === 'object' ? '' : String(x)));
@@ -87,7 +88,7 @@ function inWords() {
  */
 function guided(page) {
   const loaded = (o) => page.waitForFunction(() => !window.leaving && document.readyState === 'complete', null, o);
-  const [goto, reload] = [page.goto.bind(page), page.reload.bind(page)];
+  const goto = page.goto.bind(page);
   const again = async (act, tries = 4) => {
     try {
       return await act();
@@ -97,16 +98,21 @@ function guided(page) {
       return again(act, tries - 1);
     }
   };
-  page.goto = async (url, o) => (await again(() => goto(url, { ...o, waitUntil: 'commit' })), await loaded(o?.timeout && { timeout: o.timeout }));
-  page.reload = async (o) => {
-    if (engine === 'webkit') await again(() => reload({ ...o, waitUntil: 'commit' }));
-    else await page.evaluate(() => ((window.leaving = true), location.reload())).catch(() => {});
+  /** The page leaves by itself: once a page has gone back, Safari's engine never answers Playwright's own way of leaving it. */
+  const leaves = async (url, o) => {
+    await page.evaluate((to) => ((window.leaving = true), to ? location.assign(to) : location.reload()), url).catch(() => {});
     await loaded(o).catch(async (e) => {
       await page.evaluate(() => (window.leaving = false)).catch(() => {}); // asked before leaving, and stayed
       throw e;
     });
   };
-  if (engine === 'firefox') for (const [name, by] of [['goBack', -1], ['goForward', 1]]) page[name] = async () => (await page.evaluate((n) => history.go(n), by).catch(() => {}), await page.waitForTimeout(150), await loaded());
+  page.goto = async (url, o) => {
+    if (page.url().startsWith(new URL(url).origin)) return leaves(url, o?.timeout && { timeout: o.timeout });
+    await again(() => goto(url, { ...o, waitUntil: 'commit' }));
+    await loaded(o?.timeout && { timeout: o.timeout });
+  };
+  page.reload = (o) => leaves('', o);
+  for (const [name, by] of [['goBack', -1], ['goForward', 1]]) page[name] = async () => (await page.evaluate((n) => history.go(n), by).catch(() => {}), await page.waitForTimeout(150), await loaded());
 }
 
 /** The stand-in for the phone around the pages (src/client/phone.ts). It outlives them, as a real one does. */
@@ -205,6 +211,7 @@ function tools(size, trouble) {
       press: async (label, o = {}) => {
         const by = ['button', 'link', 'tab', 'radio', 'checkbox', 'menuitem', 'switch', 'option'].map((role) => page.getByRole(role, { name: label, exact: typeof label === 'string', ...o }));
         const all = by.slice(1).reduce((a, b) => a.or(b), by[0]).filter({ visible: true });
+        if (engine !== 'chromium') await page.bringToFront(); // a window behind another one draws nothing, and nothing in it comes to rest
         await all.first().click();
       },
       /** Does what gives the person a file, and says which: a browser saves it, the app hands it to the phone. */

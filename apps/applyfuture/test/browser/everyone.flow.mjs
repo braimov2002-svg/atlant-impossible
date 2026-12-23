@@ -368,6 +368,11 @@ export default {
           if (t.engine !== 'chromium') await p.page.waitForTimeout(30); // they scroll a moment later
           const at = await p.page.evaluate(focused);
           if (at?.again) break;
+          // Of these two the keys leave the page at its end; a person comes back in at the top.
+          if (!at && !out && t.engine !== 'chromium') {
+            await p.page.evaluate(() => [...document.querySelectorAll('a[href], button')].find((e) => e.checkVisibility())?.focus());
+            if ((await p.page.evaluate(focused))?.again) break;
+          }
           if (!at) out++;
           else if (!at.ring) found.push(`no ring: ${at.words}`);
           else if (at.free < 3) found.push(`the focus is hidden: ${at.words}`);

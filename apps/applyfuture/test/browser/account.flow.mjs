@@ -178,10 +178,11 @@ export default {
   'an answer that breaks off on the way leaves a message and a way to try again': async (t) => {
     const g = await t.guest();
     await g.open('/login');
-    await g.page.route('**/api/auth/state', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{"user":nu' }));
+    let broken = true;
+    await g.page.route('**/api/auth/state', (route) => (broken ? route.fulfill({ status: 200, contentType: 'application/json', body: '{"user":nu' }) : route.fallback()));
     await g.page.reload();
     await g.sees('Internetga ulanib bo‘lmadi.');
-    await g.page.unroute('**/api/auth/state');
+    broken = false; // not taken away: what is on its way at that moment could be lost with it
     await g.press('Qayta urinish');
     await g.sees('Hisobingizga kiring');
   },

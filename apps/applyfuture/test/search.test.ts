@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { uzText } from '../src/shared/names';
+import { describe, expect, it, vi } from 'vitest';
+import { CITIZENSHIPS, countryName, uzText } from '../src/shared/names';
 import { findUniversities, fold, type Findable } from '../src/shared/search';
 import { demoFiles } from './demo';
 import { university } from './sample';
@@ -81,6 +81,13 @@ describe('among many, in several countries', () => {
 });
 
 describe('Uzbek typography', () => {
+  it('knows every country by name where the browser knows none', () => {
+    vi.stubGlobal('Intl', Object.create(Intl, { DisplayNames: { value: class { constructor() { throw new RangeError('no names in uz'); } } } }));
+    const names = CITIZENSHIPS.map((code) => [code, countryName(code, 'uz')]);
+    vi.unstubAllGlobals();
+    expect(names.filter(([code, name]) => code === name)).toEqual([]);
+    expect(['NO', 'AF', 'EG'].map((code) => uzText(countryName(code, 'uz')))).toEqual(['Norvegiya', 'Afg‘oniston', 'Misr']);
+  });
   it('uses the right marks', () => {
     expect(uzText("O'qish uchun ma'lumot, bo'ladi, g'alaba")).toBe('O‘qish uchun ma’lumot, bo‘ladi, g‘alaba');
     expect(uzText("'iqtibos'")).toContain('iqtibos');

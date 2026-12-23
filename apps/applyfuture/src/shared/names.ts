@@ -98,6 +98,22 @@ export const COUNTRIES: Readonly<Record<Country, Names>> = {
   TM: ['Turkmaniston', 'Туркменистан', 'Turkmenistan'],
   RU: ['Rossiya', 'Россия', 'Russia'],
 };
+/** The others in Uzbek, as Unicode's CLDR has them: browsers bring no names of countries in it. */
+const IN_UZBEK: Readonly<Record<Country, string>> = Object.fromEntries((
+  "AD Andorra|AF Afg'oniston|AG Antigua va Barbuda|AL Albaniya|AM Armaniston|AO Angola|AR Argentina|AZ Ozarbayjon|BA Bosniya va Gertsegovina|BB Barbados|BD Bangladesh|BE Belgiya|" +
+  "BF Burkina-Faso|BG Bolgariya|BH Bahrayn|BI Burundi|BJ Benin|BN Bruney|BO Boliviya|BR Braziliya|BS Bagama orollari|BT Butan|BW Botsvana|BY Belarus|BZ Beliz|CD Kongo – Kinshasa|" +
+  "CF Markaziy Afrika Respublikasi|CG Kongo – Brazzavil|CI Kot-d'Ivuar|CL Chili|CM Kamerun|CO Kolumbiya|CR Kosta-Rika|CU Kuba|CV Kabo-Verde|CY Kipr|DJ Jibuti|DK Daniya|DM Dominika|" +
+  "DO Dominikan Respublikasi|DZ Jazoir|EC Ekvador|EG Misr|ER Eritreya|ET Efiopiya|FJ Fiji|FM Mikroneziya|GA Gabon|GD Grenada|GE Gruziya|GH Gana|GM Gambiya|GN Gvineya|" +
+  "GQ Ekvatorial Gvineya|GR Gretsiya|GT Gvatemala|GW Gvineya-Bisau|GY Gayana|HN Gonduras|HR Xorvatiya|HT Gaiti|ID Indoneziya|IL Isroil|IN Hindiston|IQ Iroq|IR Eron|IS Islandiya|" +
+  "JM Yamayka|JO Iordaniya|KE Keniya|KH Kambodja|KI Kiribati|KM Komor orollari|KN Sent-Kits va Nevis|KP Shimoliy Koreya|KW Quvayt|LA Laos|LB Livan|LC Sent-Lyusiya|LI Lixtenshteyn|" +
+  "LK Shri-Lanka|LR Liberiya|LS Lesoto|LU Lyuksemburg|LY Liviya|MA Marokash|MC Monako|MD Moldova|ME Chernogoriya|MG Madagaskar|MH Marshall orollari|MK Shimoliy Makedoniya|ML Mali|" +
+  "MM Myanma (Birma)|MN Mongoliya|MR Mavritaniya|MT Malta|MU Mavrikiy|MV Maldiv orollari|MW Malavi|MX Meksika|MZ Mozambik|NA Namibiya|NE Niger|NG Nigeriya|NI Nikaragua|NO Norvegiya|" +
+  "NP Nepal|NR Nauru|OM Ummon|PA Panama|PE Peru|PG Papua – Yangi Gvineya|PH Filippin|PK Pokiston|PS Falastin|PT Portugaliya|PW Palau|PY Paragvay|QA Qatar|RO Ruminiya|RS Serbiya|" +
+  "RW Ruanda|SA Saudiya Arabistoni|SB Solomon orollari|SC Seyshel orollari|SD Sudan|SI Sloveniya|SK Slovakiya|SL Syerra-Leone|SM San-Marino|SN Senegal|SO Somali|SR Surinam|" +
+  "SS Janubiy Sudan|ST San-Tome va Prinsipi|SV Salvador|SY Suriya|SZ Svazilend|TD Chad|TG Togo|TH Tailand|TL Timor-Leste|TN Tunis|TO Tonga|TT Trinidad va Tobago|TV Tuvalu|TW Tayvan|" +
+  "TZ Tanzaniya|UA Ukraina|UG Uganda|UY Urugvay|VA Vatikan|VC Sent-Vinsent va Grenadin|VE Venesuela|VN Vyetnam|VU Vanuatu|WS Samoa|XK Kosovo|YE Yaman|ZA Janubiy Afrika Respublikasi|" +
+  "ZM Zambiya|ZW Zimbabve"
+).split('|').map((x) => [x.slice(0, 2), x.slice(3)]));
 /** Every country a person can be a citizen of. */
 export const CITIZENSHIPS = (
   'AD AE AF AG AL AM AO AR AT AU AZ BA BB BD BE BF BG BH BI BJ BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CU CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FM FR ' +
@@ -109,6 +125,7 @@ export const isCountry = (v: unknown): v is Country => typeof v === 'string' && 
 export function countryName(code: Country, lang: Lang): string {
   const own = COUNTRIES[code];
   if (own) return nameOf(own, lang);
+  if (lang === 'uz' && IN_UZBEK[code]) return IN_UZBEK[code];
   try {
     return new Intl.DisplayNames([lang, 'en'], { type: 'region' }).of(code) ?? code;
   } catch {

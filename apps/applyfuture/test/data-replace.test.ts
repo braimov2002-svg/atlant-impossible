@@ -269,6 +269,8 @@ describe('a file that comes in again', () => {
     p.language_routes.push({ kind: 'conditional', language: 'ko', course: 'language', test: 'topik', min_total: 2, source: 'guide', quote: 'x' });
     p.required_documents.push({ type: 'other', note: { en: 'A letter 😀', uz: 'Xat', ru: 'Письмо' }, translate: ['en', 'ko'], original: 'after', source: 'guide', quote: '편지' });
     const { id } = await loads(file);
+    // One that somebody has written down without the words of its page.
+    await put(staff, (await of(id, 'accreditations'))[0], { quote: '' });
     await checks(staff, (await rows(id)).slice(0, 6));
     const out = await does(staff)<File>('GET', `/data/institutions/${id}/file`);
     expect(await loads(out)).toMatchObject({ added: 0, changed: 0, same: total(file), kept: 0 });

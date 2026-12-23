@@ -68,6 +68,11 @@ describe('a file', () => {
     expect(sum).toMatch(/^1 institutions, .* 1 files with problems$/);
   });
 
+  it('has the words of the page, also when a file of the catalog may do without', () => {
+    const { status, lines } = check({ [HERE]: draft('demo-haedong', (f) => { f.accreditations[0].quote = null!; }) });
+    expect([status, lines]).toEqual([1, [`✗ ${HERE}`, '✗ quote null: a draft gives the words of its page, only the catalog itself may leave them out']]);
+  });
+
   it('a rule for the citizens of a country that is not there would hold for nobody', () => {
     const { status, lines } = check({
       [HERE]: draft('demo-haedong', (f) => {

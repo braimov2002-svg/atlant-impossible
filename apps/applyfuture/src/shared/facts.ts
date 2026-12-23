@@ -364,7 +364,8 @@ function reader(raw: unknown) {
     say(at, c.problems);
     const source = isObject(v) && typeof v.source === 'string' ? v.source : '';
     if (!Object.hasOwn(sources, source)) problems.push(`${at}.source:${source ? 'unknown' : 'required'}`);
-    if (c.row.said && !c.row.quote) problems.push(`${at}.quote:required`);
+    // null is no oversight: so the catalog itself writes down what our staff have entered without the words.
+    if (c.row.said && !c.row.quote && !(isObject(v) && v.quote === null)) problems.push(`${at}.quote:required`);
     return { row: c.row, source };
   };
   return { input, problems, say, readSources, list, fact };

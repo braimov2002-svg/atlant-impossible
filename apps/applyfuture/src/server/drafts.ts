@@ -259,7 +259,8 @@ async function importInstitution(c: Caller, raw: unknown, by: 'ai' | 'staff'): P
 export function draftFile(w: NonNullable<Awaited<ReturnType<typeof whole>>>): Record<string, unknown> & { programs: object[] } {
   const name = (id: number | null) => `s${w.sources.findIndex((s) => s.id === id) + 1}`;
   const full = (row: FactRow) => Object.fromEntries(Object.entries(row).filter(([k, v]) => v !== null && v !== '' && !(Array.isArray(v) && !v.length) && !(k === 'said' && v === true)));
-  const fact = (x: DataFact) => ({ ...full(x.row), source: name(x.source_id) });
+  // Our staff may leave the words of the page out. The file says so, or it would not come in again.
+  const fact = (x: DataFact) => ({ ...full(x.row), ...(x.row.said && !x.row.quote ? { quote: null } : {}), source: name(x.source_id) });
   const own = (list: DataFact[]) => list.filter((x) => x.replaces_id === null);
   return {
     ...full(w.record.institution as unknown as FactRow),

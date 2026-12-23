@@ -208,7 +208,6 @@ export default {
     await s.press(/^Attestat yoki kollej diplomi/);
     const pages = s.page.locator('.view img');
     await pages.nth(1).waitFor();
-    await mine(t, s);
     const sizes = await pages.evaluateAll((all) => Promise.all(all.map(async (x) => (await x.decode(), [x.naturalWidth, x.naturalHeight]))));
     t.check(JSON.stringify(sizes) === '[[1500,2000],[1500,2000]]', `the lying page was turned upright: ${JSON.stringify(sizes)}`);
   },

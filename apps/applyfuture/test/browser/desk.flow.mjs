@@ -206,6 +206,25 @@ export default {
     for (const words of [promised, again]) await s.sees(words);
   },
 
+  'what the student has submitted without us lacks no paper here': async (t) => {
+    const s = await t.student({ name: named('Umida'), profile: true });
+    const a = await t.application(s, { by: 'student' });
+    await sends(s.api, { type: 'passport', file: photo() });
+    await s.api('POST', `/applications/${a.id}/mark`, { from: 'draft', to: 'sent' });
+    const m = await t.member();
+    await m.open(caseOf(a));
+    const papers = m.page.locator('#dk-papers');
+    await papers.getByText('Xorijga chiqish pasporti', { exact: true }).waitFor();
+    const says = await papers.innerText();
+    t.check(!/Yuklash kerak|Tekshirish kerak|Universitetga yuborilgan/.test(says) && !(await papers.getByRole('button', { name: /yuklash$/ }).count()), `the documents say: ${says}`);
+
+    const b = await t.application(s, { by: 'student', nth: 1 });
+    await s.api('POST', `/applications/${b.id}/mark`, { from: 'draft', to: 'sent' });
+    await pretend(m, `**/api/applications/${b.id}`, (x) => ({ ...x, items: x.items.map((i) => ({ ...i, doc_id: null, state: i.required ? 'missing' : 'optional' })) }));
+    await m.open(caseOf(b));
+    await m.sees('Talaba arizani bizsiz topshirgan: bu yerda hujjat yo‘q.');
+  },
+
   'an application is submitted to a partner, and its number is kept': async (t) => {
     const name = named('Kamila');
     const s = await t.student({ name, profile: true });

@@ -376,6 +376,7 @@ export const desk = dict({
   to_check: ['Tekshirish kerak', 'Нужно проверить', 'To be checked'],
   we_fill: ["O'zimiz to'ldiramiz", 'Заполняем мы', 'We fill it in'],
   they_fill: ["Talaba to'ldiradi", 'Заполняет студент', 'The student fills it in'],
+  papers_none: ["Talaba arizani bizsiz topshirgan: bu yerda hujjat yo'q.", 'Студент подал заявку без нас: здесь документов нет.', 'The student submitted it without us, so there are no documents here.'],
   papers_gone: ['Hujjatlar universitetga yuborilgan.', 'Документы отправлены в университет.', 'The documents have gone to the university.'],
   p_gone: ['Universitetga yuborilgan', 'Отправлен в университет', 'Sent to the university'],
   p_original: ["Asli pochta bilan jo'natiladi.", 'Оригинал отправляется почтой.', 'The original goes by post.'],

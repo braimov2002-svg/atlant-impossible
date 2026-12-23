@@ -42,7 +42,7 @@ const went = (a: AppDetail, i: Item, docs: DocInfo[] | undefined) => {
 
 export function PaperState({ i, gone, theirs }: { i: Item; gone?: boolean; /** The student submits it: no paper waits for us any more. */ theirs?: boolean }) {
   const t = useT(desk);
-  if (i.state === 'uploaded' && gone) return <span className="doc-state off"><Icon name="paper-plane-tilt" size={18} />{t('p_gone')}</span>;
+  if (i.state === 'uploaded' && gone && !theirs) return <span className="doc-state off"><Icon name="paper-plane-tilt" size={18} />{t('p_gone')}</span>;
   // «Uploaded» is good news for the student; for us it is work.
   if (i.state === 'uploaded' && !theirs) return <span className="doc-state need"><Icon name="magnifying-glass" size={18} />{t('to_check')}</span>;
   return i.state === 'staff' && !i.direct ? <span className="doc-state off"><Icon name="pencil-simple" size={18} />{t(theirs ? 'they_fill' : 'we_fill')}</span> : <DocState state={i.state} later={i.later} direct={i.direct} quiet={theirs} />;
@@ -67,8 +67,11 @@ export function PapersPart({ a, who }: { a: AppDetail; who: StudentDetail | unde
   const [adding, setAdding] = useState<Item | null>(null);
   const [all, setAll] = useState(false);
   const state = (i: Item) => ({ i, gone: went(a, i, who?.documents), theirs: isTheirs(a) });
+  // Submitted by the student, perhaps without us: what never came here is not missing.
+  const done = isTheirs(a) && !isOurs(a);
+  const items = done ? a.items.filter((i) => i.doc_id) : a.items;
   // Once the application is out, only what is still to come, or came later, asks for anything.
-  const few = isOurs(a) || a.status === 'fix' || all ? a.items : a.items.filter((i) => takes(a, i) || (i.state === 'uploaded' && !state(i).gone));
+  const few = done || isOurs(a) || a.status === 'fix' || all ? items : items.filter((i) => takes(a, i) || (i.state === 'uploaded' && !state(i).gone));
   const what = (i: Item): UploadWhat => {
     const old = who?.documents.find((d) => d.id === i.doc_id);
     const ended = old?.expires_on && old.expires_on < tashkentToday() ? old.expires_on : undefined;
@@ -85,7 +88,8 @@ export function PapersPart({ a, who }: { a: AppDetail; who: StudentDetail | unde
     >
       {zip.failed}
       {/* While it is being submitted, this is the first thing to do «before»; afterwards it is too late. */}
-      {!isListed(a) && ['draft', 'submitted', 'fix'].includes(a.status) && <p className="muted">{t('unlisted')}</p>}
+      {!isListed(a) && !done && ['draft', 'submitted', 'fix'].includes(a.status) && <p className="muted">{t('unlisted')}</p>}
+      {done && !items.length && <p className="muted">{t('papers_none')}</p>}
       <ul className="rows">
         {few.map((i) => {
           const title = name(i);
@@ -109,7 +113,7 @@ export function PapersPart({ a, who }: { a: AppDetail; who: StudentDetail | unde
           );
         })}
       </ul>
-      {few.length < a.items.length && (
+      {few.length < items.length && (
         <div className="stack g12">
           {!few.length && <p className="muted">{t('papers_gone')}</p>}
           <div><Btn kind="line" size="s" onClick={() => setAll(true)}>{t('show_all')}</Btn></div>

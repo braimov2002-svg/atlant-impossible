@@ -161,6 +161,15 @@ jobs:
           xcrun simctl spawn "$PHONE" log stream --level debug --predicate 'process == "App"' > app.log 2>&1 &
           node apps/applyfuture-mobile/test/phone.mjs ios --shots shots || { grep -v "Performance Diagnostic\|Synchronous URL" finger.log | tail -30 | cut -c1-400; exit 1; }
         timeout-minutes: 48
+      - name: Switch everything off
+        # Left running, it has kept the machine from handing over the files and from ending the job.
+        if: always()
+        run: |
+          pkill -f scripts/demo.mjs || true
+          pkill -f 'log stream' || true
+          pkill xcodebuild || true
+          xcrun simctl shutdown all || true
+        timeout-minutes: 3
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -171,14 +180,6 @@ jobs:
             app.log
             demo.log
           retention-days: 14
-      - name: Switch everything off
-        # Left running, it has kept the machine from ending the job.
-        if: always()
-        run: |
-          pkill -f scripts/demo.mjs || true
-          pkill -f 'log stream' || true
-          xcrun simctl shutdown all || true
-        timeout-minutes: 3
 
   iphone-said:
     name: What the iPhone has shown

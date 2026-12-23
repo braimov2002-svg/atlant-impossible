@@ -201,12 +201,14 @@ export default {
     await s.page.keyboard.press('Escape');
     await sheet(s, '2 ta rasm hali yuklanmagan');
     await s.press('Qolish');
+    // Told that it is uploaded, one presses it at once: by then the list no longer asks for it, however slow the line is.
+    await s.page.route('**/api/documents', async (r) => (r.request().method() === 'GET' && (await new Promise((go) => setTimeout(go, 1500))), await r.fallback()));
     await s.press('Yuklash');
     await s.sees('Hujjat yuklandi');
-    await mine(t, s);
     await s.press(/^Attestat yoki kollej diplomi/);
     const pages = s.page.locator('.view img');
     await pages.nth(1).waitFor();
+    await mine(t, s);
     const sizes = await pages.evaluateAll((all) => Promise.all(all.map(async (x) => (await x.decode(), [x.naturalWidth, x.naturalHeight]))));
     t.check(JSON.stringify(sizes) === '[[1500,2000],[1500,2000]]', `the lying page was turned upright: ${JSON.stringify(sizes)}`);
   },

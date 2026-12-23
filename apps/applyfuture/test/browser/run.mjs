@@ -183,6 +183,11 @@ function tools(size, trouble) {
     await ctx.routeWebSocket(/./, () => {});
     const page = await ctx.newPage();
     if (engine !== 'chromium') guided(page);
+    if (engine !== 'chromium') {
+      // By default the question is asked each time the window is drawn, and a window behind another one is not drawn here: ask by the clock.
+      const ask = page.waitForFunction.bind(page);
+      page.waitForFunction = (what, arg, options) => ask(what, arg, { polling: 100, ...options });
+    }
     const say = (what) => !allowed.some((a) => a.test(what)) && !REMARKS?.test(what) && trouble.push(`${name}: ${what}`);
     page.on('console', (m) => m.type() === 'error' && !/Failed to load resource/.test(m.text()) && say(m.text()));
     page.on('pageerror', (e) => say(String(e)));

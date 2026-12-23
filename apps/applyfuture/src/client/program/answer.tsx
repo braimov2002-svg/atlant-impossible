@@ -98,8 +98,8 @@ function Until({ x }: { x: Found }) {
   const say = useSay();
   const open = x.checks.find((c) => c.key === 'window');
   if (!open) return null;
-  // Whoever takes the course first applies for a later start: the closing day of today's is not theirs.
-  const left = x.open && open.why !== 'after_course' && x.days !== null && x.days <= 60 ? say.f.inDays(x.days) : '';
+  // Beside «open until», and not beside the day on which it opens, or a later start after a course.
+  const left = open.why === 'open' && x.days !== null && x.days <= 60 ? say.f.inDays(x.days) : '';
   return <span>{say.f.upper(say.brief(open))}{left && <>, <span className="pg-left">{left}</span></>}</span>;
 }
 

@@ -7,7 +7,7 @@ import type { Country } from '../../shared/names';
 import type { Profile } from '../../shared/profile';
 import { useApp, useT } from '../context';
 import { study } from '../i18n/study';
-import { useCatalog, useChances } from '../matches';
+import { useCatalog, useChances, useChancesIn } from '../matches';
 import { Missing, NotHere } from '../places/ask';
 import { Star, useSaved } from '../places/saved';
 import { setQuery, useRoute } from '../router';
@@ -70,13 +70,21 @@ function Results({ all, catalog, profile, told }: { all: Found[]; catalog: Catal
   }, [query, wishes, !saved, plain]);
   const { f, unlock } = view;
   const ids = saved?.ids;
-  const poolOf = (w: Wanted) => {
-    const kept = w.saved ? all.filter((x) => ids?.includes(x.university.id)) : all;
+  const poolOf = (w: Wanted, from = all) => {
+    const kept = w.saved ? from.filter((x) => ids?.includes(x.university.id)) : from;
     return w.unlock ? opensWith(kept, w.unlock) : kept;
   };
   const pool = useMemo(() => poolOf(view), [all, view.saved, unlock, ids]);
   const { groups, total } = useMemo(() => results(pool, f), [pool, f]);
   const found = useMemo(() => Object.values(groups).flat(), [groups]);
+  // The start they wish for stands in no filter, but keeps programmes away like one: what there is with any other.
+  const { term } = profile.goals;
+  const free = useMemo(() => ({ ...profile, goals: { ...profile.goals, term: '' } }), [profile]);
+  const anytime = useChancesIn({ ...cat, data: term ? cat.data : undefined }, free).all;
+  const start = useMemo(() => {
+    const other = anytime && results(poolOf(view, anytime), f).groups;
+    return other && { a: Math.max(0, other.a.length - groups.a.length), b: Math.max(0, other.b.length - groups.b.length) };
+  }, [anytime, view, ids, groups]);
 
   const nameOf = (code: Country) => fmt.text(catalog.countries.find((k) => k.code === code)?.name) || fmt.country(code);
   const change = (next: Partial<Wanted>) => {
@@ -150,7 +158,10 @@ function Results({ all, catalog, profile, told }: { all: Found[]; catalog: Catal
   const clear = () => change({ f: { ...NO_FILTER, q: f.q }, saved: false, unlock: null });
   const controls = <Filters w={view} all={all} change={change} saved={saved ? ids?.length ?? 0 : null} nameOf={nameOf} />;
   const steps = !none && group === 'c';
-  const ways = <More {...{ pool, list: found, w: view, plain, steps, change, nameOf }} first={none || steps} />;
+  /** Nothing to apply to now, and only because of the start they chose. */
+  const elsewhen = !groups.a.length && !!start?.a;
+  const above = none || steps || elsewhen;
+  const ways = <More {...{ pool, list: found, w: view, plain, steps, start, change, nameOf }} first={above} />;
 
   return (
     <>
@@ -190,7 +201,7 @@ function Results({ all, catalog, profile, told }: { all: Found[]; catalog: Catal
               {!plain && !unlock && (list.length ? <p className="muted">{say.t(`${group}_text`)}</p> : (
                 <div className="cluster">{t('none_here')}{next && <Btn kind="line" size="s" onClick={() => setQuery({ group: next, n: null })}>{t('see_group', { x: next === 'no' ? `«${say.t('no')}»` : next.toUpperCase() })}</Btn>}</div>
               ))}
-              {!plain && (none || steps) && ways}
+              {!plain && above && ways}
               {part.length > 0 && (
                 <FoundList label={plain ? hits || title : say.t(group)}>
                   {part.map((x) => <FoundRow key={`${x.university.id} ${x.base.code}`} f={x} plain={plain} end={saved && <Star id={x.university.id} name={x.university.name} saved={saved} leaves={view.saved} />} />)}
@@ -199,7 +210,7 @@ function Results({ all, catalog, profile, told }: { all: Found[]; catalog: Catal
               {list.length > part.length && <Btn kind="line" full onClick={more}>{t('show_more')}</Btn>}
               {unpriced > 0 && <p className="small muted">{t('unpriced', { n: unpriced })}</p>}
               {!plain && <Estimate />}
-              {!plain && !none && !steps && ways}
+              {!plain && !above && ways}
             </>
           )}
         </div>

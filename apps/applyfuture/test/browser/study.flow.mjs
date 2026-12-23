@@ -205,7 +205,7 @@ export default {
       ['Seoul', (f) => f.getByLabel('City').selectOption('Seoul'), 'city'],
       ["Master's", (f) => f.getByText("Master's", { exact: true }).click(), 'levels'],
       ['Up to $5,000 a year', (f) => f.getByLabel('Tuition a year').selectOption('5000'), 'price'],
-      ['With a grant', (f) => f.getByText('With a grant', { exact: true }).click(), 'grant'],
+      ['With a grant or free', (f) => f.getByText('With a grant or free', { exact: true }).click(), 'grant'],
       ['Taught in Korean', (f) => f.getByText('Korean', { exact: true }).click(), 'teach'],
       ['Interview', (f) => f.getByText('Interview', { exact: true }).click(), 'ways'],
       ['IELTS 5.5 is enough', (f) => f.getByLabel('IELTS score').selectOption('5.5'), 'ielts'],
@@ -317,6 +317,26 @@ export default {
     // From the first page and the certificates one comes with the test alone.
     await s.open('/study?unlock=ielts');
     t.check(/^IELTS would open \d+ programmes?$/.test(await answer(s)), await answer(s));
+  },
+
+  'the start they wish for keeps programmes away: the page says so, and speaks of that start alone': async (t) => {
+    const s = await t.student({ profile: true, lang: 'en' });
+    await s.api('PATCH', '/profile', { goals: { term: '2027-09' } });
+    await s.open('/study');
+    const n = await counts(s);
+    const way = s.page.locator('.rs-ways li', { hasText: 'If you start at another time' });
+    const [, more] = flat(await way.innerText()).match(/(\d+) more you can apply to now/);
+    t.check(!n.a, `the demo has something open for September: ${JSON.stringify(n)}`);
+    // «Applications open on 13 April» and the days left of another intake would contradict each other.
+    await s.open('/study?group=c');
+    const said = await s.page.locator('.fr', { hasText: /pplications open on/ }).allInnerTexts();
+    t.check(said.length && !said.some((x) => /days? left/.test(x)), said.join(' | ') || 'none that opens later');
+    await way.getByRole('link').click();
+    await s.at(/\/study\/answers\?q=term/);
+    await s.page.locator("[data-q='term']").getByText("I don't mind", { exact: true }).click();
+    await s.press('Back to the results');
+    await until(s, () => document.querySelector('.rs-letters'));
+    t.check((await counts(s)).a === Number(more), `promised ${more}, there are ${(await counts(s)).a}`);
   },
 
   'filters that leave nothing say which of them is to blame': async (t) => {

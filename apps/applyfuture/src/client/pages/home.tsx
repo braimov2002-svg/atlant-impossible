@@ -224,9 +224,9 @@ function Also({ list, chances: { all, profile, told }, found, now }: { list: App
   const [kept, closing] = useMemo(() => {
     if (!all || !found) return [[], []];
     const taken = new Set(list.filter((a) => a.turn !== 'nobody').map((a) => a.university.id));
-    const near = (some: Found[]) => some.filter((x) => x.open && x.days !== null && x.days <= 30 && !taken.has(x.university.id)
-      // Whoever takes a course first applies for a later start: the closing day of today's is not theirs.
-      && x.checks.find((k) => k.key === 'window')?.why !== 'after_course').sort((x, y) => x.days! - y.days!);
+    const near = (some: Found[]) => some.filter((x) => x.days !== null && x.days <= 30 && !taken.has(x.university.id)
+      // Not whoever takes a course first and applies for a later start: the closing day of today's is not theirs.
+      && x.checks.find((k) => k.key === 'window')?.why === 'open').sort((x, y) => x.days! - y.days!);
     const mine = near(all.filter((x) => (x.group === 'a' || x.group === 'b') && saved?.includes(x.university.id)));
     return [mine.filter((x, i) => mine.findIndex((y) => y.university.id === x.university.id) === i), near(found.groups.a)];
   }, [all, found, list, saved]);

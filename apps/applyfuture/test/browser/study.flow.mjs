@@ -543,6 +543,23 @@ export default {
     t.check(requests.length === 1 && requests[0].name === NOWHERE, JSON.stringify(requests.map((r) => r.name)));
   },
 
+  'left open for two days, the list counts the days anew': async (t) => {
+    const g = await t.guest('en');
+    let days = 0;
+    await g.page.clock.install();
+    await g.page.route('**/api/**', async (r) => {
+      const response = await r.fetch();
+      const date = new Date(Date.parse(response.headers().date) + days * 86_400_000).toUTCString();
+      await r.fulfill({ response, headers: { ...response.headers(), date } });
+    });
+    await g.open('/study');
+    const [, left] = /(\d+) days left/.exec(await g.page.locator('main').innerText());
+    days = 2;
+    await g.page.clock.fastForward(days * 86_400_000);
+    await g.page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await g.sees(`${left - days} days left`);
+  },
+
   'a wish whose answer was lost on the way is there once': async (t) => {
     t.allow(/net::ERR_FAILED/);
     const s = await t.student({ profile: true });

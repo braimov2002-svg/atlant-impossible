@@ -120,7 +120,7 @@ export default {
     await s.press('Tahrirlash');
     const [edit, again] = ['Arizani o‘zgartirish', 'Qayta kiring'].map((name) => s.page.getByRole('dialog', { name }));
     await edit.getByLabel(/^Xodimimizga izoh/).fill('Yotoqxona ham kerak');
-    await s.ctx.clearCookies();
+    await s.api('POST', '/auth/logout');
     await edit.getByRole('button', { name: 'Saqlash' }).click();
     await again.getByLabel(/uchun parol$/).fill('boshqa-parol');
     await again.getByRole('button', { name: 'Kirish', exact: true }).click();

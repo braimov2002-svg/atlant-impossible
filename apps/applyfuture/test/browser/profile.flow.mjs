@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { unzipSync } from 'fflate';
 const field = (p, label) => p.page.getByLabel(label).filter({ visible: true }).first();
 /** A date is three fields. */
@@ -373,9 +372,9 @@ export default {
     const { id: file } = await m.api('POST', '/files', Buffer.concat([Buffer.from('%PDF-1.4\n'), letter]), { 'x-name': 'offer.pdf', 'x-size': String(letter.length + 9), 'content-type': 'application/octet-stream' });
     await m.api('POST', `/applications/${a.id}/letters`, { subject: 'Offer', body: 'Welcome', file });
     await s.open('/settings');
-    const [got] = await Promise.all([s.page.waitForEvent('download'), s.press(/^Ma’lumotlaringizni yuklab olish/)]);
-    t.check(/^ApplyFuture_\d{4}-\d\d-\d\d\.zip$/.test(got.suggestedFilename()), `it is called ${got.suggestedFilename()}`);
-    const { 'ApplyFuture.json': list, ...files } = unzipSync(new Uint8Array(readFileSync(await got.path())));
+    const got = await s.file(() => s.press(/^Ma’lumotlaringizni yuklab olish/));
+    t.check(/^ApplyFuture_\d{4}-\d\d-\d\d\.zip$/.test(got.name), `it is called ${got.name}`);
+    const { 'ApplyFuture.json': list, ...files } = unzipSync(new Uint8Array(got.bytes));
     const all = JSON.parse(Buffer.from(list).toString());
     t.check(all.account.email === s.email && all.profile.person.surname && all.applications[0].sent.profile.person.passport_no, 'the list should say who they are and what they have sent');
     const named = [...all.documents, ...all.letters.flatMap((l) => l.files)].map((f) => f.name);

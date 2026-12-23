@@ -963,7 +963,7 @@ export const data = dict({
   dl_r_open: ['Javob kutmoqda', 'Ждут ответа', 'Waiting'],
   dl_r_done: ['Javob berilgan', 'Отвечены', 'Answered'],
   dl_r_none: ['Hamma xabarga javob berilgan', 'На все сообщения ответили', 'Every report is answered'],
-  dl_r_none_text: ["Talaba dastur yoki muassasa sahifasida «Xato haqida yozish»ni bossa, xabari shu yerga keladi.", 'Когда студент нажмёт «Сообщить об ошибке» на странице программы или заведения, сообщение придёт сюда.', 'When a student reports a mistake on the page of a programme or an institution, it comes here.'],
+  dl_r_none_text: ["Talaba dastur yoki muassasa sahifasida «Xato haqida xabar berish»ni bossa, xabari shu yerga keladi.", 'Когда студент нажмёт «Сообщить об ошибке» на странице программы или заведения, сообщение придёт сюда.', 'When a student reports a mistake on the page of a programme or an institution, it comes here.'],
   dl_r_none_done: ["Hali birorta xabarga javob berilmagan", 'Пока ни на одно сообщение не отвечали', 'No report has been answered yet'],
   dl_r_fixed: ['Tuzatildi', 'Исправлено', 'Corrected'],
   dl_r_right: ["To'g'ri ekan", 'Всё верно', 'It was right'],

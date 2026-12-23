@@ -69,6 +69,7 @@ describe('texts', () => {
     expect(step('preparing', { own: 1, date: undefined })).toBe('Your documents are checked. Now submit the application yourself, then mark it in the app.');
     expect(noticeText('submit', { ...day, days: 3 }, 'en')).toEqual({ title: 'Sejong: 3 days left to submit', body: ready });
     expect(noticeText('submit', { ...day, days: 0 }, 'en').title).toBe('Sejong: today is the last day to submit');
+    expect(noticeText('submit', { ...day, about: 1 }, 'ru').body).toMatch(/^Документы проверены\. Теперь подайте заявку сами на сайте университета примерно до 15 января 2027 и /);
     expect(noticeText('submit', { ...day, days: 0, about: 1 }, 'en')).toEqual({ title: 'Sejong: time to submit', body: `${ready.replace('15', 'about 15')} The university has not announced the exact day yet.` });
     // The university writes to them and not to us, and there they confirm their place.
     expect(step('submitted')).toBe('We have your documents and are checking them. After that you submit the application yourself.');

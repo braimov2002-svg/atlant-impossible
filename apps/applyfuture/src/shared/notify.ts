@@ -426,6 +426,7 @@ export function noticeText(kind: NoticeKind, params: NoticeParams, lang: Lang): 
     termText: dayText(params.term, lang),
   };
   const set = (!params.status || STATUSES[params.status]) && TEXTS[kind] || UNKNOWN;
-  const out = { title: set.title[i](p), body: set.body[i](p) };
-  return lang === 'uz' ? { title: uzText(out.title), body: uzText(out.body) } : out;
+  // In Russian "about" stands before "by": «примерно до 16 января».
+  const say = (x: string) => (lang === 'uz' ? uzText(x) : about ? x.replace('до примерно ', 'примерно до ') : x);
+  return { title: say(set.title[i](p)), body: say(set.body[i](p)) };
 }

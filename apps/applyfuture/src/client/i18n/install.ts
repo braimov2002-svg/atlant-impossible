@@ -3,9 +3,9 @@ import { dict } from './index';
 /** Getting the app on a phone or a computer. The words of the systems themselves stand in pages/install.tsx. */
 export const installing = dict({
   // --- this device
-  windows: ['Windows uchun dastur', 'Программа для Windows', 'The app for Windows'],
-  mac: ['Mac uchun dastur', 'Программа для Mac', 'The app for Mac'],
-  program_text: ["Alohida oynada ochiladi va ochiq turganida bildirishnomalarni ko'rsatadi.", 'Открывается в отдельном окне и, пока открыта, показывает уведомления.', 'It has its own window and shows notifications while it is open.'],
+  windows: ['Windows uchun ilova', 'Приложение для Windows', 'The app for Windows'],
+  mac: ['Mac uchun ilova', 'Приложение для Mac', 'The app for Mac'],
+  program_text: ["Alohida oynada ochiladi va ochiq turganida bildirishnomalarni ko'rsatadi.", 'Открывается в отдельном окне и, пока открыто, показывает уведомления.', 'It has its own window and shows notifications while it is open.'],
   needs: ["{system} yoki yangirog'i kerak. Fayl taxminan {size}.", 'Для {system} и новее. Файл около {size}.', 'For {system} or newer. The file is about {size}.'],
   warns: ['{system} ogohlantiradi, bu kutilgan holat: nima qilish quyida yozilgan.', '{system} покажет предупреждение, это ожидаемо. Что делать, написано ниже.', '{system} will show a warning. That is expected, and what to do is written below.'],
   android: ['Android uchun ilova', 'Приложение для Android', 'The app for Android'],
@@ -18,7 +18,6 @@ export const installing = dict({
   from_safari_text: ["App Store'dan qidirmang: iPhone va iPad'da ilova shu saytning o'zidan o'rnatiladi.", 'В App Store искать не нужно: на iPhone и iPad приложение ставится прямо с этого сайта.', 'No need to look in the App Store: on iPhone and iPad the app comes straight from this site.'],
   other: ["Bu yerda brauzerning o'zi yetadi", 'Здесь достаточно браузера', 'The browser is all you need here'],
   other_text: ["Bu qurilma uchun alohida ilova yo'q, lekin saytda hamma narsa bor.", 'Отдельного приложения для этого устройства нет, но на сайте есть всё то же самое.', 'There is no separate app for this device, but the site has everything.'],
-  home: ["Bosh sahifaga o'tish", 'Перейти на главную', 'Go to the home page'],
 
   // --- opened in the wrong browser
   first_chrome: ["Avval sahifani Chrome'da oching", 'Сначала откройте страницу в Chrome', 'First open this page in Chrome'],
@@ -32,10 +31,9 @@ export const installing = dict({
   done_text: ['Endi uni shu belgidan oching.', 'Теперь открывайте его с этого значка.', 'From now on, open it from this icon.'],
   here: ["Ilova o'rnatilgan", 'Приложение уже установлено', 'You have the app'],
   here_text: ['Siz uni hozir ishlatyapsiz.', 'Вы сейчас в нём.', 'You are using it right now.'],
-  here_program: ["Dastur o'rnatilgan", 'Программа уже установлена', 'You have the app'],
   here_program_text: ['Sizda {v}, bu eng yangi versiya.', 'У вас {v}, это самая новая версия.', 'Yours is {v}, the newest version.'],
-  newer: ['Dasturning yangisi chiqdi', 'Вышла новая версия программы', 'There is a newer version'],
-  newer_text: ["Sizda {v}, yangisi {next}. Ustiga o'rnatsangiz, hisobingiz va hujjatlaringiz joyida qoladi.", 'У вас {v}, новая версия {next}. Установите её поверх старой: аккаунт и документы останутся на месте.', 'Yours is {v}, the new one is {next}. Install it over the old one: your account and papers stay where they are.'],
+  newer: ['Ilovaning yangi versiyasi chiqdi', 'Вышла новая версия приложения', 'There is a newer version'],
+  newer_text: ["Sizda {v}, yangisi {next}. Ustiga o'rnatsangiz, hisobingiz va hujjatlaringiz joyida qoladi.", 'У вас {v}, новая версия {next}. Установите её поверх старой: аккаунт и документы останутся на месте.', 'Yours is {v}, the new one is {next}. Install it over the old one: your account and documents stay where they are.'],
   newer_get: ['Yangisini yuklab olish', 'Скачать новую версию', 'Download the new version'],
 
   // --- step by step
@@ -48,17 +46,17 @@ export const installing = dict({
   open_file_text: ["U brauzerning yuklanmalar ro'yxatida turadi:", 'Он лежит в загрузках браузера:', "It is in the browser's downloads:"],
   blue: ["Ko'k oynada ikkita tugmani bosing", 'В синем окне нажмите две кнопки', 'Press two buttons in the blue window'],
   blue_text: ['Ikkinchisi birinchisini bosgach chiqadi:', 'Вторая появится, когда нажмёте первую:', 'The second appears once you press the first:'],
-  starts: ["Dastur o'rnatiladi va o'zi ochiladi", 'Программа установится и откроется сама', 'The app installs and opens by itself'],
-  starts_text: ['Keyin uni ish stolidagi shu belgidan ochasiz.', 'Потом открывайте её с этого значка на рабочем столе.', 'After that, open it from this icon on your desktop.'],
+  starts: ["Ilova o'rnatiladi va o'zi ochiladi", 'Приложение установится и откроется само', 'The app installs and opens by itself'],
+  starts_text: ['Keyin uni ish stolidagi shu belgidan ochasiz.', 'Потом открывайте его с этого значка на рабочем столе.', 'After that, open it from this icon on your desktop.'],
 
   drag: ['Belgini papkaga torting', 'Перетащите значок в папку', 'Drag the icon into the folder'],
-  drag_text: ['Ochilgan oynada dastur belgisini yonidagi papkaga torting:', 'В открывшемся окне перетащите значок программы в папку рядом:', "In the window that opens, drag the app's icon into the folder beside it:"],
-  replace_text: ["Avval eski dasturdan chiqing (\u2318Q). Yangisining belgisini yonidagi papkaga torting va almashtirishga rozi bo'ling:", 'Сначала выйдите из старой программы (\u2318Q). Перетащите значок новой в папку рядом и согласитесь на замену:', "First quit the old app (\u2318Q). Drag the new one's icon into the folder beside it and agree to replace it:"],
-  try: ['Dasturni oching', 'Откройте программу', 'Open the app'],
-  try_text: ["macOS uni hali ochmaydi. Savatga tashlamang, ogohlantirishni shu tugma bilan yoping:", 'macOS пока не откроет её. Не отправляйте программу в Корзину, закройте предупреждение этой кнопкой:', 'macOS will not open it yet. Do not move it to the Trash, close the warning with this button:'],
+  drag_text: ['Ochilgan oynada ilova belgisini yonidagi papkaga torting:', 'В открывшемся окне перетащите значок приложения в папку рядом:', "In the window that opens, drag the app's icon into the folder beside it:"],
+  replace_text: ["Avval eski ilovadan chiqing (⌘Q). Yangisining belgisini yonidagi papkaga torting va almashtirishga rozi bo'ling:", 'Сначала выйдите из старого приложения (⌘Q). Перетащите значок нового в папку рядом и согласитесь на замену:', "First quit the old app (\u2318Q). Drag the new one's icon into the folder beside it and agree to replace it:"],
+  try: ['Ilovani oching', 'Откройте приложение', 'Open the app'],
+  try_text: ["macOS uni hali ochmaydi. Savatga tashlamang, ogohlantirishni shu tugma bilan yoping:", 'macOS пока не откроет его. Не отправляйте приложение в Корзину, закройте предупреждение этой кнопкой:', 'macOS will not open it yet. Do not move it to the Trash, close the warning with this button:'],
   allow_mac: ['Sozlamalarda ruxsat bering', 'Разрешите в настройках', 'Allow it in the settings'],
   allow_mac_text: ["Shu bo'limlarga kiring, sahifaning oxiriga tushing va oxirgi tugmani bosing:", 'Откройте эти разделы, прокрутите страницу вниз и нажмите последнюю кнопку:', 'Open these sections, scroll to the bottom of the page and press the last button:'],
-  opens: ['Endi dastur ochiladi', 'Теперь программа откроется', 'Now the app opens'],
+  opens: ['Endi ilova ochiladi', 'Теперь приложение откроется', 'Now the app opens'],
   opens_text: ["macOS yana bir marta so'raydi: rozi bo'ling, parol kerak bo'lsa, kompyuteringiz parolini yozing. Bu faqat birinchi marta bo'ladi.", 'macOS спросит ещё раз: согласитесь и, если нужен пароль, введите пароль от компьютера. Так только в первый раз.', "macOS asks once more: say yes and, if it wants a password, enter your computer's. This happens only the first time."],
 
   menu: ['Brauzer menyusini oching', 'Откройте меню браузера', "Open the browser's menu"],
@@ -83,8 +81,8 @@ export const installing = dict({
   // --- why the system warns
   why: ['Nega ogohlantirish chiqadi?', 'Почему система предупреждает?', 'Why does the system warn you?'],
   why_text: [
-    "Dastur pullik sertifikat bilan imzolanmagan, shuning uchun {system} uni tanimaydi va ehtiyot bo'lishni so'raydi. Dasturning o'zi shu saytni alohida oynada ochadi va bildirishnomalarini ko'rsatadi. Faqat shu sahifadan yuklab oling.",
-    'Программа не подписана платным сертификатом, поэтому {system} её не узнаёт и просит быть осторожнее. Сама программа открывает этот сайт в отдельном окне и показывает его уведомления. Скачивайте её только с этой страницы.',
+    "Ilova pullik sertifikat bilan imzolanmagan, shuning uchun {system} uni tanimaydi va ehtiyot bo'lishni so'raydi. Ilovaning o'zi shu saytni alohida oynada ochadi va bildirishnomalarini ko'rsatadi. Faqat shu sahifadan yuklab oling.",
+    'Приложение не подписано платным сертификатом, поэтому {system} его не узнаёт и просит быть осторожнее. Само приложение открывает этот сайт в отдельном окне и показывает его уведомления. Скачивайте его только с этой страницы.',
     'The app is not signed with a paid certificate, so {system} does not recognise it and asks you to be careful. The app itself opens this site in a window of its own and shows its notifications. Download it only from this page.',
   ],
   no_file: ["Faylsiz ham bo'ladi", 'Можно и без файла', 'It works without a file too'],

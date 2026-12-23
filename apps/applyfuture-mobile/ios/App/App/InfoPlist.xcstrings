@@ -7,19 +7,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "To take photos of your documents."
+            "value": "To photograph your documents, such as a passport or a school certificate, and upload them."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Чтобы снимать ваши документы."
+            "value": "Чтобы фотографировать и загружать ваши документы, например паспорт или аттестат."
           }
         },
         "uz": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hujjatlaringizni suratga olish uchun."
+            "value": "Pasport yoki attestat kabi hujjatlaringizni suratga olib, yuklash uchun."
           }
         }
       }

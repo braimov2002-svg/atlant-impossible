@@ -166,10 +166,10 @@ function Here({ kind }: { kind: Kind | undefined }) {
   const { offer, done } = useOffer();
   const { busy, run } = useAction();
   const file = isProgram(kind) && <Get kind={kind} />;
-  const home = <Btn size="l" to="/">{t('home')}</Btn>;
+  const home = <Btn size="l" to="/">{t('go_home')}</Btn>;
   const copy = <CopyBtn text={address()} kind="main">{t('copy_link')}</CopyBtn>;
   const say = (): [title: string, text: string, button?: ReactNode] => {
-    if (desktop) return outdated() ? [t('newer'), t('newer_text', { v: desktop.version, next: NEWEST }), file] : [t('here_program'), t('here_program_text', { v: desktop.version }), home];
+    if (desktop) return outdated() ? [t('newer'), t('newer_text', { v: desktop.version, next: NEWEST }), file] : [t('here'), t('here_program_text', { v: desktop.version }), home];
     if (app && renewable(versions)) return [t('newer'), t('newer_text', { v: app.version, next: versions!.newest }), <Btn size="l" href={address()}>{t('newer_get')}</Btn>];
     if (inApp()) return [t('here'), t('here_text'), home];
     if (done) return [t('done'), t('done_text'), <AppIcon />];

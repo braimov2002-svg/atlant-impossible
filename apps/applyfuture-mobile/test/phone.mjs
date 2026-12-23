@@ -154,7 +154,12 @@ const ios = {
     await sim('io', 'booted', 'screenshot', '--type=png', screenFile);
     return readFileSync(screenFile);
   },
-  back: () => axe('gesture', 'swipe-from-left-edge').catch(() => axe('swipe', '--start-x', '0', '--start-y', '420', '--end-x', '330', '--end-y', '420', '--duration', '0.4')),
+  back: () => phone.swipes[0](),
+  /** A made-up finger is not taken for one from the edge every time: from the very edge or a little inside, quick or slow. */
+  swipes: [
+    () => axe('gesture', 'swipe-from-left-edge'),
+    ...[['0', '0.3'], ['1', '0.8'], ['4', '0.5']].map(([from, time]) => () => axe('swipe', '--start-x', from, '--start-y', '420', '--end-x', '360', '--end-y', '420', '--duration', time)),
+  ],
   /** A real finger on a button of the page, which lies on the whole of the screen. */
   async presses(name) {
     const { x, y } = await app('spot', { name });
@@ -361,10 +366,16 @@ const steps = {
       }
     }
     await sleep(500);
+    if (KIND !== 'android') {
+      for (const [n, swipe] of phone.swipes.entries()) {
+        await swipe().catch((e) => console.log(`swipe ${n + 1}: ${e.message.slice(0, 160)}`));
+        await sleep(1500);
+        if ((await app('state')).path === '/') return void console.log(`swipe ${n + 1} went back`);
+      }
+      throw new Error('no swipe from the edge went back');
+    }
     await phone.back();
     await app('at', { path: '/' });
-    await shot('back');
-    if (KIND !== 'android') return;
     // Everything visited before lies behind the first page of this visit.
     for (let i = 0; i < 12 && (await phone.front()) === APP; i++) {
       await phone.back();

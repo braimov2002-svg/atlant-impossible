@@ -92,31 +92,18 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Is the site up?
-        id: site
-        # Nobody should be offered a program that opens nothing.
-        run: |
-          if curl -fsS --retry 3 https://applyfuture.braimov2002.workers.dev/api/auth/state > /dev/null; then
-            echo "ok=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "::warning::The site does not answer yet; the installers stay in this run's artifacts. Run this workflow again once it does."
-          fi
       # The Android file is built and signed by hand (the signing key is not
       # in the repository) and kept in apps/applyfuture-mobile/setup.
       - uses: actions/checkout@v7
-        if: steps.site.outputs.ok
         with:
           sparse-checkout: apps/applyfuture-mobile/setup
           sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@v8
-        if: steps.site.outputs.ok
         with:
           path: out
           merge-multiple: true
       - run: cp apps/applyfuture-mobile/setup/*.apk out/
-        if: steps.site.outputs.ok
-      - if: steps.site.outputs.ok
-        env:
+      - env:
           GH_TOKEN: ${{ github.token }}
         run: |
           # Not marked "latest": that stays with the OvozYoz releases, whose

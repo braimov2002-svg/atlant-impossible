@@ -39,7 +39,8 @@
 .pf-onward > p { flex: 1 1 100%; padding-right: max(0px, 100% - 62ch); }
 .pf-name { display: inline-block; }
 .pf-go { justify-self: start; }
-.pf-all, .pf-form .link, .pf-group .link { white-space: nowrap; }
+@media (min-width: 22em) { .pf-all, .pf-form .link, .pf-group .link { white-space: nowrap; } }
+.pf-group .link { padding-block: 3px; }
 
 /* whether the answers have arrived */
 .pf-saved { min-height: 1.5em; font-size: 0.9375rem; font-weight: 600; color: var(--muted); }
@@ -49,6 +50,9 @@
 html:has(.pf-strip) { scroll-padding-block: calc(var(--top) + 84px) calc(var(--bar) + env(safe-area-inset-bottom) + 26px); }
 .pf-strip > .pf-saved { display: flex; justify-content: flex-end; align-items: center; min-width: 8.25rem; white-space: nowrap; }
 .pf-strip .failed { color: var(--bad); }
+/* With large letters its four things stand one below the other, and it moves with the page. */
+@media (max-width: 18em) { .pf-strip { position: static; grid-template-columns: minmax(0, 1fr); } .pf-strip > .pf-saved { justify-content: start; } }
+@media (max-width: 1023px) and (max-height: 20em) { .pf-strip { position: static; } html:has(.pf-strip) { scroll-padding-block: 16px; } }
 
 @media (max-width: 599px) { .pf-onward > .btn { width: 100%; } }
 @media (max-width: 1023px) {

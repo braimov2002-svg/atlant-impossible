@@ -3,7 +3,7 @@
 .ls-one {
   display: grid; grid-template: 'letter n' auto 'name name' 1fr / auto minmax(0, 1fr); align-items: center; gap: 7px 10px; height: 100%; padding: 12px 4px 12px 0; color: inherit; text-decoration: none; border-radius: 8px;
 }
-.ls-one > .letter { grid-area: letter; width: 36px; height: 36px; border-radius: 10px; font-size: 1.25rem; }
+.ls-one > .letter { grid-area: letter; width: 36px; height: 36px; border-radius: 10px; font-size: min(1.25rem, 27px); }
 .ls-n { grid-area: n; font: 700 1.875rem/1 var(--text); letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
 .ls-n > span { display: inline-block; animation: ls-turn 0.3s ease-out; }
 .ls-n > .skeleton { width: 0.9em; height: 0.8em; animation: breathe 1.4s ease-in-out infinite alternate; }
@@ -16,6 +16,13 @@
 .ls.blank .ls-name { align-self: end; font-size: 1rem; }
 .ls.blank .ls-text { display: block; color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
 
+/* Neither when the letters are large for the screen. */
+@media (max-width: 14em) {
+  .ls { grid-template-columns: minmax(0, 1fr); }
+  .ls:not(.blank) .ls-one { grid-template: 'letter n name' auto / auto minmax(1.6rem, auto) minmax(0, 1fr); padding: 6px 0; }
+  .ls:not(.blank) .ls-name { align-self: center; }
+}
+
 @media (min-width: 600px) {
   .ls-one { padding: 14px 14px 14px 0; }
   .ls-name { font-size: 0.9375rem; }
@@ -25,7 +32,7 @@
   .ls.tall > li + li { border-top: 1px solid var(--line); }
   .ls.tall .ls-one { grid-template: 'letter name n' auto 'letter text n' auto / auto minmax(0, 1fr) auto; gap: 3px 20px; padding: 20px 0; }
   .ls.tall.blank .ls-one { grid-template: 'letter name' auto 'letter text' auto / auto minmax(0, 1fr); }
-  .ls.tall .letter { width: 64px; height: 64px; border-radius: 17px; font-size: 2.25rem; }
+  .ls.tall .letter { width: 64px; height: 64px; border-radius: 17px; font-size: min(2.25rem, 48px); }
   .ls.tall .ls-n { font-size: 3.75rem; letter-spacing: -0.045em; }
   .ls.tall .ls-name { align-self: end; font-size: 1.125rem; font-weight: 650; letter-spacing: -0.01em; }
   .ls.tall .ls-text { display: block; align-self: start; color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
@@ -34,7 +41,7 @@
 @container ls (max-width: 599px) { .ls-name { font-size: 0.8125rem; } }
 @container ls (min-width: 600px) {
   .ls:not(.blank) .ls-one { grid-template: 'letter n' auto 'name name' auto 'text text' 1fr / auto minmax(0, 1fr); gap: 4px 14px; padding: 10px 24px 10px 0; }
-  .ls:not(.blank) .letter { width: 52px; height: 52px; margin-bottom: 6px; border-radius: 14px; font-size: 1.875rem; }
+  .ls:not(.blank) .letter { width: 52px; height: 52px; margin-bottom: 6px; border-radius: 14px; font-size: min(1.875rem, 39px); }
   .ls:not(.blank) .ls-n { font-size: 2.875rem; margin-bottom: 6px; letter-spacing: -0.045em; }
   .ls:not(.blank) .ls-name { font-size: 1rem; }
   .ls:not(.blank) .ls-text { display: block; align-self: start; color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
@@ -42,7 +49,7 @@
 /* On a low screen the letters give way, so that the whole of them stays in sight beside the questions. */
 @media (min-width: 1024px) and (max-height: 759px) {
   .ls.tall .ls-one { padding: 12px 0; }
-  .ls.tall .letter { width: 48px; height: 48px; border-radius: 13px; font-size: 1.75rem; }
+  .ls.tall .letter { width: 48px; height: 48px; border-radius: 13px; font-size: min(1.75rem, 36px); }
   .ls.tall .ls-n { font-size: 2.75rem; }
 }
 @media (hover: hover) {

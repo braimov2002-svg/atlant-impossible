@@ -38,6 +38,7 @@
 .pg-dock { position: sticky; z-index: 10; bottom: calc(var(--bar) + env(safe-area-inset-bottom)); display: grid; margin: 4px calc(var(--gap) * -1) -40px; padding: 10px var(--gap) 12px; border-top: 1px solid var(--line); background: var(--paper); }
 .public .pg-dock { bottom: 0; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
 .pg-dock > p { display: none; }
+@media (max-height: 20em) { .pg-dock { position: static; } }
 .pg-dock > div { display: grid; gap: 6px; }
 
 /* --- the headings to go to ------------------------------------------------- */

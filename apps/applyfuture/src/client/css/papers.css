@@ -3,7 +3,7 @@
 /* --- the answer ---------------------------------------------------------- */
 .pa-answer { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 14px; padding: clamp(22px, 5vw, 44px); }
 /* Beside the list of a small laptop «17 документов» would be wider than the panel. */
-.pa-answer > .answer { font-size: min(clamp(2.75rem, 1.9rem + 4vw, 4.75rem), 20cqi); }
+.pa-answer > .answer { font-size: min(clamp(2.75rem, 1.9rem + 4vw, 4.75rem), 16.5cqi); }
 .pa-answer > .btn { margin-top: 10px; }
 .pa-progress { display: grid; gap: 6px; width: min(100%, 440px); font-weight: 600; }
 .pa-progress .st-dot { transition: background-color 0.3s, border-color 0.3s; }
@@ -90,7 +90,7 @@
 .pa-tools { display: flex; justify-content: center; gap: 4px; }
 .pa-tools button { flex: 0 1 112px; display: grid; justify-items: center; align-content: start; gap: 4px; min-height: 56px; padding: 6px 2px; border-radius: 8px; font-size: 0.875rem; font-weight: 600; line-height: 1.2; text-align: center; }
 @media (hover: hover) { .pa-tools button:hover { background: var(--tint); } }
-.pa-tools button:disabled { opacity: 0.4; cursor: not-allowed; }
+.pa-tools :is(:disabled, [aria-disabled='true']) { opacity: 0.4; cursor: not-allowed; }
 .pa-file { flex-wrap: wrap; padding: 12px 14px; border-radius: 12px; background: var(--tint); overflow-wrap: anywhere; }
 /* A name too long for one line beside the button gets the line to itself. */
 .pa-file > .row-main { flex-basis: 180px; }

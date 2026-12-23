@@ -8,7 +8,7 @@ import type { Dashboard, LogAction, StudentDetail, StudentRow, Thread } from '..
 import { inCare, logAccess, logLook, needStudent, openable, visible } from '../access';
 import { appRows, LETTER_WAITS, withUs } from '../apps';
 import { staffOnly } from '../auth';
-import { queueStmt } from '../catalog';
+import { queueStmt, READY } from '../catalog';
 import { all, bad, body, first, paramId, stmt, text, type Ctx, type Env, type P, type User } from '../db';
 import { readProfile } from '../profiles';
 import { docsOf } from './documents';
@@ -135,7 +135,7 @@ app.get('/dashboard', async (c) => {
   const months = monthsTo(today);
   const [may, open] = [openable(me, true), openable(me)];
   const see = visible(me);
-  const [urgent, [work, rest, data, closing]] = await Promise.all([
+  const [urgent, [work, rest, data, closing, ready]] = await Promise.all([
     firstRows(c, 'applications a', `${WORK} AND ${may.sql}`, may.params, SOONEST, 10),
     db.batch([
       // All applications in one go, each of them read once. Each counts in the month it was sent and in the month of the answer.
@@ -168,6 +168,8 @@ app.get('/dashboard', async (c) => {
           ORDER BY a.close_on, a.id LIMIT 50`,
         today, addDays(today, 30), ...open.params,
       ),
+      // One country after the other, as at the data desk.
+      ...(me.role === 'admin' ? [stmt(db, `SELECT c.code AS country, count(*) AS n FROM countries c JOIN institutions i ON i.country = c.code WHERE ${READY('i')} GROUP BY c.code ORDER BY c.wave, c.name_en LIMIT 1`)] : []),
     ]),
   ]);
   const { waiting, late, student, at_university, ...by } = work.results[0] as Dashboard['counts'] & Record<string, string>;
@@ -177,6 +179,7 @@ app.get('/dashboard', async (c) => {
     counts: { waiting, late, student, at_university, requests, threads, letters },
     students,
     data: data.results[0] as Dashboard['data'],
+    ready: ready?.results[0] as Dashboard['ready'],
     closing: (closing.results as Dashboard['closing']).map((x) => ({ ...x, ours: !!x.ours, close_sure: !!x.close_sure })),
     results: months.map((month) => {
       const [sent, taken, rejected] = JSON.parse(by[month]) as number[];
@@ -200,6 +203,7 @@ interface Row {
   percent: number | null;
   manager_id: number | null;
   manager: string | null;
+  staff: string;
   applications: number;
   status: Status | null;
   created_at: string;
@@ -209,16 +213,17 @@ function studentRows(me: User): { sql: string; params: P[] } {
   const may = openable(me);
   return {
     sql: `SELECT u.id, u.name, u.email, u.find, p.percent, u.manager_id, w.name AS manager, u.created_at, u.seen_at,
+                 (SELECT json_group_array(json_object('id', k.id, 'name', k.name)) FROM users k WHERE k.id IN (SELECT a.staff_id FROM applications a WHERE a.user_id = u.id AND ${BUSY} AND ${may.sql})) AS staff,
                  (SELECT count(*) FROM applications a WHERE a.user_id = u.id AND ${may.sql}) AS applications,
                  (SELECT a.status FROM applications a WHERE a.user_id = u.id AND ${may.sql} ORDER BY ${ATTENTION} LIMIT 1) AS status
             FROM users u LEFT JOIN profiles p ON p.user_id = u.id LEFT JOIN users w ON w.id = u.manager_id`,
-    params: [...may.params, ...may.params],
+    params: [...may.params, ...may.params, ...may.params],
   };
 }
-const studentRow = ({ find, manager_id, manager, percent, ...r }: Row): StudentRow => {
+const studentRow = ({ find, manager_id, manager, staff, percent, ...r }: Row): StudentRow => {
   // The profile is sealed; the digits at the end of users.find are the same number.
   const phone = / (\d+)$/.exec(find)?.[1];
-  return { ...r, phone: phone ? `+${phone}` : '', percent: percent ?? 0, manager: manager_id ? { id: manager_id, name: manager ?? '' } : null };
+  return { ...r, phone: phone ? `+${phone}` : '', percent: percent ?? 0, manager: manager_id ? { id: manager_id, name: manager ?? '' } : null, staff: JSON.parse(staff) };
 };
 
 app.get('/students', async (c) => {

@@ -413,7 +413,8 @@ describe('documents and applications', () => {
     expect(await many('SELECT document_id, replaced_at IS NULL AS now FROM application_docs WHERE application_id = ? AND key = ? ORDER BY id', id, 'photo:main')).toEqual([
       { document_id: old, now: 0 }, { document_id: fresh, now: 1 },
     ]);
-    expect(await one(`SELECT kind FROM notifications WHERE user_id = ? ORDER BY id DESC`, admin.id)).toEqual({ kind: 'fixed' });
+    // Whoever sent it back hears that it has been put right, and not somebody who has never seen it.
+    expect(await many(`SELECT user_id FROM notifications WHERE kind = 'fixed' AND link = ?`, `/staff/queue/${id}`)).toEqual([{ user_id: staff.id }]);
   });
 
   it('a better version uploaded while we check is taken at once; a sent application keeps what was sent', async () => {

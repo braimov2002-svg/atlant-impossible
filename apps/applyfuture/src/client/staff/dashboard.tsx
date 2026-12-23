@@ -51,7 +51,7 @@ export default function DashboardPage() {
 }
 
 /** No application has come yet: then the catalog is our work. */
-const Quiet = ({ d }: { d: Dashboard }) => <div className="dk-first"><Now d={d} /><DataPart data={d.data} /></div>;
+const Quiet = ({ d }: { d: Dashboard }) => <div className="dk-first"><Now d={d} /><DataPart d={d} /></div>;
 
 /** The one sentence with the numbers that matter, and the button for the most urgent thing. */
 function Now({ d }: { d: Dashboard }) {
@@ -79,8 +79,9 @@ function Now({ d }: { d: Dashboard }) {
 }
 
 /** What waits besides the applications: only where there is something. */
-function Side({ d: { counts: n, data } }: { d: Dashboard }) {
+function Side({ d }: { d: Dashboard }) {
   const t = useT(desk);
+  const n = d.counts;
   const q = useGet<{ letters: (Letter & { student: Person })[] }>(n.letters ? '/letters' : null);
   const letters = q.data?.letters ?? [];
   const [all, setAll] = useState(false);
@@ -104,7 +105,7 @@ function Side({ d: { counts: n, data } }: { d: Dashboard }) {
           <ErrorLine error={q.error} />
         </Section>
       )}
-      <DataPart data={data} />
+      <DataPart d={d} />
     </>
   );
 }

@@ -407,7 +407,8 @@ export async function docRejected(c: Ctx, doc: { id: number; user_id: number; ty
     stmts: [
       // Which ones it is looked up here: the student may be sending one, or a colleague moving one on, right now.
       stmt(db, `INSERT INTO events (application_id, user_id, kind, status, doc, note) SELECT a.id, ?3, 'status', 'fix', ?4, ?5 FROM applications a WHERE ${uses}`, doc.user_id, doc.id, me, doc.type, doc.reason),
-      stmt(db, `UPDATE applications AS a SET status = 'fix', updated_at = datetime('now') WHERE ${uses}`, doc.user_id, doc.id),
+      // Whoever sends it back keeps it, if nobody does: they are the one to hear when the student has put it right.
+      stmt(db, `UPDATE applications AS a SET status = 'fix', staff_id = coalesce(staff_id, ?3), updated_at = datetime('now') WHERE ${uses}`, doc.user_id, doc.id, me),
       ...others.map((a) => noticeStmt(db, { to: a.staff_id, kind: 'student_step', params: { uni: a.uni, status: 'fix', student: a.student }, link: `/staff/queue/${a.id}` })),
     ],
     tell: others.map((a) => a.staff_id),

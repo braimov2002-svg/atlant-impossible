@@ -9,7 +9,7 @@ import type { DataCountry, DataDesk, DataGroup, DataLine, DataReport, FactRef, F
 import { refreshDrafts } from '../apps';
 import { adminOnly, staffOnly } from '../auth';
 import {
-  activeStmt, blocksOf, changeRow, detail, FACTS, factOf, LATER, lift, LOOK, OLD, packs, parentOf, placesOf, queueStmt, RECOGNISED, renew, stopWhen, touch, unchanged, visaOf, wasStopped, whole, type FactDb,
+  activeStmt, blocksOf, changeRow, detail, FACTS, factOf, LATER, lift, LOOK, OLD, packs, parentOf, placesOf, queueStmt, READY, renew, stopWhen, touch, unchanged, visaOf, wasStopped, whole, type FactDb,
 } from '../catalog';
 import { all, bad, badWith, body, first, idOf, later, link, longText, need, paramId, parse, stmt, text, type Ctx, type Env, type P } from '../db';
 import { draftFile, importDraft } from '../drafts';
@@ -70,7 +70,7 @@ const countries = async (db: D1Database, where = '1 = 1', ...p: P[]): Promise<Da
   (await all<CountryDb>(
     db,
     `SELECT c.*, count(i.id) AS institutions, count(i.id) FILTER (WHERE i.state = 'published') AS published, coalesce(sum(i.active), 0) AS active, coalesce(sum(i.programs), 0) AS programs,
-            count(i.id) FILTER (WHERE i.state = 'draft' AND i.confirmed > 0 AND i.drafts = 0 AND ${RECOGNISED('i')}) AS ready,
+            count(i.id) FILTER (WHERE ${READY('i')}) AS ready,
             coalesce(sum(i.confirmed), 0) AS confirmed, coalesce(sum(i.drafts), 0) + (SELECT count(*) FROM country_visa_rules v WHERE v.country = c.code AND v.state = 'draft') AS drafts,
             (SELECT count(*) FROM country_watch w WHERE w.country = c.code) AS watching
        FROM countries c LEFT JOIN institutions i ON i.country = c.code WHERE ${where} GROUP BY c.code ORDER BY c.wave, c.name_en`,

@@ -343,6 +343,19 @@ describe('the dashboard', () => {
     await sql('DELETE FROM country_visa_rules');
   });
 
+  it('tells an administrator, who alone can do it, that a university is ready to be published', async () => {
+    const { id } = await uni();
+    const ready = async (who: Who) => (await board(who.c)).ready;
+    expect(await ready(admin)).toBeUndefined();
+    await sql(`UPDATE institutions SET state = 'draft' WHERE id = ?`, id);
+    await renew(env.DB, id);
+    expect(await ready(admin)).toEqual({ country: 'KR', n: 1 });
+    expect(await ready(staff)).toBeUndefined();
+    await sql(`UPDATE programs SET state = 'draft' WHERE institution_id = ?`, id);
+    await renew(env.DB, id);
+    expect(await ready(admin)).toBeUndefined();
+  });
+
   it('names the closing days of the next 30 days', async () => {
     const place = await uni('Sejong University');
     const s = await learner('Malika Karimova', { manager: staff.id });
@@ -400,10 +413,21 @@ describe('students', () => {
     // The newest first.
     expect(ids(list)).toEqual([plain.id, s.id]);
     expect(list[1]).toEqual({
-      id: s.id, name: 'Malika Karimova', email: s.email, phone: '+998901234567', percent: 100, manager: { id: staff.id, name: 'Xodim' },
+      id: s.id, name: 'Malika Karimova', email: s.email, phone: '+998901234567', percent: 100, manager: { id: staff.id, name: 'Xodim' }, staff: [],
       applications: 3, status: 'preparing', created_at: expect.any(String), seen_at: null,
     });
     expect(list[0]).toMatchObject({ phone: '', percent: 0, applications: 0, status: null });
+  });
+
+  it('name who keeps the applications, as long as those are not over', async () => {
+    const s = await learner();
+    await put(s.id, 'preparing', { staff_id: staff.id });
+    await put(s.id, 'fix', { staff_id: staff.id });
+    await put(s.id, 'rejected', { staff_id: other.id });
+    expect((await students(admin.c)).students).toMatchObject([{ manager: null, staff: [{ id: staff.id, name: 'Xodim' }] }]);
+    // A colleague's work is not told to somebody who cannot open it.
+    await put(s.id, 'submitted');
+    expect((await students(other.c)).students).toMatchObject([{ staff: [] }]);
   });
 
   it('show our own work before the student\'s step, and that before what the university is thinking about', async () => {

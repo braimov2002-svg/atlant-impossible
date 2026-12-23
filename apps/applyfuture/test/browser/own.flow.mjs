@@ -409,6 +409,13 @@ export default {
     await m.open(`/staff/queue/${a.id}`);
     await m.sees(/^Qabul .+ yopilgan$/);
     await m.sees(/^Talabadan o‘z vaqtida topshirgan-topshirmaganini so‘rang/);
+
+    // Back with the student, and still not marked: that is no time to say that nothing is waiting for us.
+    await giveBack(t, a.id);
+    await m.open(`/staff/queue/${a.id}`);
+    await m.sees('Hali topshirildi deb belgilanmagan.');
+    await m.sees(/^Qabul .+ yopilgan$/);
+    await m.sees(/^Talabadan o‘z vaqtida topshirgan-topshirmaganini so‘rang/);
   },
 
   'the first page calls nothing on track that is late': async (t) => {

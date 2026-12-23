@@ -223,6 +223,14 @@ export default {
     await g.open(ENGLISH);
     await g.sees('Wait until applications open');
     await g.sees('Applications are not open yet. You can get yours ready here already.');
+    // Nor when the university has not published the days yet: they can find out no more than we do.
+    await alter(g, (u) => {
+      const p = programOf(u, ENGLISH);
+      p.intakes = [{ ...p.intakes[0], open: null, close: null, docs_by: null }];
+    });
+    await g.open(ENGLISH);
+    await g.sees('Wait for the next intake');
+    await g.sees('Applications are not open yet. You can get yours ready here already.');
     await g.press('Start an application');
     await g.at(/^\/register\?next=/);
   },

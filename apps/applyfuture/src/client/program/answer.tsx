@@ -1,7 +1,7 @@
 // The answer of the card: can they get in, what is left to do, and the one button that does it. On a computer it
 // stays beside the facts; on a phone it comes first, and the button waits above the menu.
 import type { ReactNode } from 'react';
-import type { Found } from '../../shared/find';
+import { onlyDays, type Found } from '../../shared/find';
 import { tashkentToday } from '../../shared/dates';
 import { openIntakes } from '../../shared/rounds';
 import type { AppRow, Catalog, Place } from '../../shared/types';
@@ -79,9 +79,8 @@ function toCondition() {
 function reason(x: Found): 'course' | 'no' | 'wait' | 'ask' | 'c' {
   if (firstOf(x)) return 'course';
   if (x.group === 'no') return 'no';
-  const open = x.checks.filter((c) => !c.soft && (c.state === 'lack' || c.state === 'ask'));
-  if (open.every((c) => c.key === 'window' && c.state === 'lack')) return 'wait';
-  return open.some((c) => c.key !== 'window' && c.state === 'lack') ? 'c' : 'ask';
+  if (onlyDays(x)) return 'wait';
+  return x.checks.some((c) => !c.soft && c.key !== 'window' && c.state === 'lack') ? 'c' : 'ask';
 }
 
 /** The one thing to press here, in the panel or in the dock; null: nothing yet but the steps. */

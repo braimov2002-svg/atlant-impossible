@@ -82,7 +82,11 @@
     for (;;) {
       try {
         const job = await (await fetch(`${desk}/next`)).json();
-        if (!job.do) continue;
+        // Asking without a pause keeps a slow phone from doing anything else.
+        if (!job.do) {
+          await sleep(200);
+          continue;
+        }
         const answer = await Promise.resolve().then(() => can[job.do](job)).then((value) => ({ value }), (e) => ({ error: String(e?.message ?? e) }));
         await fetch(`${desk}/done`, { method: 'POST', body: JSON.stringify({ id: job.id, ...answer }) });
       } catch {

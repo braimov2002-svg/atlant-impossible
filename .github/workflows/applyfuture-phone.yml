@@ -109,7 +109,7 @@ jobs:
     name: iPhone
     # Capacitor 9 wants Xcode 27. There are few such machines: one that is being waited for is not given up for a newer push.
     runs-on: xcode-27
-    timeout-minutes: 80
+    timeout-minutes: 70
     concurrency:
       group: applyfuture-iphone-${{ github.ref }}
       cancel-in-progress: false
@@ -147,6 +147,11 @@ jobs:
           /usr/libexec/PlistBuddy -c 'Add :NSAppTransportSecurity dict' -c 'Add :NSAppTransportSecurity:NSAllowsArbitraryLoads bool true' App/Info.plist
           xcodebuild -project App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/app" ARCHS=arm64 CODE_SIGN_IDENTITY=- build > "$RUNNER_TEMP/build.log" 2>&1 || { grep -n "error:\|warning: .*App/App" "$RUNNER_TEMP/build.log" | head -40; tail -40 "$RUNNER_TEMP/build.log"; exit 1; }
           grep "warning:" "$RUNNER_TEMP/build.log" | grep "App/App" | sort -u | head -20 || true
+      - name: Build the finger and the eye of the walk
+        working-directory: apps/applyfuture-mobile/test/ios
+        run: |
+          xcodebuild build-for-testing -project Finger.xcodeproj -scheme Finger -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/finger" ARCHS=arm64 CODE_SIGN_IDENTITY=- > "$RUNNER_TEMP/finger-build.log" 2>&1 || { grep -n "error:" "$RUNNER_TEMP/finger-build.log" | head -20; tail -20 "$RUNNER_TEMP/finger-build.log"; exit 1; }
+          swiftc -O read.swift -o "$RUNNER_TEMP/read"
       - name: Switch a phone on
         run: |
           id=$(xcrun simctl list devices available -j | node -e 'const d = JSON.parse(require("fs").readFileSync(0)).devices; const all = Object.entries(d).filter(([k]) => k.includes("iOS")).sort(([a], [b]) => a.localeCompare(b, "en", { numeric: true })).at(-1)[1].filter((x) => /^iPhone \d+$/.test(x.name)); console.log((all.at(-1) ?? Object.values(d).flat().find((x) => x.name.startsWith("iPhone"))).udid)')
@@ -157,10 +162,10 @@ jobs:
           echo "::notice title=The machine with server and phone::$(memory_pressure -Q | tail -1), load $(sysctl -n vm.loadavg), disk $(df -h / | tail -1 | awk '{print $4}') free"
       - name: Use the app
         run: |
-          (xcodebuild test -project apps/applyfuture-mobile/test/ios/Finger.xcodeproj -scheme Finger -destination "id=$PHONE" -derivedDataPath "$RUNNER_TEMP/finger" CODE_SIGN_IDENTITY=- > finger.log 2>&1 &)
-          xcrun simctl spawn "$PHONE" log stream --level debug --predicate 'process == "App"' > app.log 2>&1 &
-          node apps/applyfuture-mobile/test/phone.mjs ios --shots shots || { grep -v "Performance Diagnostic\|Synchronous URL" finger.log | tail -30 | cut -c1-400; exit 1; }
-        timeout-minutes: 48
+          (xcodebuild test-without-building -project apps/applyfuture-mobile/test/ios/Finger.xcodeproj -scheme Finger -destination "id=$PHONE" -derivedDataPath "$RUNNER_TEMP/finger" > finger.log 2>&1 &)
+          xcrun simctl spawn "$PHONE" log stream --predicate 'process == "App"' > app.log 2>&1 &
+          READ="$RUNNER_TEMP/read" node apps/applyfuture-mobile/test/phone.mjs ios --shots shots || { grep -v "Performance Diagnostic\|Synchronous URL" finger.log | tail -30 | cut -c1-400; exit 1; }
+        timeout-minutes: 36
       - name: Switch everything off
         # Left running, it has kept the machine from handing over the files and from ending the job.
         if: always()

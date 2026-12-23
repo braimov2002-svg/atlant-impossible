@@ -1,7 +1,8 @@
 // The app on a simulated phone, driven from here the way a person uses it.
 //   node test/phone.mjs android|ios [--api http://127.0.0.1:8791] [--shots <folder>]
 // Before: the demo server on --api (apps/applyfuture/scripts/demo.mjs), a phone that is switched on, and on it the app built
-// for this (APPLY_SITE, scripts/www.mjs --check). On the iPhone also test/ios/Finger.swift, started in the background.
+// for this (APPLY_SITE, scripts/www.mjs --check). On the iPhone also test/ios/Finger.swift, started in the background, and
+// READ, the program made of test/ios/read.swift.
 //
 // Between the app and the server stands a desk on port 8790. It passes everything on, shows the pages of the site to the phone's
 // browser, and gives out the work: test/inside.js does it on the pages, a finger on what the phone itself puts over them.
@@ -39,11 +40,14 @@ const queues = { inside: [], finger: [] };
 const browsed = [];
 const waiting = new Map();
 let last = 0;
+/** Who has asked for work already. */
+const there = new Set();
 createServer((req, res) => {
   const url = new URL(req.url, 'http://desk');
   const at = url.pathname.match(/^\/check\/(inside|finger)\/(next|done)$/);
   if (at) {
     res.setHeader('access-control-allow-origin', '*');
+    there.add(at[1]);
     if (at[2] === 'next') return void res.end(JSON.stringify(queues[at[1]].shift() ?? {}));
     let body = '';
     req.on('data', (d) => (body += d));
@@ -130,24 +134,34 @@ const android = {
   },
 };
 const sim = (...a) => say('xcrun', 'simctl', ...a);
-/** A picture of the screen takes it up to a minute. */
-const finger = async (what, ...names) => {
-  const did = await give('finger', { do: what, names }, 240);
-  if (names.length) told(`  the finger: ${what} ${names.join(' or ')}: ${did}`);
-};
+const screenFile = join(tmpdir(), 'apply-screen.png');
+const finger = async (what, place = {}) => told(`  the finger: ${what}${place.name ? ` «${place.name}»` : ''}${place.x ? ` at ${place.x.toFixed(2)}, ${place.y.toFixed(2)}` : ''} (${await give('finger', { do: what, ...place }, 60)})`);
 const ios = {
   opens: () => sim('launch', 'booted', APP),
   closes: () => sim('terminate', 'booted', APP),
   link: (url) => sim('openurl', 'booted', url),
   dark: (on) => sim('ui', 'booted', 'appearance', on ? 'dark' : 'light'),
   async shot() {
-    const file = join(tmpdir(), 'apply-screen.png');
-    await sim('io', 'booted', 'screenshot', '--type=png', file);
-    return readFileSync(file);
+    await sim('io', 'booted', 'screenshot', '--type=png', screenFile);
+    return readFileSync(screenFile);
   },
   back: () => finger('back'),
-  waits: (names) => finger('sees', ...names),
-  taps: (...names) => finger('tap', ...names),
+  /** Where one of these names stands, in parts of the screen. */
+  async waits(names, seconds = 30) {
+    let all = [];
+    const seen = async () => {
+      await this.shot();
+      all = JSON.parse(await say(process.env.READ, screenFile));
+      // The sign beside a word is sometimes read as a letter or two.
+      return names.map((name) => all.find((n) => n.name.length < name.length + 5 && new RegExp(`\\b${name}\\b`, 'i').test(n.name))).find(Boolean);
+    };
+    return until(`${names}`, seen, seconds).catch((e) => Promise.reject(new Error(`${e.message}. On the screen: ${JSON.stringify(all.map((n) => n.name))}`)));
+  },
+  /** The button is a word or only a sign, as the version of the phone wants it; then it stands in this corner. */
+  async tapsOr([x, y], ...names) {
+    const place = await this.waits(names, 6).catch((e) => told(`  ${e.message}`) ?? { x, y, name: 'the sign in the corner' });
+    await finger('touch', place);
+  },
 };
 const phone = { android, ios }[KIND];
 check(phone, 'Which phone? android or ios');
@@ -156,7 +170,8 @@ check(phone, 'Which phone? android or ios');
 
 mkdirSync(SHOTS, { recursive: true });
 // The log of a machine that is given up is lost; what was seen until then is written down at once.
-const told = (line) => {
+const told = (text) => {
+  const line = `${new Date().toISOString().slice(11, 19)} ${text}`;
   console.log(line);
   appendFileSync(join(SHOTS, 'steps.txt'), `${line}\n`);
 };
@@ -179,7 +194,12 @@ const steps = {
     // One after the other: the second opens only when the first has gone.
     for (const [name, path] of [['Terms of use', '/terms'], ['Personal data', '/privacy']]) {
       await app('press', { name });
-      await until(`the browser of the phone with ${path}`, () => browsed.includes(path));
+      // A new phone's browser first wants to know who uses it.
+      const asked = async () => {
+        if (browsed.includes(path)) return true;
+        if (KIND === 'android') for (const n of await screen()) if (n.names.some((x) => ['Use without an account', 'No thanks', 'Got it'].includes(x))) await adb('shell', 'input', 'tap', `${Math.round(n.x)}`, `${Math.round(n.y)}`);
+      };
+      await until(`the browser of the phone with ${path}`, asked, 60);
       if (KIND === 'android') await until('a browser over the app', async () => (await phone.front()) !== APP);
       await sleep(4000);
       await shot(`beside-the-app${path.replace('/', '-')}`);
@@ -188,11 +208,8 @@ const steps = {
         await until('the app again', async () => (await phone.front()) === APP);
         continue;
       }
-      await phone.taps('Done', 'Close').catch(async (e) => {
-        told(`  the button that closes it was not found, so it is pushed away: ${e.message}`);
-        await finger('down');
-      });
-      await sleep(1500);
+      await finger('down');
+      await phone.waits(['Create an account']);
     }
     await shot('beside-the-app-closed');
     await app('at', { path: '/register' });
@@ -247,10 +264,10 @@ const steps = {
   async 'the phone opens it in its own reader'() {
     await app('press', { name: 'Open' });
     if (KIND === 'ios') {
-      await phone.waits(['Done', 'Close']);
-      await sleep(1500);
+      await sleep(4000);
       await shot('reader');
-      return void (await phone.taps('Done', 'Close'));
+      await phone.tapsOr([0.09, 0.09], 'Done', 'Close');
+      return void (await phone.waits(['Download']));
     }
     // A phone without a program for such files is told so.
     const what = await Promise.any([
@@ -268,7 +285,8 @@ const steps = {
     await app('press', { name: 'Download' });
     await sleep(2500);
     await shot('saving');
-    await phone.taps('Save', 'Move', 'Copy', 'Add', 'Open');
+    if (KIND === 'ios') await phone.tapsOr([0.91, 0.09], 'Save', 'Move', 'Copy', 'Add');
+    else await phone.taps('Save', 'Move', 'Copy', 'Add', 'Open');
     await app('sees', { text: 'Saved' });
     const [sizes, where] = KIND === 'ios'
       ? [await say('find', `${process.env.HOME}/Library/Developer/CoreSimulator/Devices`, '-path', '*File Provider Storage*', '-name', 'Passport*.pdf', '-exec', 'stat', '-f', '%z', '{}', ';'), 'on the iPhone']
@@ -342,9 +360,12 @@ const steps = {
   },
 };
 
+// The finger is an app too. It comes to the front when it starts, and what lies behind it falls asleep: so it starts first.
+if (KIND === 'ios') await until('the finger', () => there.has('finger'), 420);
+
 let failed = 0;
 const names = Object.keys(steps);
-const end = Date.now() + (KIND === 'ios' ? 40 : 25) * 60_000;
+const end = Date.now() + 25 * 60_000;
 for (const [name, step] of Object.entries(steps)) {
   // A machine for this is waited for by others too: where the app does not even open, or everything takes for ever, there is nothing more to learn.
   if ((failed && name === names[1]) || Date.now() > end) {

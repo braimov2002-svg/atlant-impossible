@@ -168,6 +168,7 @@ const DOORS: Record<string, Line[]> = {
   'POST /auth/me': [['signedIn', () => ({ body: { lang: 'uz' } })]],
   'POST /auth/verify/send': [['signedIn', () => ({ gets: 'mail_off' })]],
   'POST /auth/verify': [['signedIn', async (me) => ({ body: { token: await makeLink(env, me.id, 'verify', 5, await addressOf(me.id)) } })]],
+  'GET /auth/export': [['students']],
   'POST /auth/delete': [['students', () => ({ body: { password: 'not this one' }, gets: 'bad_current' })]],
 
   'GET /catalog': [['anybody']],

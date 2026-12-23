@@ -35,7 +35,7 @@ interface Row {
 }
 
 /** Letters opened and ready for the screen, the newest first. `where` speaks of `l`, its student `u` and its application `a`. */
-export async function readLetters(env: Bindings, where: string, params: P[]): Promise<{ letter: Letter; student: Person; university: string }[]> {
+export async function readLetters(env: Bindings, where: string, params: P[], limit = 100): Promise<{ letter: Letter; student: Person; university: string }[]> {
   const rows = await all<Row>(
     env.DB,
     `SELECT l.id, l.application_id, l.source, l.sender, l.subject, l.body, l.suggested, l.handled_at IS NOT NULL AS handled, l.created_at,
@@ -43,7 +43,7 @@ export async function readLetters(env: Bindings, where: string, params: P[]): Pr
             (SELECT json_group_array(json_object('id', f.id, 'name', f.name, 'mime', f.mime, 'size', f.size))
                FROM letter_files lf JOIN files f ON f.id = lf.file_id WHERE lf.letter_id = l.id) AS files
        FROM letters l JOIN users u ON u.id = l.user_id LEFT JOIN applications a ON a.id = l.application_id
-      WHERE l.body != '' AND ${where} ORDER BY l.id DESC LIMIT 100`,
+      WHERE l.body != '' AND ${where} ORDER BY l.id DESC LIMIT ${limit}`,
     ...params,
   );
   return Promise.all(

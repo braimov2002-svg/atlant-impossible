@@ -51,6 +51,9 @@ export const settings = dict({
   newer: ['{v}. Yangisi chiqdi: {next}', '{v}. Вышла новая: {next}', '{v}. There is a newer one: {next}'],
   privacy: ["Shaxsiy ma'lumotlaringiz", 'Ваши персональные данные', 'Your personal data'],
   privacy_sub: ["Nimani saqlaymiz va kim ko'radi", 'Что мы храним и кто это видит', 'What we keep and who sees it'],
+  mine: ["Ma'lumotlaringizni yuklab olish", 'Скачать свои данные', 'Download your data'],
+  mine_sub: ['Hujjatlar, profil, arizalar va yozishmalar bitta ZIP faylda', 'Документы, профиль, заявки и переписка в одном ZIP-файле', 'Documents, profile, applications and messages in one ZIP file'],
+  mine_busy: ['{total} tadan {n}-hujjat', 'Документ {n} из {total}', 'Document {n} of {total}'],
   terms: ['Foydalanish shartlari', 'Условия использования', 'Terms of use'],
 
   // leaving

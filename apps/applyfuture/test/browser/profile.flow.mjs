@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { unzipSync } from 'fflate';
 const field = (p, label) => p.page.getByLabel(label).filter({ visible: true }).first();
 /** A date is three fields. */
 const day = async (p, label, date) => {
@@ -361,6 +363,28 @@ export default {
     await s.sees('Kirish');
     t.check(!(await waiting(s)), 'a file nobody used should be gone too');
     t.check(!asked.some((x) => /applications|documents/.test(x)), 'home should not open once more for somebody who has left');
+  },
+
+  'somebody takes along all that we have of them': async (t) => {
+    const s = await t.student({ profile: true });
+    const a = await t.application(s, { sent: true });
+    const m = await t.member();
+    const letter = Buffer.from('Offer letter of the university');
+    const { id: file } = await m.api('POST', '/files', Buffer.concat([Buffer.from('%PDF-1.4\n'), letter]), { 'x-name': 'offer.pdf', 'x-size': String(letter.length + 9), 'content-type': 'application/octet-stream' });
+    await m.api('POST', `/applications/${a.id}/letters`, { subject: 'Offer', body: 'Welcome', file });
+    await s.open('/settings');
+    const [got] = await Promise.all([s.page.waitForEvent('download'), s.press(/^Ma’lumotlaringizni yuklab olish/)]);
+    t.check(/^ApplyFuture_\d{4}-\d\d-\d\d\.zip$/.test(got.suggestedFilename()), `it is called ${got.suggestedFilename()}`);
+    const { 'ApplyFuture.json': list, ...files } = unzipSync(new Uint8Array(readFileSync(await got.path())));
+    const all = JSON.parse(Buffer.from(list).toString());
+    t.check(all.account.email === s.email && all.profile.person.surname && all.applications[0].sent.profile.person.passport_no, 'the list should say who they are and what they have sent');
+    const named = [...all.documents, ...all.letters.flatMap((l) => l.files)].map((f) => f.name);
+    t.check(named.length > 3 && named.sort().join() === Object.keys(files).sort().join(), `the list names ${named}, and in the file are ${Object.keys(files)}`);
+    t.check(Buffer.from(Object.entries(files).find(([name]) => name.endsWith('_offer.pdf'))[1]).includes(letter), 'the letter should have come whole');
+    await s.page.route('**/api/documents/*/file', (r) => r.fulfill({ status: 503, json: { error: 'server_error' } }));
+    t.allow(/503 GET \/api\/documents\/\d+\/file/);
+    await s.press(/^Ma’lumotlaringizni yuklab olish/);
+    await s.page.locator('.field-error').filter({ visible: true }).waitFor({ timeout: 20000 });
   },
 
   'somebody deletes the account knowing what goes with it': async (t) => {

@@ -366,7 +366,8 @@ const TEXTS = {
   },
   student_step: {
     title: t((p) => `${p.uni}: ${p.statusText.toLowerCase()}`, (p) => `${p.uni}: ${p.statusText.toLowerCase()}`, (p) => `${p.uni}: ${p.statusText.toLowerCase()}`),
-    body: t((p) => p.student, (p) => p.student, (p) => p.student),
+    // What the university has answered, students write down themselves.
+    body: t((p) => (p.own ? `Talaba belgilagan: ${p.student}` : p.student), (p) => (p.own ? `Отметка студента: ${p.student}` : p.student), (p) => (p.own ? `Marked by the student: ${p.student}` : p.student)),
   },
   new_letter: {
     title: t((p) => `Universitet xati: ${p.student}`, (p) => `Письмо университета: ${p.student}`, (p) => `University letter: ${p.student}`),

@@ -650,11 +650,11 @@ describe('to a university the student applies to themselves', () => {
       ['review', true, ''], ['interview', true, ''], ['accepted', true, ''], ['enrolled', true, ''],
     ]);
     // Nobody is told what they have done themselves; whoever takes care of the student is, without a mail.
-    const told = (who: number, kind: string) => many(`SELECT json_extract(params, '$.status') s, mail FROM notifications WHERE user_id = ? AND kind = ? AND link LIKE '%/${id}' ORDER BY id`, who, kind);
+    const told = (who: number, kind: string) => many(`SELECT json_extract(params, '$.status') s, json_extract(params, '$.own') own, mail FROM notifications WHERE user_id = ? AND kind = ? AND link LIKE '%/${id}' ORDER BY id`, who, kind);
     expect((await told(s.id, 'status')).map((x) => x.s)).toEqual(['submitted', 'preparing']);
     const heard = await told(staff.id, 'student_step');
     expect(heard.map((x) => x.s)).toEqual(['sent', 'mailed', 'review', 'fix', 'review', 'interview', 'accepted', 'enrolled']);
-    expect(heard.slice(0, -1).every((x) => x.mail === 0)).toBe(true);
+    expect(heard.slice(0, -1).every((x) => x.mail === 0 && x.own === 1)).toBe(true);
   });
 
   it('is told, when it is ready, that and by when they have to submit it', async () => {

@@ -199,7 +199,7 @@ app.post('/:id/mark', studentOnly, async (c) => {
     await move(c, a, to, {
       set, note,
       more: x && to !== 'fix' ? useDocs(db, a.id, x.detail.items) : [],
-      notices: (await staffFor(db, me.id, a.staff_id)).map((id): NewNotice => ({ to: id, kind: 'student_step', params: { uni: x?.detail.university.name ?? uniName(a), status: to, student: me.name }, link: `/staff/queue/${a.id}`, mail: false })),
+      notices: (await staffFor(db, me.id, a.staff_id)).map((id): NewNotice => ({ to: id, kind: 'student_step', params: { uni: x?.detail.university.name ?? uniName(a), status: to, student: me.name, own: 1 }, link: `/staff/queue/${a.id}`, mail: false })),
     });
   }
   return c.json({ ok: true, status: to });

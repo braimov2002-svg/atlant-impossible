@@ -101,6 +101,7 @@ export default {
     const back = await read(m, a);
     const refused = back.items.filter((i) => i.state === 'rejected');
     t.check(back.status === 'fix' && refused.length === 1, 'one paper should be back with the student');
+    t.check(back.staff?.name === 'Jasur Toshmatov', 'whoever refused it should keep it, and hear when it has been put right');
 
     // The reason can still be put better; the old one stands there to begin with.
     await m.open(`${caseOf(a)}?check=${encodeURIComponent(refused[0].key)}`);

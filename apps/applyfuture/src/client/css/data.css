@@ -305,7 +305,7 @@
 }
 
 /* --- wishes of students ------------------------------------------------------- */
-.dl-wishes { container: dl-wishes / inline-size; }
+.dl-wishes { container: dl-wishes / inline-size; overflow-wrap: anywhere; }
 .dl-wish { display: grid; gap: 14px 28px; padding-block: 20px; }
 .dl-wish > * { align-content: start; }
 .dl-who { display: grid; gap: 12px; }

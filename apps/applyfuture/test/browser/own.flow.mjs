@@ -446,7 +446,7 @@ export default {
     await mark(s, a.id, 'sent', 'interview', { interview_at: `${day(4)}T06:00:00.000Z` });
     await s.open(`/apps/${a.id}`);
     await answers(s, 'Qabul qildi', null, 'Universitet allaqachon javob berdi');
-    await says(s, 'Qabul qilindingiz!');
+    await says(s, 'Siz qabul qilindingiz');
   },
 
   'the university closes while we are still checking: nobody has to wait for us, and afterwards our staff ask': async (t) => {

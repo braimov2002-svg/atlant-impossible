@@ -87,7 +87,13 @@ function inWords() {
  * although they do both well in the hands of a person. Here the page itself is asked. What is still loading gives way to a new address.
  */
 function guided(page) {
-  const loaded = (o) => page.waitForFunction(() => !window.leaving && document.readyState === 'complete', null, o);
+  // Asked anew each time: a question that was put before the page changed may be left without an answer for good.
+  const loaded = async ({ timeout = 10_000 } = {}) => {
+    const ask = () => Promise.race([page.evaluate(() => !window.leaving && document.readyState === 'complete').catch(() => false), new Promise((done) => setTimeout(done, 1000, false))]);
+    for (const till = Date.now() + timeout; !(await ask()); await new Promise((done) => setTimeout(done, 100))) {
+      if (Date.now() > till) throw new Error(`the page did not load in ${timeout / 1000} s: ${page.url()}`);
+    }
+  };
   const goto = page.goto.bind(page);
   const again = async (act, tries = 4) => {
     try {
@@ -354,7 +360,8 @@ const next = async (flows) => {
       await Promise.race([f.run(t), new Promise((_, no) => setTimeout(() => no(new Error(`took longer than ${limit / 1000} s`)), limit).unref())]);
       for (const p of t.people) if (p.page.url() !== 'about:blank') await p.ready();
     } catch (e) {
-      trouble.unshift(String(e?.message ?? e).split('\n').slice(0, 6).join('\n      '));
+      const line = String(e?.stack ?? '').match(/[\w-]+\.flow\.mjs:\d+/)?.[0]; // where in the walk it stopped
+      trouble.unshift(`${line ? `${line} ` : ''}${String(e?.message ?? e).split('\n').slice(0, 6).join('\n      ')}`);
     }
     if (trouble.length) {
       failed++;

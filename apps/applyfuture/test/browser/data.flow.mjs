@@ -285,7 +285,7 @@ export default {
     await press(p, PRICE, 'Confirm');
     await p.sees('Students read everything they need about this programme.');
     // What is added here belongs to this programme.
-    await p.press('Add: Document');
+    await p.press('Add a document');
     const form = p.page.locator('.da-form');
     await form.getByLabel('Document', { exact: true }).selectOption({ label: 'Recommendation letter' });
     await p.type(/^Words of the page/, 'A letter of recommendation');

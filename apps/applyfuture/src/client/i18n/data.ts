@@ -337,6 +337,9 @@ export const data = dict({
   s_unsaid_draft: ["Qoralama: sahifada yozilmagan", 'Черновик: на странице этого нет', 'Draft: the page does not say'],
   s_outdated: ['Eskirgan', 'Устарело', 'Out of date'],
   s_soon: ['Tez orada eskiradi', 'Скоро устареет', 'Soon out of date'],
+  s_ends: ['Muddati tugayapti', 'Срок скоро закончится', 'Ends soon'],
+  s_ended: ['Muddati tugagan', 'Срок закончился', 'Its term is over'],
+  until_day: ['oxirgi kuni {day}', 'последний день {day}', 'its last day is {day}'],
   s_again: ["Qayta qarang, kunlari e'lon qilingan bo'lishi mumkin", 'Посмотрите ещё раз: даты могли появиться', 'Look again, the dates may be out by now'],
   on_day: ['{day}da', '{day}', 'on {day}'],
   on_day_by: ['{day}da, {name}', '{day}, {name}', 'on {day} by {name}'],
@@ -415,7 +418,15 @@ export const data = dict({
   why_gone: ["Uni bu orada hamkasbingiz tasdiqlagan yoki o'chirgan.", 'Тем временем коллега это подтвердил или удалил.', 'A colleague has confirmed or deleted it in the meantime.'],
 
   // the form
-  add_x: ["Qo'shish: {x}", 'Добавить: {x}', 'Add: {x}'],
+  add_accreditations: ["Akkreditatsiya qo'shish", 'Добавить аккредитацию', 'Add an accreditation'],
+  add_programs: ["Dastur qo'shish", 'Добавить программу', 'Add a programme'],
+  add_intakes: ["Qabul muddatini qo'shish", 'Добавить срок приёма', 'Add application dates'],
+  add_admission_requirements: ["Talab qo'shish", 'Добавить требование', 'Add a requirement'],
+  add_language_routes: ["Tilni tasdiqlash yo'lini qo'shish", 'Добавить способ подтвердить язык', 'Add a proof of language'],
+  add_tuition_fees: ["To'lov qo'shish", 'Добавить платёж', 'Add a fee'],
+  add_scholarships: ["Grant qo'shish", 'Добавить стипендию', 'Add a scholarship'],
+  add_required_documents: ["Hujjat qo'shish", 'Добавить документ', 'Add a document'],
+  add_country_visa_rules: ["Viza qoidasini qo'shish", 'Добавить визовое правило', 'Add a visa rule'],
   correct_x: ['Tuzatish: {x}', 'Исправить: {x}', 'Correct: {x}'],
   add_fact: ["Ma'lumot qo'shish", 'Добавить данные', 'Add a fact'],
   which_table: ["Bu nima haqida", 'О чём это', 'What it is about'],
@@ -510,7 +521,7 @@ export const data = dict({
   i_country_admin: ['{country} hali talabalarga ochilmagan.', 'Страна ещё не открыта для студентов: {country}.', '{country} is not open for students yet.'],
   i_country_staff: ['{country} hali talabalarga ochilmagan. Uni administrator ochadi.', 'Страна ещё не открыта для студентов: {country}. Открывает администратор.', '{country} is not open for students yet. An administrator opens it.'],
   i_to_country: ['Davlat sahifasi', 'Страница страны', 'Go to the country'],
-  i_compare: ['Solishtirish', 'Сверить', 'Compare it'],
+  i_compare: ['Solishtirish', 'Сверить', 'Compare'],
   i_need_publish: ["E'lon qilish", 'Публикация', 'Publishing'],
   i_need_again: ["Talabalarga yana ko'rsatish", 'Снова показать студентам', 'Showing it again'],
   i_publish_ready_admin: ['Kerakli hamma narsa tasdiqlangan.', 'Всё необходимое подтверждено.', 'Everything it needs is confirmed.'],
@@ -645,6 +656,7 @@ export const data = dict({
   // what students say is wrong
   i_no_reports: ["Javob kutayotgan xabar yo'q", 'Сообщений без ответа нет', 'No report waits for an answer'],
   i_no_reports_text: ["Kimdir bu yerda nimadir noto'g'ri deb yozsa, xabari shu yerda chiqadi.", 'Если кто-то напишет, что здесь что-то неверно, сообщение появится тут.', 'When somebody writes that something here is wrong, the report shows up on this page.'],
+  i_program_gone: ["O'chirilgan dastur", 'Удалённая программа', 'A programme that was deleted'],
   i_answered: ['Javob berilgan xabarlar', 'Отвеченные сообщения', 'Answered reports'],
   i_guest: ['Mehmon', 'Гость', 'A guest'],
   i_report_facts: ['Hozir bizda shunday yozilgan', 'Как это записано у нас', 'What we say now'],
@@ -959,7 +971,7 @@ export const data = dict({
   dl_nobody: ["o'chirilgan hisob", 'удалённый аккаунт', 'a deleted account'],
 
   // the log
-  dl_log: ['Katalog jurnali', 'Журнал каталога', 'Log of the catalog'],
+  dl_log: ["O'zgarishlar tarixi", 'История изменений', 'Change history'],
   dl_log_why: [
     "Talabalar bu ma'lumotlarga tayanadi. Shuning uchun kim nimani ochgani, tasdiqlagani va o'zgartirgani yozib boriladi.",
     'На эти данные полагаются студенты. Поэтому записывается, кто что открывал, подтверждал и менял.',

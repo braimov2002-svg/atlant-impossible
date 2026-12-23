@@ -54,16 +54,17 @@ const SEEN = `(state = 'published' AND EXISTS (SELECT 1 FROM countries c WHERE c
 export const activeStmt = (db: D1Database, where = '1 = 1', ...p: P[]) =>
   stmt(db, `UPDATE institutions SET active = ${SEEN}, updated_at = ${LATER} WHERE active <> ${SEEN} AND ${where}`, ...p);
 
-const one = (t: FactTable, place = 'f', join = '') => `SELECT '${t}' AS tbl, f.id, ${place}.institution_id, f.source_id, f.state, f.checked_at, f.replaces_id FROM ${t} f ${join}`;
+const one = (t: FactTable, place = 'f', join = '') => `SELECT '${t}' AS tbl, f.id, ${place}.institution_id, f.source_id, f.state, f.checked_at, f.replaces_id, ${t === 'accreditations' ? 'f.valid_until' : 'NULL'} AS ends FROM ${t} f ${join}`;
 const EACH = [one('accreditations'), one('programs'), ...PROGRAM_TABLES.map((t) => one(t, 'p', 'JOIN programs p ON p.id = f.program_id'))];
 /** SQL: all rows of facts of institutions, with what every one of them has. In two halves: D1 takes at most five SELECTs in a row. */
 export const FACTS = `(SELECT * FROM (${EACH.slice(0, 4).join(' UNION ALL ')}) UNION ALL SELECT * FROM (${EACH.slice(4).join(' UNION ALL ')}))`;
 /**
  * SQL about a row of facts: out of date, or it will be within a month. (What was said of a start that is over is marked once a day.)
- * Where a start had no days yet (`days`: a row about a start) somebody looks again after a month: they come out one day, and the round must not pass unseen.
+ * Where a start had no days yet somebody looks again after a month: they come out one day, and the round must not pass unseen.
+ * A recognition ends on a day of its own, and with it the institution is gone. `of`: rows of FACTS, or those of a country, which have neither.
  */
-export const OLD = (f: string, days = `${f}.tbl = 'intakes'`) =>
-  `(${f}.state = 'outdated' OR (${f}.state IN ('confirmed', 'unknown') AND ${f}.checked_at < date('now', '+5 hours', CASE WHEN ${f}.state = 'unknown' AND ${days} THEN '-1 month' ELSE '-5 months' END)))`;
+export const OLD = (f: string, of: 'facts' | 'country' = 'facts') =>
+  `(${f}.state = 'outdated' OR (${f}.state IN ('confirmed', 'unknown') AND ${f}.checked_at < date('now', '+5 hours', ${of === 'facts' ? `CASE WHEN ${f}.state = 'unknown' AND ${f}.tbl = 'intakes' THEN '-1 month' ELSE '-5 months' END` : `'-5 months'`}))${of === 'facts' ? ` OR (${f}.state = 'confirmed' AND coalesce(${f}.ends, '9999') < date('now', '+5 hours', '+1 month'))` : ''})`;
 
 /** What the lists of the desk tell of an institution stands beside it: worked out for every look, each would read all facts there are. */
 const COUNTED = {
@@ -266,7 +267,7 @@ const hasTerm = (table: FactTable) => columnsOf(table).includes('term');
 export const queueStmt = (db: D1Database) =>
   stmt(
     db,
-    `SELECT coalesce(sum(drafts), 0) + (SELECT count(*) FROM country_visa_rules f WHERE f.state = 'draft') AS drafts, coalesce(sum(old), 0) + (SELECT count(*) FROM country_visa_rules f WHERE ${OLD('f', '0')}) AS old,
+    `SELECT coalesce(sum(drafts), 0) + (SELECT count(*) FROM country_visa_rules f WHERE f.state = 'draft') AS drafts, coalesce(sum(old), 0) + (SELECT count(*) FROM country_visa_rules f WHERE ${OLD('f', 'country')}) AS old,
             (SELECT count(*) FROM reports WHERE state = 'open') AS reports FROM institutions`,
   );
 

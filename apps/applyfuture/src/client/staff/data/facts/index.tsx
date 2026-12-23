@@ -28,5 +28,5 @@ export function FactsDesk({ of, children }: { of: Place; children: ReactNode }) 
 /** Opens the form for a new fact. With several tables the form itself asks which one it is of. */
 export function AddFact({ tables, parent, source, kind = 'line' }: { tables: FactTable[]; /** The programme it is for. */ parent?: number; source?: number; kind?: 'main' | 'line' | 'quiet' }) {
   const { add, words: { t } } = useDesk();
-  return <Btn size="s" kind={kind} icon="plus" onClick={() => add(tables, { parent, source })}>{tables.length === 1 ? t('add_x', { x: t(tables[0]) }) : t('add_fact')}</Btn>;
+  return <Btn size="s" kind={kind} icon="plus" onClick={() => add(tables, { parent, source })}>{tables.length === 1 ? t(`add_${tables[0]}`) : t('add_fact')}</Btn>;
 }

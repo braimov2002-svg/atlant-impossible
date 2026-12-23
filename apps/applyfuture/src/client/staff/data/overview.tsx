@@ -22,7 +22,7 @@ export default function Overview() {
   const [adding, setAdding] = useState(false);
   const code = asked && !q.data?.countries.some((c) => c.code === asked) ? asked : '';
   return (
-    <Page title={t('catalog')} actions={<Btn kind="line" size="s" icon="clipboard-text" to="/staff/data/log">{t('log')}</Btn>}>
+    <Page title={t('catalog')} actions={<Btn kind="line" size="s" icon="clipboard-text" to="/staff/data/log">{t('dl_log')}</Btn>}>
       <Show q={q} lines={10}>
         {({ countries, queue }) => (!countries.length ? (
           <Empty icon="globe" title={t('dl_no_countries')} action={admin && <Btn icon="plus" onClick={() => setAdding(true)}>{t('dl_add_country')}</Btn>}>{t(admin ? 'dl_no_countries_text' : 'dl_ask_admin')}</Empty>

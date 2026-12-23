@@ -45,7 +45,7 @@ export function OneReport({ report }: { report: DataReport }) {
   return (
     <article className="panel di-report" aria-labelledby={id}>
       <header>
-        <h2 className="h3" id={id}>{part(`r_${report.part}`)}: {program ? f.text(program.row.name as Text3) : t('whole_place')}</h2>
+        <h2 className="h3" id={id}>{part(`r_${report.part}`)}: {program ? f.text(program.row.name as Text3) : t(report.program ? 'i_program_gone' : 'whole_place')}</h2>
         <p className="small muted">{report.student ?? t('i_guest')}, {f.ago(report.created_at)}</p>
       </header>
       <blockquote>{report.text}</blockquote>

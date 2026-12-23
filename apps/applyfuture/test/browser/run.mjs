@@ -200,6 +200,17 @@ function tools(size, trouble) {
       if (!kept || !(await p.api('GET', '/auth/state')).user) await p.api('POST', '/auth/login', { email: p.email, password: PASSWORD });
       await p.api('POST', '/auth/consent', {});
       await p.api('POST', '/auth/me', { lang });
+      // Others walk with the same account at the same time, in a language of their own: here it stays the one asked for.
+      let mine = lang;
+      p.page.on('request', (r) => {
+        if (r.method() === 'POST' && r.url().endsWith('/api/auth/me')) mine = r.postDataJSON()?.lang ?? mine;
+      });
+      await p.ctx.route('**/api/auth/state', async (route) => {
+        const res = await route.fetch().catch(() => null);
+        if (!res) return route.abort();
+        const state = await res.json().catch(() => null);
+        return route.fulfill(state?.user ? { response: res, json: { ...state, user: { ...state.user, lang: mine } } } : { response: res });
+      });
       return p;
     },
     /** An application of this student at the first open university; `sent`: with all papers, handed in. */

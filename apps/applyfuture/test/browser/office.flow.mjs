@@ -344,7 +344,7 @@ export default {
       await yes(a, 'Yoqish');
       await a.sees('Yoqildi. Kurslar ertalab 8 dan keyin yangilanadi.');
       await ringgit.waitFor({ state: 'detached' });
-      await a.sees(/^4,37 MYR$/);
+      await a.sees(/^\d+,\d+ MYR$/); // the bank is asked at once; where it does not answer, the one typed stays
     } finally {
       if (!t.phone) await a.api('PUT', '/admin/settings', { rates: { MYR: rates.MYR }, rates_auto: true });
     }

@@ -73,10 +73,15 @@ export const specOf = (table: AnyTable, kind?: unknown): Record<string, FieldSpe
 export const IDENTITY = ['kind', 'type', 'code', 'body', 'term', 'citizenship'] as const;
 /** The text in this language, '' where nobody has written one: the catalog then repeats another language as the Uzbek. */
 const own = (v: Text3 | null | undefined, l: Lang) => (l === 'uz' && (v?.uz === v?.en || v?.uz === v?.ru) ? '' : (v?.[l] ?? ''));
-type Dated = Pick<DataFact, 'state' | 'checked_at'> & Partial<Pick<DataFact, 'table'>>;
+type Dated = Pick<DataFact, 'state' | 'checked_at'> & Partial<Pick<DataFact, 'table' | 'row'>>;
 const hasNoDays = (x: Dated) => x.table === 'intakes' && x.state === 'unknown';
+/** A recognition has a last day of its own; with it the institution is gone for students. */
+const endOf = (x: Dated, today: string) => {
+  const last = x.table === 'accreditations' && x.state === 'confirmed' ? (x.row?.valid_until as string | null | undefined) : null;
+  return last && last < addMonths(today, 1) ? last : null;
+};
 export const isOld = (x: Dated, today = tashkentToday()) =>
-  x.state === 'outdated' || (x.state !== 'draft' && !!x.checked_at && addMonths(x.checked_at, hasNoDays(x) ? NO_DAYS_MONTHS : OLD_MONTHS) < today);
+  x.state === 'outdated' || (x.state !== 'draft' && !!x.checked_at && addMonths(x.checked_at, hasNoDays(x) ? NO_DAYS_MONTHS : OLD_MONTHS) < today) || !!endOf(x, today);
 
 export function makeWords(lang: Lang) {
   const say = makeSay(lang);
@@ -297,9 +302,12 @@ export function makeWords(lang: Lang) {
         const why = term && (term as string) < today.slice(0, 7) ? t('term_over', { term: f.term(term as string) }) : day && isOld({ state: 'confirmed', checked_at: x.checked_at }, today) ? t('compared', { day }) : t('marked_old');
         return { text: t('s_outdated'), detail: why, tone: 'bad', icon: 'calendar-x' };
       }
-      default:
+      default: {
+        const last = endOf(x, today);
+        if (last) return { text: t(last < today ? 's_ended' : 's_ends'), detail: t('until_day', { day: f.day(last) }), tone: last < today ? 'bad' : 'warn', icon: last < today ? 'calendar-x' : 'clock-countdown' };
         if (isOld(x, today)) return { text: t(hasNoDays(x) ? 's_again' : 's_soon'), detail: t('compared', { day }), tone: 'warn', icon: 'clock-countdown' };
         return x.state === 'confirmed' ? { text: t('s_confirmed'), detail: by('on_day'), tone: 'ok', icon: 'check-circle' } : { text: t('s_unknown'), detail: by('checked'), tone: 'off', icon: 'question' };
+      }
     }
   }
 

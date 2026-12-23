@@ -92,15 +92,15 @@ app.get('/queue', async (c) => {
   const old = c.req.query('kind') === 'old';
   const country = c.req.query('country') ?? '';
   // The plus keeps SQLite from going through everything in this state, of whichever institution.
-  const rows = (from: string, country: string, where: string, days?: string) =>
+  const rows = (from: string, country: string, where: string, of?: 'country') =>
     `SELECT i.id, i.slug, i.name, ${country} AS country, f.source_id, s.url, s.title, s.kind, count(*) AS rows, min(f.checked_at) AS checked_at
-       FROM ${from} LEFT JOIN sources s ON s.id = f.source_id WHERE ${old ? OLD('+f', days) : `+f.state = 'draft'`} AND ${where} GROUP BY i.id, 4, f.source_id`;
+       FROM ${from} LEFT JOIN sources s ON s.id = f.source_id WHERE ${old ? OLD('+f', of) : `+f.state = 'draft'`} AND ${where} GROUP BY i.id, 4, f.source_id`;
   const list = await all<{ id: number | null; slug: string; name: string; country: string; source_id: number | null; url: string; title: string; kind: 'official'; rows: number; checked_at: string | null }>(
     db,
     `SELECT * FROM (${rows(
       `${FACTS} f JOIN institutions i ON i.id = f.institution_id`, 'i.country',
       `f.institution_id IN (SELECT id FROM institutions WHERE ${old ? 'old' : 'drafts'} > 0 AND (?1 = '' OR country = ?1) ORDER BY ${old ? 'checked_at, ' : ''}country, name LIMIT ${AT_ONCE})`,
-    )} UNION ALL ${rows('country_visa_rules f LEFT JOIN institutions i ON 0', 'f.country', `(?1 = '' OR f.country = ?1)`, '0')})
+    )} UNION ALL ${rows('country_visa_rules f LEFT JOIN institutions i ON 0', 'f.country', `(?1 = '' OR f.country = ?1)`, 'country')})
       ORDER BY ${old ? 'checked_at, ' : ''}country, name, source_id LIMIT 500`,
     country,
   );

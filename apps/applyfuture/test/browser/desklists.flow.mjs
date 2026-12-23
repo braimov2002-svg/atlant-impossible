@@ -24,10 +24,11 @@ const NOTHING = { institutions: 0, published: 0, active: 0, programs: 0, confirm
 export default {
   'the first page says how far we are in all and country by country, also as a text to send on': async (t) => {
     const a = await t.member('admin', 'en');
-    const { countries, queue } = await a.api('GET', '/data');
+    // What the page itself was told: others enter and delete institutions meanwhile.
+    const [told] = await Promise.all([a.page.waitForResponse((r) => r.url().endsWith('/api/data')), a.open('/staff/data')]);
+    const { countries, queue } = await told.json();
     const sum = (of) => countries.reduce((n, c) => n + of(c), 0);
     const [entered, programs] = [sum((c) => c.institutions), sum((c) => c.programs)];
-    await a.open('/staff/data');
     const far = await a.page.locator('.dl-far').innerText();
     t.check(far.replace(/\s+/g, ' ').includes(`${entered} institution`) && far.replace(/\s+/g, ' ').includes(`${programs} programme`), `it does not say ${entered} and ${programs}: ${far}`);
     await a.press('Copy the report');
@@ -225,7 +226,7 @@ export default {
     await m.api('PATCH', `/data/institutions/${id}`, { was, city: 'Newtown' });
 
     await m.open('/staff/data');
-    await m.press('Log');
+    await m.press('Change history');
     await m.at('/staff/data/log');
     await m.page.getByLabel('Country', { exact: true }).selectOption('IT');
     await m.page.getByLabel('Institution', { exact: true }).selectOption(String(id));

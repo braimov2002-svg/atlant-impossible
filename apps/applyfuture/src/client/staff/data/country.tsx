@@ -46,9 +46,9 @@ export default function CountryPage({ params }: PageProps) {
       title={country ? f.text(country.name) : f.country(code)} back="/staff/data"
       lead={country && <span className="dl-about"><Flag country={code} />{t('dl_wave', { n: country.wave })}, {country.currency}, {country.zone.replaceAll('_', ' ')}</span>}
       actions={wide || !admin ? (
-        <><Btn kind="line" size="s" icon="clipboard-text" to={log}>{t('log')}</Btn>{admin && <Btn kind="line" size="s" icon="pencil-simple" disabled={!country || !all} onClick={() => setEditing(true)}>{t('edit')}</Btn>}</>
+        <><Btn kind="line" size="s" icon="clipboard-text" to={log}>{t('dl_log')}</Btn>{admin && <Btn kind="line" size="s" icon="pencil-simple" disabled={!country || !all} onClick={() => setEditing(true)}>{t('edit')}</Btn>}</>
       ) : (
-        <Menu label={t('more_actions')} items={[{ label: t('log'), icon: 'clipboard-text', run: () => void go(log) }, ...(country && all ? [{ label: t('edit'), icon: 'pencil-simple' as const, run: () => setEditing(true) }] : [])]} />
+        <Menu label={t('more_actions')} items={[{ label: t('dl_log'), icon: 'clipboard-text', run: () => void go(log) }, ...(country && all ? [{ label: t('edit'), icon: 'pencil-simple' as const, run: () => setEditing(true) }] : [])]} />
       )}
     >
       <Show q={q} lines={10}>

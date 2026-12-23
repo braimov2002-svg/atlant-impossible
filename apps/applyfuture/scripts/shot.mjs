@@ -30,6 +30,7 @@ mkdirSync(flags.out, { recursive: true });
 
 const people = flags.port ? JSON.parse(readFileSync(join(root, `.wrangler/demo-${flags.port}/people.json`), 'utf8')) : { password: 'namuna-parol', student: 'talaba@example.com', new_student: 'yangi@example.com', no_certificate: 'sertifikatsiz@example.com', staff: 'xodim@example.com', admin: 'admin@example.com' };
 let cookies = [];
+let spoken = '';
 if (flags.as !== 'nobody') {
   const ctx = await browser.newContext();
   const res = await ctx.request.post(`${web}/api/auth/login`, { data: { email: people[flags.as] ?? flags.as, password: people.password }, headers: { origin: web } });
@@ -37,6 +38,7 @@ if (flags.as !== 'nobody') {
   // Our staff have not agreed to the terms yet, and would be asked for it on every page.
   await ctx.request.post(`${web}/api/auth/consent`, { data: {}, headers: { origin: web } });
   cookies = await ctx.cookies();
+  spoken = (await (await ctx.request.get(`${web}/api/auth/me`)).json()).user?.lang ?? '';
   await ctx.close();
 }
 const looks = flags.lang.split(',').flatMap((lang) => flags.size.split(',').flatMap((size) => flags.theme.split(',').map((theme) => ({ lang, size, theme }))));
@@ -69,6 +71,8 @@ for (const { lang, size, theme } of looks) {
     console.log(`${file}${bad.length ? `\n  ${[...new Set(bad)].join('\n  ')}` : ''}`);
     await page.close();
   }
+  // The next one who uses this account finds it as it was.
+  if (spoken) await ctx.request.post(`${web}/api/auth/me`, { data: { lang: spoken }, headers: { origin: web } });
   await ctx.close();
 }
 await browser.close();

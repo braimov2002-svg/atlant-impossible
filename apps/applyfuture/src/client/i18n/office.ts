@@ -561,7 +561,7 @@ export const links = dict({
   job_late: ["To'xtab qolgan", 'Остановились', 'Stopped'],
   job_late_text: ["Har 10 daqiqada ishlashi kerak, oxirgisi {ago} bo'lgan. Muddat eslatmalari va navbatdagi xatlar ketmayapti.", 'Должны выполняться каждые 10 минут, но последний раз это было {ago}. Напоминания о сроках и письма из очереди не уходят.', 'They should run every 10 minutes, but last ran {ago}. Reminders of deadlines and waiting emails are not going out.'],
   job_how: ['Nima qilish kerak?', 'Что делать?', 'What to do'],
-  job_1: ["Cloudflare'da **Workers & Pages** ichidan **apply** ni oching. **Settings**, keyin **Triggers** ga o'ting.", 'В Cloudflare откройте **Workers & Pages**, затем **apply**. Перейдите в **Settings**, затем **Triggers**.', 'In Cloudflare open **Workers & Pages**, then **apply**. Go to **Settings**, then **Triggers**.'],
+  job_1: ["Cloudflare'da **Workers & Pages** ichidan **applyfuture** ni oching. **Settings**, keyin **Triggers** ga o'ting.", 'В Cloudflare откройте **Workers & Pages**, затем **applyfuture**. Перейдите в **Settings**, затем **Triggers**.', 'In Cloudflare open **Workers & Pages**, then **applyfuture**. Go to **Settings**, then **Triggers**.'],
   job_2: ["**Cron Triggers** da shu qator turishi kerak. Yo'q bo'lsa, qo'shing:", 'В **Cron Triggers** должна быть эта строка. Если её нет, добавьте:', '**Cron Triggers** should hold this line. If it is missing, add it:'],
   job_3: ["Bir soatdan keyin bu sahifani qayta oching. O'zgarmasa, ilovani o'rnatgan dasturchiga ayting.", 'Через час откройте эту страницу снова. Если ничего не изменится, скажите разработчику, который устанавливал приложение.', 'Open this page again an hour later. If nothing has changed, tell the developer who installed the app.'],
 });

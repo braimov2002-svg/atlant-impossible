@@ -20,11 +20,13 @@ export interface Frame {
   sure: (step: Step) => void;
 }
 
-export function Panel({ a, heading, line, title, text, quiet, className = '', cover, children }: Omit<Frame, 'ask' | 'sure'> & {
+export function Panel({ a, heading, line, title, text, quiet, bare, className = '', cover, children }: Omit<Frame, 'ask' | 'sure'> & {
   title: ReactNode;
   text?: ReactNode;
   /** An application that is over: no longer glazed. */
   quiet?: boolean;
+  /** Its words say already whose turn it is and how much time there is. */
+  bare?: boolean;
   className?: string;
   /** Lies over the panel. */
   cover?: ReactNode;
@@ -40,11 +42,13 @@ export function Panel({ a, heading, line, title, text, quiet, className = '', co
         <h2 className="answer" ref={heading} tabIndex={-1}>{title}</h2>
         {text && <p className="lead">{text}</p>}
         {children}
-        <ul className="ap-strip">
-          <li><b>{t(a.shut === 'closed' && !a.intakes.length ? 'w_closed' : `turn_${turnOf(a)}`)}</b><span>{f.status(a.status)}</span></li>
-          {when && <li><b>{when.left || when.short}</b>{when.left && <span>{when.short}</span>}</li>}
-          {a.number && <li><b className="ap-number"><span className="tab-num">{a.number}</span><CopyBtn text={a.number} label={`${t('app_number')}: ${t('copy')}`} /></b><span>{t('app_number')}</span></li>}
-        </ul>
+        {!bare && (
+          <ul className="ap-strip">
+            <li><b>{t(a.shut === 'closed' && !a.intakes.length ? 'w_closed' : `turn_${turnOf(a)}`)}</b><span>{f.status(a.status)}</span></li>
+            {when && <li><b>{when.left || when.short}</b>{when.left && <span>{when.short}</span>}</li>}
+            {a.number && <li><b className="ap-number"><span className="tab-num">{a.number}</span><CopyBtn text={a.number} label={`${t('app_number')}: ${t('copy')}`} /></b><span>{t('app_number')}</span></li>}
+          </ul>
+        )}
       </div>
       {cover}
     </section>

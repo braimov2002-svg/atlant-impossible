@@ -59,7 +59,7 @@ export function useDetails() {
         'family', line('family.father_name', m.father_name), line('family.father_job', m.father_job), line('family.father_phone', m.father_phone),
         line('family.mother_name', m.mother_name), line('family.mother_job', m.mother_job), line('family.mother_phone', m.mother_phone), line('family.sponsor', m.sponsor && SPONSOR[m.sponsor]),
       ),
-      group('place', line('to.uni', a.university.name), line('to.program', en.text(a.program.name)), line('to.major', a.major), line('to.term', a.term)),
+      group('place', line('to.uni', a.university.name), line('to.program', en.text(a.program.name)), ...(a.major || a.full_program.majors?.length ? [line('to.major', a.major)] : []), line('to.term', a.term)),
     ].filter((g) => g.lines.length > 0);
   };
 }

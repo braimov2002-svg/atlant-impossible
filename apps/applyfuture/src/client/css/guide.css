@@ -1,0 +1,48 @@
+/* How to submit an application yourself (applications/guide.tsx): the day on blue, the steps below it on the path. Prefix: gd-. */
+.gd { --paper: var(--card); border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); overflow: clip; }
+.gd > .ap-now { border: 0; border-radius: 0; }
+.gd-left { display: block; color: var(--on-brand-2); }
+.gd-body { display: grid; grid-template-columns: minmax(0, 1fr); padding: clamp(18px, 4vw, 40px); }
+.gd-late { padding: 6px clamp(18px, 4vw, 40px); }
+.gd-late .gd-body { padding-inline: 0; }
+
+/* The stations: what is ticked is behind you, the ring is where you are. */
+.gd-list { --dot: 34px; --w: 6px; }
+.gd-list > li { position: relative; padding: 0 0 14px 52px; }
+.gd-list > li.open { padding-bottom: 30px; }
+.gd-list > li::after { content: ''; position: absolute; left: calc((var(--dot) - var(--w)) / 2); width: var(--w); top: 24px; bottom: -24px; background: var(--tint-2); }
+.gd-list > li.done::after { background: var(--path); }
+.gd-list > li:last-child::after { display: none; }
+.gd-dot { position: absolute; z-index: 1; left: -7px; top: 0; display: grid; place-items: center; width: 48px; height: 48px; font-weight: 700; font-variant-numeric: tabular-nums; }
+label.gd-dot { cursor: pointer; }
+.gd-dot > input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.gd-dot > span { display: grid; place-items: center; width: var(--dot); height: var(--dot); border: 3px solid var(--tint-2); border-radius: 50%; background: var(--paper); color: var(--muted); }
+.gd-list > .now > .gd-dot > span { border: 5px solid var(--path); color: var(--ink); outline: 4px solid var(--path-2); }
+.gd-list > .done > .gd-dot > span { border-color: var(--path); background: var(--path); color: var(--paper); }
+.gd-dot:has(:focus-visible) > span { outline: 3px solid var(--focus); outline-offset: 3px; }
+.gd-list h3 > button { display: block; width: 100%; min-height: 48px; padding: 11px 0; font: inherit; letter-spacing: inherit; }
+.gd-list > .open h3 > button { padding: 9px 0; }
+.gd-list > .done:not(.open) h3 { color: var(--muted); font-weight: 500; }
+@media (hover: hover) { .gd-list h3 > button:hover { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; } }
+.gd-in { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 14px; }
+.gd-in > .prose { max-width: 60ch; }
+.gd-in > div:has(> .btn.quiet) { margin: -6px 0 -8px -12px; }
+.gd-ready { width: 100%; }
+.gd-body > .stack > div { scroll-margin: 24px 0 40px; }
+.gd-end { display: grid; justify-items: start; gap: 12px; margin-top: 10px; }
+.gd-lock { display: flex; gap: 10px; max-width: 56ch; }
+.gd-lock > .icon { margin-top: 1px; color: var(--link); }
+
+/* what lies ready */
+.gd-papers { width: 100%; }
+.gd-papers > .row { padding: 8px 0; }
+.gd-open::after { content: ''; position: absolute; inset: 0; }
+.gd-papers .icon-btn { z-index: 1; color: var(--link); }
+.gd-letter { display: grid; gap: 14px; }
+.gd-letter > p { padding: 14px 18px; border-radius: 12px; background: var(--tint); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media (min-width: 1024px) {
+  .gd-body { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+  /* Beside a list much longer than they are. */
+  .gd-steps { position: sticky; top: min(24px, calc(100vh - var(--h, 0px) - 24px)); }
+}

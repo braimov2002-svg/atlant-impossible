@@ -5,7 +5,9 @@ import type { PageProps } from '../app';
 import { Answer, saidOf } from '../applications/answer';
 import { About, cardOf, Mail, Post } from '../applications/facts';
 import { Fields } from '../applications/fields';
+import { SubmitGuide } from '../applications/guide';
 import { Prepare } from '../applications/interview';
+import { SentSheet } from '../applications/mark';
 import { Afterwards, Others } from '../applications/others';
 import { Programme } from '../applications/panel';
 import { OwedPapers, Papers, SentPapers, usePapers } from '../applications/papers';
@@ -22,7 +24,7 @@ import { Menu, toast } from '../ui/float';
 import { History } from '../ui/history';
 import { Banner, Btn, Empty, Page, Section, Show } from '../ui/kit';
 import { Route } from '../ui/line';
-import { useMedia } from '../ui/media';
+import { smooth, useMedia } from '../ui/media';
 import '../css/applications.css';
 
 export default function Application({ params }: PageProps) {
@@ -40,7 +42,7 @@ export default function Application({ params }: PageProps) {
 
 const CAN_WITHDRAW = ['submitted', 'fix', 'preparing', 'sent', 'mailed', 'review', 'interview', 'waitlist'];
 /** What may lie over the page. */
-type Over = 'send' | 'ask' | Step;
+type Over = 'send' | 'ask' | 'sent' | Step;
 
 function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
   const t = useT(applications);
@@ -54,10 +56,9 @@ function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
   const heading = useRef<HTMLHeadingElement>(null);
   const open = a.status === 'draft' || a.status === 'fix';
   const offered = a.status === 'accepted';
-  const can: Record<Over, boolean> = { ask: true, send: open, drop: a.status === 'draft', withdraw: CAN_WITHDRAW.includes(a.status), accept: offered, decline: offered };
+  const can: Record<Over, boolean> = { ask: true, send: open, sent: a.marks.includes('sent'), drop: a.status === 'draft', withdraw: CAN_WITHDRAW.includes(a.status), accept: offered, decline: offered };
   const now = over && can[over] ? over : null;
 
-  const smooth = () => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
   /** Back to the answer: the news stands there, and the button that opened the sheet may be gone. */
   const settle = () => {
     setOver(null);
@@ -98,24 +99,29 @@ function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
   const ask = () => setOver('ask');
   const close = () => setOver(null);
 
-  const way = <Section title={t('way')}><div className={just ? 'ap-moved' : ''}><Route line={a.line} shape="col" /></div></Section>;
+  // The guide needs the whole width: what else there is to know stands below it.
+  const guide = a.status === 'preparing' && a.turn === 'student';
+  const beside = wide && !guide;
+  const way = <Section title={t('way')}><div className={just ? 'ap-moved' : ''}><Route line={a.line} shape={guide ? 'auto' : 'col'} /></div></Section>;
   const about = <About a={a} />;
   const people = <People a={a} ask={ask} />;
   const items = [
-    // On a phone the question stands far below.
-    !wide && { label: t('ask'), icon: 'chat-circle-text' as const, run: ask },
+    // Without anything beside it the question stands far below.
+    !beside && { label: t('ask'), icon: 'chat-circle-text' as const, run: ask },
     can.drop && { label: t('drop'), icon: 'trash' as const, bad: true, run: () => setOver('drop') },
     can.withdraw && { label: t('withdraw'), icon: 'x-circle' as const, bad: true, run: () => setOver('withdraw') },
   ];
   return (
-    <Page title={a.university.name} back="/apps" actions={items.some(Boolean) && <Menu label={t('more')} items={items} />} aside={wide && <>{way}{about}{people}</>}>
+    <Page title={a.university.name} back="/apps" actions={items.some(Boolean) && <Menu label={t('more')} items={items} />} aside={beside && <>{way}{about}{people}</>}>
       <div className={`stack g24 ${just ? 'ap-moved' : ''}`}>
         <Link className="ap-head" to={cardOf(a)}><Programme a={a} /></Link>
         {failed === a.status && <Banner tone="bad" title={t('not_sent')}>{t('not_sent_text')}</Banner>}
-        <Answer
-          a={a} heading={heading} line={!wide} just={just} fixed={fixed} ask={ask} sure={setOver}
-          acts={{ paper: acts.upload, send: () => { setFailed(''); setOver('send'); }, look: () => document.getElementById('ap-papers')?.scrollIntoView({ behavior: smooth() }) }}
-        />
+        {guide ? <SubmitGuide a={a} heading={heading} line ask={ask} acts={acts} sent={() => setOver('sent')} /> : (
+          <Answer
+            a={a} heading={heading} line={!wide} just={just} fixed={fixed} ask={ask} sure={setOver}
+            acts={{ paper: acts.upload, send: () => { setFailed(''); setOver('send'); }, look: () => document.getElementById('ap-papers')?.scrollIntoView({ behavior: smooth() }) }}
+          />
+        )}
       </div>
       {open && a.shut !== 'gone' && (
         <>
@@ -128,16 +134,17 @@ function One({ a, reload }: { a: AppDetail; reload: () => Promise<void> }) {
       {a.turn !== 'nobody' && a.shut !== 'gone' && <OthersSend items={a.items.filter((i) => i.direct)} ask={ask} />}
       {a.status === 'enrolled' && <Afterwards a={a} />}
       {(a.status === 'rejected' || a.status === 'waitlist' || a.shut === 'gone' || (a.shut === 'closed' && !a.intakes.length)) && <Others />}
-      {!wide && way}
+      {!beside && way}
       <Mail a={a} />
       {a.status !== 'mailed' && <Post a={a} />}
-      {!wide && about}
-      {!open && <SentPapers a={a} acts={acts} />}
+      {!beside && about}
+      {!open && !guide && <SentPapers a={a} acts={acts} />}
       {a.events.length > 0 && <Section title={t('history')}><History events={a.events} /></Section>}
-      {!wide && people}
+      {!beside && people}
       {sheets}
       {now === 'send' ? <SendSheet a={a} onClose={close} onSent={moved} onRefused={refused} />
         : now === 'ask' ? <Ask a={a} onClose={close} />
+        : now === 'sent' ? <SentSheet a={a} onClose={close} onDone={moved} />
         : now && <Sure a={a} step={now} onClose={close} onDone={now === 'drop' ? dropped : moved} />}
     </Page>
   );

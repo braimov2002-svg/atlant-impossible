@@ -1,0 +1,53 @@
+# Does the test browser itself lose a page after «back»? Asked with two bare pages, without anything of the app.
+name: ApplyFuture engine question
+on:
+  push:
+    paths: ['.github/workflows/applyfuture-engine.yml']
+jobs:
+  ask:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps webkit
+      - run: |
+          cat > ask.mjs <<'JS'
+          import { createServer } from 'node:http';
+          import { webkit } from 'playwright';
+          let asked = 0;
+          const page = '<!doctype html><title>bare</title><p>bare';
+          const server = createServer((q, r) => { asked++; r.setHeader('content-type', 'text/html'); r.setHeader('cache-control', q.url.includes('keep') ? 'no-cache' : 'no-store'); r.end(page); }).listen(0);
+          const at = `http://127.0.0.1:${server.address().port}`;
+          const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+          const push = (p, to) => p.evaluate((x) => history.pushState({}, '', x), to);
+          const back = async (p) => { await p.evaluate(() => history.back()); await wait(300); };
+          const on = async (p) => { await p.evaluate(() => history.forward()); await wait(300); };
+          const ways = {
+            'load, leave': [],
+            'load, push, leave': [(p) => push(p, '/keep/b')],
+            'load, push, back, leave': [(p) => push(p, '/keep/b'), back],
+            'load, push, push, back, forward, leave': [(p) => push(p, '/keep/b'), (p) => push(p, '/keep/c'), back, on],
+            'load, load, push, back, leave': [(p) => p.goto(`${at}/keep/second`), (p) => push(p, '/keep/b'), back],
+            'load, load, back over a load, leave': [(p) => p.goto(`${at}/keep/second`), back],
+          };
+          const browser = await webkit.launch();
+          console.log('webkit', browser.version());
+          for (const [name, steps] of Object.entries(ways)) for (const how of ['assign', 'reload']) for (const two of [false, true]) {
+            const ctx = await browser.newContext();
+            const p = await ctx.newPage();
+            await p.goto(`${at}/keep/a`);
+            if (two) await (await ctx.newPage()).goto(`${at}/keep/other`);
+            for (const s of steps) await s(p);
+            const before = asked;
+            await p.evaluate((h) => { window.leaving = true; h === 'assign' ? location.assign('/keep/z') : location.reload(); }, how).catch(() => {});
+            let arrived = false;
+            for (let i = 0; i < 6 && !arrived; i++) { await wait(500); arrived = await Promise.race([p.evaluate(() => !window.leaving && document.readyState === 'complete').catch(() => false), wait(1000).then(() => false)]); }
+            console.log(`${arrived ? 'arrives' : 'LOST   '} asked the server ${asked - before}x | ${how}${two ? ', two windows' : ''} | ${name}`);
+            await Promise.race([ctx.close(), wait(3000)]);
+          }
+          process.exit(0);
+          JS
+          node ask.mjs

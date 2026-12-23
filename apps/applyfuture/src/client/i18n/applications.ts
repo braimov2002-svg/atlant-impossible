@@ -8,7 +8,7 @@ export const applications = dict({
   nothing_now: ['Hozir sizdan hech narsa kerak emas', 'Сейчас от вас ничего не нужно', 'You have nothing to do now'],
   nothing_now_text: ["Biror narsa o'zgarishi bilan xabar beramiz.", 'Как только что-то изменится, мы сообщим.', 'We will tell you as soon as something changes.'],
   // Where the student deals with the university themselves.
-  nothing_now_own: ["O'zingiz topshirgan arizalarga universitet emailingizga javob beradi: kelsa, arizada belgilang.", 'На заявки, которые вы подали сами, университет ответит вам на почту: отметьте ответ в заявке.', 'Where you applied yourself, the university answers by email: mark its answer in the application.'],
+  nothing_now_own: ["O'zingiz topshirgan arizalarga universitet o'zingizga javob beradi: emailingizni tekshirib turing va javobni arizada belgilang.", 'На заявки, которые вы подали сами, университет отвечает вам: проверяйте почту и отмечайте ответ в заявке.', 'Where you applied yourself, the university answers you: check your email, and mark the answer in the application.'],
   none_open: ["Ochiq arizangiz yo'q", 'Открытых заявок нет', 'You have no open applications'],
   won: ["O'rningiz tasdiqlangan", 'Ваше место подтверждено', 'Your place is confirmed'],
   shut: ["Hozir yuborib bo'lmaydi", 'Сейчас отправить нельзя', 'Cannot be sent now'],

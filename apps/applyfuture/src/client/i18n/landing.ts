@@ -128,14 +128,22 @@ export const landing = dict({
   ],
   way_check: ['Biz tekshiramiz', 'Мы проверяем', 'We check them'],
   way_check_text: ["Xodimimiz har bir hujjatni ko'radi. Xatosi bo'lsa, nimani tuzatishni yozadi.", 'Наш сотрудник смотрит каждый документ и пишет, что исправить, если что-то не так.', 'Our staff look at every document. If something is wrong, they tell you what to fix.'],
-  way_send: ['Biz universitetga topshiramiz', 'Мы подаём заявку в университет', 'We submit your application'],
-  way_send_text: ["Universitetning o'zi qanday so'rasa, shunday: saytida, email orqali yoki pochta bilan.", 'Так, как просит сам университет: на его сайте, по электронной почте или обычной почтой.', 'The way the university itself asks for it: on its website, by email or by post.'],
+  way_submit: ["Arizani o'zingiz topshirasiz", 'Вы сами подаёте заявку', 'You submit the application yourself'],
+  way_submit_text: [
+    "Universitet qanday so'rasa, shunday: saytida, email orqali yoki pochta bilan. Qadamlar, ma'lumotlaringiz va hujjatlaringizni bitta sahifaga yig'ib beramiz. Hamkor universitetlarga arizani biz topshiramiz.",
+    'Так, как просит университет: на его сайте, по электронной почте или обычной почтой. Шаги, ваши данные и документы мы собираем на одной странице. В университеты-партнёры заявку передаём мы.',
+    'The way the university asks for it: on its website, by email or by post. We put the steps, your details and your documents on one page for you. To our partner universities we hand it over.',
+  ],
   way_review: ["Universitet ko'rib chiqadi", 'Университет рассматривает заявку', 'The university reviews it'],
-  way_review_text: ["Ba'zilari suhbatga ham chaqiradi. Vaqti ilovada turadi, bir kun oldin eslatamiz.", 'Некоторые приглашают на собеседование. Время видно в приложении, за день мы напомним.', 'Some also invite you to an interview. The app shows when, and we remind you the day before.'],
+  way_review_text: ["Ba'zilari suhbatga ham chaqiradi. Uning kuni ilovaga yozilgach, bir kun oldin eslatamiz.", 'Некоторые приглашают на собеседование. Когда его день записан в приложении, мы напоминаем накануне.', 'Some also invite you to an interview. Once its day is in the app, we remind you the day before.'],
   way_answer: ['Universitet javob beradi', 'Университет отвечает', 'The university answers'],
-  way_answer_text: ["Javobini ilovada ko'rasiz.", 'Ответ вы увидите в приложении.', 'You see the answer in the app.'],
+  way_answer_text: [
+    "Arizani kim topshirgan bo'lsa, javob o'shanga keladi. O'zingizga kelganini ilovada belgilaysiz, hamkorlarimiz javobini biz yozib qo'yamiz.",
+    'Ответ приходит тому, кто подал заявку. Свой вы отмечаете в приложении, ответы наших партнёров записываем мы.',
+    'The answer goes to whoever submitted the application. You mark yours in the app, and we write down what our partners say.',
+  ],
   way_place: ["Siz o'rinni tasdiqlaysiz", 'Вы подтверждаете место', 'You confirm your place'],
-  way_place_text: ["Qabul qilinsangiz, taklifga qaysi kungacha javob berish kerakligi ko'rinib turadi.", 'Если вас приняли, видно, до какого дня нужно ответить на предложение.', 'If you are accepted, you see by which day to answer the offer.'],
+  way_place_text: ["Qabul qilinsangiz, o'rinni ma'lum kungacha tasdiqlash kerak. Ilova shu kunni ko'rsatadi va eslatadi.", 'Если вас приняли, место нужно подтвердить до определённого дня. Приложение покажет этот день и напомнит о нём.', 'If you are accepted, the place has to be confirmed by a certain day. The app shows that day and reminds you of it.'],
 
   // --- the app
   app: ['Telefonda ham, kompyuterda ham', 'На телефоне и на компьютере', 'On your phone and your computer'],
@@ -178,7 +186,11 @@ export const landing = dict({
   ask_missing_text: ["Ro'yxatdan o'tib, nomini bizga yozib yuboring. Xodimimiz tekshirib, javobini ilovada yozadi.", 'Зарегистрируйтесь и пришлите нам его название. Сотрудник проверит и ответит в приложении.', 'Create an account and send us its name. Our staff will look into it and answer in the app.'],
   ask_missing_more: ["Universitet so'rash", 'Спросить об университете', 'Ask for a university'],
   ask_answer: ['Universitet javobini qanday bilaman?', 'Как я узнаю ответ университета?', 'How will I hear from the university?'],
-  ask_answer_text: ["Arizangizdagi har bir o'zgarish haqida ilovada bildirishnoma chiqadi, javob haqida ham.", 'О каждом изменении в заявке в приложении появляется уведомление, об ответе тоже.', 'Every change in your application brings a notification in the app, and so does the answer.'],
-  ask_answer_push: ["Qurilmangizda bildirishnomalarni yoqsangiz, ilova yopiq bo'lsa ham ko'rasiz.", 'Включите уведомления на устройстве, и вы увидите его, даже когда приложение закрыто.', 'Turn notifications on for your device and you see it even when the app is closed.'],
+  ask_answer_text: [
+    "Arizani o'zingiz topshirgan bo'lsangiz, universitet javobni o'zingizga beradi, ko'pincha email orqali. Uni ilovada belgilaysiz, ilova esa keyingi muddatlarni eslatadi. Hamkor universitetlar bizga javob beradi, bu haqda ilovada darhol bildirishnoma chiqadi.",
+    'Если заявку подавали вы сами, университет ответит вам, чаще всего по электронной почте. Вы отмечаете ответ в приложении, а оно напоминает о следующих сроках. Университеты-партнёры отвечают нам, и в приложении сразу появляется уведомление.',
+    'If you submitted the application yourself, the university answers you, mostly by email. You mark the answer in the app, and it reminds you of the dates that follow. Our partner universities answer us, and a notification in the app tells you at once.',
+  ],
+  ask_answer_push: ["Qurilmangizda bildirishnomalarni yoqsangiz, ular ilova yopiq bo'lsa ham keladi.", 'Включите уведомления на устройстве, и они будут приходить, даже когда приложение закрыто.', 'Turn notifications on for your device, and they reach you even when the app is closed.'],
   ask_answer_mail: ['Emailingizni tasdiqlasangiz, u yerga ham yozamiz.', 'Подтвердите почту, и мы напишем и туда.', 'Once you confirm your email, we write there too.'],
 });

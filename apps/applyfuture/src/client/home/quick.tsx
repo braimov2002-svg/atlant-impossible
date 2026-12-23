@@ -6,6 +6,7 @@ import { tashkentToday } from '../../shared/dates';
 import type { Found } from '../../shared/find';
 import { CITIZENSHIPS, LEVELS, TESTS, type Level, type TeachLang, type TestKey } from '../../shared/names';
 import { certProblems, SCALES, type Cert, type Profile, type Question, type School, type SelfLevel } from '../../shared/profile';
+import { certEnds, certValid } from '../../shared/rounds';
 import { marksOf } from '../answers/steps';
 import { useApp, useFmt, useT } from '../context';
 import type { Answers } from '../guest';
@@ -134,7 +135,9 @@ function Result({ test, score, day, onChange }: { test: TestKey; score: number |
   const [typing, setTyping] = useState(false);
   const { min, max, step, years } = TESTS[test];
   const label = t('score', { test: f.test(test) });
-  const bad = score === null ? {} : certProblems({ test, score, date: day }, tashkentToday());
+  const today = tashkentToday();
+  const bad = score === null ? {} : certProblems({ test, score, date: day }, today);
+  const ended = !bad.date && !certValid({ test, date: day }, today);
   return (
     <div className="qk-pair">
       {few(test) ? (
@@ -147,7 +150,7 @@ function Result({ test, score, day, onChange }: { test: TestKey; score: number |
           <NumberField label={label} whole={step === 1} value={score} error={!typing && bad.score && wrong(bad.score)} onChange={(n) => { setTyping(true); onChange(n, day); }} />
         </div>
       )}
-      {years > 0 && <DateField label={t('test_day')} hint={!day && t('holds', { n: years })} value={day} error={bad.date && wrong(bad.date)} onChange={(d) => onChange(score, d)} />}
+      {years > 0 && <DateField label={t('test_day')} hint={ended ? t('ended', { day: f.day(certEnds({ test, date: day })) }) : !day && t('holds', { n: years })} value={day} error={bad.date && wrong(bad.date)} onChange={(d) => onChange(score, d)} />}
     </div>
   );
 }

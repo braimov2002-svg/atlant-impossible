@@ -125,11 +125,13 @@ function Meaning({ c, no, told }: { c: Found[]; no: Found[]; told: boolean }) {
   const f = useFmt();
   if (!told) return <p>{t('start')}</p>;
   const [key] = unlocks(c);
+  /** They have had one: only a new one helps. */
+  const again = key && c.some((x) => x.steps.some((s) => s.checks.some((k) => k.why === 'cert_ended' && k.test === key.test)));
   const waiting = c.filter((x) => x.steps.some((s) => s.kind === 'tell')).length;
   return (
     <>
       <p>
-        {key && `${t('unlock', { n: key.count, x: f.result(key.test, key.min).replaceAll(' ', '\u00a0') })} `}
+        {key && `${t(again ? 'unlock_new' : 'unlock', { n: key.count, x: f.result(key.test, key.min).replaceAll(' ', '\u00a0') })} `}
         {waiting > 0 ? t('waiting', { n: waiting }) : !key && t('settled')}
       </p>
       {no.length > 0 && <p><Link className="link" to="/study?group=no">{t('not_now', { n: no.length })}</Link></p>}

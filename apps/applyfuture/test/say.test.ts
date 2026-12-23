@@ -7,7 +7,7 @@ import { judge, sealOf, type Judged, type StepKind, type Why } from '../src/shar
 import { LANGS } from '../src/shared/names';
 import type { Profile } from '../src/shared/profile';
 import { DEFAULT_RULES } from '../src/shared/rounds';
-import { makeSay, type Say } from '../src/client/say';
+import { makeSay, small, type Say } from '../src/client/say';
 import { demoCatalog, type Fate } from './demo';
 import { NOW, PEOPLE, person } from './people';
 import { cert, intake, program, RATES, student, sure, TODAY, university } from './sample';
@@ -106,6 +106,13 @@ describe('what the screens say', () => {
     expect(Object.keys(WHYS).filter((w) => !seen.has(w as Why))).toEqual([]);
     const kinds = new Set(everything.flatMap(({ j }) => j.steps.map((s) => s.kind)));
     expect(Object.keys(KINDS).filter((k) => !kinds.has(k as StepKind))).toEqual([]);
+  });
+
+  it('a result that has ended and an answer about the parents are called what they are, and capital letters stay', () => {
+    const say = makeSay('en');
+    expect(say.lacks(one({ intakes: [now], routes: [cert('ielts', 6)] }, student({ certs: [{ test: 'ielts', score: 6.5, date: '2024-01-10' }] })))).toEqual(['IELTS 6.0 (yours has expired)']);
+    expect(say.lacks(one({ intakes: [now], needs: [{ kind: 'foreign', value: { parents: true }, proof: sure() }] }, student({ extra: { citizenship: 'UZ', parents: '' } })))).toContain("your parents' citizenship (no answer yet)");
+    expect(['CV', 'IELTS 6.0', 'School transcript'].map(small)).toEqual(['CV', 'IELTS 6.0', 'school transcript']);
   });
 
   describe('of the intake before, while nothing of the next one is published', () => {

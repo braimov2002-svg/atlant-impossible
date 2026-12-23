@@ -154,6 +154,8 @@ export default {
     // One that lies back too far proves nothing any more.
     await sat(p, new Date(Date.now() - 3 * 366 * 864e5));
     await p.page.waitForFunction((a) => Number(document.querySelector('.la-strip .ls-n').textContent) < a, now.a);
+    await p.sees(/kuni tugagan, shuning uchun hisobga olinmaydi/);
+    await p.sees(new RegExp(`faqat yangi ${test}`));
 
     // One that few people have comes from the list of all, and stands among the others from then on.
     await tell(p, 'Boshqasi');

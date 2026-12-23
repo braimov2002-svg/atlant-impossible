@@ -5,6 +5,7 @@ import type { AppRow, Needed } from '../../shared/types';
 import { useFmt, useT } from '../context';
 import { papers } from '../i18n/papers';
 import { Link, useRoute } from '../router';
+import { small } from '../say';
 import { DOC_ICON, DocState, OthersSend, useDocName, useExams } from '../ui/docs';
 import { Btn, Fold, Icon, Row, Rows, Section } from '../ui/kit';
 import { Tile } from '../ui/tile';
@@ -32,7 +33,6 @@ export function useNeedName() {
 }
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-const small = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 /** Somebody may apply to one university twice: it is named once. */
 const unisOf = (list: Needed['for']) => [...new Map(list.map((x) => [x.from.university.id, x.from.university])).values()];
 

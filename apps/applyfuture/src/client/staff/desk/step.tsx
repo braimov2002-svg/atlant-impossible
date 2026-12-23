@@ -15,6 +15,7 @@ import { Banner, Btn, Choice, ErrorLine, Icon, IconBtn, Input, Select, TextArea,
 import type { Step } from './choose';
 import { changesOf, Fields, known, Told, useForm, usePast, useTheirClock, type FieldKey, type Form } from './form';
 import { Sender, strange } from './letters';
+import { isTheirs } from './words';
 
 const FIELDS: Partial<Record<Step, FieldKey[]>> = {
   sent: ['number', 'expected_on'], mailed: ['courier', 'tracking'], review: ['expected_on'], waitlist: ['expected_on'],
@@ -42,7 +43,10 @@ export function StepSheet({ a, who, to, letter, onClose }: { a: AppDetail; who: 
   const [asks, setAsks] = useState<Ask[]>([]);
   // What to correct and why it was refused, the student has to know; what we write down with other steps is mostly for ourselves.
   const told = to === 'fix' || to === 'rejected';
-  const [open, setOpen] = useState<'staff' | 'student'>('staff');
+  const theirs = isTheirs(a);
+  /** The student marks this themselves. We only put it right, and they should know why. */
+  const right = theirs && (to === 'fix' ? wasSent(a) : to !== 'submitted' && to !== 'withdrawn');
+  const [open, setOpen] = useState<'staff' | 'student'>(right ? 'student' : 'staff');
   const [sure, setSure] = useState(false);
   const [began] = useState(a.status);
   /** A colleague was quicker. (While we save, it is our own step that arrives.) */
@@ -62,7 +66,7 @@ export function StepSheet({ a, who, to, letter, onClose }: { a: AppDetail; who: 
   const words = note.trim();
   const isFix = to === 'fix';
   const odd = !canMove(a.status, to);
-  const mustNote = odd || to === 'rejected' || (isFix && !asks.length);
+  const mustNote = odd || to === 'rejected' || (isFix ? !asks.length : theirs);
   const shown = told || open === 'student';
   const byMail = letter?.source === 'mail';
   const past = usePast()(form, first);
@@ -70,7 +74,7 @@ export function StepSheet({ a, who, to, letter, onClose }: { a: AppDetail; who: 
     ...past,
     interview_at: names.includes('interview_at') && !form.interview_at ? t('need_moment') : past.interview_at,
   };
-  const noNote = mustNote && !words && t(isFix ? 'need_fix' : to === 'rejected' ? 'need_reason' : 'need_why');
+  const noNote = mustNote && !words && t(isFix ? 'need_fix' : to === 'rejected' ? 'need_reason' : right ? 'own_need_why' : 'need_why');
   const badAsk = (x: Ask) => (!x.type ? t('need_type') : x.type === 'other' && !x.note.trim() ? t('need_name') : undefined);
   const { id, early, stops, close } = useForm(!!words || asks.length > 0 || names.some((k) => form[k] !== first[k]), onClose);
 
@@ -102,21 +106,22 @@ export function StepSheet({ a, who, to, letter, onClose }: { a: AppDetail; who: 
   }
   const lang = who?.lang ?? 'uz';
   /** Checked, and theirs to submit. */
-  const handed = to === 'preparing' && senderOf(a.university.submit) === 'student';
-  const theirs = useTheirClock()(a, form.interview_at);
+  const handed = to === 'preparing' && senderOf(a.university.submit) === 'student' && !theirs;
+  const about = !right ? t(to === a.status ? 's_fix_more' : handed ? 'n_right_own' : `s_${to}`) : to === 'preparing' ? t('own_back') : isFix ? t('own_fix') : to === 'interview' && t('s_interview');
+  const clock = useTheirClock()(a, form.interview_at);
   /** The day the university's page names for its answers. */
   const result = a.full_program.intakes.find((i) => i.term === a.term)?.result;
   // The day the student is told as well: until when to answer, or when the university will.
   const until = to === 'accepted' ? form.offer_until : to === 'sent' ? form.expected_on : '';
   return (
     <Sheet
-      title={t(handed ? 'n_right_own_btn' : `t_${to}`)} onClose={() => void close()}
-      foot={<><Btn kind="line" onClick={() => void close()}>{t(to === 'withdrawn' ? 'withdraw_no' : 'cancel')}</Btn><Btn type="submit" form={id} busy={busy} kind={to === 'withdrawn' ? 'danger' : 'main'}>{t(to === 'withdrawn' ? 'withdraw_yes' : isFix ? 'fix_yes' : 'step_yes')}</Btn></>}
+      title={right ? f.status(to) : t(handed ? 'n_right_own_btn' : `t_${to}`)} onClose={() => void close()}
+      foot={<><Btn kind="line" onClick={() => void close()}>{t(to === 'withdrawn' ? 'withdraw_no' : 'cancel')}</Btn><Btn type="submit" form={id} busy={busy} kind={to === 'withdrawn' ? 'danger' : 'main'}>{t(to === 'withdrawn' ? 'withdraw_yes' : isFix && !right ? 'fix_yes' : 'step_yes')}</Btn></>}
     >
       <form id={id} className="stack g20" noValidate onSubmit={(e) => { e.preventDefault(); save(); }}>
         {moved && <div ref={news}><Banner tone="warn" title={t('moved', { status: f.status(a.status) })}>{t('moved_text')}</Banner></div>}
-        {odd && <Banner tone="warn" title={t('odd')}>{t('odd_text', { from: f.status(a.status), to: f.status(to) })}</Banner>}
-        <p>{t(to === a.status ? 's_fix_more' : handed ? 'n_right_own' : `s_${to}`)}{to === 'withdrawn' && wasSent(a) && ` ${t('s_withdrawn_uni')}`}</p>
+        {odd && !right && <Banner tone="warn" title={t('odd')}>{t('odd_text', { from: f.status(a.status), to: f.status(to) })}</Banner>}
+        {about && <p>{about}{to === 'withdrawn' && wasSent(a) && ` ${t(theirs ? 'own_withdrawn' : 's_withdrawn_uni')}`}</p>}
         {byMail && (
           <div className="dk-sure">
             <Sender a={a} letter={letter} />
@@ -126,12 +131,12 @@ export function StepSheet({ a, who, to, letter, onClose }: { a: AppDetail; who: 
         )}
         <Fields
           names={names} form={form} set={setForm} bad={early ? bad : undefined}
-          hint={{ expected_on: t(result && form.expected_on === result ? 'h_result' : 'h_expected'), offer_until: t('h_offer'), interview_at: theirs, interview_place: t('h_place') }}
+          hint={{ expected_on: t(result && form.expected_on === result ? 'h_result' : 'h_expected'), offer_until: t(right ? 'h_expected' : 'h_offer'), interview_at: clock, interview_place: t('h_place') }}
         />
-        <TextArea label={t(isFix ? 'l_fix' : to === 'rejected' ? 'l_reason' : odd ? 'l_why' : 'l_note')} optional={!mustNote} error={(early && noNote) || undefined} value={note} onChange={setNote} maxLength={2000} rows={3} />
-        {isFix && <Asks list={asks} set={setAsks} bad={early ? badAsk : undefined} />}
+        <TextArea label={t(isFix ? 'l_fix' : to === 'rejected' ? 'l_reason' : right ? 'own_why' : mustNote ? 'l_why' : 'l_note')} optional={!mustNote} error={(early && noNote) || undefined} value={note} onChange={setNote} maxLength={2000} rows={3} />
+        {isFix && !right && <Asks list={asks} set={setAsks} bad={early ? badAsk : undefined} />}
         {!told && words && <Choice label={t('who_sees')} options={[{ value: 'staff', label: t('see_staff') }, { value: 'student', label: t('see_student') }]} value={open} onChange={setOpen} />}
-        <Told lang={lang} {...noticeText('status', { uni: a.university.name, status: to, ...ownParams(a.university.submit, a.program.method, to, wasSent(a) ? null : { on: a.close_on, sure: a.close_sure }), note: shown ? words.slice(0, 600) : '', at: to === 'interview' ? form.interview_at : '', ...(until >= tashkentToday() && { date: until }) }, lang)} />
+        <Told lang={lang} {...noticeText('status', { uni: a.university.name, status: to, ...ownParams(a.university.submit, a.program.method, to, { on: a.close_on, sure: a.close_sure }), note: shown ? words.slice(0, 600) : '', at: to === 'interview' ? form.interview_at : '', ...(until >= tashkentToday() && { date: until }) }, lang)} />
         <ErrorLine error={error} />
       </form>
     </Sheet>

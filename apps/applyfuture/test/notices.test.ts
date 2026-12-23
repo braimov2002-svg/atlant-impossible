@@ -61,6 +61,12 @@ describe('texts', () => {
     expect(say('sent')).toBe('Arizangiz universitetga topshirildi. Endi javobini kutamiz.');
   });
 
+  it('our staff hear that it is the student who has marked it', () => {
+    const step = { uni: 'Sejong', status: 'sent' as const, student: 'Malika Karimova' };
+    expect(noticeText('student_step', { ...step, own: 1 }, 'en')).toEqual({ title: 'Sejong: submitted to the university', body: 'Marked by the student: Malika Karimova' });
+    expect(noticeText('student_step', { ...step, status: 'withdrawn' }, 'en').body).toBe('Malika Karimova');
+  });
+
   it('where the student submits it themselves, they are told so, and nobody says that we do', () => {
     const day = { uni: 'Sejong', own: 2, date: '2027-01-15' };
     const step = (status: Status, more: object = {}) => noticeText('status', { ...day, status, ...more }, 'en').body;

@@ -11,6 +11,7 @@ import { Btn, CopyBtn, ErrorLine, Facts, Section } from '../../ui/kit';
 import type { Open } from './case';
 import { changesOf, Fields, isUrl, known, Told, useForm, usePast, useTheirClock, type FieldKey } from './form';
 import { Site } from './letters';
+import { isTheirs } from './words';
 
 export function WorkPart({ a, open }: { a: AppDetail; open: (o: Open) => void }) {
   const t = useT(desk);
@@ -65,7 +66,7 @@ export function WorkSheet({ a, who, onClose }: { a: AppDetail; who: StudentDetai
   return (
     <Sheet title={t('work')} onClose={() => void close()} foot={<><Btn kind="line" onClick={() => void close()}>{t('cancel')}</Btn><Btn type="submit" form={id} busy={busy}>{t(told ? 'step_yes' : 'save')}</Btn></>}>
       <form id={id} className="stack g20" noValidate onSubmit={(e) => { e.preventDefault(); save(); }}>
-        <Fields names={names} form={form} set={setForm} bad={early ? bad : undefined} hint={{ expected_on: t('h_expected'), offer_until: t('h_offer'), interview_at: theirs, interview_place: t('h_place') }} />
+        <Fields names={names} form={form} set={setForm} bad={early ? bad : undefined} hint={{ expected_on: t('h_expected'), offer_until: t(isTheirs(a) ? 'h_expected' : 'h_offer'), interview_at: theirs, interview_place: t('h_place') }} />
         {told && <Told lang={lang} {...noticeText('interview', { uni: a.university.name, at: form.interview_at, place: form.interview_place }, lang)} />}
         <ErrorLine error={error} />
       </form>

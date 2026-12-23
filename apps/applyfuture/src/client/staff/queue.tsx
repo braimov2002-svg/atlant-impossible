@@ -12,10 +12,10 @@ import { useMedia } from '../ui/media';
 import { Case } from './desk/case';
 import { Check } from './desk/check';
 import { ReachMenu } from './desk/people';
-import { CaseRow } from './desk/words';
+import { CaseRow, listOf } from './desk/words';
 import '../css/desk.css';
 
-const FILTERS = ['work', 'mine', 'fix', 'university', 'done', 'all'] as const;
+const FILTERS = ['work', 'mine', 'student', 'university', 'done', 'all'] as const;
 type Filter = (typeof FILTERS)[number];
 interface List { applications: AppRow[]; counts: Record<Filter, number> }
 
@@ -99,9 +99,12 @@ export default function Queue({ params }: PageProps) {
         />
         <Show q={{ ...read, data: list }} lines={8}>
           {({ applications, counts }) => {
+            const lines = (some: AppRow[], name: Filter) => <Rows label={t(`tab_${name}`)}>{some.map((a) => <CaseRow key={a.id} a={a} to={to(a.id)} open={split ? a.id === id : undefined} />)}</Rows>;
+            // These two hold cases of every kind: what is for us stands first, and the rest under headings of its own.
+            const kinds = filter === 'mine' || filter === 'all' ? [...new Set(applications.map(listOf))] : [];
             const rows = applications.length > 0 && (
               <div className={`dk-list ${read.data ? '' : 'dk-old'}`} ref={box} onKeyDown={keys} aria-busy={!read.data}>
-                <Rows label={t(`tab_${filter}`)}>{applications.map((a) => <CaseRow key={a.id} a={a} to={to(a.id)} open={split ? a.id === id : undefined} />)}</Rows>
+                {kinds.length ? kinds.map((k) => <section key={k}><h2 className="h3 dk-kind">{t(`tab_${k}`)}</h2>{lines(applications.filter((a) => listOf(a) === k), k)}</section>) : lines(applications, filter)}
                 {counts[filter] > applications.length && <p className="small muted">{t('first_n', { n: applications.length })}</p>}
               </div>
             );

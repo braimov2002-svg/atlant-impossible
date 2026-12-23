@@ -11,7 +11,7 @@ import { useFmt, useT } from '../../context';
 import { desk } from '../../i18n/desk';
 import { useSay as useJudge } from '../../say';
 import { Link } from '../../router';
-import { lastWord } from '../../ui/history';
+import { lastWord, useWho } from '../../ui/history';
 import { Banner, Btn, Icon, Section, type BtnProps } from '../../ui/kit';
 import type { Open } from './case';
 import type { Step } from './choose';
@@ -20,7 +20,7 @@ import { isUrl } from './form';
 import { Site } from './letters';
 import { isListed, useCheckLink, useItemName } from './papers';
 import { factsOf, type Stand } from './stand';
-import { isOurs, mustPost } from './words';
+import { isOurs, isTheirs, mustPost } from './words';
 
 interface Say {
   title: string;
@@ -34,7 +34,8 @@ interface Props { a: AppDetail; who: StudentDetail | undefined; open: (o: Open) 
 export function NextPart({ a, who, open, head }: Props & { head: RefObject<HTMLHeadingElement | null> }) {
   const t = useT(desk);
   const say = useSay({ a, who, open });
-  const letter = isOurs(a) && a.letters.find((l) => !l.handled);
+  const theirs = isTheirs(a);
+  const letter = isOurs(a) && !theirs && a.letters.find((l) => !l.handled);
   return (
     <section className="dk-now">
       <div className={`panel dk-next ${say.act ? 'brand' : ''}`}>
@@ -45,8 +46,8 @@ export function NextPart({ a, who, open, head }: Props & { head: RefObject<HTMLH
       {letter && <Banner icon="envelope-simple" title={t('n_letter')} action={<Btn kind="line" size="s" onClick={() => open({ do: 'letter', id: letter.id })}>{t('n_letter_btn')}</Btn>}>{letter.subject}<br />{letter.from}</Banner>}
       {a.status !== 'draft' && (
         <div className="dk-deeds">
-          {['submitted', 'preparing', 'fix'].includes(a.status) && <Btn kind="quiet" size="s" onClick={() => open({ do: 'step', to: 'fix' })}>{t(a.status === 'fix' ? 'ask_again' : 'ask_fix')}</Btn>}
-          <Btn kind="quiet" size="s" onClick={() => open({ do: 'other' })}>{t('other')}</Btn>
+          {['submitted', 'preparing', 'fix'].includes(a.status) && !(theirs && wasSent(a)) && <Btn kind="quiet" size="s" onClick={() => open({ do: 'step', to: 'fix' })}>{t(a.status === 'fix' ? 'ask_again' : 'ask_fix')}</Btn>}
+          <Btn kind="quiet" size="s" onClick={() => open({ do: 'other' })}>{t(theirs ? 'own_correct' : 'other')}</Btn>
         </div>
       )}
     </section>
@@ -70,15 +71,23 @@ function useSay({ a, who, open }: Props): Say {
     const left = daysBetween(today, day);
     return t(left < 0 ? `${key}_late` : left ? `${key}_by` : `${key}_today`, { day: f.day(day), n: Math.abs(left) });
   };
+  const whose = useWho(a.student!.id);
   const last = lastWord(a);
-  const said = last && <><p>{[f.moment(last.at), last.by?.name].filter(Boolean).join(', ')}</p>{last.note && <p className="dk-quote">{last.doc && <b>{f.doc(last.doc)}: </b>}{last.note}</p>}</>;
+  const when = last && [whose(last), f.moment(last.at)].join(', ');
+  const quote = last?.note && <p className="dk-quote">{last.doc && <b>{f.doc(last.doc)}: </b>}{last.note}</p>;
+  const said = last && <><p>{when}</p>{quote}</>;
 
   const own = senderOf(a.university.submit) === 'student';
-  // Checked by us, and the rest is the student's: they submit it and write down here what the university answers.
-  if (own && a.turn !== 'nobody' && (a.status === 'preparing' || !isOurs(a))) {
-    const answer = a.turn === 'university' && a.expected_on && t(a.expected_on < today ? 'n_ask_text' : 'n_wait_by', { day: f.day(a.expected_on), left: f.until(a.expected_on) });
-    const day = a.status === 'preparing' ? by(a.close_on, 'stu') : a.status === 'accepted' ? a.offer_until && by(a.offer_until, 'rep') : answer;
-    return { title: f.status(a.status), text: <>{said}{day && <p>{day}</p>}<p>{t('n_own')}</p></>, btns: write() };
+  if (isTheirs(a) && a.turn !== 'nobody') {
+    if (a.status === 'preparing') return { title: t('n_own'), text: <>{when && <p>{t('n_own_back', { who: when })}</p>}{quote}{!wasSent(a) && <p>{t('n_own_yet')}</p>}<p>{t('n_own_help')}</p></>, btns: write('line') };
+    const at = a.status === 'interview' ? a.interview_at : null;
+    const day = at ? (isOver(a) ? t('n_talk_over_text', { when: f.moment(at) }) : `${t('interview_on', { when: f.moment(at) })}. ${t('n_talk_time', { left: f.until(tashkentToday(new Date(msOf(at)))) })}`)
+      : a.status === 'accepted' ? a.offer_until && by(a.offer_until, 'rep')
+      : a.turn === 'university' && a.expected_on && t(a.expected_on < today ? 'n_ask_text' : 'n_wait_by', { day: f.day(a.expected_on), left: f.until(a.expected_on) });
+    return {
+      title: a.status === 'fix' ? t('n_own_fix') : f.status(a.status), btns: write('line'),
+      text: <>{said}{day && <p>{day}</p>}<p>{(a.turn === 'university' || a.status === 'interview') && `${t('n_own_on')} `}{t('n_own_help')}</p></>,
+    };
   }
 
   // Read in a minute, and it may change everything; only our own work with its day goes first.
@@ -116,18 +125,20 @@ function useSay({ a, who, open }: Props): Say {
       }
       const lacks = blockers(a.items);
       if (lacks.length) return { act: true, title: t('n_lacks', { n: lacks.length }), text: <><p>{lacks.map(name).join(', ')}</p><p>{by(a.due?.on, 'due')}</p></>, btns: step('fix', t('n_lacks_btn')) };
-      const text = <><p>{t(own ? 'n_right_own' : 'n_right_text')}</p><p>{by(a.due?.on, 'due')}</p></>;
+      // For a partner that comes while it is being submitted; here this is our last step.
+      const forms = own ? formsOf(a) : [];
+      const text = <><p>{t(own ? 'n_right_own' : 'n_right_text')}</p>{forms.length > 0 && <p>{t('b_forms', { list: forms.map(name).join(', ') })}</p>}<p>{by(a.due?.on, 'due')}</p></>;
       return { act: true, title: t('n_right'), text, btns: step('preparing', t(own ? 'n_right_own_btn' : 'n_right_btn')) };
     }
     case 'preparing': {
-      const { method, apply_url, intakes } = a.full_program;
+      const { method, intakes } = a.full_program;
       const rounds = intakes.filter((i) => i.term === a.term);
       const opens = (rounds.find((i) => i.close === a.close_on) ?? rounds[0])?.open;
       const early = !wasSent(a) && !!opens && opens > today;
       return {
         act: !early, title: early ? t('n_early', { day: f.day(opens) }) : t('n_send'),
-        text: <>{early && <p>{t('n_early_text')}</p>}<p>{t(`how_${method || 'none'}`)}</p><p>{by(a.due?.on, 'due')}</p></>,
-        btns: <>{step('sent', t('n_send_btn'), early ? 'line' : 'main')}{(apply_url || a.website) && <Btn kind="line" icon="arrow-up-right" href={apply_url || a.website}>{t(apply_url ? 'form' : 'open_site')}</Btn>}</>,
+        text: <>{early && <p>{t('n_early_text')}</p>}<p>{t(method === 'email' || method === 'post' ? `how_${method}` : 'how_partner')}</p><p>{by(a.due?.on, 'due')}</p></>,
+        btns: <>{step('sent', t('n_send_btn'), early ? 'line' : 'main')}{a.website && <Btn kind="line" icon="arrow-up-right" href={a.website}>{t('open_site')}</Btn>}</>,
       };
     }
     case 'fix': return { title: t('n_fix'), text: <>{said}<p>{wasSent(a) ? t('n_fix_uni') : by(a.send_by, 'stu')}</p></>, btns: <>{write()}{step(wasSent(a) ? 'preparing' : 'submitted', t(wasSent(a) ? 't_preparing' : 't_submitted'), 'line')}</> };
@@ -166,6 +177,9 @@ function useSay({ a, who, open }: Props): Say {
   }
 }
 
+/** What we fill in for the student and nobody has uploaded yet. */
+const formsOf = (a: AppDetail) => a.items.filter((i) => i.state === 'staff' && i.required && !i.later && !i.direct);
+
 /** A paper may no longer agree with it, or the university may have the old one. */
 export function ChangedPart({ a, who }: { a: AppDetail; who: StudentDetail }) {
   const t = useT(desk);
@@ -188,9 +202,8 @@ export function BeforePart({ a, who, stand, open }: Props & { /** null: students
   const judge = useJudge();
   const unseen = papersOf(a.items).filter((i) => i.state === 'uploaded');
   const lacks = blockers(a.items);
-  const ours = a.items.filter((i) => i.state === 'staff' && i.required && !i.later);
-  const forms = ours.filter((i) => !i.direct);
-  const direct = ours.filter((i) => i.direct);
+  const forms = formsOf(a);
+  const direct = a.items.filter((i) => i.state === 'staff' && i.required && !i.later && i.direct);
   const down = (id: string, text: string) => <a className="link" href={`#${id}`} onClick={(e) => { e.preventDefault(); document.getElementById(id)?.scrollIntoView(); }}>{text}</a>;
   const papers = down('dk-papers', t('b_papers'));
   const list: [text: string, act: ReactNode][] = [];

@@ -86,7 +86,7 @@ async function between<T>(faster: () => Promise<unknown>, call: () => Promise<T>
 const queue = async (c: Client, query = '') => (await c('GET', `/staff/queue${query}`)).body as { applications: AppRow[]; counts: Record<string, number> };
 const students = async (c: Client, query = '') => (await c('GET', `/staff/students${query}`)).body as { students: StudentRow[]; total: number; page_size: number };
 const board = async (c: Client) => (await c('GET', '/staff/dashboard')).body as Dashboard;
-const NONE = { work: 0, mine: 0, fix: 0, university: 0, done: 0, all: 0 };
+const NONE = { work: 0, mine: 0, student: 0, university: 0, done: 0, all: 0 };
 
 it('only our staff may enter', async () => {
   const s = await learner();
@@ -139,15 +139,15 @@ describe('the queue', () => {
     const want: Record<string, Status[]> = {
       work: ['submitted', 'preparing'],
       mine: ['preparing', 'review'],
-      fix: ['fix'],
-      university: ['sent', 'mailed', 'review', 'interview', 'waitlist', 'accepted'],
+      student: ['fix', 'accepted'],
+      university: ['sent', 'mailed', 'review', 'interview', 'waitlist'],
       done: ['enrolled', 'declined', 'rejected', 'withdrawn'],
       all: (Object.keys(STATUSES) as Status[]).filter((x) => x !== 'draft'),
     };
     for (const [filter, statuses] of Object.entries(want)) {
       const { applications, counts } = await queue(staff.c, `?filter=${filter}`);
       expect(applications.map((a) => a.status).sort(), filter).toEqual([...statuses].sort());
-      expect(counts, filter).toEqual({ work: 2, mine: 2, fix: 1, university: 6, done: 4, all: 13 });
+      expect(counts, filter).toEqual({ work: 2, mine: 2, student: 2, university: 5, done: 4, all: 13 });
     }
     for (const filter of ['', '?filter=nope', '?filter=constructor']) expect((await queue(staff.c, filter)).applications).toHaveLength(2);
   });
@@ -162,16 +162,19 @@ describe('the queue', () => {
     const sent = await own(s.id, 'review', { sent_at: `${today} 01:00:00` });
     const { applications, counts } = await queue(staff.c);
     expect(ids(applications)).toEqual([check, ours]);
-    expect(counts).toEqual({ work: 2, mine: 1, fix: 0, university: 1, done: 0, all: 5 });
+    expect(counts).toEqual({ work: 2, mine: 1, student: 2, university: 1, done: 0, all: 5 });
     expect(ids((await queue(staff.c, '?filter=mine')).applications)).toEqual([ready]);
+    expect(ids((await queue(staff.c, '?filter=student')).applications)).toEqual([ready, old]);
     const all = (await queue(staff.c, '?filter=all')).applications;
+    // However near the student's day is, what waits for us comes before it.
+    expect(ids(all)).toEqual([check, ours, ready, old, sent]);
     expect(Object.fromEntries(all.map((a) => [a.id, [a.turn, a.due?.what, a.university.submit]]))).toEqual({
       [check]: ['staff', 'check', 'portal'], [ready]: ['student', undefined, 'portal'], [old]: ['student', undefined, 'portal'], [ours]: ['staff', 'send', 'cabinet'], [sent]: ['university', undefined, 'portal'],
     });
     const d = await board(staff.c);
     expect([ids(d.urgent), d.counts.waiting, d.counts.late]).toEqual([[check, ours], 2, 0]);
     // Its closing day is still worth a look: they may need help.
-    expect(ids(d.closing)).toEqual([ready, old]);
+    expect(d.closing.map((x) => [x.id, x.ours])).toEqual([[ready, false], [old, false]]);
     // The mark in the menu says the same as the list.
     const mark = async () => (await staff.c('GET', '/pulse')).body.queue;
     expect(await mark()).toBeTruthy();
@@ -232,7 +235,7 @@ describe('the queue', () => {
     expect((await staff.c('GET', `/applications/${theirs}`)).status).toBe(404);
     // Whoever manages the student sees all of it.
     await sql('UPDATE users SET manager_id = ? WHERE id = ?', staff.id, s.id);
-    expect((await queue(staff.c)).counts).toEqual({ work: 1, mine: 1, fix: 0, university: 1, done: 1, all: 3 });
+    expect((await queue(staff.c)).counts).toEqual({ work: 1, mine: 1, student: 0, university: 1, done: 1, all: 3 });
   });
 
   it('finds a student in any spelling, by address and by phone, a university by its other names, and an application by its number', async () => {
@@ -270,7 +273,7 @@ describe('the dashboard', () => {
     await sql(`UPDATE letters SET handled_at = datetime('now') WHERE id = ?`, await letter(s.id));
     const d = await board(staff.c);
     expect(ids(d.urgent)).toEqual([urgent, next]);
-    expect(d.counts).toEqual({ waiting: 2, late: 1, fix: 1, at_university: 2, accepted: 1, requests: 1, threads: 1, letters: 1 });
+    expect(d.counts).toEqual({ waiting: 2, late: 1, student: 2, at_university: 2, requests: 1, threads: 1, letters: 1 });
     // How many students there are is only told to an admin, who sets everything up.
     expect(d.students).toBeUndefined();
     expect(await board(admin.c)).toMatchObject({ counts: d.counts, students: 1 });
@@ -278,7 +281,7 @@ describe('the dashboard', () => {
     await sql('UPDATE applications SET staff_id = ? WHERE user_id = ?', staff.id, s.id);
     const nothing = await board(other.c);
     // Only the requests are for all of us: they say nothing about a student but the name.
-    expect(nothing.counts).toEqual({ waiting: 0, late: 0, fix: 0, at_university: 0, accepted: 0, requests: 1, threads: 0, letters: 0 });
+    expect(nothing.counts).toEqual({ waiting: 0, late: 0, student: 0, at_university: 0, requests: 1, threads: 0, letters: 0 });
     expect([nothing.urgent, nothing.closing]).toEqual([[], []]);
     expect(nothing.results.every((r) => !r.sent && !r.accepted && !r.rejected)).toBe(true);
   });
@@ -300,11 +303,13 @@ describe('the dashboard', () => {
     // The owner tried the app as a student before the set-up made them the admin.
     await say(admin.id, 'Sinov');
     for (const status of ['submitted', 'fix', 'mailed', 'accepted', 'declined'] as Status[]) await put(s.id, status, { staff_id: staff.id });
+    await own(s.id, 'preparing', { staff_id: staff.id });
     await put(s.id, 'draft');
     for (const [who, letters] of [[staff, 3], [other, 2], [admin, 4]] as const) {
       const { counts, students: all } = await board(who.c);
       const filters = (await queue(who.c)).counts;
-      expect([counts.waiting, counts.fix, counts.at_university + counts.accepted]).toEqual([filters.work, filters.fix, filters.university]);
+      expect([counts.waiting, counts.student, counts.at_university]).toEqual([filters.work, filters.student, filters.university]);
+      expect(filters.work + filters.student + filters.university + filters.done).toBe(filters.all);
       const get = async (path: string) => (await who.c('GET', path)).body;
       expect(counts).toMatchObject({
         letters: (await get('/letters')).letters.length,
@@ -350,8 +355,8 @@ describe('the dashboard', () => {
     // The university itself asked for a paper: this one has been there already.
     await put(s.id, 'fix', { close_on: addDays(today, 3), sent_at: '2026-12-01 10:00:00' });
     const d = await board(staff.c);
-    expect(ids(d.closing)).toEqual([last, back, soon]);
-    expect(d.closing[2]).toEqual({ id: soon, university: 'Sejong University', slug: `u${place.id}`, student: 'Malika Karimova', status: 'draft', send_by: addDays(today, 23), close_on: addDays(today, 30), close_sure: false });
+    expect(d.closing.map((x) => [x.id, x.ours])).toEqual([[last, true], [back, false], [soon, false]]);
+    expect(d.closing[2]).toEqual({ id: soon, university: 'Sejong University', slug: `u${place.id}`, student: 'Malika Karimova', status: 'draft', ours: false, send_by: addDays(today, 23), close_on: addDays(today, 30), close_sure: false });
     // What nobody has taken is everyone's; a draft is only the student's and the manager's.
     expect(ids((await board(other.c)).closing)).toEqual([last, back]);
   });

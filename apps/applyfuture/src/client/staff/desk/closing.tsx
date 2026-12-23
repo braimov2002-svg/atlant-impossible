@@ -26,7 +26,7 @@ export function Closing({ list }: { list: Dashboard['closing'] }) {
             {some.map((x) => (
               <Link key={x.id} to={`/staff/queue/${x.id}`}>
                 <span><b>{x.student}</b><small>{x.university}</small></span>
-                <StatusMark status={x.status} />
+                <span><StatusMark status={x.status} /><small>{t(x.ours ? 'tab_work' : 'tab_student')}</small></span>
               </Link>
             ))}
           </li>

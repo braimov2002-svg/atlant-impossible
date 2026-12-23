@@ -114,7 +114,8 @@ export function FactField({ k, control }: { k: string; control: Control }) {
       const options = arrange(k, of.filter((x) => x && (x !== 'any' || raw.said === false) && (x !== 'api' || x === text)), near).map((x) => ({ value: x, label: f.upper(w.option(table, k, x)) }));
       // A few short ones are seen at once; many, and long ones, are quicker to find in a list.
       if (options.length > 6 || options.map((o) => o.label).join('').length > 130 || k === 'level' || k === 'currency' || k === 'language' || k === 'test') return <Select {...p} empty={s.must ? undefined : t('v_unsaid')} value={text} onChange={choose} options={options} />;
-      const none = s.must ? [] : [{ value: '', label: w.value(table, k, { ...raw, [k]: null }) || t('v_unsaid') }];
+      // Who submits is never open: where nobody has said, it is the student.
+      const none = s.must || k === 'submit' ? [] : [{ value: '', label: w.value(table, k, { ...raw, [k]: null }) || t('v_unsaid') }];
       return <Choice {...base} value={text} onChange={choose} options={k === 'covers' || k === 'place' || k === 'method' ? [...options, ...none] : [...none, ...options]} />;
     }
   }

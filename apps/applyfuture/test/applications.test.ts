@@ -650,11 +650,11 @@ describe('to a university the student applies to themselves', () => {
       ['review', true, ''], ['interview', true, ''], ['accepted', true, ''], ['enrolled', true, ''],
     ]);
     // Nobody is told what they have done themselves; whoever takes care of the student is, without a mail.
-    const told = (who: number, kind: string) => many(`SELECT json_extract(params, '$.status') s, mail FROM notifications WHERE user_id = ? AND kind = ? AND link LIKE '%/${id}' ORDER BY id`, who, kind);
+    const told = (who: number, kind: string) => many(`SELECT json_extract(params, '$.status') s, json_extract(params, '$.own') own, mail FROM notifications WHERE user_id = ? AND kind = ? AND link LIKE '%/${id}' ORDER BY id`, who, kind);
     expect((await told(s.id, 'status')).map((x) => x.s)).toEqual(['submitted', 'preparing']);
     const heard = await told(staff.id, 'student_step');
     expect(heard.map((x) => x.s)).toEqual(['sent', 'mailed', 'review', 'fix', 'review', 'interview', 'accepted', 'enrolled']);
-    expect(heard.slice(0, -1).every((x) => x.mail === 0)).toBe(true);
+    expect(heard.slice(0, -1).every((x) => x.mail === 0 && x.own === 1)).toBe(true);
   });
 
   it('is told, when it is ready, that and by when they have to submit it', async () => {
@@ -669,6 +669,20 @@ describe('to a university the student applies to themselves', () => {
     await s.c('POST', `/applications/${id}/submit`);
     await step(id, { status: 'preparing' });
     expect(await told(s.id)).toEqual({ uni: expect.any(String), status: 'preparing' });
+  });
+
+  it('handed back to them, nothing counts as submitted, however much was marked by mistake', async () => {
+    const s = await sent();
+    await mark(s.c, s.app, 'sent', 'review');
+    await mark(s.c, s.app, 'review', 'fix', { note: 'Rasm' });
+    expect((await step(s.app, { status: 'preparing', note: 'Boshqasi bilan adashtirgan' })).status).toBe(200);
+    // So they are reminded of the last day again, and have nothing to mark but that it is submitted.
+    const a = await get(s.c, s.app);
+    expect(a).toMatchObject({ status: 'preparing', turn: 'student', marks: ['sent'] });
+    expect(a.line.filter((x) => x.state !== 'done').map((x) => x.key)).toEqual(['preparing', 'sent', 'review', 'decision']);
+    expect(await row(s.app)).toMatchObject({ sent_at: null, send_due: null, expected_on: addDays(today, 90) });
+    const told = await one(`SELECT params FROM notifications WHERE user_id = ? AND kind = 'status' ORDER BY id DESC`, s.id);
+    expect(JSON.parse(told.params)).toMatchObject({ status: 'preparing', date: addDays(today, 60), note: 'Boshqasi bilan adashtirgan' });
   });
 
   it('may have been submitted without us and without all the papers: what stood here then is kept', async () => {

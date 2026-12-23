@@ -14,7 +14,7 @@ import { FileView } from '../../ui/viewer';
 import type { Open } from './case';
 import type { Step } from './choose';
 import { Told, useForm } from './form';
-import { isOurs } from './words';
+import { isOurs, isTheirs } from './words';
 
 export const hostOf = (url: string) => {
   try {
@@ -36,6 +36,9 @@ export function strange(a: AppDetail, l: Letter) {
   const from = l.source === 'mail' && /@([^\s@>]+)>?$/.exec(l.from)?.[1];
   return !!from && owner(from) !== owner(hostOf(a.website));
 }
+
+/** What it says still has to be entered. Where the university answers the student, they do that themselves. */
+const isNew = (a: AppDetail, l: Letter) => !l.handled && !isTheirs(a);
 
 /** Anybody can write in the name of a university: its address stands next to the official one. */
 export function Sender({ a, letter }: { a: AppDetail; letter: Letter }) {
@@ -59,8 +62,8 @@ export function LettersPart({ a, open }: { a: AppDetail; open: (o: Open) => void
           {[...a.letters].reverse().map((l) => (
             <Row
               key={l.id} onClick={() => open({ do: 'letter', id: l.id })} lead={<Icon name={l.handled ? 'envelope-open' : 'envelope-simple'} size={26} />} title={l.subject || t('no_subject')}
-              sub={<>{l.from}, {f.moment(l.created_at)}{!l.handled && l.suggested && <><br />{t('seems', { status: f.status(l.suggested) })}</>}</>}
-              end={!l.handled && <Tag tone="warn">{t('letter_new')}</Tag>}
+              sub={<>{l.from}, {f.moment(l.created_at)}{isNew(a, l) && l.suggested && <><br />{t('seems', { status: f.status(l.suggested) })}</>}</>}
+              end={isNew(a, l) && <Tag tone="warn">{t('letter_new')}</Tag>}
             />
           ))}
         </Rows>
@@ -87,7 +90,7 @@ export function LetterSheet({ a, who, letter: l, open, onClose }: { a: AppDetail
   return (
     <Sheet
       wide title={l.subject || t('no_subject')} onClose={onClose}
-      foot={!l.handled && (
+      foot={!l.handled && (isTheirs(a) ? <Btn kind="line" busy={busy} onClick={() => void handled()}>{t('letter_handled')}</Btn> : (
         <>
           <div className="dk-two">
             <Btn kind="quiet" busy={busy} onClick={() => void handled()}>{t('letter_handled')}</Btn>
@@ -95,13 +98,13 @@ export function LetterSheet({ a, who, letter: l, open, onClose }: { a: AppDetail
           </div>
           <Btn kind={odd ? 'line' : 'main'} onClick={() => step(says)}>{t(says ? `t_${says}` : 'letter_what')}</Btn>
         </>
-      )}
+      ))}
     >
       <div className="stack g20">
         <Sender a={a} letter={l} />
         {odd ? <Banner tone="bad" title={t('strange')}>{t('strange_text')}</Banner> : l.source === 'mail' && !l.handled && <Banner tone="warn" title={t('compare')}>{t('compare_text')}</Banner>}
         {l.source === 'staff' && <p className="small muted">{t('letter_by_us', { day: f.moment(l.created_at) })}</p>}
-        {!l.handled && l.suggested && <p className="muted">{t('seems_text', { status: f.status(l.suggested) })}</p>}
+        {isNew(a, l) && l.suggested && <p className="muted">{t('seems_text', { status: f.status(l.suggested) })}</p>}
         {l.body ? <p className="letter-body">{l.body}</p> : <p className="muted">{t('letter_no_text')}</p>}
         {l.files.map((x) => <FileView key={x.id} url={`/letters/${l.id}/files/${x.id}`} name={x.name} mime={x.mime} size={x.size} />)}
         {others.length > 0 && (
@@ -138,7 +141,7 @@ export function AddLetter({ a, who, open, onClose }: { a: AppDetail; who: Studen
     void run(async () => {
       await upload(`/applications/${a.id}/letters`, { subject, body: form.body.trim() || undefined, from: form.from.trim() || undefined, file: files });
       invalidate();
-      toast(t('step_done'), isOurs(a) ? {} : { action: { label: t('letter_what'), run: () => open({ do: 'answer' }) } });
+      toast(t('step_done'), isOurs(a) || isTheirs(a) ? {} : { action: { label: t('letter_what'), run: () => open({ do: 'answer' }) } });
       onClose();
     });
   };

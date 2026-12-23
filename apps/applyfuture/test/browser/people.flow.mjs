@@ -309,7 +309,9 @@ export default {
     await a.at(new RegExp(`^/staff/messages\\?student=${await idOf(s)}$`));
     const said = (p, text) => p.page.locator('.chat').getByText(text).waitFor();
     await said(a, 'Pasportim qachon kerak?');
-    await a.type('Xabar yozing', 'Hujjat yuborishdan oldin.');
+    // On a computer one opens a conversation and writes.
+    if (t.phone) await a.type('Xabar yozing', 'Hujjat yuborishdan oldin.');
+    else await a.page.keyboard.type('Hujjat yuborishdan oldin.');
     await a.press('Yuborish');
     await said(a, 'Hujjat yuborishdan oldin.');
     await s.api('POST', '/messages', { body: 'Rahmat, tushundim.' });

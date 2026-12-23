@@ -36,6 +36,11 @@ export default function Messages() {
   useEffect(() => {
     if (id && !wide && name) document.title = `${name} — ApplyFuture`;
   }, [id, wide, name]);
+  // Pressed in the list, to be answered: on a computer one can write at once.
+  const beside = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (id && window.matchMedia('(pointer: fine)').matches) beside.current?.querySelector('textarea')?.focus();
+  }, [id]);
   // Whoever was unread stays on top for as long as the page is open: a line does not run away from under the hand that pressed it.
   const top = useRef(new Set<number>()).current;
   threads.data?.threads.forEach((x) => x.unread && top.add(x.student.id));
@@ -50,7 +55,7 @@ export default function Messages() {
           <div className="pp-talks">
             <Threads list={d.threads} more={d.more} top={top} open={id} />
             {wide && (
-              <section className="pp-open">
+              <section className="pp-open" ref={beside}>
                 {id ? <><h2 className="h2">{who}</h2>{open}</>
                   : <Empty icon="chat-circle-text" title={t('pick')}>{t('pick_text')}</Empty>}
               </section>

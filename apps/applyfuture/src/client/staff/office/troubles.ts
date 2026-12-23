@@ -1,4 +1,5 @@
 // Which of the connections somebody has to look after. What was never connected is no trouble: the app works without it.
+import { serverNow } from '../../../shared/dates';
 import type { Connections, Notice } from '../../../shared/types';
 import { useGet } from '../../data';
 
@@ -6,7 +7,7 @@ export const LINKS = '/admin/connections';
 export type Trouble = 'files' | 'room' | 'mail' | 'job';
 
 const HOUR = 3_600_000;
-const since = (at: string) => Date.now() - Date.parse(`${at.replace(' ', 'T')}Z`);
+const since = (at: string) => +serverNow() - Date.parse(`${at.replace(' ', 'T')}Z`);
 /** The job runs every ten minutes; two hours without it are no accident any more. */
 export const jobLate = (at: string | null) => !!at && since(at) > 2 * HOUR;
 /** In the database new papers are refused from 420 of its 500 MB on: this leaves time to act. */

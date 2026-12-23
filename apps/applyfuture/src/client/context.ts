@@ -3,7 +3,7 @@ import {
   CURRENCIES, DOC_TYPES, FIELDS, LEVELS, SECTIONS, TEACH_LANGS, countryName, nameOf, scoreText, testLabel, testName, text3, uzText,
   type Country, type Currency, type DocType, type Field, type Lang, type Level, type Names, type Section, type TeachLang, type TestKey, type Text3,
 } from '../shared/names';
-import { daysBetween, tashkentToday } from '../shared/dates';
+import { daysBetween, serverNow, tashkentToday } from '../shared/dates';
 import { dayText, hoursText, momentText } from '../shared/notify';
 import { SCALES, type Scale } from '../shared/profile';
 import { STATUSES, type Status } from '../shared/status';
@@ -78,7 +78,7 @@ export function makeFmt(lang: Lang) {
     until: (d: string) => inDays(daysBetween(tashkentToday(), d.slice(0, 10))),
     /** "5 daqiqa oldin" … "3 kun oldin", then the date itself. */
     ago(at: string) {
-      const min = Math.floor((Date.now() - Date.parse(`${at.replace(' ', 'T')}Z`)) / 60_000);
+      const min = Math.floor((+serverNow() - Date.parse(`${at.replace(' ', 'T')}Z`)) / 60_000);
       if (min < 1) return t('just_now');
       if (min < 60) return t('minutes_ago', { n: min });
       if (min < 60 * 24) return t('hours_ago', { n: Math.floor(min / 60) });

@@ -3,6 +3,7 @@
 import { useMemo } from 'react';
 import type { Fact, Proof, Source, University } from '../shared/catalog';
 import { isStale } from '../shared/catalog';
+import { tashkentToday } from '../shared/dates';
 import { EXAM_SITES } from '../shared/exams';
 import { lacking, metBefore, reasons } from '../shared/find';
 import type { Check, Judged, Step } from '../shared/judge';
@@ -265,7 +266,7 @@ export function makeSay(lang: Lang) {
   }
 
   /** The source of a fact and the day of the last look, as one line. */
-  function told(p: Proof | null | undefined, sources: Source[] = [], term?: Fact['term'], today = new Date().toISOString().slice(0, 10)): Told {
+  function told(p: Proof | null | undefined, sources: Source[] = [], term?: Fact['term'], today = tashkentToday()): Told {
     const s = sourceOf(p, sources);
     const base = { href: s?.url ?? null, link: t(s ? (s.kind === 'official' ? 'source' : s.kind === 'other' ? 'other_page' : s.kind) : 'source') };
     if (!p || p.state === 'unknown') return { ...base, state: 'open', text: p?.at ? t('unsaid', { day: f.day(p.at) }) : t('unchecked') };

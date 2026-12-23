@@ -441,6 +441,7 @@ export default {
     const s = await t.student({ profile: true });
     await s.open('/notifications');
     await s.sees('Hozircha bildirishnoma yo‘q');
+    await s.seesNot(/universitetdan xat/);
     const a = await t.application(s);
     const { user } = await s.api('GET', '/auth/state');
     const boss = await t.member('admin');

@@ -8,7 +8,7 @@ export function presses<K extends string | number>(list: string, key: string) {
   let queue: Promise<unknown> = Promise.resolve();
   /** What the server knows of those that are on their way to it. */
   const kept = new Map<K, boolean>();
-  const show = (id: K, on: boolean) => put<Record<string, K[]>>(list, (old) => ({ [key]: [...(old?.[key] ?? []).filter((x) => x !== id), ...(on ? [id] : [])] }));
+  const show = (id: K, on: boolean) => put<Record<string, K[]>>(list, (old) => ({ ...old, [key]: [...(old?.[key] ?? []).filter((x) => x !== id), ...(on ? [id] : [])] }));
   /** Answers whether it has arrived. */
   return (id: K, on: boolean, failed: (e: unknown) => void): Promise<boolean> => {
     if (!kept.has(id)) kept.set(id, !on);

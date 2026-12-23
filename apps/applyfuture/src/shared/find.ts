@@ -183,6 +183,14 @@ export function unlocks(list: Found[]): Unlock[] {
     .sort((a, b) => b.count - a.count || a.min - b.min);
 }
 
+/** Everything it asks for is there: only its intake is not open, or its days are not known yet. */
+export const onlyDays = (x: Found): boolean => x.steps.every((s) => s.kind === 'wait' || s.kind === 'next_round');
+/** Where none of these takes applications for the start in question: how many wait for nothing else, and the first day that is known. */
+export function ripe(list: Found[]): { n: number; day?: string } | null {
+  const some = list.some((x) => x.checks.some((c) => c.key === 'window' && c.state === 'met')) ? [] : list.filter(onlyDays);
+  return some.length ? { n: some.length, day: some.flatMap((x) => x.steps.flatMap((s) => s.day ?? [])).sort()[0] } : null;
+}
+
 /** The answers that are missing, and for how many programmes each one matters. */
 export function openQuestions(list: Found[]): { question: Question; count: number }[] {
   const n = new Map<Question, number>();

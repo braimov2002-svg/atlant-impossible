@@ -258,7 +258,7 @@ function Ended(frame: Frame) {
   return (
     <Panel {...frame} quiet title={t(a.status === 'rejected' ? 'rejected_big' : a.status === 'declined' ? 'declined_big' : 'withdrawn_big')} text={t(a.status === 'rejected' ? 'rejected_text' : 'closed_app_text')}>
       {why && <blockquote className="ap-said"><p><b>{t('rejected_why')}: </b>{why}</p></blockquote>}
-      {a.status !== 'rejected' ? <div className="ap-do"><Btn size="l" to={`/u/${a.university.slug}`}>{t('start_again')}</Btn></div>
+      {a.status !== 'rejected' ? <div className="ap-do"><Btn size="l" to={a.listed ? `/u/${a.university.slug}` : '/study'}>{t('start_again')}</Btn></div>
         : isOut(a) && <div className="ap-do"><Btn size="l" kind="quiet" icon="pencil-simple" onClick={() => frame.tell('change')}>{t('change_btn')}</Btn></div>}
     </Panel>
   );

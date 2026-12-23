@@ -36,6 +36,8 @@ type Where = Pick<University, 'sources' | 'website' | 'country'>;
 /** The questionnaire, opened at one question; it leads back to the page that lacked the answer. */
 export const askFor = (q: Question) => `/study/answers?${new URLSearchParams({ q, ...(typeof location === 'undefined' ? {} : { next: location.pathname + location.search }) })}`;
 const TELLING: Check['key'][] = ['language', 'grade', 'exam', 'funds', 'window', 'education'];
+/** Met on a condition (group b). */
+const ON_CONDITION: (Check['why'] | undefined)[] = ['interview', 'own_exam', 'conditional', 'course'];
 /** Not "cV" and not "iELTS". */
 export const small = (s: string) => (/^.\p{Lu}/u.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
 
@@ -140,7 +142,7 @@ export function makeSay(lang: Lang) {
       case 'rolling': case 'closes_unknown': case 'no_dates': case 'after_course': return t(`h_${c.why}`);
       case 'closed': return day ? t('h_closed', { day }) : t('h_closed_no_day');
       case 'to_prepare': return t('h_to_prepare', { list: papers(c.docs) });
-      case 'too_late': return t('h_too_late', { day, list: papers(c.docs) });
+      case 'too_late': return t(c.post ? 'h_too_late_post' : 'h_too_late', { day, list: papers(c.docs) });
       case 'expected': return t(c.state === 'ask' ? 'h_expected_ask' : 'h_expected', { year });
       case 'expected_no': case 'finish_first': return t(`h_${c.why}`, { year });
       case 'degree_first': case 'lyceum': return c.course ? t('h_year') : t(`h_${c.why}`);
@@ -284,7 +286,7 @@ export function makeSay(lang: Lang) {
     /** "Why it fits", a few words each; first what is special about this one. `but`: what already stands beside it. */
     fits: (j: Judged, but: Check['key'][] = []) => {
       const term = metBefore(j);
-      if (term) return [t('s_all_last', { term: f.term(term) })];
+      if (term) return [t('s_all_last', { term: f.term(term) }), ...j.checks.filter((c) => c.why === 'last' && ON_CONDITION.includes(c.was)).map((c) => brief({ ...c, why: c.was! }))];
       return reasons(j).filter((c) => !but.includes(c.key)).sort((a, b) => TELLING.indexOf(a.key) - TELLING.indexOf(b.key)).map(brief);
     },
     /** "What is missing", a few words each. */

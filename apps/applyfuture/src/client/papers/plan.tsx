@@ -76,6 +76,9 @@ export const isUnsent = (a: AppRow) => a.status === 'draft' || (a.status === 'fi
 /** Sent already, or back from the university: our own last day means nothing any more, what is missing is missing now. */
 export const isRush = (a: AppRow) => !isUnsent(a) || wasSent(a);
 
+/** Our own last day has passed, but whoever submits it themselves may still do so until the university's. */
+export const isTight = (a: AppRow, today: string) => !isRush(a) && senderOf(a.university.submit) === 'student' && !!a.send_by && a.send_by < today && !!a.close_on && a.close_on >= today;
+
 /** An uploaded paper in the same words as one on a list. */
 export const stateOf = (d: DocInfo, today: string): ItemState => (d.status !== 'rejected' && d.expires_on && d.expires_on < today ? 'expired' : d.status);
 /** The last day is less than two months away: time to get a new one. */

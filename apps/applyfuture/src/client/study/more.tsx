@@ -59,7 +59,7 @@ export function More({ pool, list, w, plain, steps, start, first, change, nameOf
     end: <Btn size="s" kind="line" aria-label={`${t('show')}: ${fmt.result(test, min)}`} onClick={() => change({ unlock: { test, min } })}>{t('show')}</Btn>,
   }));
   const asked: Way[] = plain ? [] : openQuestions(list).slice(0, 3).map(({ question, count }) => ({
-    id: question, icon: 'question', good: true, title: say.t(`q_${question}`), text: t('open_n', { n: count }),
+    id: `q_${question}`, icon: 'question', good: true, title: say.t(`q_${question}`), text: t('open_n', { n: count }),
     end: <Btn size="s" kind="line" aria-label={`${say.t('t_answer')}: ${say.t(`q_${question}`)}`} to={askFor(question)}>{say.t('t_answer')}</Btn>,
   }));
   const begin: Way[] = !start || !(start.a + start.b) ? [] : [{

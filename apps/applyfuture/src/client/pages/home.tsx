@@ -2,7 +2,7 @@
 // where they can apply in three numbers, and the answers that would settle something. Whoever is new gets one beginning.
 import { useMemo, type ReactNode } from 'react';
 import { tashkentToday } from '../../shared/dates';
-import { results, wishesOf, type Found, type Results } from '../../shared/find';
+import { results, ripe, wishesOf, type Found, type Results } from '../../shared/find';
 import { nextStep, type Next } from '../../shared/next';
 import type { Question } from '../../shared/profile';
 import type { AppRow, DocInfo } from '../../shared/types';
@@ -114,6 +114,7 @@ function NextPanel({ now }: { now: Now }) {
       case 'fields': return [t('fields', { n: now.fields }), by('send_text'), 'note-pencil'];
       case 'send': return [t('send'), by('send_text'), 'paper-plane-tilt'];
       case 'wait': {
+        if (app.status === 'waitlist') return [a('waitlist_big'), t('waitlist_text', { uni })];
         const ours = app.turn === 'staff' && dueOf(app);
         if (ours && ours < today) return [t('wait_slow'), t('wait_slow_text', { uni, day: f.day(ours) })];
         // It comes to the student alone: nobody of us would notice that it has not.
@@ -183,11 +184,14 @@ function Where({ all, catalog, profile, error, reload, found, ask, first }: Chan
     if (countries.length && !countries.some((k) => here.includes(k))) return <>{head(t('soon', { names: countries.map(say.f.country).join(', ') }), t('soon_text'))}{go(t('countries'))}</>;
     const { a, b, c: far } = found.groups;
     if (!a.length && !b.length && !far.length) return <>{head(t('none'), t('none_text'))}{go(t('see'))}</>;
+    const waits = ripe(far);
+    const settle = ask && t('settle', { ask: say.t(`q_${ask.question}`), n: ask.count });
     return (
       <>
         {first && (a.length ? head(s('can', { n: a.length }), t('pick'))
           : b.length ? head(s('can_b', { n: b.length }), say.t('b_text'))
-          : head(s('can_c', { n: Math.min(...far.map((x) => x.steps.length)) }), ask ? t('settle', { ask: say.t(`q_${ask.question}`), n: ask.count }) : say.t('c_text')))}
+          : waits ? head(s('ripe', { n: waits.n }), settle || (waits.day ? s('ripe_day', { day: say.f.day(waits.day) }) : say.t('t_next_round_text')))
+          : head(s('can_c', { n: Math.min(...far.map((x) => x.steps.length)) }), settle || say.t('c_text')))}
         <Letters found={found} />
         {ask ? <div className="cluster g12 home-both"><Btn size="l" to={`${askFor(ask.question)}&next=/`}>{say.t('t_answer')}</Btn><Btn size="l" kind="line" to="/study">{t('see')}</Btn></div> : go(t('see'))}
         <Estimate />
@@ -227,7 +231,7 @@ function Also({ list, chances: { all, profile, told }, found, now }: { list: App
   const plan = useMemo(() => needed && docs && planOf({ needed, docs, apps: list, profile }, today, new Map()), [needed, docs, list, profile, today]);
   const [kept, closing] = useMemo(() => {
     if (!all || !found) return [[], []];
-    const taken = new Set(list.filter((a) => a.turn !== 'nobody').map((a) => a.university.id));
+    const taken = new Set(list.filter((a) => a.turn !== 'nobody' || a.status === 'rejected').map((a) => a.university.id));
     const near = (some: Found[]) => some.filter((x) => x.days !== null && x.days <= 30 && !taken.has(x.university.id)
       // Not whoever takes a course first and applies for a later start: the closing day of today's is not theirs.
       && x.checks.find((k) => k.key === 'window')?.why === 'open').sort((x, y) => x.days! - y.days!);

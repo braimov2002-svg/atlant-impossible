@@ -46,6 +46,8 @@ const OVER = ['withdrawn', 'rejected', 'declined'];
 export interface Mine {
   /** The applications of a student that are still going on; none for anybody else. */
   apps: AppRow[];
+  /** Those the university has refused. */
+  refused: AppRow[];
   docs: DocInfo[];
   wait: boolean;
 }
@@ -57,6 +59,7 @@ export function useMine(): Mine {
   const docs = useGet<{ documents: DocInfo[] }>(student ? '/documents' : null);
   return {
     apps: useMemo(() => (apps.data?.applications ?? []).filter((a) => !OVER.includes(a.status)), [apps.data]),
+    refused: useMemo(() => (apps.data?.applications ?? []).filter((a) => a.status === 'rejected'), [apps.data]),
     docs: docs.data?.documents ?? [],
     wait: student && ((!apps.data && !apps.error) || (!docs.data && !docs.error)),
   };

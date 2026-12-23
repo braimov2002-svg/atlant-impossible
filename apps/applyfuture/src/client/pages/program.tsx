@@ -55,8 +55,8 @@ function One({ x, here: { catalog, place, profile, told }, mine }: { x: Found; h
   const today = todayIn(country.zone);
   const staff = !!user && user.role !== 'student';
   const blank = !told;
-  const apps = mine.apps.filter((a) => a.university.id === u.id && a.program.code === x.base.code);
-  const answer = { x, place, blank, staff, apps, start };
+  const [apps, refused] = [mine.apps, mine.refused].map((l) => l.filter((a) => a.university.id === u.id && a.program.code === x.base.code));
+  const answer = { x, place, blank, staff, apps, refused, start };
   const proofs = [...proofsOf({ ...p, intakes: roundsOf(p.intakes, today) }), ...u.accreditations.map((a) => a.proof)];
   return (
     <div className="pg">

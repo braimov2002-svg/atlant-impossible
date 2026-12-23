@@ -156,11 +156,13 @@ export default {
     // What is kept by itself goes by itself, as soon as one is in again.
     await s.open('/profile/family');
     await s.page.waitForTimeout(800); // what a page asks on opening is answered: signed out before anything is typed, one simply sees the way in
+    held = true;
     await s.api('POST', '/auth/logout');
     await s.page.getByRole('main').getByRole('textbox').first().fill('KARIMOV BAXTIYOR');
     await again.getByLabel(/uchun parol$/).fill(t.PASSWORD);
     await again.getByRole('button', { name: 'Kirish', exact: true }).click();
     await again.waitFor({ state: 'detached' });
+    held = false;
     await s.sees('Saqlandi');
     t.check((await s.api('GET', '/profile')).profile.family.father_name === 'KARIMOV BAXTIYOR', 'the answer has not arrived');
   },
@@ -388,7 +390,7 @@ export default {
   },
 
   'an email is confirmed by opening its link, an old link says what to do': async (t) => {
-    t.allow(/^40[03] POST \/api\/auth\/verify/);
+    t.allow(/^40[03] POST \/api\/auth\/verify|^401 GET \/api\/pulse/); // the second: asked in the moment of signing out
     // The owner has to be signed in: the link asks for it and goes on by itself.
     const s = await t.student();
     const g = await t.guest();

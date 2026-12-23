@@ -217,7 +217,8 @@ function tools(size, trouble) {
     page.on('pageerror', (e) => say(String(e)));
     page.on('response', (r) => r.status() >= 400 && say(`${r.status()} ${r.request().method()} ${r.url().replace(around?.site ?? web, '')}`));
     const ready = async () => {
-      await page.waitForFunction(() => document.fonts.status === 'loaded' && !document.querySelector('.splash:not(.still), .skeleton'), null, { timeout: 15_000 });
+      // A page that has loaded may not have drawn anything yet, not even that it waits.
+      await page.waitForFunction(() => document.fonts.status === 'loaded' && document.querySelector('#root')?.childElementCount !== 0 && !document.querySelector('.splash:not(.still), .skeleton'), null, { timeout: 15_000 });
       const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       if (wide > 0) say(`${new URL(page.url()).pathname} is ${wide}px wider than the screen`);
     };

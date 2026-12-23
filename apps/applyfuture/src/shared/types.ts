@@ -438,6 +438,8 @@ export interface AppRow {
   offer_until: string | null;
   /** Required documents ready / needed now. */
   docs: { done: number; total: number };
+  /** Of one that came back: the first of its documents that was sent back and has not been replaced. */
+  back?: Item;
   line: Station[];
   staff: Person | null;
   created_at: string;

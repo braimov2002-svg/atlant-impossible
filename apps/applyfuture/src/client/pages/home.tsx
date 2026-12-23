@@ -20,11 +20,11 @@ import { home, homeOwn } from '../i18n/home';
 import { own } from '../i18n/own';
 import { study } from '../i18n/study';
 import { useChances, useProfile, type Chances } from '../matches';
-import { useDue } from '../papers/needed';
+import { useDue, useNeedName } from '../papers/needed';
 import { isBroken, planOf } from '../papers/plan';
 import { useSaved } from '../places/saved';
 import { Link } from '../router';
-import { askFor, useSay } from '../say';
+import { askFor, small, useSay } from '../say';
 import { awaited } from '../study/countries';
 import { useNeeded } from '../ui/docs';
 import type { IconName } from '../ui/icons';
@@ -91,6 +91,7 @@ function NextPanel({ now }: { now: Now }) {
   const a = useT(applications);
   const where = whereOf(useT(own), app);
   const f = useFmt();
+  const docName = useNeedName();
   const today = tashkentToday();
   const uni = app.university.name;
   /** The university wants something more of an application that has been submitted. */
@@ -104,7 +105,9 @@ function NextPanel({ now }: { now: Now }) {
     switch (kind) {
       case 'offer': return [late ? a('offer_late_big') : t('offer'), t(late ? 'offer_late' : app.offer_until ? 'offer_text' : 'offer_text_no_day', { uni, day: f.day(app.offer_until) })];
       case 'won': return [a('won'), t('won_text', { uni })];
-      case 'fix': return [t(asked ? 'asked' : 'fix'), t(asked ? 'asked_text' : 'fix_text', { uni })];
+      case 'fix':
+        if (!asked && app.back) return [t('fix'), t('fix_doc', { uni, doc: small(docName(app.back)) })];
+        return [t(asked ? 'asked' : 'fix'), t(asked ? 'asked_text' : 'fix_text', { uni })];
       case 'interview': return [t('interview'), app.interview_at ? t('interview_text', { uni, when: f.moment(app.interview_at) }) : t('interview_text_no_day', { uni })];
       case 'submit': {
         const { close_on: day, close_sure: sure } = app;

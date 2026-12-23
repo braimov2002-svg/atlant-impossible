@@ -214,6 +214,8 @@ describe('the team', () => {
     const c = client();
     expect((await c('POST', '/auth/reset', { token, password: 'yangi-parol-1' })).status).toBe(200);
     expect((await client()('POST', '/auth/login', { email: 'nodira@example.com', password: 'yangi-parol-1' })).status).toBe(200);
+    // Nobody could sign in before: "your password was changed" would only frighten.
+    expect(await many('SELECT kind FROM notifications WHERE user_id = ?', body.id)).toEqual([]);
   });
 
   it('a taken address, a wrong role or an empty name is refused', async () => {

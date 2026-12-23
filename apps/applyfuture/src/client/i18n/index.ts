@@ -19,11 +19,18 @@ export function dict<const D extends Texts>(texts: D): D {
   return out;
 }
 
+const NBSP = '\u00a0';
+/** 4300000 → 4 300 000 and in English 4,300,000; 62.5 → 62,5 and in English 62.5 */
+export const num = (n: number, digits = 0, lang: Lang = 'uz') => {
+  const [a, b] = n.toFixed(digits).split('.');
+  return a.replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'en' ? ',' : NBSP) + (b && Number(b) ? `${lang === 'en' ? '.' : ','}${b.replace(/0+$/, '')}` : '');
+};
+
 export function fill(text: string, params: Params, lang: Lang) {
   return text.replace(/\{(\w+)(?::([^}]*))?\}/g, (whole, name: string, forms?: string) => {
     const v = params[name];
     if (v === undefined) return whole;
-    if (forms === undefined) return String(v);
+    if (forms === undefined) return name === 'n' && Number.isInteger(v) ? num(v as number, 0, lang) : String(v);
     const [one, few = one, many = few] = forms.split('|');
     const n = Number(v);
     return lang === 'ru' ? ruCount(n, one, few, many) : n === 1 ? one : few;

@@ -28,7 +28,7 @@ export default function Overview() {
           <Empty icon="globe" title={t('dl_no_countries')} action={admin && <Btn icon="plus" onClick={() => setAdding(true)}>{t('dl_add_country')}</Btn>}>{t(admin ? 'dl_no_countries_text' : 'dl_ask_admin')}</Empty>
         ) : (
           <>
-            <Waiting queue={queue} empty={countries.every((c) => !c.institutions)} />
+            <Waiting queue={queue} list={countries} />
             <Progress list={countries} />
             <Section title={t('dl_by_country')} action={admin && <Btn kind="soft" size="s" icon="plus" onClick={() => setAdding(true)}>{t('dl_add_country')}</Btn>}><Countries list={countries} /></Section>
           </>
@@ -47,27 +47,33 @@ export default function Overview() {
   );
 }
 
-const LINES = [['drafts', '/staff/data/queue'], ['old', '/staff/data/queue?kind=old'], ['reports', '/staff/data/reports']] as const;
-
 /** The work of today. What does not wait is left out; the answered reports stay in reach. */
-function Waiting({ queue, empty }: { queue: DataDesk['queue']; empty: boolean }) {
+function Waiting({ queue, list }: { queue: DataDesk['queue']; list: DataCountry[] }) {
   const { t, f } = useWords();
-  const lines = LINES.filter(([key]) => queue[key]);
+  const admin = useMe().role === 'admin';
+  /** Only an administrator publishes: one country after the other. */
+  const ready = admin ? list.find((c) => c.ready > 0) : undefined;
+  const lines = ([
+    ['ready', ready?.ready ?? 0, `/staff/data/${ready?.code}?show=ready`],
+    ['drafts', queue.drafts, '/staff/data/queue'],
+    ['old', queue.old, '/staff/data/queue?kind=old'],
+    ['reports', queue.reports, '/staff/data/reports'],
+  ] as const).filter(([, n]) => n);
   return (
     <Section title={t('dl_waits')} action={!queue.reports && <Link className="link" to="/staff/data/reports?show=done">{t('dl_answered_link')}</Link>}>
       {lines.length ? (
         <ul className="dl-waits">
-          {lines.map(([key, to]) => (
+          {lines.map(([key, n, to]) => (
             <li key={key}>
               <Link className="dl-wait" to={to}>
-                <b className="tab-num">{f.num(queue[key])}</b>
-                <span className="stack g4"><span className="row-title">{t(`dl_wait_${key}`, { n: queue[key] })}</span><span className="row-sub">{t(`dl_wait_${key}_text`)}</span></span>
+                <b className="tab-num">{f.num(n)}</b>
+                <span className="stack g4"><span className="row-title">{t(`dl_wait_${key}`, { n })}</span><span className="row-sub">{t(`dl_wait_${key}_text`, { x: ready ? f.text(ready.name) : '' })}</span></span>
                 <Icon name="caret-right" size={18} />
               </Link>
             </li>
           ))}
         </ul>
-      ) : <p className="muted">{t(empty ? 'dl_wait_empty' : 'dl_wait_none')}</p>}
+      ) : <p className="muted">{t(list.every((c) => !c.institutions) ? 'dl_wait_empty' : 'dl_wait_none')}</p>}
     </Section>
   );
 }

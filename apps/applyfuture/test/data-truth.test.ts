@@ -267,6 +267,23 @@ describe('confirming', () => {
     }
   });
 
+  it('of a recognition is possible from a register only: no place says of itself that it is recognised', async () => {
+    // Without it nothing can be published: the list of the country says so.
+    const recognised = async () => (await does(staff)('GET', '/data/institutions?country=KR')).institutions.find((x: { id: number }) => x.id === id).recognised;
+    expect(await recognised()).toBe(false);
+    for (const kind of ['official', 'portal', 'register']) {
+      const s = await does(staff)('POST', '/data/sources', { institution: id, url: `https://${kind}.example/recognised`, title: kind, kind, language: 'en' });
+      const f = of('accreditations');
+      await does(staff)('PUT', `/data/facts/accreditations/${f.id}`, { was: f.updated_at, source_id: s.id, row: f.row });
+      await looks(staff, s.id);
+      await reload();
+      expect(await why(staff, of('accreditations')), kind).toBe(kind === 'register' ? undefined : 'register');
+    }
+    await reload();
+    expect(of('accreditations')).toMatchObject({ state: 'confirmed' });
+    expect(await recognised()).toBe(true);
+  });
+
   it('looking at one page is no look at the page that is later put in its place', async () => {
     const s = await does(staff)('POST', '/data/sources', { institution: id, url: 'https://confirming.example/old', title: 'Papers', kind: 'official', language: 'en' });
     const f = of('required_documents');
@@ -283,6 +300,25 @@ describe('confirming', () => {
     await does(staff)('PATCH', `/data/sources/${s.id}`, { was: page(), title: 'Papers to send' });
     expect(await confirm(staff, [of('required_documents')])).toEqual({ done: 1, refused: [] });
     await reload();
+  });
+
+  it('a page that has moved keeps its facts, and each is compared with it again', async () => {
+    const f = of('required_documents');
+    const page = () => d.sources.find((x) => x.id === f.source_id)!;
+    const goes = (more: object) => staff('PATCH', `/data/sources/${f.source_id}`, { was: page(), url: 'https://confirming.example/moved', ...more });
+    expect(f.state).toBe('confirmed');
+    for (const more of [{}, { moved: true, kind: 'portal' }]) expect(await goes(more)).toMatchObject({ status: 409, body: { error: 'source_in_use' } });
+    const others = facts.filter((x) => x.source_id !== f.source_id).map((x) => [x.table, x.id, x.state]);
+    expect(await goes({ moved: true })).toMatchObject({ status: 200 });
+    await reload();
+    expect(page()).toMatchObject({ url: 'https://confirming.example/moved', opened_at: null });
+    expect(of('required_documents')).toMatchObject({ id: f.id, state: 'outdated', checked_at: f.checked_at });
+    expect(facts.filter((x) => x.source_id !== f.source_id).map((x) => [x.table, x.id, x.state])).toEqual(others);
+    expect(await why(staff, of('required_documents'))).toBe('not_opened');
+    await looks(staff, page().id);
+    expect(await confirm(staff, [of('required_documents')])).toEqual({ done: 1, refused: [] });
+    await reload();
+    expect(of('required_documents')).toMatchObject({ state: 'confirmed', checked_at: TODAY });
   });
 
   it('is written down: who, when, from which page, what stood there before and what stands there now', async () => {

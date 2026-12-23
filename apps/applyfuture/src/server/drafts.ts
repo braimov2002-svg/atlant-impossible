@@ -53,9 +53,10 @@ function plan(table: FactTable, there: DataFact[], news: NewRow[], refused: (n: 
     else return true;
     return false;
   });
-  for (const n of rest) {
-    const about = topic(table, n.row);
-    const x = take((y) => y.topic === about);
+  const over = (r: FactRow) => !!r.term && (r.term as string) < tashkentToday().slice(0, 7);
+  /** What was said of a start that is over makes room for the start after it, as it does when somebody corrects it by hand. */
+  const before = (n: NewRow) => (over(n.row) ? undefined : take((y) => over(y.x.row) && y.topic === topic(table, { ...n.row, term: y.x.row.term })));
+  for (const { n, x = before(n) } of rest.map((r) => ({ n: r, x: take((y) => y.topic === topic(table, r.row)) }))) {
     if (!x) { out.add.push(n); continue; }
     const draft = x.state === 'draft' ? x : beside.get(x.id)?.x;
     if (draft?.drafted_by === 'staff') out.kept++;
@@ -258,7 +259,8 @@ async function importInstitution(c: Caller, raw: unknown, by: 'ai' | 'staff'): P
 export function draftFile(w: NonNullable<Awaited<ReturnType<typeof whole>>>): Record<string, unknown> & { programs: object[] } {
   const name = (id: number | null) => `s${w.sources.findIndex((s) => s.id === id) + 1}`;
   const full = (row: FactRow) => Object.fromEntries(Object.entries(row).filter(([k, v]) => v !== null && v !== '' && !(Array.isArray(v) && !v.length) && !(k === 'said' && v === true)));
-  const fact = (x: DataFact) => ({ ...full(x.row), source: name(x.source_id) });
+  // Our staff may leave the words of the page out. The file says so, or it would not come in again.
+  const fact = (x: DataFact) => ({ ...full(x.row), ...(x.row.said && !x.row.quote ? { quote: null } : {}), source: name(x.source_id) });
   const own = (list: DataFact[]) => list.filter((x) => x.replaces_id === null);
   return {
     ...full(w.record.institution as unknown as FactRow),

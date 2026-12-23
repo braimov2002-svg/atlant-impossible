@@ -52,6 +52,8 @@ export default {
     await has(t, g, 'how', 'You submit it yourself', 'External portal', "An online form on the university's site");
     await has(t, g, 'visa', /set by the country, not by the university/i, 'Proof of language', '20,000,000 KRW');
     await has(t, g, 'sources', /oldest fact on this page was checked on/, 'Admission guide');
+    // What the country asks for stands on a page of its own, not of the university: the link says which.
+    await has(t, g, 'visa', 'DEMO visa rules');
 
     await g.press('Answer the questions');
     await g.at('/study/answers');

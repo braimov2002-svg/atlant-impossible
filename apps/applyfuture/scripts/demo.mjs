@@ -9,6 +9,7 @@
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { connect } from 'node:net';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { movedFile } from './calendar.mjs';
@@ -24,6 +25,14 @@ const WEB = opt('web') && Number(opt('web'));
 const DIR = resolve(opt('dir', join(root, `.wrangler/demo-${PORT}`)));
 const API = `http://127.0.0.1:${PORT}`;
 const PASSWORD = 'namuna-parol';
+
+// Whoever has the port already would answer in our place: it would look as if this one were running.
+for (const port of [PORT, WEB].filter(Boolean)) {
+  const taken = await new Promise((is) => connect(port, '127.0.0.1').on('connect', () => is(true)).on('error', () => is(false)));
+  if (!taken) continue;
+  console.error(`Port ${port} is already in use: the demo runs in another window, or another program has it.`);
+  process.exit(1);
+}
 
 /** The program of a package, started with this Node itself: Windows cannot start npx from here. */
 const program = (name) => {

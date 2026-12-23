@@ -1,6 +1,6 @@
 // One institution on the desk, from its draft file to the visitor who finds it: /staff/data/import and /staff/data/u/:id.
 // Each walk brings in something of its own and takes it away again at the end.
-import { moved } from '../../scripts/calendar.mjs';
+import { moved, movedTerm } from '../../scripts/calendar.mjs';
 import { demoFiles } from '../../scripts/invent.mjs';
 
 const PRICE = 'Tuition 3100000 KRW per semester';
@@ -108,6 +108,7 @@ export default {
     await says(p, PRICE, '3,200,000 KRW a semester');
     await says(p, PRICE, /^Confirmed on/);
     await press(p, 'Application fee', 'The page does not say');
+    await answers(p, 'The page does not say');
     await says(p, 'Application fee', /^The page does not say, checked on/);
     await p.page.getByRole('checkbox', { name: 'Tick all' }).check();
     await p.press(/^Confirm \d+ ticked$/);
@@ -248,9 +249,78 @@ export default {
     };
     const { page, rules } = await mine();
     t.check(rules.length === 1 && rules[0].state === 'draft', `added: ${rules.map((x) => x.state)}`);
+    // The queue leads to this very page among all those of the country.
+    await p.open('/staff/data/queue?country=KR');
+    await p.press(new RegExp(`^Visa ${slug}`));
+    await p.at(new RegExp(`^/staff/data/KR\\?part=visa&source=${page.id}$`));
+    const top = await p.page.locator('.da-group').filter({ hasText: `Visa ${slug}` }).evaluate((el) => el.getBoundingClientRect().top / innerHeight);
+    t.check(top >= 0 && top < 0.5, `the page one came for stands ${top} screens down`);
     await p.api('DELETE', `/data/facts/country_visa_rules/${rules[0].id}`, { was: rules[0].updated_at });
     await p.api('DELETE', `/data/sources/${page.id}`);
     t.check(!(await mine()).page, 'the page of the walk is still there');
+  },
+
+  'where the recognition is missing the last page says so, and only a register proves it': async (t) => {
+    const p = await member(t, 'staff');
+    const id = await enters(p, { ...college(), accreditations: [] });
+    await confirms(p, id, (x) => x.row.quote === PRICE);
+    await p.open(`/staff/data/u/${id}`);
+    if (t.phone) await p.press(/^International admission/);
+    await looks(p);
+    await press(p, PRICE, 'Confirm');
+    await p.sees('All pages are compared');
+    await p.sees('Before students see it, it still needs: a confirmed accreditation. Enter it from the official register.');
+    await p.page.locator('.di-after').getByRole('button', { name: 'Add an accreditation' }).click();
+    const form = p.page.locator('.da-form');
+    await form.getByLabel('Recognised by').fill('DEMO Ministry of Education');
+    const opens = async () => (await Promise.all([p.ctx.waitForEvent('page'), form.getByRole('link', { name: 'Open the page' }).click()]))[0].close();
+    const save = p.page.getByRole('button', { name: 'Save and confirm' });
+    await opens();
+    await save.waitFor();
+    // The official list of the country stands there already.
+    await p.press('Add another page');
+    const { list } = (await p.api('GET', '/data/countries/KR')).country;
+    await form.locator(`input[value="${list.url}"]`).waitFor();
+    // What a college says of itself is no proof.
+    await form.getByText('The institution itself', { exact: true }).click();
+    await form.getByLabel('Address', { exact: true }).fill('https://demo-own.example/about');
+    await form.getByLabel('Title of the page').fill('About us');
+    await p.press('Add the page');
+    await opens();
+    await p.sees(/^An accreditation can be confirmed only from an official register/);
+    t.check(!(await save.count()), 'a college recognises itself');
+    // A register that is only typed in is kept with what is taken from it.
+    await p.press('Add another page');
+    await form.getByLabel('Address', { exact: true }).fill('https://demo-register.example/2027');
+    await form.getByLabel('Title of the page').fill('DEMO register 2027');
+    await p.press('Save as a draft');
+    await gone(p);
+    const now = await read(p, id);
+    const typed = now.sources.find((s) => s.title === 'DEMO register 2027');
+    t.check(typed?.kind === 'register' && now.accreditations.some((x) => x.source_id === typed.id), `the page that was typed is lost: ${JSON.stringify(typed)}`);
+    await (await member(t, 'admin')).api('DELETE', `/data/institutions/${id}`);
+  },
+
+  'what was said of an intake that is over goes in one press, once the next one is compared': async (t) => {
+    const p = await member(t, 'staff');
+    const id = await enters(p, college());
+    const { programs } = await read(p, id);
+    const old = programs.flatMap((of) => of.facts.filter((x) => x.table === 'tuition_fees' && x.row.kind === 'tuition').map((x) => ({ ...x, parent: of.id })));
+    for (const x of old) {
+      await p.api('POST', `/data/facts/${x.table}`, { parent: x.parent, source_id: x.source_id, row: { ...x.row, term: movedTerm('2027-03') } });
+      await p.api('PUT', `/data/facts/${x.table}/${x.id}`, { was: x.updated_at, source_id: x.source_id, row: { ...x.row, term: '2026-03' } });
+    }
+    await confirms(p, id);
+    const before = (await facts(p, id)).length;
+    await p.open(`/staff/data/u/${id}?source=${old[0].source_id}`);
+    await p.sees('The same has been compared for the next intake: this one is no longer needed');
+    await p.press('Delete the 2 old ones');
+    await p.sees('Delete 2 facts about the intake that is over?');
+    await answers(p, 'Delete');
+    await p.sees('Deleted');
+    const left = await facts(p, id);
+    t.check(left.length === before - 2 && !left.some((x) => x.row.term === '2026-03'), `${before} facts, now ${left.length}`);
+    await (await member(t, 'admin')).api('DELETE', `/data/institutions/${id}`);
   },
 
   'of a programme taken from many pages the first are shown, and no fact is left without its way': async (t) => {

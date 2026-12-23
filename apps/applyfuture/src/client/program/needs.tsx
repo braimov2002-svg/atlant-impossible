@@ -92,7 +92,7 @@ export function Visa({ p, country, citizenship, rates }: { p: Program; country: 
           {about && <span className="check-have">{f.usd(about)}</span>}
           {note && <span className="check-note">{note}</span>}
           {r.citizenship && <span className="check-have">{t('v_for', { country: f.country(r.citizenship) })}</span>}
-          <Origin proof={r.proof} sources={country.sources} term={r.term} />
+          <Origin proof={r.proof} sources={country.sources} term={r.term} named />
         </span>
       </li>
     );

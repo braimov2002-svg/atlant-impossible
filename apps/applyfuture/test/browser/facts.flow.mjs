@@ -68,10 +68,24 @@ export default {
     const c = await college(t);
     await c.show();
     await c.look();
+    const answer = (label) => c.p.page.getByRole('dialog').last().getByRole('button', { name: label, exact: true }).click();
+    // What was prepared goes with it: one is asked first, and can keep it.
     await c.press('School leaving certificate', 'The page does not say');
+    await c.p.sees(/^Does the page not say/);
+    await answer('Cancel');
+    t.check((await c.all()).filter((x) => x.row.type === 'school_diploma').every((x) => x.state === 'draft' && x.row.said), 'it is wiped although one has said no');
+    await c.press('School leaving certificate', 'The page does not say');
+    await answer('The page does not say');
     await c.says('School leaving certificate', /^The page does not say, checked on/);
     const rows = (await c.all()).filter((x) => x.row.type === 'school_diploma');
     t.check(rows.length === 2 && rows.every((x) => x.state === 'unknown' && x.row.said === false), `it stands as ${rows.map((x) => x.state)}`);
+    t.check(!(await c.card('School leaving certificate').getByText('No words of the page were copied').count()), 'it asks for the words of what the page does not say');
+    // What the page tells instead can be put right as well.
+    await c.press('School leaving certificate', 'Correct');
+    await c.form.getByRole('group', { name: 'Note for the student' }).getByLabel('English').fill('Ask the admissions office.');
+    await c.foot('Save and confirm');
+    await gone(c.p);
+    await c.says('School leaving certificate', 'Ask the admissions office.');
     await c.press('Culinary Arts', 'Confirm');
     await c.says('Culinary Arts', /^Confirmed on/);
     // What is settled keeps the rest in its menu.
@@ -80,10 +94,18 @@ export default {
     await c.says('Culinary Arts, taught in Korean', 'Out of date');
     await c.press('Culinary Arts, taught in Korean', 'Still right');
     await c.says('Culinary Arts, taught in Korean', /^Confirmed on/);
+    // Of a season that is over nothing is "still right": only the next one helps.
+    const fee = 'Tuition 3100000 KRW per semester';
+    const x = await c.row(fee);
+    await c.p.api('PUT', `/data/facts/tuition_fees/${x.id}`, { was: x.updated_at, source_id: x.source_id, row: { ...x.row, term: '2026-03' } });
+    await c.show();
+    await c.press(fee, 'Confirm');
+    await c.says(fee, 'Press Correct and enter what the page says of the next intake');
+    t.check(await c.card(fee).getByRole('button', { name: 'Still right', exact: true }).isDisabled(), 'what was said of a start that is over can be confirmed anew');
     // A way beside others cannot be "not said": it goes.
     await c.press('ielts 5 or higher', 'Delete');
     await c.p.sees('Delete “IELTS 5.0 or higher”?');
-    await c.p.page.getByRole('dialog').last().getByRole('button', { name: 'Delete', exact: true }).click();
+    await answer('Delete');
     await c.card('ielts 5 or higher').waitFor({ state: 'detached' });
     await c.leave();
   },
@@ -165,7 +187,9 @@ export default {
     await c.p.page.getByLabel('Kind').selectOption({ label: 'Average mark' });
     // An empty mark is not "there is no minimum".
     await c.foot('Save as a draft');
-    await c.p.sees('Enter a mark, or tick that there is no minimum.');
+    const wrong = c.form.getByText('Enter a mark, or tick that there is no minimum.');
+    await wrong.waitFor();
+    t.check(await wrong.evaluate((el) => { const { top, bottom } = el.getBoundingClientRect(); return top >= 0 && bottom <= innerHeight; }), 'what is wrong stands out of sight');
     await c.p.type(/^100-point/, '70');
     await c.p.press('Add another page');
     await c.p.press('Add the page');
@@ -218,6 +242,15 @@ export default {
     await c.p.type('Title of the page', 'International admission');
     await c.p.press('Save');
     await c.p.sees('International admission');
+    // It has only moved: then what was confirmed from it is compared again, all at once.
+    await c.p.press('Edit: International admission');
+    await c.p.press('This page has a new address');
+    await c.p.type('Address', `${page.url}/2028`);
+    await c.p.press('Save');
+    await c.says(AUTUMN, 'Out of date');
+    await c.look();
+    await c.press(AUTUMN, 'Still right');
+    await c.says(AUTUMN, /^Confirmed on/);
     await c.leave();
   },
 

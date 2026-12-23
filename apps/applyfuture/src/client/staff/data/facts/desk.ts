@@ -1,14 +1,14 @@
 // The desk of one institution, or of one country: its facts, the pages they were taken from, and everything
 // one does with them. <FactsDesk> (index.tsx) stands around a page; useDesk() gives its pieces what they need.
 import { createContext, useContext, useMemo, useRef, useState } from 'react';
-import { cleanFact, PROGRAM_TABLES, TABLES, type FactRow, type FactTable } from '../../../../shared/facts';
+import { cleanFact, lacksProof, PROGRAM_TABLES, TABLES, type FactRow, type FactTable } from '../../../../shared/facts';
 import type { Currency, Text3 } from '../../../../shared/names';
 import type { DataCountryDetail, DataFact, DataInstitution, DataProgram, DataSource, FactRef, FactsDone } from '../../../../shared/types';
 import { api, ApiError } from '../../../api';
 import { useErrorText } from '../../../context';
 import { invalidate, put, stillHere, useGet } from '../../../data';
 import { confirm as ask, toast } from '../../../ui/float';
-import { IDENTITY, useWords, type Around, type Refusal, type RowWords } from './words';
+import { IDENTITY, isOver, useWords, type Around, type Refusal, type RowWords } from './words';
 
 export type Place = DataInstitution | DataCountryDetail;
 const isInstitution = (x: Place): x is DataInstitution => 'place' in x;
@@ -72,6 +72,8 @@ export interface Desk {
   old: (x: DataFact) => DataFact | null;
   /** The draft that waits to take the place of this one. */
   waiting: (x: DataFact) => DataFact | null;
+  /** Its start is over, and the same has been compared for a later one: nobody needs it any more. */
+  past: (x: DataFact) => boolean;
   /** What stands in the way of confirming it now. */
   trouble: (x: DataFact) => Refusal | null;
   /** Why the last thing done with it did not work, in words; '' when all is well. */
@@ -132,6 +134,10 @@ export function useDeskOf(of: Place): Desk {
     const programs = all.filter((p) => !p.replaces_id);
     const byKey = new Map(facts.map((x) => [keyOf(x), x]));
     const program = new Map(all.flatMap((p) => [p, ...p.facts].map((x) => [keyOf(x), programs.find((q) => q.id === (p.replaces_id ?? p.id)) ?? p] as const)));
+    /** The last start each thing has been compared for. */
+    const latest = new Map<string, string>();
+    const topic = (x: DataFact) => [x.table, program.get(keyOf(x))?.id, ...['kind', 'type', 'test', 'language', 'citizenship'].map((k) => x.row[k])].join();
+    for (const x of facts) if (x.state !== 'draft' && x.row.term && (x.row.term as string) > (latest.get(topic(x)) ?? '')) latest.set(topic(x), x.row.term as string);
     return {
       facts, institution, programs, sources: of.sources,
       country: institution ? institution.place.country : (of as DataCountryDetail).country.code,
@@ -141,6 +147,7 @@ export function useDeskOf(of: Place): Desk {
       program: (x: DataFact) => program.get(keyOf(x)) ?? null,
       old: (x: DataFact) => (x.replaces_id ? (byKey.get(keyOf({ table: x.table, id: x.replaces_id })) ?? null) : null),
       waiting: (x: DataFact) => facts.find((y) => y.table === x.table && y.replaces_id === x.id) ?? null,
+      past: (x: DataFact) => isOver(x) && (x.row.term as string) < (latest.get(topic(x)) ?? ''),
     };
   }, [of, words]);
 
@@ -185,7 +192,10 @@ export function useDeskOf(of: Place): Desk {
     if (Object.values(wrong).some((x) => x.why === 'gone')) toast(words.refusal('gone'), { tone: 'warn' });
     return mine.filter((x) => !wrong[keyOf(x)]);
   }
-  const tell = (text: string, facts: DataFact[]) => setSaid(`${text}: ${facts.map((x) => words.line(x.table, x.row, known.around)).join('; ')}`);
+  const tell = (text: string, facts: DataFact[]) => {
+    const lines = [...new Set(facts.map((x) => words.line(x.table, x.row, known.around)))];
+    setSaid(lines.length > 3 ? '' : `${text}: ${lines.join('; ')}`); // of many the toast says how many
+  };
 
   async function send(to: '/data/confirm' | '/data/outdate', refs: FactRef[]) {
     const refused: FactsDone['refused'] = [];
@@ -232,9 +242,10 @@ export function useDeskOf(of: Place): Desk {
   async function drop(facts: DataFact[]) {
     const [first] = facts;
     const change = !!first.replaces_id;
-    const text = first.state === 'draft' ? words.t(change ? 's_change_text' : 'drop_text_draft') : words.t('drop_text');
+    const past = facts.every(known.past);
+    const text = first.state === 'draft' ? words.t(change ? 's_change_text' : 'drop_text_draft') : words.t(past ? 'drop_past_text' : 'drop_text');
     const sure = await ask({
-      title: words.t('drop_ask', { x: words.words(first.table, first.row, known.around).name }),
+      title: past ? words.t('drop_past_ask', { n: facts.length }) : words.t('drop_ask', { x: words.words(first.table, first.row, known.around).name }),
       text: first.table === 'programs' && !change ? `${text} ${words.t('drop_text_program')}` : text,
       yes: words.t(change ? 'drop_change' : 'drop_fact'), danger: true,
     });
@@ -308,9 +319,12 @@ export function useDeskOf(of: Place): Desk {
   return {
     ...known, words, path, editing, said, renew, confirm, unsaid, outdate, drop, save, addSource, opened,
     trouble: (x) => {
+      if (known.past(x)) return 'past';
       const s = known.source(x);
       if (!s) return 'no_source';
-      if (s.kind === 'other') return 'source';
+      const lacks = lacksProof(x.table, s.kind);
+      if (lacks) return lacks;
+      if (x.state !== 'draft' && isOver(x)) return 'over';
       if (cleanFact(x.table, x.row).problems.length) return 'wrong';
       return isOpened(s) ? null : 'not_opened';
     },

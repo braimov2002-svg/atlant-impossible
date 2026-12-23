@@ -298,6 +298,9 @@ export const cleanInstitution = (raw: unknown, strict = false): Cleaned => {
   return { row, problems: strict ? [...problems, ...strange(input, INSTITUTION_FIELDS, ['sources', 'accreditations', 'programs', 'source'])] : problems };
 };
 export const cleanSource = (raw: unknown): Cleaned => cleanFields(SOURCE_FIELDS, isObject(raw) ? raw : {}, true);
+/** Why nothing can be confirmed from a page of this kind; null – it can. That a place is recognised is said by the register, not by the place itself. */
+export const lacksProof = (table: FactTable, kind: string | null): 'source' | 'register' | null =>
+  !kind || kind === 'other' ? 'source' : table === 'accreditations' && kind !== 'register' ? 'register' : null;
 
 // --- the database and back ---------------------------------------------------
 
@@ -362,7 +365,8 @@ function reader(raw: unknown) {
     say(at, c.problems);
     const source = isObject(v) && typeof v.source === 'string' ? v.source : '';
     if (!Object.hasOwn(sources, source)) problems.push(`${at}.source:${source ? 'unknown' : 'required'}`);
-    if (c.row.said && !c.row.quote) problems.push(`${at}.quote:required`);
+    // null is no oversight: so the catalog itself writes down what our staff have entered without the words.
+    if (c.row.said && !c.row.quote && !(isObject(v) && v.quote === null)) problems.push(`${at}.quote:required`);
     return { row: c.row, source };
   };
   return { input, problems, say, readSources, list, fact };

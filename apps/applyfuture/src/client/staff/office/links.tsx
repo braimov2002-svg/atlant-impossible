@@ -94,8 +94,8 @@ function Files({ c }: { c: Connections['files'] }) {
         <Fold open={roomLow(c)} title={t('files_how')}>
           <How>
             <Step say={t('r2_1')}><Out to={CLOUDFLARE}>{t('cf_site')}</Out></Step>
-            <Step say={t('r2_2')}><Value text="apply-files" /></Step>
-            <Step say={t('r2_3')}><Value text={'"r2_buckets": [{ "binding": "FILES", "bucket_name": "apply-files" }]'} /><p>{t('r2_after')}</p></Step>
+            <Step say={t('r2_2')}><Value text="applyfuture-files" /></Step>
+            <Step say={t('r2_3')}><Value text={'"r2_buckets": [{ "binding": "FILES", "bucket_name": "applyfuture-files" }]'} /><p>{t('r2_after')}</p></Step>
           </How>
         </Fold>
       )}

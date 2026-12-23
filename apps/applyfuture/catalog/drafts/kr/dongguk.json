@@ -101,6 +101,41 @@
    "kind": "official",
    "language": "en",
    "seen_at": "2026-12-22"
+  },
+  "lang-apply": {
+   "url": "https://interlang.dongguk.edu/interlang2_3_22en.php",
+   "title": "Korean language course: admission and registration",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "lang-calendar": {
+   "url": "https://interlang.dongguk.edu/bbs/board.php?bo_table=interlang2_2",
+   "title": "한국어교육원 학사일정 (calendar of the Korean language course, 2027)",
+   "kind": "official",
+   "language": "ko",
+   "seen_at": "2026-12-23"
+  },
+  "lang-insurance": {
+   "url": "https://interlang.dongguk.edu/bbs/board.php?bo_table=interlangen6_2",
+   "title": "Korean language course: insurance",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "lang-dorm": {
+   "url": "https://interlang.dongguk.edu/bbs/board.php?bo_table=interlangen6_1",
+   "title": "Korean language course: dormitory",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
+  },
+  "lang-brochure": {
+   "url": "https://interlang.dongguk.edu/pdf/2026/%EC%96%B4%ED%95%99%EC%9B%90%20%ED%99%8D%EB%B3%B4%202026-%EC%98%81%EC%96%B4%28%EA%B2%8C%EC%8B%9C%EC%9A%A9%29.pdf",
+   "title": "Dongguk Institute of Korean Language, brochure 2026",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-23"
   }
  },
  "accreditations": [],
@@ -119,92 +154,321 @@
    "fields": [
     "languages"
    ],
+   "method": "portal",
+   "apply_url": "https://interlang.dongguk.edu/index_en.php",
    "note": {
-    "en": "Terms of ten weeks, five days a week, levels 1 to 6 and an advanced course. The university's guide book names neither the closing days nor the documents: ask the Institute of Korean Language, klc@dongguk.edu or interlang.dongguk.edu, before you pay or buy a ticket.",
-    "uz": "Har mavsum o'n hafta, haftada besh kun dars, 1-6-darajalar va yuqori kurs bor. Universitet qo'llanmasida arizaning oxirgi kunlari ham, hujjatlar ham yo'q: pul to'lash yoki chipta olishdan oldin Koreys tili institutidan so'rang, klc@dongguk.edu yoki interlang.dongguk.edu.",
-    "ru": "Семестр длится десять недель, занятия пять дней в неделю, уровни с 1 по 6 и продвинутый курс. Последних дней подачи и списка документов в справочнике университета нет: спросите в Институте корейского языка, klc@dongguk.edu или interlang.dongguk.edu, прежде чем платить или покупать билет."
+    "en": "Terms of ten weeks, five days a week, levels 1 to 6. The letter for the visa is given only if you pay for two or more terms at once, and how many depends on your country: ask klc@dongguk.edu how many it is for Uzbekistan before you pay.",
+    "uz": "Har mavsum o'n hafta, haftada besh kun dars, 1-6-darajalar bor. Viza uchun taklif xati faqat birdaniga ikki yoki undan ko'p mavsum uchun to'lasangiz beriladi, nechta ekani mamlakatga bog'liq: to'lashdan oldin O'zbekiston uchun nechta ekanini klc@dongguk.edu dan so'rang.",
+    "ru": "Семестр длится десять недель, занятия пять дней в неделю, уровни с 1 по 6. Приглашение для визы дают, только если оплатить сразу два семестра или больше, а сколько именно, зависит от страны: прежде чем платить, спросите у klc@dongguk.edu, сколько нужно для Узбекистана."
    },
-   "source": "guidebook",
-   "quote": "13. Korean Language Course … - 10 weeks per semester … - 5 days a week(including one cultural activity day) … 2027 Spring … 2027. 3. 18(Thu) ~ 2027. 5. 28(Fri)",
+   "source": "lang-apply",
+   "quote": "The standard admission letter will only be issued if registering for two or more semesters. … The number of semesters registered and required documents vary by country, so be sure to inquire in advance. … insurance will be applied if you are a student under the Korean language regular course",
    "intakes": [
     {
      "term": "2027-03",
-     "said": false,
+     "opens": "2026-12-21",
+     "closes": "2027-02-15",
+     "starts_on": "2027-03-15",
      "note": {
-      "en": "By the university's guide book of 2026 this term runs from 18 March to 28 May 2027; the institute's own calendar may differ.",
-      "uz": "Universitetning 2026-yilgi qo'llanmasiga ko'ra bu mavsum 2027-yil 18-martdan 28-maygacha; institutning o'z taqvimida boshqacha bo'lishi mumkin.",
-      "ru": "По справочнику университета за 2026 год этот семестр идёт с 18 марта по 28 мая 2027 года; в календаре самого института может быть иначе."
+      "en": "This is the day for those who need a visa (D-4), as the Korean page gives it; the English page says 18 February, so keep to the 15th. Without a visa application it is 22 February. No closing hour is named, and the days may still change.",
+      "uz": "Bu kun viza (D-4) kerak bo'lganlar uchun, koreyscha sahifadan; inglizcha sahifada 18-fevral deyilgan, shuning uchun 15-fevralgacha ulguring. Viza kerak bo'lmasa, 22-fevral. Yopilish soati yozilmagan, kunlar o'zgarishi mumkin.",
+      "ru": "Это срок для тех, кому нужна виза (D-4), по корейской странице; на английской стоит 18 февраля, поэтому успейте до 15-го. Если виза не нужна, срок 22 февраля. Час закрытия не назван, даты могут измениться."
      },
-     "source": "guidebook"
+     "source": "lang-calendar",
+     "quote": "봄 학기 | 2027.03.15. - 2027.05.26. | … 학기별 지원기간 … 비자신청 필요자 | … 봄 학기 | 2026.12.21. - 2027.02.15. | [English: spring term 15 March – 26 May 2027; applications of those who need a visa 21 December 2026 – 15 February 2027]"
     },
     {
      "term": "2027-06",
-     "said": false,
+     "opens": "2027-03-22",
+     "closes": "2027-05-17",
+     "starts_on": "2027-06-14",
      "note": {
-      "en": "In 2026 the summer term ran from 15 June to 28 August.",
-      "uz": "2026-yilda yozgi mavsum 15-iyundan 28-avgustgacha bo'lgan.",
-      "ru": "В 2026 году летний семестр шёл с 15 июня по 28 августа."
+      "en": "This is the day for those who need a visa (D-4). Those already in Korea with another visa have one more week. No closing hour is named, and the days may still change.",
+      "uz": "Bu kun viza (D-4) kerak bo'lganlar uchun. Koreyada boshqa viza bilan turganlarga yana bir hafta beriladi. Yopilish soati yozilmagan, kunlar o'zgarishi mumkin.",
+      "ru": "Это срок для тех, кому нужна виза (D-4). У тех, кто уже в Корее с другой визой, есть ещё неделя. Час закрытия не назван, даты могут измениться."
      },
-     "source": "guidebook"
+     "source": "lang-calendar",
+     "quote": "여름 학기 | 2027.06.14. - 2027.08.27. | … 학기별 지원기간 … 비자신청 필요자 | … 여름 학기 | 2027.03.22. - 2027.05.17. | [English: summer term 14 June – 27 August 2027; applications of those who need a visa 22 March – 17 May 2027]"
     },
     {
      "term": "2027-09",
-     "said": false,
+     "opens": "2027-06-21",
+     "closes": "2027-08-16",
+     "starts_on": "2027-09-20",
      "note": {
-      "en": "In 2026 the autumn term ran from 14 September to 26 November.",
-      "uz": "2026-yilda kuzgi mavsum 14-sentabrdan 26-noyabrgacha bo'lgan.",
-      "ru": "В 2026 году осенний семестр шёл с 14 сентября по 26 ноября."
+      "en": "This is the day for those who need a visa (D-4). Those already in Korea with another visa have one more week. No closing hour is named, and the days may still change.",
+      "uz": "Bu kun viza (D-4) kerak bo'lganlar uchun. Koreyada boshqa viza bilan turganlarga yana bir hafta beriladi. Yopilish soati yozilmagan, kunlar o'zgarishi mumkin.",
+      "ru": "Это срок для тех, кому нужна виза (D-4). У тех, кто уже в Корее с другой визой, есть ещё неделя. Час закрытия не назван, даты могут измениться."
      },
-     "source": "guidebook"
+     "source": "lang-calendar",
+     "quote": "가을 학기 | 2027.09.20. - 2027.11.30. | … 학기별 지원기간 … 비자신청 필요자 | … 가을 학기 | 2027.06.21. - 2027.08.16. | [English: autumn term 20 September – 30 November 2027; applications of those who need a visa 21 June – 16 August 2027]"
     },
     {
      "term": "2027-12",
-     "said": false,
+     "opens": "2027-09-27",
+     "closes": "2027-11-15",
+     "starts_on": "2027-12-13",
      "note": {
-      "en": "The winter term of this year began on 14 December 2026 and ends on 26 February 2027.",
-      "uz": "Bu yilgi qishki mavsum 2026-yil 14-dekabrda boshlangan va 2027-yil 26-fevralda tugaydi.",
-      "ru": "Зимний семестр этого года начался 14 декабря 2026 года и закончится 26 февраля 2027 года."
+      "en": "This is the day for those who need a visa (D-4). Those already in Korea with another visa have one more week. No closing hour is named, and the days may still change.",
+      "uz": "Bu kun viza (D-4) kerak bo'lganlar uchun. Koreyada boshqa viza bilan turganlarga yana bir hafta beriladi. Yopilish soati yozilmagan, kunlar o'zgarishi mumkin.",
+      "ru": "Это срок для тех, кому нужна виза (D-4). У тех, кто уже в Корее с другой визой, есть ещё неделя. Час закрытия не назван, даты могут измениться."
      },
-     "source": "guidebook"
+     "source": "lang-calendar",
+     "quote": "겨울 학기 | 2027.12.13. - 2028.02.25. | … 학기별 지원기간 … 비자신청 필요자 | … 겨울 학기 | 2027.09.27. - 2027.11.15. | [English: winter term 13 December 2027 – 25 February 2028; applications of those who need a visa 27 September – 15 November 2027]"
     }
    ],
    "admission_requirements": [
     {
      "kind": "education",
-     "said": false,
-     "source": "guidebook"
+     "need": "school",
+     "source": "lang-brochure",
+     "quote": "Foreign nationals or overseas Koreans with a high school diploma or higher."
+    },
+    {
+     "kind": "foreign",
+     "source": "lang-brochure",
+     "quote": "Foreign nationals or overseas Koreans with a high school diploma or higher."
+    },
+    {
+     "kind": "funds",
+     "citizenship": "UZ",
+     "amount": 10000000,
+     "currency": "KRW",
+     "note": {
+      "en": "The account has to be in your own name. By the brochure of 2026 the bank also blocks the money until 15 days after the end of the course, for four terms: ask whether that holds for you.",
+      "uz": "Hisob o'z nomingizda bo'lishi kerak. 2026-yilgi risolada bank bu pulni kurs tugaganidan keyin yana 15 kungacha, to'rt mavsum uchun muzlatib turishi ham yozilgan: bu sizga ham tegishlimi, so'rang.",
+      "ru": "Счёт должен быть на ваше имя. По брошюре 2026 года банк ещё и блокирует эти деньги до 15 дней после конца курса, из расчёта на четыре семестра: спросите, относится ли это к вам."
+     },
+     "source": "lang-apply",
+     "quote": "Uzbekistan … 1. Final school Graduation certificate - Apostille in English, or Korean consulate authentication … 6. Bank balance certificate in applicant's name - Proof of balance within 10 million won within 1 month of application submission"
+    },
+    {
+     "kind": "other",
+     "citizenship": "UZ",
+     "note": {
+      "en": "You need a guarantor in Korea: a Korean with a job or a business who signs a letter for you. The page asks this of applicants from Uzbekistan who need a visa.",
+      "uz": "Koreyada kafil kerak: siz uchun xatga imzo chekadigan, ishi yoki biznesi bor koreys. Sahifa buni O'zbekistondan viza bilan boradiganlardan so'raydi.",
+      "ru": "Нужен поручитель в Корее: кореец с работой или своим делом, который подпишет за вас письмо. Страница требует этого от поступающих из Узбекистана, которым нужна виза."
+     },
+     "source": "lang-apply",
+     "quote": "Uzbekistan … 1. Final school Graduation certificate - Apostille in English, or Korean consulate authentication … 7. Letter of Korean guarantor 8. Employment certificate(or business registration certificate) of Korean guarantor 9. Income certificate(or tax certificate) of Korean guarantor"
     }
    ],
    "language_routes": [
     {
-     "kind": "certificate",
-     "said": false,
-     "source": "guidebook"
+     "kind": "none",
+     "note": {
+      "en": "You can start from zero. An online test before the start decides which level you join; for spring 2027 it is from 20 to 26 February.",
+      "uz": "Noldan boshlash mumkin. Dars boshlanishidan oldingi onlayn test qaysi darajaga tushishingizni belgilaydi; 2027-yil bahori uchun u 20–26-fevralda.",
+      "ru": "Можно начать с нуля. Онлайн-тест до начала занятий определяет ваш уровень; для весны 2027 года он с 20 по 26 февраля."
+     },
+     "source": "lang-brochure",
+     "quote": "Foreign nationals or overseas Koreans with a high school diploma or higher. … Take online level test"
     }
    ],
    "tuition_fees": [
     {
      "kind": "tuition",
-     "amount_min": 1670000,
+     "amount_min": 1800000,
+     "currency": "KRW",
+     "per": "term",
+     "note": {
+      "en": "For one term of ten weeks. By the brochure of 2026 textbooks, trips and the school's insurance are included. For a visa you pay two or more terms at once.",
+      "uz": "O'n haftalik bitta mavsum uchun. 2026-yilgi risolaga ko'ra darsliklar, madaniy tadbirlar va maktab sug'urtasi shu narxga kiradi. Viza uchun birdaniga ikki yoki undan ko'p mavsum to'lanadi.",
+      "ru": "За один семестр в десять недель. По брошюре 2026 года сюда входят учебники, культурные поездки и страховка института. Для визы платят сразу за два семестра или больше."
+     },
+     "source": "lang-apply",
+     "quote": "Tuition/semester | 1,800,000won"
+    },
+    {
+     "kind": "application",
+     "amount_min": 100000,
+     "currency": "KRW",
+     "per": "once",
+     "note": {
+      "en": "Your documents are looked at only after you have paid it. It is not given back.",
+      "uz": "Hujjatlaringiz faqat shu to'lovdan keyin ko'rib chiqiladi. U qaytarilmaydi.",
+      "ru": "Документы смотрят только после этой оплаты. Её не возвращают."
+     },
+     "source": "lang-apply",
+     "quote": "Document screening will be conducted only for students who have paid the application fee. … Application fee | 100,000won | … Application fees are not refundable."
+    },
+    {
+     "kind": "insurance",
+     "amount_min": 0,
+     "currency": "KRW",
+     "per": "term",
+     "note": {
+      "en": "It is part of the tuition for the first six months in Korea. After that you join the state health insurance and pay its bills yourself; the page names no price.",
+      "uz": "Koreyadagi dastlabki olti oyda u o'qish puliga kiradi. Keyin davlat tibbiy sug'urtasiga o'tasiz va uni o'zingiz to'laysiz; narxi sahifada yozilmagan.",
+      "ru": "Первые шесть месяцев в Корее она входит в плату за учёбу. Потом вас переводят на государственную медицинскую страховку, и её вы платите сами; цена на странице не названа."
+     },
+     "source": "lang-insurance",
+     "quote": "Tuition includes insurance premiums, and the school signs everyone up for insurance. … Foreigners and expatriates who have stayed for at least 6 months after arrival at Korea"
+    },
+    {
+     "kind": "dormitory",
+     "amount_min": 1180000,
      "currency": "KRW",
      "per": "term",
      "year": 2026,
      "note": {
-      "en": "For one term of ten weeks in 2026, textbooks not included. The institute's own site may name a newer price: ask klc@dongguk.edu before you pay.",
-      "uz": "2026-yildagi o'n haftalik bitta mavsum uchun, darsliklar kirmaydi. Institutning o'z saytida yangiroq narx bo'lishi mumkin: to'lashdan oldin klc@dongguk.edu dan so'rang.",
-      "ru": "За один семестр в десять недель в 2026 году, без учебников. На сайте самого института может стоять более новая цена: прежде чем платить, спросите по адресу klc@dongguk.edu."
+      "en": "About this much for three months in a room for two, by the prices of 2026. You apply apart from the course: for spring 2027 from 22 to 29 January, for summer from 30 April to 7 May.",
+      "uz": "Ikki kishilik xonada uch oy uchun taxminan shuncha, 2026-yil narxida. Ariza kursdan alohida: 2027-yil bahori uchun 22–29-yanvar, yozi uchun 30-aprel – 7-may.",
+      "ru": "Примерно столько за три месяца в комнате на двоих, по ценам 2026 года. Заявку подают отдельно от курса: на весну 2027 года с 22 по 29 января, на лето с 30 апреля по 7 мая."
      },
-     "source": "guidebook",
-     "quote": "- Tuition : 1,670,000KRW per semester(Textbook not included)"
-    },
-    {
-     "kind": "application",
-     "said": false,
-     "source": "guidebook"
+     "source": "lang-dorm",
+     "quote": "2 persons per room (no single rooms available) | Dormitory Fee | Approximately 1,180,000 won for 3 months (based on 2026 rates … 2027 Spring | 2027.03.11. - 2027.06.07 | 2027.01.22. - 2027.01.29. | … 2027 Summer | 2027.06.10. - 2027.09.06 | 2027.04.30. - 2027.05.07."
     }
    ],
-   "scholarships": [],
-   "required_documents": []
+   "scholarships": [
+    {
+     "name": {
+      "en": "Best marks of your level: 30% or 10% off the next term",
+      "uz": "Darajangizdagi eng yaxshi baholar uchun: keyingi mavsumga 30% yoki 10% chegirma",
+      "ru": "За лучшие оценки на уровне: скидка 30% или 10% на следующий семестр"
+     },
+     "covers": "part",
+     "note": {
+      "en": "30% for the best and 10% for good marks in the term before, by the brochure of 2026.",
+      "uz": "2026-yilgi risolaga ko'ra o'tgan mavsumdagi eng yaxshi natija uchun 30%, yaxshi natija uchun 10%.",
+      "ru": "По брошюре 2026 года: 30% за лучший результат прошлого семестра, 10% за хороший."
+     },
+     "source": "lang-brochure",
+     "quote": "Best academic performance scholarship Good academic … 30% tuition reduction 10% tuition reduction … performance scholarship by grade in previous semester"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "source": "lang-apply",
+     "quote": "Minimum Requirement 1. Application form"
+    },
+    {
+     "type": "passport",
+     "note": {
+      "en": "A copy.",
+      "uz": "Nusxasi.",
+      "ru": "Копия."
+     },
+     "source": "lang-apply",
+     "quote": "2. Copy of your passport"
+    },
+    {
+     "type": "photo",
+     "source": "lang-apply",
+     "quote": "4. Photo"
+    },
+    {
+     "type": "school_diploma",
+     "apostille": "yes",
+     "translate": [
+      "en",
+      "ko"
+     ],
+     "note": {
+      "en": "Of the last school or university you finished. The apostille may not be older than a year when you apply; the translation is notarised.",
+      "uz": "Oxirgi tugatgan maktab yoki universitetingizniki. Ariza kunida apostilga bir yildan oshmagan bo'lishi kerak; tarjima notarial tasdiqlanadi.",
+      "ru": "Последней оконченной школы или вуза. Апостилю на день подачи должно быть не больше года; перевод заверяют у нотариуса."
+     },
+     "source": "lang-apply",
+     "quote": "5. Final school Graduation certificate(Diploma) … Uzbekistan … 1. Final school Graduation certificate - Apostille in English, or Korean consulate authentication … Apostille certified documents: issued within 1 year from the date of application are valid. … Documents in foreign languages other than English, Chinese, or Japanese require translation into English or Korean and notarization."
+    },
+    {
+     "type": "school_transcript",
+     "citizenship": "UZ",
+     "required": false,
+     "apostille": "yes",
+     "translate": [
+      "en",
+      "ko"
+     ],
+     "note": {
+      "en": "Only the brochure of 2026 asks for it, from countries outside the OECD; the list on the site does not name it. Have it ready and ask.",
+      "uz": "Buni faqat 2026-yilgi risola OECDga kirmaydigan mamlakatlardan so'raydi; saytdagi ro'yxatda yo'q. Tayyorlab qo'ying va so'rang.",
+      "ru": "Её требует только брошюра 2026 года, от стран вне ОЭСР; в списке на сайте её нет. Подготовьте и уточните."
+     },
+     "source": "lang-brochure",
+     "quote": "Final Degree Transcript … - Apostille in English or Korean Consular Certification"
+    },
+    {
+     "type": "birth_certificate",
+     "citizenship": "UZ",
+     "apostille": "yes",
+     "translate": [
+      "en",
+      "ko"
+     ],
+     "note": {
+      "en": "A family relation certificate will do too.",
+      "uz": "Oila tarkibi haqidagi ma'lumotnoma ham bo'ladi.",
+      "ru": "Подойдёт и справка о составе семьи."
+     },
+     "source": "lang-apply",
+     "quote": "Uzbekistan … 1. Final school Graduation certificate - Apostille in English, or Korean consulate authentication … 2. Birth certificate or Family relation certificate - Apostille in English, or Korean consulate authentication"
+    },
+    {
+     "type": "parents_passport",
+     "citizenship": "UZ",
+     "note": {
+      "en": "Copies of your own ID card and those of both parents.",
+      "uz": "O'zingiz va ota-onangizning shaxsiy guvohnomasi (ID karta) nusxalari.",
+      "ru": "Копии вашей ID-карты и ID-карт родителей."
+     },
+     "source": "lang-apply",
+     "quote": "Uzbekistan … 3. Copy of Identification Card(ID) of yours and parents from their home country"
+    },
+    {
+     "type": "parents_income",
+     "citizenship": "UZ",
+     "apostille": "yes",
+     "translate": [
+      "en",
+      "ko"
+     ],
+     "note": {
+      "en": "Two papers, each with an apostille: one about the job or the business of your parents, one about their income or taxes.",
+      "uz": "Ikkita hujjat, har biri apostil bilan: biri ota-onangizning ish joyi yoki biznesi, ikkinchisi daromadi yoki soliqlari haqida.",
+      "ru": "Две бумаги, каждая с апостилем: одна о работе или бизнесе родителей, другая об их доходе или налогах."
+     },
+     "source": "lang-apply",
+     "quote": "Uzbekistan … 4. Employment certificate or business registration certificate of parents - Apostille in English, or Korean consulate authentication 5. Certificate of income of parents (or certificate of tax payment) - Apostille in English, or Korean consulate authentication"
+    },
+    {
+     "type": "bank_statement",
+     "citizenship": "UZ",
+     "note": {
+      "en": "In your own name, for 10 million won or more, not older than a month when you apply.",
+      "uz": "O'z nomingizda, 10 million von yoki undan ko'pga, ariza kunida bir oydan eski emas.",
+      "ru": "На ваше имя, на 10 млн вон или больше, на день подачи не старше месяца."
+     },
+     "source": "lang-apply",
+     "quote": "Uzbekistan … 6. Bank balance certificate in applicant's name - Proof of balance within 10 million won within 1 month of application submission"
+    },
+    {
+     "type": "other",
+     "citizenship": "UZ",
+     "note": {
+      "en": "Papers of your guarantor in Korea: the letter, proof of the job or business, proof of income or taxes and a copy of both sides of the ID card.",
+      "uz": "Koreyadagi kafilingiz hujjatlari: kafillik xati, ish joyi yoki biznesi, daromadi yoki soliqlari haqida hujjat va ID kartasining ikki tomoni nusxasi.",
+      "ru": "Документы вашего поручителя в Корее: письмо, подтверждение работы или бизнеса, дохода или налогов и копия ID-карты с двух сторон."
+     },
+     "source": "lang-apply",
+     "quote": "Uzbekistan … 7. Letter of Korean guarantor 8. Employment certificate(or business registration certificate) of Korean guarantor 9. Income certificate(or tax certificate) of Korean guarantor 10. Both sides of the ID card of the Korean guarantor"
+    },
+    {
+     "type": "other",
+     "citizenship": "UZ",
+     "required": false,
+     "note": {
+      "en": "Papers on what you did since school: only if you finished more than two years ago. The brochure of 2026 says one year for countries outside the OECD and asks for a CV with proof, such as a certificate from your work.",
+      "uz": "Maktabdan keyin nima qilganingiz haqida hujjat: faqat tugatganingizga ikki yildan oshgan bo'lsa. 2026-yilgi risolada OECDga kirmaydigan mamlakatlar uchun bir yil deyilgan va rezyume bilan ish joyidan ma'lumotnoma kabi dalil so'ralgan.",
+      "ru": "Документы о том, что вы делали после учёбы: только если окончили больше двух лет назад. В брошюре 2026 года для стран вне ОЭСР стоит один год и просят резюме с подтверждением, например справкой с работы."
+     },
+     "source": "lang-apply",
+     "quote": "Uzbekistan … 11. Blank period documents - To be submitted additionally for those who graduated more than 2 years ago"
+    }
+   ]
   },
   {
    "code": "bachelor-ko",

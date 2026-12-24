@@ -515,7 +515,8 @@ export default {
     await gone(a);
     await says(a, PRICE, '3,300,000 KRW a semester');
     await says(a, PRICE, /^Confirmed on/);
-    t.check(!(await a.page.getByText(NONE).count()), 'it is confirmed, and “no connection” stands beside it');
+    // The new rows are drawn first, what was said before goes right after.
+    await t.until(async () => !(await a.page.getByText(NONE).count()), 'it is confirmed, and “no connection” stands beside it');
 
     // Only its first half has arrived: the change waits, and nobody reads that it is done.
     await loses('**/api/data/facts/**');
@@ -526,7 +527,7 @@ export default {
     t.check(!(await a.page.getByText(/^Noted: /).count()), 'it is told as done and waits to be confirmed');
     await press(a, 'Application fee', 'Confirm');
     await says(a, 'Application fee', /^The page does not say, checked on/);
-    t.check(!(await a.page.locator('.da-card').filter({ hasText: 'The page does not say, checked on' }).filter({ hasText: NONE }).count()), 'it is settled, and “no connection” stands beside it');
+    await t.until(async () => !(await a.page.locator('.da-card').filter({ hasText: 'The page does not say, checked on' }).filter({ hasText: NONE }).count()), 'it is settled, and “no connection” stands beside it');
 
     const s = await t.student({ lang: 'en' });
     await s.api('POST', '/catalog/reports', { university: file.slug, program: 'bachelor-hospitality', part: 'price', text: 'It is another price.' });

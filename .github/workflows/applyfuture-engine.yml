@@ -13,52 +13,49 @@ jobs:
       fail-fast: false
       matrix:
         browser: [webkit]
-        jobs: [3, 6]
-        n: [1, 2]
+        jobs: [6]
+        n: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
       - uses: actions/setup-node@v7
         with: { node-version: 24, cache: npm }
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: |
+          cd apps/applyfuture/src/client/profile
+          python3 - <<'PY'
+          def sub(f, pairs):
+              s = open(f).read()
+              for a, b in pairs:
+                  assert s.count(a) == 1, (f, a)
+                  s = s.replace(a, b)
+              open(f, 'w').write(s)
+          S = "(window as any).seen?.push([Date.now(), "
+          sub('ask.tsx', [
+              ("    if (typed !== null) setTyped(v);\n", "    " + S + "'write', at, v, typed]);\n    if (typed !== null) setTyped(v);\n"),
+              ("onFocus={() => setTyped(kept)} onBlur={() => setTyped(null)}", "onFocus={() => (" + S + "'onFocus', at, kept]), setTyped(kept))} onBlur={() => (" + S + "'onBlur', at]), setTyped(null))}"),
+              ("  const kept = show(value as string);\n", "  const kept = show(value as string);\n  useEffect(() => { " + S + "'mount', at]); return () => void " + S + "'unmount', at]); }, []);\n"),
+          ])
+          sub('draft.tsx', [
+              ("export function tell(change: Changes) {\n", "export function tell(change: Changes) {\n  " + S + "'tell', JSON.stringify(change)]);\n"),
+              ("const set = (change: Partial<State>) => {\n", "const set = (change: Partial<State>) => {\n  " + S + "'set', JSON.stringify(change)]);\n"),
+              ("    void save();\n    const away", "    " + S + "'effect', id]);\n    void save();\n    const away"),
+          ])
+          f = '../../../../../node_modules/react-dom/cjs/react-dom-client.development.js'
+          import re
+          s = open(f).read()
+          for name, what in (('scheduleUpdateOnFiber', "lane, fiber && getComponentNameFromFiber(fiber), window.event?.type"), ('processRootScheduleInMicrotask', "window.event?.type"), ('scheduleImmediateRootScheduleTask', "window.event?.type, executionContext"), ('flushPassiveEffects', "window.event?.type")):
+              s, n = re.subn(r"(    function " + name + r"\(([^)]*)\) \{\n)", lambda m: m[1] + "      window.seen?.push([Date.now(), 'R " + name + "', null, " + what + "]);\n", s)
+              assert n == 1, (name, n)
+          open(f, 'w').write(s)
+          PY
+          git diff --stat
+      - run: git checkout b81e0a9 -- apps/applyfuture/test/browser/run.mjs
+      - run: |
           node apps/applyfuture/scripts/demo.mjs --port 8790 --web 5174 --dir "$RUNNER_TEMP/demo" --fresh --many > demo.log 2>&1 &
           timeout 240 bash -c 'until grep -q READY demo.log; do sleep 2; done' || { cat demo.log; exit 1; }
       - run: |
-          cat > proof.mjs <<'JS'
-
-          import { createRequire } from 'node:module';
-          const { webkit, chromium } = createRequire(process.cwd() + '/')('playwright');
-          const b = process.argv[2] ? await chromium.launch({ executablePath: process.argv[2] }) : await webkit.launch();
-          const page = await b.newPage();
-          await page.setContent('<input id="before"><input id="a">');
-          await page.evaluate(() => {
-            const a = document.querySelector('#a');
-            // What React does with a field it controls: a moment after the focus the value it knows is written again.
-            a.addEventListener('focus', () => { window.when = 'not at all'; queueMicrotask(() => { window.when = a.value === '' ? 'before the text' : 'over the text'; a.value = ''; }); });
-            a.addEventListener('input', () => {});
-            a.addEventListener('input', () => (window.heard = a.value));
-          });
-          const ways = {
-            fill: () => page.locator('#a').fill('text'),
-            'focus, a turn of the page, fill': async () => { await page.locator('#a').focus(); await page.evaluate(() => new Promise((d) => setTimeout(d))); await page.locator('#a').fill('text'); },
-            'click and keys': async () => { await page.locator('#a').click(); await page.keyboard.type('text'); },
-            'Tab and keys': async () => { await page.keyboard.press('Tab'); await page.keyboard.type('text'); },
-          };
-          for (const [name, way] of Object.entries(ways)) {
-            const found = {};
-            for (let i = 0; i < 200; i++) {
-              await page.locator('#before').click();
-              await page.evaluate(() => { document.querySelector('#a').value = ''; window.heard = undefined; });
-              await way();
-              const x = await page.evaluate(() => `put off work ran ${window.when}; heard "${window.heard}"; in the field "${document.querySelector('#a').value}"`);
-              found[x] = (found[x] ?? 0) + 1;
-            }
-            console.log(name, JSON.stringify(found));
-          }
-          process.exit(0);
-          JS
-          node proof.mjs
           cat > apps/applyfuture/test/browser/zz.flow.mjs <<'JS'
           const group = (p, name) => p.page.getByRole('group', { name });
           const day = async (box, date) => {
@@ -78,6 +75,15 @@ jobs:
             const about = (r) => /\/api\/(profile|applications|auth\/state|pulse)/.test(r.url());
             s.page.on('request', (r) => about(r) && say(`> ${r.method()} ${new URL(r.url()).pathname} ${r.postData() ?? ''}`));
             s.page.on('response', async (r) => { if (about(r.request())) { const at = new URL(r.url()).pathname; say(`< ${r.request().method()} ${at} ${r.status()}`); if (/applications\/\d+$/.test(at)) { const b = await r.json().catch(() => null); say(`  the application lacks ${JSON.stringify(b?.missing ?? b?.fields ?? Object.keys(b ?? {}))}`); } } });
+            await s.page.addInitScript(() => {
+              window.seen = [];
+              const was = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+              Object.defineProperty(HTMLInputElement.prototype, 'value', { ...was, set(v) {
+                const old = was.get.call(this);
+                if (old && !v) window.seen.push([Date.now(), 'EMPTIED', this, old, window.event?.type, window.event?.eventPhase, new Error().stack.split('\n').slice(1, 40).map((x) => x.replace(/@.*[/]/, '@').replace(/[?]v=[^:]*/, '')).join(' < ')]);
+                was.set.call(this, v);
+              } });
+            });
             let bad = 0;
             for (let i = 0; i < 8; i++) {
               await s.open(`/apps/${id}`);
@@ -92,6 +98,8 @@ jobs:
               await day(group(s, 'Pasport muddati'), '2034-01-31');
               await s.type('Telefon', '90 123 45 67');
               await s.type('Yashash manzili', `Toshkent, Chilonzor ${i}`);
+              const fields = '';
+              const seen = await s.page.evaluate(() => { const at = window.seen.findIndex((x) => x[1] === 'EMPTIED'); return at < 0 ? [] : window.seen.slice(Math.max(0, at - 40), at + 6).map(([at, k, e, ...rest]) => `${at} ${k} ${e?.closest?.('[data-at]')?.dataset.at ?? e ?? ''} ${JSON.stringify(rest)}`); });
               say('back');
               await s.press('Arizaga qaytish');
               await s.at(`/apps/${id}`);
@@ -99,7 +107,7 @@ jobs:
               await s.page.waitForTimeout(3500);
               const kept = (await s.api('GET', '/profile')).profile.person.address;
               const shown = await s.page.locator('a[href^="/profile/person"]').filter({ visible: true }).count();
-              if (kept !== `Toshkent, Chilonzor ${i}` || shown) { bad++; console.log(`#${nr}.${i} server: "${kept}", links to the person's part on the page: ${shown}\n   ${log.join('\n   ')}`); }
+              if (kept !== `Toshkent, Chilonzor ${i}` || shown) { bad++; console.log(`#${nr}.${i} server: "${kept}", links to the person's part on the page: ${shown}\n   ${[...log, ...seen.map((x) => x.replace(/^\d+/, (n) => n - t0))].sort((a, b) => parseInt(a) - parseInt(b)).join('\n   ')}`); }
               await s.api('PATCH', '/profile', { person: { surname: '', given: '', address: '', phone: '', passport_no: '', passport_expires: '', gender: '', birth_date: '' } }).catch((e) => console.log(e.message));
             }
             t.check(!bad, `${bad} of 8 lost`);
@@ -107,35 +115,3 @@ jobs:
           export default Object.fromEntries(Array.from({ length: 12 }, (_, i) => i + 1).map((n) => [`the last answer ${n}`, one(n)]));
           JS
           node apps/applyfuture/test/browser/run.mjs --web 5174 --browser ${{ matrix.browser }} --size desktop --only zz --jobs ${{ matrix.jobs }}
-  hand:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with: { node-version: 24, cache: npm }
-      - run: npm ci --no-audit --no-fund
-      - run: npx playwright install --with-deps firefox
-      - run: |
-          cat > fx.mjs <<'JS'
-
-          import { createRequire } from 'node:module';
-          const { firefox, chromium } = createRequire(process.cwd() + '/')('playwright');
-          const b = process.argv[2] ? await chromium.launch({ executablePath: process.argv[2] }) : await firefox.launch();
-          const wait = (ms) => new Promise((d) => setTimeout(d, ms));
-          for (const [name, code] of [['no call', ''], ['called while loading', "setTimeout(() => (location.href = 'applyfuture://login?code=1'), 50)"], ['called once loaded', "addEventListener('load', () => (location.href = 'applyfuture://login?code=1'))"]]) {
-            const found = {};
-            for (let i = 0; i < 10; i++) {
-              const page = await (await b.newContext()).newPage();
-              await page.route('**/*', async (r) => r.request().url().endsWith('.png') ? (await wait(500), await r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9"/>' }).catch(() => {})) : r.fulfill({ contentType: 'text/html', body: `<!doctype html><p>page</p><script>${code}</script><img src="/a.png">` }));
-              await page.goto('http://127.0.0.1:5174/x', { waitUntil: 'commit' }).catch((e) => console.log(e.message.split('\n')[0]));
-              await wait(2500);
-              const x = await Promise.race([page.evaluate(() => `${document.readyState}, picture ${document.querySelector('img').naturalWidth ? 'there' : 'missing'}`).catch((e) => e.message.split('\n')[0]), wait(2000).then(() => 'no word')]);
-              found[x] = (found[x] ?? 0) + 1;
-            }
-            console.log(name, JSON.stringify(found));
-          }
-          process.exit(0);
-
-          JS
-          node fx.mjs

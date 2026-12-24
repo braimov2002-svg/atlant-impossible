@@ -35,6 +35,14 @@ const onward = async (p, n) => {
   await p.press(`Next: ${STEPS[n]}`);
   await step(p, n);
 };
+/** What the page moves when it gets shorter has come to rest. */
+const still = async (at) => {
+  for (let was = '', same = 0; same < 3; await at.page().waitForTimeout(100)) {
+    const now = JSON.stringify(await at.boundingBox());
+    same = now === was ? same + 1 : 0;
+    was = now;
+  }
+};
 const focused = (p, css) => p.page.waitForFunction((x) => document.activeElement?.matches(x), css);
 /** A, B and C as they stand beside the questions, or in the bar of a phone. */
 const numbers = async (p) => {
@@ -417,7 +425,8 @@ export default {
     await g.sees('Saved on this device');
     down = false;
     await g.press('Try again');
-    await question(g, 'countries').getByText('Coming soon', { exact: true }).waitFor(); // the countries are put in another order, and a press on its way would meet nothing
+    await question(g, 'countries').getByText('Coming soon', { exact: true }).waitFor();
+    await still(question(g, 'countries').getByText('South Korea', { exact: true }).last()); // the countries are put in another order, and a press on its way would meet nothing
     await answer(g, 'countries', 'South Korea');
     t.check((await numbers(g))[2] > 0, 'the numbers should be there now');
   },

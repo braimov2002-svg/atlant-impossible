@@ -285,6 +285,9 @@ function tools(size, trouble) {
         const comes = new Promise((done) => page.on('framenavigated', (heard = (f) => f === page.mainFrame() && is(new URL(f.url())) && done())));
         const stands = page.waitForFunction(([words, flags]) => (flags === null ? location.pathname === words : new RegExp(words, flags).test(location.pathname + location.search)), path instanceof RegExp ? [path.source, path.flags] : [path, null]);
         await Promise.race([stands, comes]).finally(() => page.off('framenavigated', heard));
+        // The address comes before the page: let it be drawn and put the focus where it wants it, or what is typed now goes nowhere.
+        const drawn = page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done))))).catch(() => {});
+        await Promise.race([drawn, new Promise((done) => setTimeout(done, 1000))]);
       },
     };
     people.push(p);

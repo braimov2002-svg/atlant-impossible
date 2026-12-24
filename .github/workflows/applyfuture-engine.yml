@@ -42,6 +42,11 @@ jobs:
               ("const set = (change: Partial<State>) => {\n", "const set = (change: Partial<State>) => {\n  " + S + "'set', JSON.stringify(change)]);\n"),
               ("    void save();\n    const away", "    " + S + "'effect', id]);\n    void save();\n    const away"),
           ])
+          sub('../../../../../node_modules/react-dom/cjs/react-dom-client.development.js', [
+              ("      if (_enabled) {\n        var blockedOn = findInstanceBlockingEvent(nativeEvent);\n", "      if ('input' === domEventName) window.seen?.push([Date.now(), 'REACT dispatch', nativeEvent.target, eventSystemFlags, _enabled, isInsideEventHandler, executionContext]);\n      if (_enabled) {\n        var blockedOn = findInstanceBlockingEvent(nativeEvent);\n        if ('input' === domEventName) window.seen?.push([Date.now(), 'REACT blocked', nativeEvent.target, blockedOn === null, !!return_targetInst]);\n"),
+              ("      node = value;\n", "      window.seen?.push([Date.now(), 'REACT changed?', targetOf(tracker), lastValue, value]);\n      node = value;\n"),
+              ("    function updateValueIfChanged(node) {\n", "    function targetOf() { return document.activeElement; }\n    function updateValueIfChanged(node) {\n"),
+          ])
           PY
           git diff --stat
       - run: |
@@ -70,7 +75,7 @@ jobs:
             s.page.on('response', async (r) => { if (about(r.request())) { const at = new URL(r.url()).pathname; say(`< ${r.request().method()} ${at} ${r.status()}`); if (/applications\/\d+$/.test(at)) { const b = await r.json().catch(() => null); say(`  the application lacks ${JSON.stringify(b?.missing ?? b?.fields ?? Object.keys(b ?? {}))}`); } } });
             const see = process.env.SEE;
             await s.page.addInitScript((see) => {
-              window.seen = [];
+              window.seen = []; window.addEventListener('input', (e) => window.seen.push([Date.now(), 'BUBBLED', e.target, e.target.value, e.defaultPrevented]));
               if (see === 'input' || see === 'focus') window.addEventListener(see, (e) => window.seen.push([Date.now(), 'EVENT ' + see, e.target, e.target.value, e.target._valueTracker?.getValue(), e.inputType, e.data]), true);
             }, see);
             if (see === 'keys') {

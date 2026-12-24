@@ -43,30 +43,28 @@ jobs:
             const about = (r) => /\/api\/(profile|applications|auth\/state|pulse)/.test(r.url());
             s.page.on('request', (r) => about(r) && say(`> ${r.method()} ${new URL(r.url()).pathname} ${r.postData() ?? ''}`));
             s.page.on('response', async (r) => { if (about(r.request())) { const at = new URL(r.url()).pathname; say(`< ${r.request().method()} ${at} ${r.status()}`); if (/applications\/\d+$/.test(at)) { const b = await r.json().catch(() => null); say(`  the application lacks ${JSON.stringify(b?.missing ?? b?.fields ?? Object.keys(b ?? {}))}`); } } });
-            await s.page.exposeFunction('told', say);
             await s.page.addInitScript(() => {
+              window.seen = [];
               const name = (e) => e === window ? 'WINDOW' : e === document ? 'DOCUMENT' : `${e.tagName}.${e.closest?.('[data-at]')?.dataset.at ?? ''} ${e.labels?.[0]?.textContent.slice(0, 8) ?? ''}`;
-              for (const k of ['focus', 'blur', 'beforeinput', 'input']) window.addEventListener(k, (e) => window.told(`    ${k} ${name(e.target)} "${e.target.value ?? ''}" ${e.data ?? ''} hasFocus ${document.hasFocus()} hidden ${document.hidden}`), true);
+              for (const k of ['focus', 'blur', 'beforeinput', 'input', 'pointerdown']) window.addEventListener(k, (e) => {
+                window.seen.push(`${Date.now()} ${k} ${name(e.target)} "${e.target.value ?? ''}" data=${e.data ?? ''} hasFocus=${document.hasFocus()} active=${name(document.activeElement)}`);
+                if (k === 'pointerdown') window.seen.push(`${Date.now()} ALL ${[...document.querySelectorAll('[data-at] input, [data-at] select')].map((x) => `${x.closest('[data-at]').dataset.at}=${x.value}`).join(' | ')}`);
+              }, true);
             });
-            const type = async (label, value) => {
-              await s.type(label, value);
-              const has = await s.page.getByLabel(label).filter({ visible: true }).first().inputValue();
-              say(`  typed ${label}: ${has === value ? 'is there' : `NOT there: "${has}"`}`);
-            };
             let bad = 0;
             for (let i = 0; i < 8; i++) {
               await s.open(`/apps/${id}`);
-              log.length = 0; t0 = Date.now();
+              log.length = 0; t0 = Date.now(); await s.page.evaluate(() => void (window.seen.length = 0));
               await s.page.locator(`a[href^="/profile/person"]`).filter({ visible: true }).first().click();
               await s.at('/profile/person');
-              await type('Familiya', `Karimova${'abcdefgh'[i]}`);
-              await type(/^Ism$/, 'Dilnoza');
+              await s.type('Familiya', `Karimova${'abcdefgh'[i]}`);
+              await s.type(/^Ism$/, 'Dilnoza');
               await day(group(s, 'Tug‘ilgan sana'), '2008-04-12');
               await s.press('Ayol');
-              await type('Pasport raqami', 'FA 7654321');
+              await s.type('Pasport raqami', 'FA 7654321');
               await day(group(s, 'Pasport muddati'), '2034-01-31');
-              await type('Telefon', '90 123 45 67');
-              await type('Yashash manzili', `Toshkent, Chilonzor ${i}`);
+              await s.type('Telefon', '90 123 45 67');
+              await s.type('Yashash manzili', `Toshkent, Chilonzor ${i}`);
               say('back');
               await s.press('Arizaga qaytish');
               await s.at(`/apps/${id}`);
@@ -74,11 +72,12 @@ jobs:
               await s.page.waitForTimeout(3500);
               const kept = (await s.api('GET', '/profile')).profile.person.address;
               const shown = await s.page.locator('a[href^="/profile/person"]').filter({ visible: true }).count();
-              if (kept !== `Toshkent, Chilonzor ${i}` || shown) { bad++; console.log(`#${nr}.${i} server: "${kept}", links to the person's part on the page: ${shown}\n   ${log.join('\n   ')}`); }
+              const seen = await s.page.evaluate(() => window.seen);
+              if (kept !== `Toshkent, Chilonzor ${i}` || shown) { bad++; console.log(`#${nr}.${i} server: "${kept}", links to the person's part on the page: ${shown}\n   ${[...log, ...seen.map((x) => x.replace(/^\d+/, (n) => n - t0))].sort((a, b) => parseInt(a) - parseInt(b)).join('\n   ')}`); }
               await s.api('PATCH', '/profile', { person: { surname: '', given: '', address: '', phone: '', passport_no: '', passport_expires: '', gender: '', birth_date: '' } }).catch((e) => console.log(e.message));
             }
             t.check(!bad, `${bad} of 8 lost`);
           }, { limit: 240000 });
           export default Object.fromEntries(Array.from({ length: +process.env.N }, (_, i) => i + 1).map((n) => [`the last answer ${n}`, one(n)]));
           JS
-          N=$(( ${{ matrix.jobs }} == 1 ? 6 : 9 )) node apps/applyfuture/test/browser/run.mjs --web 5174 --browser ${{ matrix.browser }} --size desktop --only zz --jobs ${{ matrix.jobs }}
+          N=$(( ${{ matrix.jobs }} == 1 ? 8 : 12 )) node apps/applyfuture/test/browser/run.mjs --web 5174 --browser ${{ matrix.browser }} --size desktop --only zz --jobs ${{ matrix.jobs }}

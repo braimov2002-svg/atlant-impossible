@@ -293,10 +293,10 @@ const stops = (people) => async (t) => {
         await p.page.keyboard.press('Tab');
         if (t.engine !== 'chromium') await p.page.waitForTimeout(30); // they scroll a moment later
         let at = await p.page.evaluate(focused);
-        // Out of the page it takes longer: still at the last stop, the keys have not come round yet.
-        for (let i = 0; at?.same && t.engine !== 'chromium' && i < 10; i++) {
-          await p.page.waitForTimeout(100);
-          at = await p.page.evaluate(focused);
+        // On its way out of the page Firefox now and then stays at the last stop for one press more: the keys have not come round yet.
+        if (at?.same && t.engine === 'firefox') {
+          out++;
+          continue;
         }
         if (at?.again) break;
         // The more there is to do, the later: only what stays out of sight is hidden.

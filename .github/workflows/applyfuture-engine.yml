@@ -14,8 +14,8 @@ jobs:
       matrix:
         browser: [webkit]
         jobs: [4]
-        n: [1, 2, 3]
-        how: [before, after]
+        n: [1, 2, 3, 4, 5, 6]
+        how: [after]
     steps:
       - uses: actions/checkout@v7
         with: { fetch-depth: 0 }
@@ -148,8 +148,7 @@ jobs:
               if (AFTER) await still(question(g, 'countries').getByText('South Korea', { exact: true }).last());
               await answer(g, 'countries', 'South Korea');
               const bad = await lost(g, 'answers', () => g.page.waitForFunction(() => /South Korea/.test(localStorage.getItem('apply_guest') ?? '') || /KR/.test(localStorage.getItem('apply_guest') ?? ''), null, { timeout: 3000 }));
-              await g.ctx.close();
-              return bad;
+                        return bad;
             })],
           ]));
           JS

@@ -17,45 +17,39 @@ jobs:
         n: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v7
-        with: { fetch-depth: 0 }
       - uses: actions/setup-node@v7
         with: { node-version: 24, cache: npm }
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: |
-          cd apps/applyfuture/src/client/profile
-          python3 - <<'PY'
-          def sub(f, pairs):
-              s = open(f).read()
-              for a, b in pairs:
-                  assert s.count(a) == 1, (f, a)
-                  s = s.replace(a, b)
-              open(f, 'w').write(s)
-          S = "(window as any).seen?.push([Date.now(), "
-          sub('ask.tsx', [
-              ("    if (typed !== null) setTyped(v);\n", "    " + S + "'write', at, v, typed]);\n    if (typed !== null) setTyped(v);\n"),
-              ("onFocus={() => setTyped(kept)} onBlur={() => setTyped(null)}", "onFocus={() => (" + S + "'onFocus', at, kept]), setTyped(kept))} onBlur={() => (" + S + "'onBlur', at]), setTyped(null))}"),
-              ("  const kept = show(value as string);\n", "  const kept = show(value as string);\n  useEffect(() => { " + S + "'mount', at]); return () => void " + S + "'unmount', at]); }, []);\n"),
-          ])
-          sub('draft.tsx', [
-              ("export function tell(change: Changes) {\n", "export function tell(change: Changes) {\n  " + S + "'tell', JSON.stringify(change)]);\n"),
-              ("const set = (change: Partial<State>) => {\n", "const set = (change: Partial<State>) => {\n  " + S + "'set', JSON.stringify(change)]);\n"),
-              ("    void save();\n    const away", "    " + S + "'effect', id]);\n    void save();\n    const away"),
-          ])
-          f = '../../../../../node_modules/react-dom/cjs/react-dom-client.development.js'
-          import re
-          s = open(f).read()
-          for name, what in (('scheduleUpdateOnFiber', "lane, fiber && getComponentNameFromFiber(fiber), window.event?.type"), ('processRootScheduleInMicrotask', "window.event?.type"), ('scheduleImmediateRootScheduleTask', "window.event?.type, executionContext"), ('flushPassiveEffects', "window.event?.type")):
-              s, n = re.subn(r"(    function " + name + r"\(([^)]*)\) \{\n)", lambda m: m[1] + "      window.seen?.push([Date.now(), 'R " + name + "', null, " + what + "]);\n", s)
-              assert n == 1, (name, n)
-          open(f, 'w').write(s)
-          PY
-          git diff --stat
-      - run: git checkout b81e0a9 -- apps/applyfuture/test/browser/run.mjs
-      - run: |
           node apps/applyfuture/scripts/demo.mjs --port 8790 --web 5174 --dir "$RUNNER_TEMP/demo" --fresh --many > demo.log 2>&1 &
           timeout 240 bash -c 'until grep -q READY demo.log; do sleep 2; done' || { cat demo.log; exit 1; }
       - run: |
+          cat > proof.mjs <<'JS'
+
+          import { createRequire } from 'node:module';
+          const { webkit, chromium } = createRequire(process.cwd() + '/')('playwright');
+          const b = process.argv[2] ? await chromium.launch({ executablePath: process.argv[2] }) : await webkit.launch();
+          for (const before of [false, true]) for (const way of ['fill', 'keys']) {
+            const page = await (await b.newContext()).newPage();
+            await page.goto('http://127.0.0.1:' + (process.argv[3] ?? 5174) + '/api/auth/state');
+            await page.evaluate((before) => {
+              document.body.innerHTML = '<input id="a">';
+              const a = document.querySelector('#a');
+              window.over = 0; window.answers = 0;
+              // The page asks the server again and again; what follows an answer notes in which event it runs.
+              (async () => { for (;;) { await (await fetch('/api/auth/state')).json(); window.answers++; if (window.event?.type === 'input') window.over++; } })();
+              a.addEventListener('keydown', () => {});
+              a.addEventListener('input', () => {});
+              if (before) document.addEventListener('beforeinput', () => {}, true);
+            }, before);
+            for (let i = 0; i < 1500; i++) way === 'fill' ? await page.locator('#a').fill('text' + i) : await page.locator('#a').press('x');
+            console.log(way, before ? 'with beforeinput' : 'as it was', JSON.stringify(await page.evaluate(() => ({ answers: window.answers, 'ran inside the input event': window.over }))));
+            await page.close();
+          }
+          process.exit(0);
+          JS
+          node proof.mjs
           cat > apps/applyfuture/test/browser/zz.flow.mjs <<'JS'
           const group = (p, name) => p.page.getByRole('group', { name });
           const day = async (box, date) => {
@@ -75,15 +69,6 @@ jobs:
             const about = (r) => /\/api\/(profile|applications|auth\/state|pulse)/.test(r.url());
             s.page.on('request', (r) => about(r) && say(`> ${r.method()} ${new URL(r.url()).pathname} ${r.postData() ?? ''}`));
             s.page.on('response', async (r) => { if (about(r.request())) { const at = new URL(r.url()).pathname; say(`< ${r.request().method()} ${at} ${r.status()}`); if (/applications\/\d+$/.test(at)) { const b = await r.json().catch(() => null); say(`  the application lacks ${JSON.stringify(b?.missing ?? b?.fields ?? Object.keys(b ?? {}))}`); } } });
-            await s.page.addInitScript(() => {
-              window.seen = [];
-              const was = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
-              Object.defineProperty(HTMLInputElement.prototype, 'value', { ...was, set(v) {
-                const old = was.get.call(this);
-                if (old && !v) window.seen.push([Date.now(), 'EMPTIED', this, old, window.event?.type, window.event?.eventPhase, new Error().stack.split('\n').slice(1, 40).map((x) => x.replace(/@.*[/]/, '@').replace(/[?]v=[^:]*/, '')).join(' < ')]);
-                was.set.call(this, v);
-              } });
-            });
             let bad = 0;
             for (let i = 0; i < 8; i++) {
               await s.open(`/apps/${id}`);
@@ -98,8 +83,6 @@ jobs:
               await day(group(s, 'Pasport muddati'), '2034-01-31');
               await s.type('Telefon', '90 123 45 67');
               await s.type('Yashash manzili', `Toshkent, Chilonzor ${i}`);
-              const fields = '';
-              const seen = await s.page.evaluate(() => { const at = window.seen.findIndex((x) => x[1] === 'EMPTIED'); return at < 0 ? [] : window.seen.slice(Math.max(0, at - 40), at + 6).map(([at, k, e, ...rest]) => `${at} ${k} ${e?.closest?.('[data-at]')?.dataset.at ?? e ?? ''} ${JSON.stringify(rest)}`); });
               say('back');
               await s.press('Arizaga qaytish');
               await s.at(`/apps/${id}`);
@@ -107,7 +90,7 @@ jobs:
               await s.page.waitForTimeout(3500);
               const kept = (await s.api('GET', '/profile')).profile.person.address;
               const shown = await s.page.locator('a[href^="/profile/person"]').filter({ visible: true }).count();
-              if (kept !== `Toshkent, Chilonzor ${i}` || shown) { bad++; console.log(`#${nr}.${i} server: "${kept}", links to the person's part on the page: ${shown}\n   ${[...log, ...seen.map((x) => x.replace(/^\d+/, (n) => n - t0))].sort((a, b) => parseInt(a) - parseInt(b)).join('\n   ')}`); }
+              if (kept !== `Toshkent, Chilonzor ${i}` || shown) { bad++; console.log(`#${nr}.${i} server: "${kept}", links to the person's part on the page: ${shown}\n   ${log.join('\n   ')}`); }
               await s.api('PATCH', '/profile', { person: { surname: '', given: '', address: '', phone: '', passport_no: '', passport_expires: '', gender: '', birth_date: '' } }).catch((e) => console.log(e.message));
             }
             t.check(!bad, `${bad} of 8 lost`);

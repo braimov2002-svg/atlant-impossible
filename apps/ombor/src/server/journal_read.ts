@@ -1,6 +1,6 @@
 import { JOURNAL_KINDS, type JournalField, type JournalKind } from '../shared/journals';
 
-/** Vision prompt for one page of a paper journal: the model returns one JSON object with the journal's fields. */
+/** Vision prompt for one page of a paper journal: the model returns a JSON array, one object per written row. */
 export function journalReadPrompt(kind: JournalKind): string {
   const fields = (JOURNAL_KINDS[kind].fields as JournalField[])
     .map((f) => `"${f.key}" (${f.label}, ${f.type === 'number' ? 'number' : f.type === 'date' ? 'date YYYY-MM-DD' : 'text'})`)

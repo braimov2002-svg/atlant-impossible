@@ -29,6 +29,7 @@ export const JOURNAL_KINDS: Record<JournalKind, { title: string; fields: Journal
   concrete: {
     title: 'Журнал производства бетонных работ',
     fields: [
+      f('row_no', '№ п/п'),
       f('date', 'Дата бетонирования', 'date'),
       f('part', 'Наименование бетонируемой части сооружения и конструктивных элементов (с координатными осями и отметками)'),
       f('grade', 'Проектная марка бетона'),

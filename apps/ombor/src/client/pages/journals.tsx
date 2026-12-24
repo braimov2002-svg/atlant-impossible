@@ -251,16 +251,28 @@ const readDataUrl = (file: File) =>
     reader.readAsDataURL(file);
   });
 
-/** Stores photos in a journal one by one. Repeated photos (same content) are skipped by the server. */
-async function uploadPhotos(journalId: number, files: File[], page: string | null, onProgress: (done: number) => void) {
+/** Stores photos in a journal one by one. Repeated photos (same content) are skipped by the server.
+ *  With `read`, each photo is read by the vision model and written as an entry (date and fields from the paper);
+ *  a photo that cannot be read is counted and the rest go on. */
+async function uploadPhotos(journalId: number, files: File[], page: string | null, onProgress: (done: number) => void, read = false) {
   let added = 0;
   let duplicates = 0;
   let skipped = 0;
+  let entries = 0;
+  let unreadable = 0;
   for (let i = 0; i < files.length; i += 1) {
     const file = files[i];
     const isImage = /^image\//.test(file.type) || /\.(jpe?g|png|webp)$/i.test(file.name);
     if (!isImage || file.size > MAX_UPLOAD) {
       skipped += 1;
+    } else if (read) {
+      const data = await readDataUrl(file);
+      try {
+        await api('POST', `/journals/${journalId}/photos/read`, { name: file.name, page, data });
+        entries += 1;
+      } catch {
+        unreadable += 1;
+      }
     } else {
       const data = await readDataUrl(file);
       const res = await api<{ id: number; duplicate: boolean }>('POST', `/journals/${journalId}/photos`, { name: file.name, page, data });
@@ -268,11 +280,13 @@ async function uploadPhotos(journalId: number, files: File[], page: string | nul
     }
     onProgress(i + 1);
   }
-  return { added, duplicates, skipped };
+  return { added, duplicates, skipped, entries, unreadable };
 }
 
-const summary = (r: { added: number; duplicates: number; skipped: number }) =>
-  `Қўшилди: ${r.added} · Такрор (ўтказилди): ${r.duplicates} · Ўтказиб юборилди: ${r.skipped}`;
+const summary = (r: { added: number; duplicates: number; skipped: number; entries: number; unreadable: number }) =>
+  r.entries || r.unreadable
+    ? `Ёзув яратилди: ${r.entries} · Ўқиб бўлмади: ${r.unreadable} · Ўтказиб юборилди: ${r.skipped}`
+    : `Қўшилди: ${r.added} · Такрор (ўтказилди): ${r.duplicates} · Ўтказиб юборилди: ${r.skipped}`;
 
 /** Electronic journal reports: pick one of the four journal kinds and download its Excel report. */
 export function JournalReportsPage() {
@@ -378,6 +392,7 @@ function JournalBody({ j, canWrite, reload, t }: { j: JournalDetail; canWrite: b
   const [form, setForm] = useState<Record<string, string>>({});
   const [page, setPage] = useState('');
   const [photoPage, setPhotoPage] = useState('');
+  const [aiRead, setAiRead] = useState(false);
   const [progress, setProgress] = useState<string | null>(null);
   const [photoErr, setPhotoErr] = useState<string | null>(null);
   const act = useAction();
@@ -420,13 +435,14 @@ function JournalBody({ j, canWrite, reload, t }: { j: JournalDetail; canWrite: b
   const removeEntry = (entryId: number) => act.run(() => api('DELETE', `/journals/entries/${entryId}`)).then(() => reload());
   const removePhoto = (photoId: number) => photoAct.run(() => api('DELETE', `/journals/photos/${photoId}`)).then(() => reload());
 
-  /** Archive attach: uploads the chosen photos into this journal; repeated photos are skipped. */
+  /** Archive attach: uploads the chosen photos into this journal; repeated photos are skipped.
+   *  With the AI switch on, each photo is read and written as an entry. */
   const onPhotos = async (files: FileList | null) => {
     setPhotoErr(null);
     if (!files || files.length === 0) return;
     const list = Array.from(files);
     try {
-      const r = await uploadPhotos(j.id, list, photoPage || null, (done) => setProgress(`${done} / ${list.length}`));
+      const r = await uploadPhotos(j.id, list, photoPage || null, (done) => setProgress(`${done} / ${list.length}`), aiRead);
       setPhotoErr(summary(r));
     } catch (e) {
       setPhotoErr(String((e as Error).message ?? e));
@@ -513,6 +529,12 @@ function JournalBody({ j, canWrite, reload, t }: { j: JournalDetail; canWrite: b
           <div className="form">
             <Field label="Саҳифа">
               <input inputMode="numeric" value={photoPage} onChange={(e) => setPhotoPage(e.target.value)} />
+            </Field>
+            <Field label="AI ўқиши" hint="Ёқилганда ҳар бир расм AI билан ўқилади: сана ва майдонлар расмдан олинади, ёзув автоматик яратилади">
+              <label style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                <input type="checkbox" checked={aiRead} onChange={(e) => setAiRead(e.target.checked)} />
+                Расмдан ёзув яратиш
+              </label>
             </Field>
             <Field label="Архив бириктириш" hint={progress ? `Юкланмоқда: ${progress}` : 'Папкадаги барча суратларни бирданига танланг · JPG, PNG, WEBP · 1,9 MB гача'}>
               <input type="file" accept="image/*" multiple onChange={(e) => void onPhotos(e.target.files)} />

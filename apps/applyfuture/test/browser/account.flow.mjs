@@ -132,13 +132,13 @@ export default {
     t.allow(/401 /);
     const s = await t.student({ profile: true });
     const a = await t.application(s);
+    // A moment after opening, the app asks by itself whether anything is new, and would hear of it before «Save» is pressed.
+    let held = true;
+    await s.page.route(/\/api\/pulse$/, (route) => (held ? undefined : route.fallback()));
     await s.open(`/apps/${a.id}`);
     await s.press('Tahrirlash');
     const [edit, again] = ['Arizani o‘zgartirish', 'Qayta kiring'].map((name) => s.page.getByRole('dialog', { name }));
     await edit.getByLabel(/^Xodimimizga izoh/).fill('Yotoqxona ham kerak');
-    // A moment after opening, the app asks by itself whether anything is new, and would hear of it before «Save» is pressed.
-    let held = true;
-    await s.page.route(/\/api\/pulse$/, (route) => (held ? undefined : route.fallback()));
     await s.api('POST', '/auth/logout');
     await edit.getByRole('button', { name: 'Saqlash' }).click();
     await again.getByLabel(/uchun parol$/).fill('boshqa-parol');
@@ -154,9 +154,9 @@ export default {
     await s.sees('Yotoqxona ham kerak');
 
     // What is kept by itself goes by itself, as soon as one is in again.
+    held = true; // before the page opens: a question on its way already would be answered after signing out
     await s.open('/profile/family');
     await s.page.waitForTimeout(800); // what a page asks on opening is answered: signed out before anything is typed, one simply sees the way in
-    held = true;
     await s.api('POST', '/auth/logout');
     await s.page.getByRole('main').getByRole('textbox').first().fill('KARIMOV BAXTIYOR');
     await again.getByLabel(/uchun parol$/).fill(t.PASSWORD);

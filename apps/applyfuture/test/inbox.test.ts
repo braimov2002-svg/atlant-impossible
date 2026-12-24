@@ -5,6 +5,7 @@ import type { Bindings } from '../src/server/db';
 import { fileRow, readFile } from '../src/server/files';
 import { htmlText, onEmail, registrable, suggestStatus } from '../src/server/inbox';
 import { lettersFor } from '../src/server/letters';
+import { freeInbox } from '../src/server/people';
 import { putSetting } from '../src/server/settings';
 import { addUniversity, addUser, env, many, one, pdf, person, startDb, stopDb } from './helpers';
 
@@ -693,4 +694,14 @@ describe('what a letter seems to say', () => {
     expect(suggestStatus('Info', 'Result: Admitted\nIf you have questions, write to us.')).toBe('accepted');
     expect(suggestStatus('Re: documents', 'We have received your application.\n\n> Unfortunately I am late.\n> Sorry')).toBe('review');
   });
+});
+
+it('two of one name never get the same address', async () => {
+  const dice = vi.spyOn(crypto, 'getRandomValues');
+  for (const n of [7, 7, 8]) dice.mockImplementationOnce((a) => ((a as Uint8Array).fill(n), a));
+  const first = await freeInbox(env.DB, 'Aziz Karimov');
+  await sql(`INSERT INTO users (email, name, inbox) VALUES ('birinchi@example.com', 'Aziz Karimov', ?)`, first);
+  const second = await freeInbox(env.DB, 'Aziz Karimov');
+  dice.mockRestore();
+  expect([first, second]).toEqual(['aziz-karimov-07070', 'aziz-karimov-08080']);
 });

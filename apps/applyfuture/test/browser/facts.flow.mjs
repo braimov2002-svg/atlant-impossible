@@ -203,8 +203,8 @@ export default {
     await c.foot('Save as a draft');
     await c.p.sees('Draft saved');
     // The next one: of the same page and the same programmes, everything else is empty.
+    await t.until(async () => (await c.p.page.getByLabel(/^Words of the page/).inputValue()) === '', 'the words of the last one are still there');
     t.check((await c.form.locator('.da-proof select').first().locator('option:checked').innerText()) === 'Rules of admission', 'the page was forgotten');
-    t.check((await c.p.page.getByLabel(/^Words of the page/).inputValue()) === '', 'the words of the last one are still there');
     await c.p.page.getByLabel('Kind').selectOption({ label: 'Interview' });
     await c.form.getByText('Add another one after saving').click();
     await c.foot('Save as a draft');

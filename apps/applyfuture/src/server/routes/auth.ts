@@ -12,7 +12,7 @@ import { exportOf } from '../export';
 import { desktopLogin, googleCallback, googleOn, googleStart, phoneLogin } from '../google';
 import { mailOn } from '../mail';
 import { deliver, noticeStmt } from '../notices';
-import { findText, inboxName } from '../people';
+import { findText, freeInbox } from '../people';
 import { pushOn } from '../push';
 import { getSettings, putSetting } from '../settings';
 
@@ -79,7 +79,7 @@ app.post('/register', async (c) => {
     db,
     `INSERT INTO users (email, name, find, lang, pass_hash, pass_salt, consent_at, consent_version, inbox) VALUES (?, ?, ?, ?, ?, ?, datetime('now'), ?, ?)
      ON CONFLICT (email) DO NOTHING RETURNING id`,
-    email, name, findText(name, email), lang, hash, salt, CONSENT_VERSION, inboxName(name),
+    email, name, findText(name, email), lang, hash, salt, CONSENT_VERSION, await freeInbox(db, name),
   );
   if (!made) return bad('email_taken', 409);
   await startSession(c, { id: made.id, role: 'student' });
@@ -178,7 +178,7 @@ app.post('/consent', signedIn, async (c) => {
     c.env.DB,
     // Whoever came through Google gets the mail address for letters here, once the name is confirmed.
     `UPDATE users SET ${SET_NAME}, consent_at = datetime('now'), consent_version = ?3, inbox = coalesce(inbox, CASE role WHEN 'student' THEN ?4 END) WHERE id = ?5 AND active = 1`,
-    name, find, CONSENT_VERSION, inboxName(name ?? me.name), me.id,
+    name, find, CONSENT_VERSION, await freeInbox(c.env.DB, name ?? me.name), me.id,
   );
   return c.json({ ok: true });
 });

@@ -14,7 +14,7 @@ jobs:
       matrix:
         browser: [firefox]
         jobs: [4]
-        n: [1, 2, 3, 4, 5, 6]
+        n: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -25,17 +25,4 @@ jobs:
           node apps/applyfuture/scripts/demo.mjs --port 8790 --web 5174 --dir "$RUNNER_TEMP/demo" --fresh --many > demo.log 2>&1 &
           timeout 240 bash -c 'until grep -q READY demo.log; do sleep 2; done' || { cat demo.log; exit 1; }
       - run: |
-          python3 - <<'PY'
-          f = 'apps/applyfuture/test/browser/everyone.flow.mjs'
-          s = open(f).read()
-          def r(a, b):
-              global s
-              assert s.count(a) == 1, a
-              s = s.replace(a, b)
-          r("      const found = [];\n      // Some pages", "      const found = [];\n      const way = [`begins at ${await p.page.evaluate(() => `${document.activeElement?.tagName} ${document.activeElement?.className} ${document.hasFocus()}`)}`];\n      // Some pages")
-          r("        // On its way out of the page Firefox", "        way.push(at ? `${at.again ? 'AGAIN ' : ''}${at.same ? 'SAME ' : ''}${at.words ?? 'scrolls'}` : `null, focus in the page ${await p.page.evaluate(() => document.hasFocus())}`);\n        // On its way out of the page Firefox")
-          r("          if ((await p.page.evaluate(focused))?.again) break;", "          const now = await p.page.evaluate(focused);\n          way.push(`put on ${now && now.words} ${now?.again}`);\n          if (now?.again) break;")
-          r("      return [...found, ...(await p.page.evaluate(missed))];", "      const not = await p.page.evaluate(missed);\n      if (not.length) console.log(`WAY ${p.page.url()}\\n  ${way.join('\\n  ')}\\nMISSED ${not.length}`);\n      return [...found, ...not];")
-          open(f, 'w').write(s)
-          PY
           node apps/applyfuture/test/browser/run.mjs --web 5174 --browser ${{ matrix.browser }} --size desktop --only everyone --flow 'keys alone' --jobs ${{ matrix.jobs }}

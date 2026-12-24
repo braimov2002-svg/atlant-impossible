@@ -402,7 +402,8 @@ export default {
     }
   }),
 
-  'with the keys alone every stop can be seen, and nothing holds them': long(stops(async (t) => [['guest', await t.guest()], ['student', await t.student({ profile: true })]])),
+  'somebody new: with the keys alone every stop can be seen, and nothing holds them': long(stops(async (t) => [['guest', await t.guest()]])),
+  'a student: with the keys alone every stop can be seen, and nothing holds them': long(stops(async (t) => [['student', await t.student({ profile: true })]])),
   'our staff: with the keys alone every stop can be seen, and nothing holds them': long(stops(async (t) => [['staff', await t.member()], ['admin', await t.member('admin')]])),
 
   'the keys go on where the eye is: on a new page, on the way back, and when a line has gone': async (t) => {

@@ -26,7 +26,7 @@ jobs:
       - run: |
           cat > apps/applyfuture/test/browser/zz.flow.mjs <<'JS'
 
-          export default Object.fromEntries(Array.from({ length: 9 }, (_, i) => [`round ${i}`, Object.assign(async (t) => {
+          export default Object.fromEntries(Array.from({ length: 14 }, (_, i) => [`round ${i}`, Object.assign(async (t) => {
             const p = i % 2 ? await t.student({ profile: true }) : await t.guest();
             for (const path of i % 2 ? ['/verify/nothing', '/home', '/study'] : ['/login', '/reset/nothing', '/register', '/']) {
               await p.open(path);
@@ -34,7 +34,13 @@ jobs:
               for (let n = 0, was; n < 300; n++) {
                 await p.page.keyboard.press('Tab');
                 await p.page.waitForTimeout(30);
-                const at = await p.page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return 'out'; const again = !!e.dataset.stopped; e.dataset.stopped = 'yes'; return again ? 'again' : 'in'; });
+                const at = await p.page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return 'out'; const again = !!e.dataset.stopped; e.dataset.stopped = 'yes'; const same = e === window.was; window.was = e; return again ? (same ? 'STILL THERE' : 'again') : 'in'; });
+                if (at === 'STILL THERE') {
+                  const from = Date.now();
+                  while (Date.now() - from < 3000 && (await p.page.evaluate(() => document.activeElement === window.was))) await p.page.waitForTimeout(10);
+                  way.push([`still at the last stop, gone after ${Date.now() - from} ms`, 1]);
+                  continue;
+                }
                 if (at === was) way.at(-1)[1]++; else way.push([(was = at), 1]);
                 if (at === 'again') break;
               }

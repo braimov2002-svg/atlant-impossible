@@ -23,3 +23,8 @@ new MutationObserver((changes) => {
     head.focus({ preventScroll: true });
   }, 100);
 }).observe(document.body, { childList: true, subtree: true });
+
+// Safari may keep what follows an answer of the server waiting until the page hears of something, and text put in without a key
+// (filled in by the browser, dictated, suggested) is such news: the page was then drawn with the old value over the text before
+// the field had heard of it. Asked before the text goes in, the page does what is waiting first.
+document.addEventListener('beforeinput', () => {}, true);

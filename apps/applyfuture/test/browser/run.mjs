@@ -212,6 +212,17 @@ function tools(size, trouble) {
       const ask = page.waitForFunction.bind(page);
       page.waitForFunction = (what, arg, options) => ask(what, arg, { polling: 100, ...options });
     }
+    if (engine === 'webkit') {
+      // What the page puts off by a microtask when a field gets the focus from here is done only with its next event, and that is
+      // the text itself: it was drawn over by the old value in about one form of seventeen. Under a person's keys it is done at once.
+      const field = Object.getPrototypeOf(page.locator('input'));
+      field.filled ??= field.fill;
+      field.fill = async function (value, options) {
+        await this.focus(options);
+        await this.evaluate(() => new Promise((done) => setTimeout(done)));
+        await this.filled(value, options);
+      };
+    }
     const say = (what) => !allowed.some((a) => a.test(what)) && !REMARKS?.test(what) && trouble.push(`${name}: ${what}`);
     page.on('console', (m) => m.type() === 'error' && !/Failed to load resource/.test(m.text()) && say(m.text()));
     page.on('pageerror', (e) => say(String(e)));

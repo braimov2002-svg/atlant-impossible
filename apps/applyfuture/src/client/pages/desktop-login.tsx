@@ -16,7 +16,12 @@ export default function DesktopLogin() {
   const why = NOT_IN.find((x) => x === query.get('error'));
   const link = code ? `applyfuture://login?code=${encodeURIComponent(code)}` : why && `applyfuture://login?error=${why}`;
   useEffect(() => {
-    if (link) location.href = link;
+    if (!link) return;
+    const hand = () => void (location.href = link);
+    if (document.readyState === 'complete') return hand();
+    // Called while the page is still loading, Firefox stops loading it.
+    window.addEventListener('load', hand, { once: true });
+    return () => window.removeEventListener('load', hand);
   }, [link]);
   if (!link) return <Frame title={t('desk_none')} lead={t('desk_none_text')}><Btn kind="soft" size="l" to="/">{t('desk_here')}</Btn></Frame>;
   return (

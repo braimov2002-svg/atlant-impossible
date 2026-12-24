@@ -122,7 +122,8 @@ export const stay = (press?: unknown) => {
 export function useArrival<T extends HTMLElement>(at?: string) {
   const head = useRef<T>(null);
   useEffect(() => {
-    if (pressed) head.current?.focus({ preventScroll: true });
+    // Whoever is in a field already is left there: what they type would go nowhere.
+    if (pressed && !document.activeElement?.matches('input, select, textarea')) head.current?.focus({ preventScroll: true });
     pressed = false;
   }, [at]);
   return head;

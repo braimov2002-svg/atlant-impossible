@@ -1,0 +1,45 @@
+# What the test browsers of Safari and Firefox do on the pages, press by press.
+name: ApplyFuture engine question
+on:
+  push:
+    paths: ['.github/workflows/applyfuture-engine.yml']
+permissions:
+  contents: read
+jobs:
+  ask:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox]
+        jobs: [3, 6]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          node apps/applyfuture/scripts/demo.mjs --port 8790 --web 5174 --dir "$RUNNER_TEMP/demo" --fresh --many > demo.log 2>&1 &
+          timeout 240 bash -c 'until grep -q READY demo.log; do sleep 2; done' || { cat demo.log; exit 1; }
+      - run: |
+          cat > apps/applyfuture/test/browser/zz.flow.mjs <<'JS'
+
+          export default Object.fromEntries(Array.from({ length: 9 }, (_, i) => [`round ${i}`, Object.assign(async (t) => {
+            const p = i % 2 ? await t.student({ profile: true }) : await t.guest();
+            for (const path of i % 2 ? ['/verify/nothing', '/home', '/study'] : ['/login', '/reset/nothing', '/register', '/']) {
+              await p.open(path);
+              const way = [];
+              for (let n = 0, was; n < 300; n++) {
+                await p.page.keyboard.press('Tab');
+                await p.page.waitForTimeout(30);
+                const at = await p.page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return 'out'; const again = !!e.dataset.stopped; e.dataset.stopped = 'yes'; return again ? 'again' : 'in'; });
+                if (at === was) way.at(-1)[1]++; else way.push([(was = at), 1]);
+                if (at === 'again') break;
+              }
+              console.log(`COUNT ${path} ${way.map(([a, n]) => `${a} ${n}`).join(', ')}`);
+            }
+          }, { limit: 240_000 })]));
+          JS
+          node apps/applyfuture/test/browser/run.mjs --web 5174 --browser ${{ matrix.browser }} --size desktop --only zz --jobs ${{ matrix.jobs }}

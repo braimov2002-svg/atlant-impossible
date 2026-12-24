@@ -289,15 +289,12 @@ const stops = (people) => async (t) => {
     await through(t, p, (await pagesOf(t, p, who)).filter((x) => !x.includes('login?')), async () => {
       const found = [];
       // Some pages begin at their first field: the round goes on until a stop comes again.
-      for (let n = 0, out = 0; n < 300 && out < (t.engine === 'firefox' ? 12 : 2); n++) { // Firefox goes through its own buttons too
+      for (let n = 0, out = 0, still = 0; n < 300 && out < (t.engine === 'firefox' ? 12 : 2); n++) { // Firefox goes through its own buttons too
         await p.page.keyboard.press('Tab');
         if (t.engine !== 'chromium') await p.page.waitForTimeout(30); // they scroll a moment later
         let at = await p.page.evaluate(focused);
         // On its way out of the page Firefox now and then stays at the last stop for one press more: the keys have not come round yet.
-        if (at?.same && t.engine === 'firefox') {
-          out++;
-          continue;
-        }
+        if (at?.same && t.engine === 'firefox' && ++still < 5) continue;
         if (at?.again) break;
         // The more there is to do, the later: only what stays out of sight is hidden.
         for (let i = 0; at?.free < 3 && t.engine !== 'chromium' && i < 10; i++) {

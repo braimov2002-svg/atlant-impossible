@@ -32,6 +32,8 @@ const sheet = (p, title) => p.page.getByRole('dialog', { name: title }).waitFor(
 const papers = async (p) => (await p.api('GET', '/documents')).documents;
 const rows = async (p) => (await p.api('GET', '/applications')).applications;
 const left = async (p) => Number(/^Yana (\d+)\sta hujjat kerak$/.exec(await p.page.locator('.answer').innerText())?.[1]);
+/** The message comes in over the foot of the page once the sheet has gone: a press begun before would end on it. */
+const settled = (p) => p.page.waitForFunction(() => !document.querySelector('dialog') && !document.querySelector('.toasts')?.getAnimations({ subtree: true }).length);
 /** On a phone what is uploaded has a tab of its own; on a computer it stands beside the list. */
 const mine = (t, p) => t.phone && p.press(/^Yuklangan \d+$/);
 const sent = async (p) => {
@@ -212,6 +214,7 @@ export default {
     await s.page.route('**/api/documents', async (r) => (r.request().method() === 'GET' && (await new Promise((go) => setTimeout(go, 1500))), await r.fallback()));
     await s.press('Yuklash');
     await s.sees('Hujjat yuklandi');
+    await settled(s);
     await s.press(/^Attestat yoki kollej diplomi/);
     const pages = s.page.locator('.view img');
     await pages.nth(1).waitFor();
@@ -554,6 +557,7 @@ export default {
     await s.type('Kimdan', 'Fizika o‘qituvchisi');
     await s.page.keyboard.press('Enter');
     await s.sees('Hujjat yuklandi');
+    await settled(s);
     await s.press(/^Tavsiyanoma ?Fizika o‘qituvchisi/);
     await s.press('Hujjatni o‘chirish');
     await s.press('O‘chirish');

@@ -110,6 +110,8 @@ const journey = async (t) => {
   const m = await t.member();
   await m.open('/staff/queue');
   await m.type('Arizani qidirish', family);
+  await m.at(/q=/); // the list gets shorter a moment later, and what is pressed would move away
+  await m.page.locator('.dk-list[aria-busy=false]').waitFor();
   await m.press(new RegExp(`Dilnoza ${family}`, 'i'));
   await m.at(/^\/staff\/queue\/\d+/);
   await m.press('Tekshirishni boshlash');

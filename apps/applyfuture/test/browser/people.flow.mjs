@@ -528,6 +528,7 @@ export default {
     await a.open('/staff/log');
     await a.press('Talaba bo‘yicha');
     await field(a, 'Talabani qidirish').fill(surname(name));
+    await a.page.waitForFunction(() => document.querySelectorAll('dialog[open] .rows > li').length === 1); // the list gets shorter a moment later, and what is pressed would move away
     await sheet(a).getByRole('button', { name: new RegExp(name) }).click();
     await a.at(new RegExp(`^/staff/log\\?student=${await idOf(s)}$`));
     await a.page.reload();

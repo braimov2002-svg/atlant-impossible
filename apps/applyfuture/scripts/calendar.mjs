@@ -2,9 +2,11 @@
 // over today as they were then. For the demo (demo.mjs) and the browser tests (test/browser).
 const WRITTEN = Date.parse('2026-12-22');
 const DAY = 86_400_000;
+/** One day for the whole run, also when it goes on past midnight: what was moved at its start is compared with what is moved later. */
+const NOW = Date.now();
 
 /** '2027-01-15' of the sample, seen from today. */
-export const moved = (day, today = Date.now()) => new Date(Date.parse(day) + Math.floor((today - WRITTEN) / DAY) * DAY).toISOString().slice(0, 10);
+export const moved = (day, today = NOW) => new Date(Date.parse(day) + Math.floor((today - WRITTEN) / DAY) * DAY).toISOString().slice(0, 10);
 /** '2027-03', the month in which studies begin: the one its first days have moved to. */
 export const movedTerm = (term, today) => moved(`${term}-02`, today).slice(0, 7);
 /** A file of the sample with all its days, those in the quotes too. */

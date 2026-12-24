@@ -39,9 +39,13 @@ export default {
     await m.sees('Arizani tekshiring');
 
     await other.open(at);
+    // The other page has not heard of it yet: it asks by itself, also as soon as somebody comes back to its window.
+    let deaf = true;
+    await other.page.route(/\/api\/pulse$/, (route) => (deaf ? undefined : route.fallback()));
     await m.press('O‘zimga olish');
     await m.sees('Talaba endi sizda');
     await other.press('O‘zimga olish'); // too late
+    deaf = false;
     await other.sees('Bu talabaga boshqa xodim biriktirilgan.');
     await other.sees('Jasur Toshmatov');
     await other.seesNot('O‘zimga olish');

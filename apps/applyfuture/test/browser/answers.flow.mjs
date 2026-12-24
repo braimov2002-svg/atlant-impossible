@@ -417,6 +417,7 @@ export default {
     await g.sees('Saved on this device');
     down = false;
     await g.press('Try again');
+    await question(g, 'countries').getByText('Coming soon', { exact: true }).waitFor(); // the countries are put in another order, and a press on its way would meet nothing
     await answer(g, 'countries', 'South Korea');
     t.check((await numbers(g))[2] > 0, 'the numbers should be there now');
   },

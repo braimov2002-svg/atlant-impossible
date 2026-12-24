@@ -111,7 +111,7 @@ export default {
     await g.type('Parol', 'namuna-parop');
     await g.press('Kirish');
     await g.sees('Email yoki parol noto‘g‘ri.');
-    t.check((await field(g, 'Parol').inputValue()) === 'namuna-parop' && (await inFocus(g)) === 'password', 'the password is to be corrected, not typed again');
+    await t.until(async () => (await field(g, 'Parol').inputValue()) === 'namuna-parop' && (await inFocus(g)) === 'password', 'the password is to be corrected, not typed again');
     await g.type('Parol', t.PASSWORD);
     await g.press('Kirish');
     await g.at('/');
@@ -308,7 +308,7 @@ export default {
     await g.type('Parol', t.PASSWORD);
     const agree = g.page.getByRole('checkbox');
     await g.page.getByText('Shartlarga va shaxsiy').click({ position: { x: 12, y: 12 } });
-    t.check((await agree.isChecked()) && g.ctx.pages().length === 1, 'the words beside the box have to tick it and nothing else');
+    await t.until(async () => (await agree.isChecked()) && g.ctx.pages().length === 1, 'the words beside the box have to tick it and nothing else');
     await agree.uncheck();
     const terms = g.page.getByRole('link', { name: /^Shartlar \(/ });
     if (t.app) await terms.click(); // over the app: phone-app.flow.mjs

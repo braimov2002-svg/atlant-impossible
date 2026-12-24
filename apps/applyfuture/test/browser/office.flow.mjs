@@ -305,7 +305,7 @@ export default {
     t.check(same(sent.at(-1), { rules: { prep_days: 20 } }), `sent: ${JSON.stringify(sent)}`);
     await a.press('Boshlang‘ich sonlarni qo‘yish');
     await a.sees('Saqlanmagan o‘zgarishlar bor');
-    t.check((await a.page.getByRole('textbox', { name: /^Hujjatlarni tekshirish/ }).inputValue()) === '2', 'the original numbers should be back');
+    await t.until(async () => (await a.page.getByRole('textbox', { name: /^Hujjatlarni tekshirish/ }).inputValue()) === '2', 'the original numbers should be back');
     // The server itself takes them in this form too.
     const { check_days, prep_days } = rules;
     t.check(same((await a.api('PUT', '/admin/settings', { rules: { check_days, prep_days } })).rules, rules), 'the same numbers should change nothing');
@@ -325,7 +325,7 @@ export default {
       await a.page.route('**/api/admin/settings', (r) => r.abort(), { times: 1 });
       await bank.click();
       await a.sees(/^Internetga ulanib bo‘lmadi/);
-      t.check(await bank.isChecked(), 'the switch should go back when nothing was changed');
+      await t.until(async () => await bank.isChecked(), 'the switch should go back when nothing was changed');
       await bank.uncheck();
       await a.sees('O‘chirildi. Endi kurslarni o‘zingiz yozasiz.');
       await rest.click();
@@ -338,7 +338,7 @@ export default {
       await a.page.reload();
       await a.ready();
       await rest.click();
-      t.check(/^4[.,]37$/.test(await ringgit.inputValue()), `kept: ${await ringgit.inputValue()}`);
+      await t.until(async () => /^4[.,]37$/.test(await ringgit.inputValue()), `kept: ${await ringgit.inputValue()}`);
       await bank.click(); // it only moves once the question is answered
       await a.sees('Kurslar Markaziy bankdan olinsinmi?');
       await yes(a, 'Yoqish');
@@ -382,7 +382,7 @@ export default {
     t.check(await inSight(works), 'the steps close, and the answer above them should be in sight');
     t.check(same(x.sent.at(-1), { user: 'namuna.study@gmail.com', password: 'abcd efgh ijkl mnop' }), `sent: ${Object.keys(x.sent.at(-1))}`);
     await mail.getByText('O‘zgartirish yoki uzish').click();
-    t.check((await a.page.getByLabel('Ilova paroli').inputValue()) === '', 'the password should not stay on the page');
+    await t.until(async () => (await a.page.getByLabel('Ilova paroli').inputValue()) === '', 'the password should not stay on the page');
 
     // One day the password is changed at Google.
     x.refuse = { error: 'mail_refused', detail: '535-5.7.8' };

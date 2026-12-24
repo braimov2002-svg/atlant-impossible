@@ -309,7 +309,7 @@ export default {
       if (its) t.check((await file(p).getAttribute('href')) === RELEASE + its, `${device}: ${await file(p).getAttribute('href')}`);
       const row = p.page.locator('summary', { hasText: other });
       await row.click();
-      if (others) t.check((await file(p).last().getAttribute('href')) === RELEASE + others, `${other}: ${await file(p).last().getAttribute('href')}`);
+      if (others) await t.until(async () => (await file(p).last().getAttribute('href')) === RELEASE + others, `${other}: ${await file(p).last().getAttribute('href')}`);
       // A computer's file is of no use on a phone: there the address to open is shown.
       else await p.sees(new URL(p.page.url()).host + '/install');
       // The code leads from a computer to the phone; on the phone itself there is none.

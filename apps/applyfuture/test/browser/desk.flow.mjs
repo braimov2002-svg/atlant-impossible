@@ -96,7 +96,7 @@ export default {
     await m.press('Keyingi hujjat');
     await goesOn(m, first);
     await m.press('Oldingi hujjat');
-    t.check((await reason.inputValue()).endsWith('Kunduzi oling.'), 'the reason should still be there');
+    await t.until(async () => (await reason.inputValue()).endsWith('Kunduzi oling.'), 'the reason should still be there');
     for (const leave of [() => m.press('Orqaga'), () => reason.press('Escape')]) {
       await leave();
       await inSheet(m, 'Qolish');
@@ -124,7 +124,7 @@ export default {
     await m.open(`${caseOf(a)}?check=${encodeURIComponent('photo:main')}`);
     await m.press('Rad etish');
     await m.press('Xira');
-    t.check(/yuzingiz/.test(await reason.inputValue()), `a blurred photo is about the face, not: "${await reason.inputValue()}"`);
+    await t.until(async () => /yuzingiz/.test(await reason.inputValue()), `a blurred photo is about the face, not: "${await reason.inputValue()}"`);
   },
 
   'a photographed paper grows when it is pressed, next to what it is compared with': async (t) => {
@@ -147,7 +147,7 @@ export default {
     await m.page.emulateMedia({ reducedMotion: 'reduce' });
     const { width } = await m.page.locator('.dk-check img').boundingBox();
     await m.page.locator('.dk-check img').click({ position: { x: width * 0.8, y: small * 0.6 } });
-    t.check(await m.page.evaluate(() => { const box = document.querySelector('.dk-check img').closest('div'); return box.scrollLeft > 0 && box.scrollTop > 0; }), 'the photo should open at the place that was pressed');
+    await t.until(async () => await m.page.evaluate(() => { const box = document.querySelector('.dk-check img').closest('div'); return box.scrollLeft > 0 && box.scrollTop > 0; }), 'the photo should open at the place that was pressed');
   },
 
   'what the student submits goes back to them after the check, and nothing more of it waits for us': async (t) => {
@@ -249,7 +249,7 @@ export default {
     if (t.phone) await m.page.getByText('Ariza uchun ma’lumotlar').click();
     const family = surname(name).toUpperCase();
     await m.press(new RegExp(`^${family} `));
-    t.check((await m.page.evaluate(() => navigator.clipboard.readText())) === family, 'the surname should be ready to be pasted');
+    await t.until(async () => (await m.page.evaluate(() => navigator.clipboard.readText())) === family, 'the surname should be ready to be pasted');
     await m.press('Topshirildi');
     const number = `KR-${letters()}`;
     await field(m, 'Universitetdagi ariza raqami').fill(number);
@@ -527,7 +527,7 @@ export default {
       // Enter goes over into the case, past all the other rows.
       await m.page.keyboard.press('Enter');
       await m.page.keyboard.press('Tab');
-      t.check(await m.page.evaluate(() => !!document.activeElement.closest('.dk-case')), 'the keyboard should go on in the case');
+      await t.until(async () => await m.page.evaluate(() => !!document.activeElement.closest('.dk-case')), 'the keyboard should go on in the case');
     }
     await m.page.reload();
     await m.ready();
@@ -602,7 +602,7 @@ export default {
     const warned = m.page.locator('.dk-before li').filter({ hasText: 'hamma talabga mos emas' });
     await warned.waitFor();
     await warned.getByRole('link', { name: 'Talablarni ko‘rish' }).click();
-    t.check(await m.page.locator('#dk-stand').evaluate((el) => el.getBoundingClientRect().top < innerHeight), 'the requirements should come into view');
+    await t.until(async () => await m.page.locator('#dk-stand').evaluate((el) => el.getBoundingClientRect().top < innerHeight), 'the requirements should come into view');
     await m.page.locator('#dk-stand').getByText('Barcha talablar').click();
     await m.page.locator('#dk-stand .checks').first().waitFor();
   },

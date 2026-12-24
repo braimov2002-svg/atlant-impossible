@@ -403,7 +403,7 @@ export default {
     await s.sees('What is missing: an answer to the conditions');
     // The step leads to where they stand, and to the first button there.
     await s.page.locator('.pg-answer').getByRole('button', { name: 'Answer', exact: true }).click();
-    t.check(await line(HOME).evaluate((el) => el.contains(document.activeElement)), 'the step should lead to the first condition');
+    await t.until(async () => await line(HOME).evaluate((el) => el.contains(document.activeElement)), 'the step should lead to the first condition');
     await say(HOME, 'Yes, it does');
     await line(HOME).getByText('Suits, according to the answer given').waitFor();
     t.check(await line(HOME).evaluate((el) => el.contains(document.activeElement)), 'whoever answers should stay in the same place');

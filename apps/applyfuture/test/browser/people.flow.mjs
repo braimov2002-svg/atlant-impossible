@@ -198,7 +198,7 @@ export default {
     await a.page.reload();
     await a.sees('AA7654321');
     await a.press('Pasport raqami: nusxa olish');
-    t.check((await a.page.evaluate(() => navigator.clipboard.readText())) === 'AA7654321', 'the number should be ready to be pasted');
+    await t.until(async () => (await a.page.evaluate(() => navigator.clipboard.readText())) === 'AA7654321', 'the number should be ready to be pasted');
 
     await s.open('/profile/person');
     t.check((await s.page.getByLabel('Pasport raqami').inputValue()) === 'AA7654321', 'the student should see what we wrote');
@@ -392,7 +392,7 @@ export default {
     await a.open(at);
     await a.sees('Talabaga eslating');
     await a.press('Eslatma yozish');
-    t.check(/^Здравствуйте, .*\n\n1\. Заполните в профиле/.test(await field(a, 'Xabar').inputValue()), 'the reminder should speak Russian and name what is missing');
+    await t.until(async () => /^Здравствуйте, .*\n\n1\. Заполните в профиле/.test(await field(a, 'Xabar').inputValue()), 'the reminder should speak Russian and name what is missing');
     await a.press('Yuborish');
     await a.sees('Xabar yuborildi');
     await a.sees(/^Talabaga .*yozganmiz/);
@@ -492,7 +492,7 @@ export default {
     await a.press('Havola yaratish');
     const link = await field(a, `Havola: ${s.person}`).inputValue();
     await a.press('Havoladan nusxa olish');
-    t.check((await a.page.evaluate(() => navigator.clipboard.readText())) === link, 'the link should be ready to be pasted');
+    await t.until(async () => (await a.page.evaluate(() => navigator.clipboard.readText())) === link, 'the link should be ready to be pasted');
     await a.press('Tayyor');
     await a.page.getByRole('dialog').waitFor({ state: 'hidden' });
     t.check((await a.page.evaluate(() => document.activeElement.getAttribute('aria-label'))) === 'Boshqa amallar', 'the keyboard should be back at the menu');

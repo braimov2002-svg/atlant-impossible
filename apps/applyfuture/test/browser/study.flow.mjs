@@ -190,7 +190,7 @@ export default {
     const n = Number((await more.locator('summary').innerText()).match(/\d+/)[0]);
     t.check(!(await more.locator('li').first().isVisible()), 'open already');
     await more.locator('summary').click();
-    t.check((await more.locator('li').count()) === n && (await more.locator('li .verdict').count()) === n, `${n} were promised`);
+    await t.until(async () => (await more.locator('li').count()) === n && (await more.locator('li .verdict').count()) === n, `${n} were promised`);
     await more.locator('li a').first().click();
     await s.at(/^\/u\/[^/]+\/./);
   },

@@ -184,9 +184,11 @@ function stumbles({ touch, letters }) {
 /** Runs inside the page: the one that has the focus. Null: it is on its way out of the page. */
 function focused() {
   const e = document.activeElement;
+  const same = e === window.stopped;
+  window.stopped = e;
   if (!e || e === document.body) return null;
   // Firefox stops at whatever scrolls, to move it with the arrows.
-  if (!e.matches('a, button, input, select, textarea, summary, [tabindex]')) return { again: !!e.dataset.stopped || !(e.dataset.stopped = 'yes'), ring: true, free: 5 };
+  if (!e.matches('a, button, input, select, textarea, summary, [tabindex]')) return { same, again: !!e.dataset.stopped || !(e.dataset.stopped = 'yes'), ring: true, free: 5 };
   const box = (e.matches('input') && getComputedStyle(e).opacity === '0' && e.closest('label')) || e;
   const r = box.getBoundingClientRect();
   const free = [[0.5, 0.5], [0.1, 0.2], [0.9, 0.2], [0.1, 0.8], [0.9, 0.8]].filter(([x, y]) => {
@@ -200,7 +202,7 @@ function focused() {
   }
   const again = !!e.dataset.stopped;
   e.dataset.stopped = 'yes';
-  return { again, ring, free, words: `${e.tagName.toLowerCase()}.${e.className} "${(e.getAttribute('aria-label') || e.labels?.[0]?.textContent || e.textContent).replace(/\s+/g, ' ').trim().slice(0, 40)}"` };
+  return { same, again, ring, free, words: `${e.tagName.toLowerCase()}.${e.className} "${(e.getAttribute('aria-label') || e.labels?.[0]?.textContent || e.textContent).replace(/\s+/g, ' ').trim().slice(0, 40)}"` };
 }
 
 /** Runs inside the page, after the keys have gone through it: what can be pressed, and they have not come to. Of cards one is a stop, the last whose buttons they came to. */
@@ -287,10 +289,15 @@ const stops = (people) => async (t) => {
     await through(t, p, (await pagesOf(t, p, who)).filter((x) => !x.includes('login?')), async () => {
       const found = [];
       // Some pages begin at their first field: the round goes on until a stop comes again.
-      for (let n = 0, out = 0; n < 300 && out < (t.engine === 'firefox' ? 60 : 2); n++) { // Firefox goes through its own buttons too, now more of them, now fewer
+      for (let n = 0, out = 0; n < 300 && out < (t.engine === 'firefox' ? 12 : 2); n++) { // Firefox goes through its own buttons too
         await p.page.keyboard.press('Tab');
         if (t.engine !== 'chromium') await p.page.waitForTimeout(30); // they scroll a moment later
         let at = await p.page.evaluate(focused);
+        // Out of the page it takes longer: still at the last stop, the keys have not come round yet.
+        for (let i = 0; at?.same && t.engine !== 'chromium' && i < 10; i++) {
+          await p.page.waitForTimeout(100);
+          at = await p.page.evaluate(focused);
+        }
         if (at?.again) break;
         // The more there is to do, the later: only what stays out of sight is hidden.
         for (let i = 0; at?.free < 3 && t.engine !== 'chromium' && i < 10; i++) {

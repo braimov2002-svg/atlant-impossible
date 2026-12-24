@@ -180,7 +180,7 @@ export default {
     await a.press('Publish');
     await button(dialog(a), 'Publish').click();
     await dialog(a).waitFor({ state: 'detached' });
-    await a.sees('Published');
+    await a.page.getByText('Published', { exact: true }).first().waitFor(); // «Not published» stands there before
     await a.open('/staff/data/IT?show=ready');
     await a.sees('Italy');
     t.check(!(await a.page.getByText(file.name).count()), 'it is published and still waits');
@@ -287,7 +287,7 @@ export default {
     const many = line(/Confirmed \d+\sfacts/);
     t.check(!/master-data|bachelor-economia/.test(await m.page.locator('.dl-log').innerText()), 'a programme is called by its code');
     await many.getByText('One by one').click();
-    t.check((await many.locator('li').filter({ visible: true }).count()) > 5, 'what was confirmed is not named');
+    await t.until(async () => (await many.locator('li').filter({ visible: true }).count()) > 5, 'what was confirmed is not named');
     // Everybody by name.
     const people = new Set(await m.page.locator('.dl-log > li > b').allInnerTexts());
     t.check(people.size === 2, `an administrator and a member of staff have worked on it: ${[...people]}`);
@@ -372,7 +372,7 @@ export default {
     const send = () => button(sheet, '2 ta talabaga yuborish').click();
     await send();
     await m.sees('Ikkala javobdan birini tanlang.');
-    t.check(await m.page.evaluate(() => document.activeElement.matches('input[type=radio]')), 'the cursor should be where something is missing');
+    await t.until(async () => await m.page.evaluate(() => document.activeElement.matches('input[type=radio]')), 'the cursor should be where something is missing');
     await sheet.getByText('Qo‘sha olmaymiz', { exact: true }).click();
     await send();
     await m.sees('Javob yozing yoki tayyor javobni bosing.');

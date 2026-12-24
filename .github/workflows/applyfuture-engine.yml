@@ -14,7 +14,7 @@ jobs:
       matrix:
         browser: [webkit]
         jobs: [6]
-        see: [input, focus, keys, bare]
+        see: [input, nothing]
         n: [1, 2]
     steps:
       - uses: actions/checkout@v7
@@ -22,6 +22,28 @@ jobs:
         with: { node-version: 24, cache: npm }
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          cd apps/applyfuture/src/client/profile
+          python3 - <<'PY'
+          def sub(f, pairs):
+              s = open(f).read()
+              for a, b in pairs:
+                  assert s.count(a) == 1, (f, a)
+                  s = s.replace(a, b)
+              open(f, 'w').write(s)
+          S = "(window as any).seen?.push([Date.now(), "
+          sub('ask.tsx', [
+              ("    if (typed !== null) setTyped(v);\n", "    " + S + "'write', at, v, typed]);\n    if (typed !== null) setTyped(v);\n"),
+              ("onFocus={() => setTyped(kept)} onBlur={() => setTyped(null)}", "onFocus={() => (" + S + "'onFocus', at, kept]), setTyped(kept))} onBlur={() => (" + S + "'onBlur', at]), setTyped(null))}"),
+              ("  const kept = show(value as string);\n", "  const kept = show(value as string);\n  useEffect(() => { " + S + "'mount', at]); return () => void " + S + "'unmount', at]); }, []);\n"),
+          ])
+          sub('draft.tsx', [
+              ("export function tell(change: Changes) {\n", "export function tell(change: Changes) {\n  " + S + "'tell', JSON.stringify(change)]);\n"),
+              ("const set = (change: Partial<State>) => {\n", "const set = (change: Partial<State>) => {\n  " + S + "'set', JSON.stringify(change)]);\n"),
+              ("    void save();\n    const away", "    " + S + "'effect', id]);\n    void save();\n    const away"),
+          ])
+          PY
+          git diff --stat
       - run: |
           node apps/applyfuture/scripts/demo.mjs --port 8790 --web 5174 --dir "$RUNNER_TEMP/demo" --fresh --many > demo.log 2>&1 &
           timeout 240 bash -c 'until grep -q READY demo.log; do sleep 2; done' || { cat demo.log; exit 1; }
@@ -49,7 +71,7 @@ jobs:
             const see = process.env.SEE;
             await s.page.addInitScript((see) => {
               window.seen = [];
-              if (see === 'input' || see === 'focus') window.addEventListener(see, (e) => window.seen.push([Date.now(), see, e.target]), true);
+              if (see === 'input' || see === 'focus') window.addEventListener(see, (e) => window.seen.push([Date.now(), 'EVENT ' + see, e.target, e.target.value, e.target._valueTracker?.getValue(), e.inputType, e.data]), true);
             }, see);
             if (see === 'keys') {
               const keys = async (at, value) => { await at.click(); await s.page.keyboard.press('ControlOrMeta+a'); await s.page.keyboard.type(value); };
@@ -72,7 +94,7 @@ jobs:
               await s.type('Yashash manzili', `Toshkent, Chilonzor ${i}`);
               const inside = () => s.page.evaluate(() => [...document.querySelectorAll('[data-at] input')].filter((x) => x.type !== 'radio').map((x) => `${x.closest('[data-at]').dataset.at}=${x.value}`).join(' | '));
               const fields = await inside();
-              const seen = await s.page.evaluate(() => window.seen.filter((x) => x.length).map(([at, k, e]) => `${at} ${k} ${e.closest?.('[data-at]')?.dataset.at ?? e.tagName ?? 'WINDOW'}`));
+              const seen = await s.page.evaluate(() => window.seen.map(([at, k, e, ...rest]) => `${at} ${k} ${e?.closest?.('[data-at]')?.dataset.at ?? e?.tagName ?? e ?? ''}${e?.isConnected === false ? ' GONE' : ''} ${JSON.stringify(rest)}`));
               say('back');
               await s.press('Arizaga qaytish');
               await s.at(`/apps/${id}`);

@@ -3,6 +3,8 @@ import { only } from '../auth';
 import { JOURNAL_KINDS, canReadJournal, canWriteJournal, isJournalKind, signerOf, type JournalField, type JournalKind } from '../../shared/journals';
 import { all, bad, first, run, text, type Env } from '../db';
 import { syncIncoming } from './concrete';
+import { PHOTO_MODEL } from '../photo';
+import { journalReadPrompt, parseJournalReading } from '../journal_read';
 
 const app = new Hono<Env>();
 // Writing: warehouse, foreman, section head and project head (administrators always); which journal each may open is checked per kind.
@@ -222,6 +224,50 @@ app.post('/:id/photos', writers, async (c) => {
     'INSERT INTO journal_photos (journal_id, page, name, key, mime, size, data) VALUES (?, ?, ?, ?, ?, ?, ?)',
   ).bind(id, page, text(b.name, 200), hash, m![1], bin.length, bin).run();
   return c.json({ id: res.meta.last_row_id, duplicate: false });
+});
+
+/**
+ * Reads one photo of a paper journal page with the vision model and writes it as an entry:
+ * the date and the fields come from the paper, the photo is kept next to the entry.
+ */
+app.post('/:id/photos/read', writers, async (c) => {
+  const id = Number(c.req.param('id'));
+  const journal = await first<{ kind: string }>(c.env.DB, 'SELECT kind FROM journals WHERE id = ?', id);
+  if (!journal) bad('not_found', 404);
+  forbid(mayWrite(c, journal!.kind));
+  const kind = journal!.kind as JournalKind;
+  const b = await c.req.json();
+  const m = typeof b.data === 'string' ? /^data:(image\/(?:jpeg|png|webp));base64,(.+)$/.exec(b.data) : null;
+  if (!m) bad('invalid:image');
+  const bin = Uint8Array.from(atob(m![2]), (ch) => ch.charCodeAt(0));
+  if (bin.length === 0 || bin.length > MAX_PHOTO) bad('photo_too_large');
+  const ai: any = await c.env.AI.run(PHOTO_MODEL as any, {
+    messages: [{
+      role: 'user',
+      content: [
+        { type: 'text', text: journalReadPrompt(kind) },
+        { type: 'image_url', image_url: { url: b.data } },
+      ],
+    }],
+    max_tokens: 1500,
+  });
+  const answer: string = typeof ai?.response === 'string' ? ai.response : '';
+  const reading = parseJournalReading(answer, kind);
+  if (!reading) bad('unreadable', 422);
+  const data = cleanData(kind, reading);
+  if (!data.signer) data.signer = signerOf(c.get('user').name) || null;
+  const page = b.page === undefined || b.page === null || b.page === '' ? null : Math.trunc(Number(b.page)) || null;
+  const entry = await run(
+    c.env.DB,
+    'INSERT INTO journal_entries (journal_id, page, date, data, created_by) VALUES (?, ?, ?, ?, ?)',
+    id, page, entryDate(data), JSON.stringify(data), c.get('user').id,
+  );
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bin));
+  const hash = Array.from(digest, (x) => x.toString(16).padStart(2, '0')).join('');
+  const photo = await c.env.DB.prepare(
+    'INSERT INTO journal_photos (journal_id, page, name, key, mime, size, data) VALUES (?, ?, ?, ?, ?, ?, ?)',
+  ).bind(id, page, text(b.name, 200), hash, m![1], bin.length, bin).run();
+  return c.json({ entry_id: entry.meta.last_row_id, photo_id: photo.meta.last_row_id, date: entryDate(data), data });
 });
 
 export default app;

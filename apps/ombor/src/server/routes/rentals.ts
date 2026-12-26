@@ -1,6 +1,8 @@
 import { Hono } from 'hono';
 import { only } from '../auth';
 import { all, bad, first, run, text, type Env } from '../db';
+import { PHOTO_MODEL } from '../photo';
+import { parseRentalReadings, rentalReadPrompt } from '../rental_read';
 import { equipmentAmount, isRentalDate, isRentalKind, toolAmount, type RentalKind } from '../../shared/rentals';
 
 const app = new Hono<Env>();
@@ -90,6 +92,29 @@ app.post('/:id/photos', writers, async (c) => {
   return c.json({ id: res.meta.last_row_id, duplicate: false });
 });
 
+/** Reads a return act photo and returns the written rows for review; nothing is saved here. */
+app.post('/read', writers, async (c) => {
+  const b = await c.req.json();
+  const m = typeof b.data === 'string' ? /^data:(image\/(?:jpeg|png|webp));base64,(.+)$/.exec(b.data) : null;
+  if (!m) bad('invalid:image');
+  const bin = Uint8Array.from(atob(m![2]), (ch) => ch.charCodeAt(0));
+  if (bin.length === 0 || bin.length > MAX_PHOTO) bad('photo_too_large');
+  const ai: any = await c.env.AI.run(PHOTO_MODEL as any, {
+    messages: [{
+      role: 'user',
+      content: [
+        { type: 'text', text: rentalReadPrompt() },
+        { type: 'image_url', image_url: { url: b.data } },
+      ],
+    }],
+    max_tokens: 1500,
+  });
+  const answer: string = typeof ai?.response === 'string' ? ai.response : '';
+  const rows = parseRentalReadings(answer);
+  if (rows.length === 0) bad('unreadable', 400);
+  return c.json({ rows });
+});
+
 app.get('/photos/:pid', async (c) => {
   const row = await first<{ mime: string; data: ArrayBuffer }>(
     c.env.DB, 'SELECT mime, data FROM rental_photos WHERE id = ?', Number(c.req.param('pid')),
@@ -161,6 +186,27 @@ app.post('/', writers, async (c) => {
     f.brigade, f.taken_by, c.get('user').id,
   );
   return c.json({ id: res.meta.last_row_id });
+});
+
+/** Correction of one line: the same fields as when it was added, checked the same way. */
+app.put('/:id', writers, async (c) => {
+  const id = Number(c.req.param('id'));
+  const cur = await first<{ kind: RentalKind }>(c.env.DB, 'SELECT kind FROM rentals WHERE id = ?', id);
+  if (!cur) bad('not_found', 404);
+  const b = await c.req.json();
+  const f = parseRental(cur!.kind, { ...b, kind: cur!.kind });
+  if (f.object_id !== null) {
+    const obj = await c.env.DB.prepare('SELECT id FROM objects WHERE id = ?').bind(f.object_id).first();
+    if (!obj) bad('invalid:object');
+  }
+  await run(
+    c.env.DB,
+    `UPDATE rentals SET name = ?, supplier = ?, unit = ?, quantity = ?, daily_price = ?, days = ?, price = ?, hours = ?,
+            start_date = ?, object_id = ?, brigade = ?, taken_by = ? WHERE id = ?`,
+    f.name, f.supplier, f.unit, f.quantity, f.daily_price, f.days, f.price, f.hours,
+    f.start_date, f.object_id, f.brigade, f.taken_by, id,
+  );
+  return c.json({ ok: true });
 });
 
 app.delete('/:id', writers, async (c) => {

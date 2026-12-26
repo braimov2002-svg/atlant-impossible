@@ -8,7 +8,7 @@ type Kind = 'equipment' | 'tool' | 'issue';
 type RentalRow = {
   id: number; kind: Kind; name: string; supplier: string; unit: string; quantity: number; daily_price: number;
   days: number; price: number; hours: number; start_date: string; amount: number; object_name: string | null;
-  brigade: string; taken_by: string;
+  object_id: number | null; brigade: string; taken_by: string;
 };
 type RentalList = { rows: RentalRow[]; total: number };
 type ReportGroup = { object: string; lines: RentalRow[]; total: number };
@@ -38,7 +38,12 @@ const esc = (v: unknown) => String(v ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '
 /** Ички ходимларга асбоб-анжом бериш: ким, қачон, қайси бригада олгани. Ариза шаклида чоп этилади. */
 function IssueSection() {
   const q = useLoad(() => api<RentalList>('GET', '/rentals?kind=issue'), []);
-  return <Loaded q={q}>{(list) => <IssueBody list={list} reload={q.reload} />}</Loaded>;
+  return <Loaded q={q}>{(list) => (
+    <>
+      <IssueBody list={list} reload={q.reload} />
+      <CorrectionPanel kind="issue" rows={list.rows} objects={[]} reload={q.reload} />
+    </>
+  )}</Loaded>;
 }
 
 const readDataUrl = (file: File) =>
@@ -79,6 +84,140 @@ function RowPhotos({ rentalId }: { rentalId: number }) {
         }} />
       </label>
       <ErrorLine text={act.error} />
+    </div>
+  );
+}
+
+type ReadRow = { name: string; supplier: string | null; unit: string | null; quantity: number; daily_price: number | null; start_date: string | null; days: string; object_id: string };
+
+/** Арендага олинган буюмлар: акт расмини юклаш, ёзилган қаторларни ўқиш, текшириб сақлаш. */
+function ActReader({ objects, reload }: { objects: ObjectRow[]; reload: () => void }) {
+  const act = useAction();
+  const [rows, setRows] = useState<ReadRow[] | null>(null);
+  const read = async (file: File) => {
+    const data = await readDataUrl(file);
+    let res: { rows: any[] } = { rows: [] };
+    await act.run(async () => { res = await api<{ rows: any[] }>('POST', '/rentals/read', { data }); });
+    setRows((res.rows ?? []).map((r) => ({
+      name: r.name ?? '', supplier: r.supplier, unit: r.unit, quantity: Number(r.quantity) || 0,
+      daily_price: r.daily_price, start_date: r.start_date, days: '', object_id: '',
+    })));
+  };
+  const addManual = () => setRows((rs) => [...(rs ?? []), { name: '', supplier: '', unit: '', quantity: 0, daily_price: null, start_date: null, days: '', object_id: '' }]);
+  const set = (i: number, patch: Partial<ReadRow>) => setRows((rs) => rs && rs.map((r, j) => (j === i ? { ...r, ...patch } : r)));
+  const save = async () => {
+    if (!rows) return;
+    for (const r of rows) {
+      await act.run(() => api('POST', '/rentals', {
+        kind: 'tool', name: r.name, object_id: r.object_id, supplier: r.supplier ?? '', unit: r.unit ?? '',
+        quantity: r.quantity, daily_price: r.daily_price ?? 0, days: r.days, start_date: r.start_date ?? today(),
+      }));
+    }
+    setRows(null);
+    reload();
+  };
+  const ready = !!rows && rows.length > 0 && rows.every((r) => r.object_id && Number(r.days) > 0 && Number(r.daily_price) > 0);
+  return (
+    <div className="card">
+      <label className="btn" style={{ cursor: 'pointer' }}>
+        Акт расмидан ўқиш
+        <input type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(e) => {
+          const f = e.target.files?.[0];
+          e.target.value = '';
+          if (f) void read(f);
+        }} />
+      </label>
+      <button className="btn" style={{ marginLeft: 8 }} onClick={addManual}>+ Қўлда киритиш</button>
+      <ErrorLine text={act.error} />
+      {rows && (
+        <div style={{ marginTop: 12 }}>
+          <table className="table">
+            <thead>
+              <tr><th>Номи</th><th>Поставщик</th><th>Ед.</th><th>Миқдор</th><th>Нарх (текшириш)</th><th>Кун</th><th>Объект</th></tr>
+            </thead>
+            <tbody>
+              {rows.map((r, i) => (
+                <tr key={i}>
+                  <td><input value={r.name} onChange={(e) => set(i, { name: e.target.value })} /></td>
+                  <td><input value={r.supplier ?? ''} onChange={(e) => set(i, { supplier: e.target.value })} /></td>
+                  <td><input value={r.unit ?? ''} onChange={(e) => set(i, { unit: e.target.value })} /></td>
+                  <td><input inputMode="decimal" value={r.quantity || ''} onChange={(e) => set(i, { quantity: Number(e.target.value) || 0 })} /></td>
+                  <td><input inputMode="decimal" value={r.daily_price ?? ''} onChange={(e) => set(i, { daily_price: Number(e.target.value) || null })} /></td>
+                  <td><input inputMode="decimal" value={r.days} onChange={(e) => set(i, { days: e.target.value })} /></td>
+                  <td>
+                    <select value={r.object_id} onChange={(e) => set(i, { object_id: e.target.value })}>
+                      <option value="">— танланг —</option>
+                      {objects.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
+                    </select>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <button className="btn primary" onClick={() => void save()} disabled={act.busy || !ready}>Сақлаш</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Тузатиш: мавжуд ижара қаторини танлаб, майдонларини ўзгартириш. */
+function CorrectionPanel({ kind, rows, objects, reload }: { kind: Kind | 'issue'; rows: RentalRow[]; objects: ObjectRow[]; reload: () => void }) {
+  const act = useAction();
+  const [id, setId] = useState('');
+  const [f, setF] = useState<Record<string, string>>({});
+  const row = rows.find((r) => String(r.id) === id);
+  const pick = (v: string) => {
+    setId(v);
+    const r = rows.find((x) => String(x.id) === v);
+    if (!r) return;
+    setF({
+      name: r.name, supplier: r.supplier, unit: r.unit, quantity: String(r.quantity), daily_price: String(r.daily_price),
+      days: String(r.days), price: String(r.price), hours: String(r.hours), start_date: r.start_date,
+      object_id: r.object_id != null ? String(r.object_id) : '', brigade: r.brigade, taken_by: r.taken_by,
+    });
+  };
+  const save = () => act.run(() => api('PUT', `/rentals/${id}`, { ...f, kind, object_id: f.object_id || null })).then((ok) => { if (ok) { setId(''); reload(); } });
+  if (rows.length === 0) return null;
+  const field = (k: string, label: string) => (
+    <Field label={label}><input value={f[k] ?? ''} onChange={(e) => setF({ ...f, [k]: e.target.value })} /></Field>
+  );
+  return (
+    <div className="card form">
+      <b>Тузатиш (корректировка)</b>
+      <Field label="Қаторни танланг">
+        <select value={id} onChange={(e) => pick(e.target.value)}>
+          <option value="">— танланг —</option>
+          {rows.map((r) => <option key={r.id} value={r.id}>{r.name} — {r.start_date}</option>)}
+        </select>
+      </Field>
+      {row && (
+        <div className="grid2">
+          {field('name', 'Номи')}
+          {kind !== 'issue' && (
+            <Field label="Объект">
+              <select value={f.object_id ?? ''} onChange={(e) => setF({ ...f, object_id: e.target.value })}>
+                <option value="">— танланг —</option>
+                {objects.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
+              </select>
+            </Field>
+          )}
+          {kind === 'tool' && field('supplier', 'Поставщик')}
+          {kind !== 'equipment' && field('unit', 'Ед. изм.')}
+          {kind !== 'equipment' && field('quantity', 'Миқдор')}
+          {kind === 'tool' && field('daily_price', '1 кунлик нарх')}
+          {kind === 'tool' && field('days', 'Неча кун')}
+          {kind === 'equipment' && field('price', 'Нархи (соатига)')}
+          {kind === 'equipment' && field('hours', 'Неча соат')}
+          {kind === 'issue' && field('brigade', 'Бригада')}
+          {kind === 'issue' && field('taken_by', 'Ким олган')}
+          {field('start_date', 'Сана (YYYY-MM-DD)')}
+          <div className="wide">
+            <ErrorLine text={act.error} />
+            <button className="btn primary" onClick={() => void save()} disabled={act.busy}>Тузатишни сақлаш</button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -206,7 +345,13 @@ function RentalSection({ kind }: { kind: Kind }) {
     <Loaded q={q}>
       {(list) => (
         <Loaded q={objects}>
-          {(objs) => <RentalBody kind={kind} list={list} objects={objs.filter((o) => o.active)} reload={q.reload} />}
+          {(objs) => (
+            <>
+              <RentalBody kind={kind} list={list} objects={objs.filter((o) => o.active)} reload={q.reload} />
+              {kind === 'tool' && <ActReader objects={objs.filter((o) => o.active)} reload={q.reload} />}
+              <CorrectionPanel kind={kind} rows={list.rows} objects={objs.filter((o) => o.active)} reload={q.reload} />
+            </>
+          )}
         </Loaded>
       )}
     </Loaded>

@@ -41,6 +41,48 @@ function IssueSection() {
   return <Loaded q={q}>{(list) => <IssueBody list={list} reload={q.reload} />}</Loaded>;
 }
 
+const readDataUrl = (file: File) =>
+  new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result as string);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+
+/** Расмлар: ҳар бир ижара қаторига расм юклаш ва кўриш. */
+function RowPhotos({ rentalId }: { rentalId: number }) {
+  const q = useLoad(() => api<{ photos: { id: number; name: string }[] }>('GET', `/rentals/${rentalId}/photos`), [rentalId]);
+  const act = useAction();
+  const add = async (file: File) => {
+    const data = await readDataUrl(file);
+    await act.run(() => api('POST', `/rentals/${rentalId}/photos`, { name: file.name, data }));
+    q.reload();
+  };
+  const remove = (id: number) => act.run(() => api('DELETE', `/rentals/photos/${id}`)).then(() => q.reload());
+  const photos = q.data?.photos ?? [];
+  return (
+    <div>
+      {photos.map((p) => (
+        <span key={p.id} style={{ display: 'inline-block', marginRight: 4 }}>
+          <a href={`/api/rentals/photos/${p.id}`} target="_blank" rel="noreferrer">
+            <img src={`/api/rentals/photos/${p.id}`} alt={p.name} style={{ width: 40, height: 40, objectFit: 'cover', borderRadius: 4 }} />
+          </a>
+          <button className="btn" onClick={() => remove(p.id)} disabled={act.busy} style={{ padding: '0 4px' }}>×</button>
+        </span>
+      ))}
+      <label className="btn" style={{ cursor: 'pointer' }}>
+        + Расм
+        <input type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(e) => {
+          const f = e.target.files?.[0];
+          e.target.value = '';
+          if (f) void add(f);
+        }} />
+      </label>
+      <ErrorLine text={act.error} />
+    </div>
+  );
+}
+
 function IssueBody({ list, reload }: { list: RentalList; reload: () => void }) {
   const act = useAction();
   const { user } = useApp();
@@ -134,13 +176,14 @@ function IssueBody({ list, reload }: { list: RentalList; reload: () => void }) {
         ) : (
           <table className="table">
             <thead>
-              <tr><th>№</th><th>Номи</th><th>Ед.</th><th>Сони</th><th>Бригада</th><th>Қачон олган</th><th>Ким олган</th><th /></tr>
+              <tr><th>№</th><th>Номи</th><th>Ед.</th><th>Сони</th><th>Бригада</th><th>Қачон олган</th><th>Ким олган</th><th>Расм</th><th /></tr>
             </thead>
             <tbody>
               {list.rows.map((r, i) => (
                 <tr key={r.id}>
                   <td>{i + 1}</td><td>{r.name}</td><td>{r.unit}</td><td>{r.quantity}</td><td>{r.brigade}</td>
                   <td>{r.start_date}</td><td>{r.taken_by}</td>
+                  <td><RowPhotos rentalId={r.id} /></td>
                   <td><button className="btn" onClick={() => remove(r.id)} disabled={act.busy}>Ўчириш</button></td>
                 </tr>
               ))}
@@ -263,13 +306,14 @@ function RentalBody({ kind, list, objects, reload }: { kind: Kind; list: RentalL
         ) : tool ? (
           <table className="table">
             <thead>
-              <tr><th>№</th><th>Объект</th><th>Номи</th><th>Поставщик</th><th>Ед.</th><th>Миқдор</th><th>1 кунлик нарх</th><th>Кун</th><th>Бошланган</th><th>Сумма</th><th /></tr>
+              <tr><th>№</th><th>Объект</th><th>Номи</th><th>Поставщик</th><th>Ед.</th><th>Миқдор</th><th>1 кунлик нарх</th><th>Кун</th><th>Бошланган</th><th>Сумма</th><th>Расм</th><th /></tr>
             </thead>
             <tbody>
               {list.rows.map((r, i) => (
                 <tr key={r.id}>
                   <td>{i + 1}</td><td>{r.object_name ?? '—'}</td><td>{r.name}</td><td>{r.supplier}</td><td>{r.unit}</td><td>{r.quantity}</td>
                   <td>{money(r.daily_price)}</td><td>{r.days}</td><td>{r.start_date}</td><td>{money(r.amount)}</td>
+                  <td><RowPhotos rentalId={r.id} /></td>
                   <td><button className="btn" onClick={() => remove(r.id)} disabled={act.busy}>Ўчириш</button></td>
                 </tr>
               ))}
@@ -278,13 +322,14 @@ function RentalBody({ kind, list, objects, reload }: { kind: Kind; list: RentalL
         ) : (
           <table className="table">
             <thead>
-              <tr><th>№</th><th>Объект</th><th>Техника номи</th><th>Нархи (соатига)</th><th>Бошланган сана</th><th>Соат</th><th>Сумма</th><th /></tr>
+              <tr><th>№</th><th>Объект</th><th>Техника номи</th><th>Нархи (соатига)</th><th>Бошланган сана</th><th>Соат</th><th>Сумма</th><th>Расм</th><th /></tr>
             </thead>
             <tbody>
               {list.rows.map((r, i) => (
                 <tr key={r.id}>
                   <td>{i + 1}</td><td>{r.object_name ?? '—'}</td><td>{r.name}</td><td>{money(r.price)}</td><td>{r.start_date}</td><td>{r.hours}</td>
                   <td>{money(r.amount)}</td>
+                  <td><RowPhotos rentalId={r.id} /></td>
                   <td><button className="btn" onClick={() => remove(r.id)} disabled={act.busy}>Ўчириш</button></td>
                 </tr>
               ))}

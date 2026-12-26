@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 import { only } from '../auth';
-import { all, bad, run, text, type Env } from '../db';
+import { all, bad, first, run, text, type Env } from '../db';
 import { equipmentAmount, isRentalDate, isRentalKind, toolAmount, type RentalKind } from '../../shared/rentals';
 
 const app = new Hono<Env>();
@@ -58,6 +58,51 @@ function parseRental(kind: RentalKind, b: Record<string, unknown>) {
     price, hours, object_id: objectId, brigade: '', taken_by: '',
   };
 }
+
+const MAX_PHOTO = 1_900_000; // bytes; a photo lives in a D1 row
+
+/** Photos of one rental line (metadata only; the image comes from /rentals/photos/:id). */
+app.get('/:id/photos', async (c) => {
+  const photos = await all(
+    c.env.DB,
+    'SELECT id, name, mime, size, created_at FROM rental_photos WHERE rental_id = ? ORDER BY id',
+    Number(c.req.param('id')),
+  );
+  return c.json({ photos });
+});
+
+app.post('/:id/photos', writers, async (c) => {
+  const id = Number(c.req.param('id'));
+  const r = await first<{ id: number }>(c.env.DB, 'SELECT id FROM rentals WHERE id = ?', id);
+  if (!r) bad('not_found', 404);
+  const b = await c.req.json();
+  const m = typeof b.data === 'string' ? /^data:(image\/(?:jpeg|png|webp));base64,(.+)$/.exec(b.data) : null;
+  if (!m) bad('invalid:image');
+  const bin = Uint8Array.from(atob(m![2]), (ch) => ch.charCodeAt(0));
+  if (bin.length === 0 || bin.length > MAX_PHOTO) bad('photo_too_large');
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bin));
+  const hash = Array.from(digest, (x) => x.toString(16).padStart(2, '0')).join('');
+  const dup = await first<{ id: number }>(c.env.DB, 'SELECT id FROM rental_photos WHERE rental_id = ? AND key = ?', id, hash);
+  if (dup) return c.json({ id: dup.id, duplicate: true });
+  const res = await c.env.DB.prepare(
+    'INSERT INTO rental_photos (rental_id, name, key, mime, size, data) VALUES (?, ?, ?, ?, ?, ?)',
+  ).bind(id, text(b.name, 200), hash, m![1], bin.length, bin).run();
+  return c.json({ id: res.meta.last_row_id, duplicate: false });
+});
+
+app.get('/photos/:pid', async (c) => {
+  const row = await first<{ mime: string; data: ArrayBuffer }>(
+    c.env.DB, 'SELECT mime, data FROM rental_photos WHERE id = ?', Number(c.req.param('pid')),
+  );
+  if (!row || !row!.data) bad('not_found', 404);
+  return new Response(row!.data, { headers: { 'content-type': row!.mime, 'cache-control': 'private, max-age=3600' } });
+});
+
+app.delete('/photos/:pid', writers, async (c) => {
+  const res = await run(c.env.DB, 'DELETE FROM rental_photos WHERE id = ?', Number(c.req.param('pid')));
+  if (!res.meta.changes) bad('not_found', 404);
+  return c.json({ ok: true });
+});
 
 app.get('/', async (c) => {
   const q = c.req.query('kind');

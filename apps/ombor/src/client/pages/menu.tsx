@@ -31,6 +31,7 @@ export function MenuPage() {
     ...(['admin', 'warehouse', 'foreman', 'master', 'supply'].includes(user.role) || (user.role === 'boss' && user.director) ? ([['/concrete', 'box', 'concrete_menu']] as [string, string, Key][]) : []),
     ['/journals', 'file', 'journals'],
     ['/journal-reports', 'list', 'journal_reports'],
+    ['/rentals', 'file', 'rentals'],
   ];
   // ПТО sees the reports only; the other roles see the whole list.
   const links = user.role === 'pto' ? allLinks.filter(([path]) => ['/reports-hub', '/journal-reports', '/theme'].includes(path)) : allLinks;

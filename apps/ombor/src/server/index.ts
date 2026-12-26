@@ -20,6 +20,7 @@ import requests from './routes/requests';
 import theme from './routes/theme';
 import users from './routes/users';
 import journals from './routes/journals';
+import rentals from './routes/rentals';
 import dieselExport from './routes/diesel-export';
 
 const app = new Hono<Env>().basePath('/api');
@@ -61,6 +62,7 @@ app.route('/subcontractor', subcontractor);
 app.route('/reports', reports);
 app.route('/concrete', concrete);
 app.route('/journals', journals);
+app.route('/rentals', rentals);
 app.route('/theme', theme);
 app.route('/dashboard', dashboard);
 app.route('/import', imports);

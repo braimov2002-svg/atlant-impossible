@@ -25,6 +25,7 @@ const T = {
   activity: ['Фаоллик', 'Активность'],
   journals: ['Atlant Elektron jurnal', 'Atlant Elektron jurnal'],
   journal_reports: ['Электрон журнал хисобот', 'Электрон журнал хисобот'],
+  rentals: ['Ижара ҳисоби', 'Ижара ҳисоби'],
   activity_sub: ['Ким фаол, охирги кириш ва иш', 'Кто активен, последний вход и действия'],
   act_status: ['Ҳолат', 'Статус'],
   act_active: ['Фаол', 'Активен'],

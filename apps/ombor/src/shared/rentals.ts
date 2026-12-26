@@ -1,5 +1,5 @@
-export type RentalKind = 'equipment' | 'tool';
-export const isRentalKind = (v: unknown): v is RentalKind => v === 'equipment' || v === 'tool';
+export type RentalKind = 'equipment' | 'tool' | 'issue';
+export const isRentalKind = (v: unknown): v is RentalKind => v === 'equipment' || v === 'tool' || v === 'issue';
 
 /** Equipment: the price per hour times the hours it ran. */
 export const equipmentAmount = (price: number, hours: number): number => Math.round(price * hours * 100) / 100;

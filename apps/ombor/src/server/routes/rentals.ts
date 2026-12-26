@@ -9,11 +9,11 @@ const writers = only('warehouse', 'foreman', 'master', 'boss');
 type Row = {
   id: number; kind: RentalKind; name: string; supplier: string; unit: string; quantity: number;
   daily_price: number; days: number; price: number; hours: number; start_date: string;
-  object_id: number | null; object_name: string | null;
+  object_id: number | null; object_name: string | null; brigade: string; taken_by: string;
 };
 const withAmount = (r: Row) => ({
   ...r,
-  amount: r.kind === 'tool' ? toolAmount(r.quantity, r.daily_price, r.days) : equipmentAmount(r.price, r.hours),
+  amount: r.kind === 'tool' ? toolAmount(r.quantity, r.daily_price, r.days) : r.kind === 'equipment' ? equipmentAmount(r.price, r.hours) : 0,
 });
 
 const num = (v: unknown) => {
@@ -26,6 +26,15 @@ function parseRental(kind: RentalKind, b: Record<string, unknown>) {
   const name = text(b.name, 200);
   if (!name) bad('invalid:name');
   if (!isRentalDate(b.start_date)) bad('invalid:start_date');
+  if (kind === 'issue') {
+    const quantity = num(b.quantity);
+    if (!Number.isFinite(quantity)) bad('invalid:quantity');
+    return {
+      kind, name, start_date: b.start_date as string, supplier: '', unit: text(b.unit, 20),
+      quantity, daily_price: 0, days: 0, price: 0, hours: 0, object_id: null,
+      brigade: text(b.brigade, 200), taken_by: text(b.taken_by, 200),
+    };
+  }
   const objectId = Number(b.object_id);
   if (!Number.isInteger(objectId) || objectId <= 0) bad('invalid:object');
   if (kind === 'tool') {
@@ -37,7 +46,7 @@ function parseRental(kind: RentalKind, b: Record<string, unknown>) {
     if (!Number.isFinite(days)) bad('invalid:days');
     return {
       kind, name, start_date: b.start_date as string, supplier: text(b.supplier, 200), unit: text(b.unit, 20),
-      quantity, daily_price: daily, days, price: 0, hours: 0, object_id: objectId,
+      quantity, daily_price: daily, days, price: 0, hours: 0, object_id: objectId, brigade: '', taken_by: '',
     };
   }
   const price = num(b.price);
@@ -46,7 +55,7 @@ function parseRental(kind: RentalKind, b: Record<string, unknown>) {
   if (!Number.isFinite(hours)) bad('invalid:hours');
   return {
     kind, name, start_date: b.start_date as string, supplier: '', unit: '', quantity: 0, daily_price: 0, days: 0,
-    price, hours, object_id: objectId,
+    price, hours, object_id: objectId, brigade: '', taken_by: '',
   };
 }
 
@@ -56,7 +65,7 @@ app.get('/', async (c) => {
   const rows = await all<Row>(
     c.env.DB,
     `SELECT r.id, r.kind, r.name, r.supplier, r.unit, r.quantity, r.daily_price, r.days, r.price, r.hours,
-            r.start_date, r.object_id, o.name AS object_name
+            r.start_date, r.object_id, o.name AS object_name, r.brigade, r.taken_by
        FROM rentals r LEFT JOIN objects o ON o.id = r.object_id
       WHERE r.kind = ? ORDER BY r.start_date DESC, r.id DESC`,
     kind,
@@ -95,13 +104,16 @@ app.post('/', writers, async (c) => {
   const b = await c.req.json();
   if (!isRentalKind(b.kind)) bad('invalid:kind');
   const f = parseRental(b.kind, b);
-  const obj = await c.env.DB.prepare('SELECT id FROM objects WHERE id = ?').bind(f.object_id).first();
-  if (!obj) bad('invalid:object');
+  if (f.object_id !== null) {
+    const obj = await c.env.DB.prepare('SELECT id FROM objects WHERE id = ?').bind(f.object_id).first();
+    if (!obj) bad('invalid:object');
+  }
   const res = await run(
     c.env.DB,
-    `INSERT INTO rentals (kind, name, supplier, unit, quantity, daily_price, days, price, hours, start_date, object_id, created_by)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    f.kind, f.name, f.supplier, f.unit, f.quantity, f.daily_price, f.days, f.price, f.hours, f.start_date, f.object_id, c.get('user').id,
+    `INSERT INTO rentals (kind, name, supplier, unit, quantity, daily_price, days, price, hours, start_date, object_id, brigade, taken_by, created_by)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    f.kind, f.name, f.supplier, f.unit, f.quantity, f.daily_price, f.days, f.price, f.hours, f.start_date, f.object_id,
+    f.brigade, f.taken_by, c.get('user').id,
   );
   return c.json({ id: res.meta.last_row_id });
 });

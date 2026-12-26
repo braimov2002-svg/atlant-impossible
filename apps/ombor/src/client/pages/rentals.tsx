@@ -2,10 +2,11 @@ import { useState } from 'react';
 import { api } from '../api';
 import { ErrorLine, Empty, Field, Loaded, PageHead, useAction, useLoad } from '../ui';
 
-type Kind = 'equipment' | 'tool';
+type Kind = 'equipment' | 'tool' | 'issue';
 type RentalRow = {
   id: number; kind: Kind; name: string; supplier: string; unit: string; quantity: number; daily_price: number;
   days: number; price: number; hours: number; start_date: string; amount: number; object_name: string | null;
+  brigade: string; taken_by: string;
 };
 type RentalList = { rows: RentalRow[]; total: number };
 type ReportGroup = { object: string; lines: RentalRow[]; total: number };
@@ -23,8 +24,104 @@ export function RentalsPage() {
       <div className="card" style={{ display: 'flex', gap: 8 }}>
         <button className={`btn${tab === 'equipment' ? ' primary' : ''}`} onClick={() => setTab('equipment')}>Техника</button>
         <button className={`btn${tab === 'tool' ? ' primary' : ''}`} onClick={() => setTab('tool')}>Асбоб-анжом</button>
+        <button className={`btn${tab === 'issue' ? ' primary' : ''}`} onClick={() => setTab('issue')}>Ички ходимлар</button>
       </div>
-      <RentalSection key={tab} kind={tab} />
+      {tab === 'issue' ? <IssueSection key="issue" /> : <RentalSection key={tab} kind={tab} />}
+    </>
+  );
+}
+
+const esc = (v: unknown) => String(v ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch] as string));
+
+/** Ички ходимларга асбоб-анжом бериш: ким, қачон, қайси бригада олгани. Ариза шаклида чоп этилади. */
+function IssueSection() {
+  const q = useLoad(() => api<RentalList>('GET', '/rentals?kind=issue'), []);
+  return <Loaded q={q}>{(list) => <IssueBody list={list} reload={q.reload} />}</Loaded>;
+}
+
+function IssueBody({ list, reload }: { list: RentalList; reload: () => void }) {
+  const act = useAction();
+  const [name, setName] = useState('');
+  const [unit, setUnit] = useState('');
+  const [quantity, setQuantity] = useState('');
+  const [brigade, setBrigade] = useState('');
+  const [takenBy, setTakenBy] = useState('');
+  const [date, setDate] = useState(today());
+  const ready = !!name && !!quantity && !!brigade && !!takenBy && !!date;
+
+  const add = () => act.run(() => api('POST', '/rentals', {
+    kind: 'issue', name, unit, quantity, brigade, taken_by: takenBy, start_date: date,
+  })).then(() => { setName(''); setUnit(''); setQuantity(''); setBrigade(''); setTakenBy(''); reload(); });
+  const remove = (id: number) => act.run(() => api('DELETE', `/rentals/${id}`)).then(() => reload());
+
+  const printApplication = () => {
+    const w = window.open('', '_blank');
+    if (!w) return;
+    const rows = list.rows.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.name)}</td><td>${esc(r.unit)}</td>
+      <td>${esc(r.quantity)}</td><td>${esc(r.brigade)}</td><td>${esc(r.start_date)}</td><td>${esc(r.taken_by)}</td>
+      <td style="width:90px"></td></tr>`).join('');
+    w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Ариза</title>
+      <style>body{font-family:Arial,sans-serif;margin:24px}table{border-collapse:collapse;width:100%}
+      td,th{border:1px solid #333;padding:6px;font-size:13px;text-align:left}h2{text-align:center}</style></head>
+      <body><h2>Асбоб-анжом бериш учун ариза</h2>
+      <table><thead><tr><th>№</th><th>Номи</th><th>Ед.</th><th>Сони</th><th>Бригада</th><th>Қачон олган</th><th>Ким олган</th><th>Имзо</th></tr></thead>
+      <tbody>${rows}</tbody></table></body></html>`);
+    w.document.close();
+    w.print();
+  };
+
+  return (
+    <>
+      <form className="card form" onSubmit={(e) => { e.preventDefault(); void add(); }}>
+        <div className="grid2">
+          <Field label="Асбоб-анжом номи">
+            <input value={name} onChange={(e) => setName(e.target.value)} />
+          </Field>
+          <Field label="Ед. изм.">
+            <input value={unit} onChange={(e) => setUnit(e.target.value)} />
+          </Field>
+          <Field label="Сони">
+            <input inputMode="decimal" value={quantity} onChange={(e) => setQuantity(e.target.value)} />
+          </Field>
+          <Field label="Қайси бригада олган">
+            <input value={brigade} onChange={(e) => setBrigade(e.target.value)} />
+          </Field>
+          <Field label="Ким олган (ходим)">
+            <input value={takenBy} onChange={(e) => setTakenBy(e.target.value)} />
+          </Field>
+          <Field label="Қачон олган">
+            <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+          </Field>
+        </div>
+        <div className="wide">
+          <ErrorLine text={act.error} />
+          <button className="btn primary" type="submit" disabled={act.busy || !ready}>Қўшиш</button>
+        </div>
+      </form>
+
+      <div className="card">
+        {list.rows.length === 0 ? (
+          <Empty />
+        ) : (
+          <table className="table">
+            <thead>
+              <tr><th>№</th><th>Номи</th><th>Ед.</th><th>Сони</th><th>Бригада</th><th>Қачон олган</th><th>Ким олган</th><th /></tr>
+            </thead>
+            <tbody>
+              {list.rows.map((r, i) => (
+                <tr key={r.id}>
+                  <td>{i + 1}</td><td>{r.name}</td><td>{r.unit}</td><td>{r.quantity}</td><td>{r.brigade}</td>
+                  <td>{r.start_date}</td><td>{r.taken_by}</td>
+                  <td><button className="btn" onClick={() => remove(r.id)} disabled={act.busy}>Ўчириш</button></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+        <div style={{ marginTop: 8 }}>
+          <button className="btn" onClick={printApplication} disabled={list.rows.length === 0}>Ариза шаклида чоп этиш</button>
+        </div>
+      </div>
     </>
   );
 }

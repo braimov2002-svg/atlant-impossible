@@ -69,11 +69,12 @@ function IssueBody({ list, reload }: { list: RentalList; reload: () => void }) {
       title('OOO Atlant Construction'),
       title('Директор Мустафин Р.Г.га'),
       title('АРИЗА', true, 'center'),
-      title('Асбоб-анжом қайси бригададан олингани бўйича', false, 'left'),
-      title(`Ижрочи: Омборчи ${user.name}`, false, 'left'),
       [],
       head,
       ...body,
+      [],
+      title('Асбоб-анжом қайси бригададан олингани бўйича', false, 'left'),
+      title(`Ижрочи: Омборчи ${user.name}`, false, 'left'),
     ];
     await writeXlsxFile(rows as never, {
       sheets: ['Ариза'],

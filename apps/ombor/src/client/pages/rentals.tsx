@@ -222,6 +222,90 @@ function CorrectionPanel({ kind, rows, objects, reload }: { kind: Kind | 'issue'
   );
 }
 
+type ToolSummaryRow = { id: number; name: string; object_name: string | null; received: number; returned: number; remaining: number; daily_price: number; start_date: string; amount: number };
+type ReturnRead = { name: string; quantity: number; return_date: string | null };
+
+/** Қайтариш: топшириш актини расмдан ўқиш ва ҳар бир асбоб бўйича ҳисобот (кирим, топширилган, қолдиқ, сумма). */
+function ReturnSection({ tools }: { tools: RentalRow[] }) {
+  const act = useAction();
+  const summary = useLoad(() => api<{ rows: ToolSummaryRow[]; total: number; today: string }>('GET', '/rentals/tools/summary'), []);
+  const [rows, setRows] = useState<(ReturnRead & { line: string })[] | null>(null);
+  const read = async (file: File) => {
+    const data = await readDataUrl(file);
+    let res: { rows: ReturnRead[] } = { rows: [] };
+    await act.run(async () => { res = await api<{ rows: ReturnRead[] }>('POST', '/rentals/returns/read', { data }); });
+    setRows((res.rows ?? []).map((r) => {
+      const match = tools.find((t) => t.name.trim().toLowerCase() === r.name.trim().toLowerCase())
+        ?? tools.find((t) => r.name.toLowerCase().includes(t.name.trim().toLowerCase()));
+      return { ...r, line: match ? String(match.id) : '' };
+    }));
+  };
+  const save = async () => {
+    if (!rows) return;
+    for (const r of rows) {
+      await act.run(() => api('POST', `/rentals/${r.line}/returns`, { quantity: r.quantity, return_date: r.return_date ?? today() }));
+    }
+    setRows(null);
+    summary.reload();
+  };
+  const ready = !!rows && rows.length > 0 && rows.every((r) => r.line && r.return_date);
+  return (
+    <div className="card">
+      <b>Қайтариш (топшириш акти)</b>
+      <div style={{ marginTop: 8 }}>
+        <label className="btn" style={{ cursor: 'pointer' }}>
+          Топшириш актини расмдан ўқиш
+          <input type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(e) => {
+            const f = e.target.files?.[0];
+            e.target.value = '';
+            if (f) void read(f);
+          }} />
+        </label>
+      </div>
+      <ErrorLine text={act.error} />
+      {rows && (
+        <div style={{ marginTop: 12 }}>
+          <table className="table">
+            <thead><tr><th>Ўқилган номи</th><th>Миқдор</th><th>Қайтарилган сана</th><th>Асбоб-анжом</th></tr></thead>
+            <tbody>
+              {rows.map((r, i) => (
+                <tr key={i}>
+                  <td>{r.name}</td>
+                  <td><input inputMode="decimal" value={r.quantity} onChange={(e) => setRows(rows.map((x, j) => (j === i ? { ...x, quantity: Number(e.target.value) || 0 } : x)))} /></td>
+                  <td><input type="date" value={r.return_date ?? ''} onChange={(e) => setRows(rows.map((x, j) => (j === i ? { ...x, return_date: e.target.value } : x)))} /></td>
+                  <td>
+                    <select value={r.line} onChange={(e) => setRows(rows.map((x, j) => (j === i ? { ...x, line: e.target.value } : x)))}>
+                      <option value="">— танланг —</option>
+                      {tools.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+                    </select>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <button className="btn primary" onClick={() => void save()} disabled={act.busy || !ready}>Сақлаш</button>
+        </div>
+      )}
+      {summary.data && summary.data.rows.length > 0 && (
+        <div style={{ marginTop: 12 }}>
+          <table className="table">
+            <thead><tr><th>Объект</th><th>Асбоб-анжом</th><th>Кирим</th><th>Топширилган</th><th>Қолдиқ</th><th>Қабул қилинган</th><th>Сумма</th></tr></thead>
+            <tbody>
+              {summary.data.rows.map((r) => (
+                <tr key={r.id}>
+                  <td>{r.object_name ?? '—'}</td><td>{r.name}</td><td>{r.received}</td><td>{r.returned}</td>
+                  <td>{r.remaining}</td><td>{r.start_date}</td><td>{money(r.amount)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div style={{ marginTop: 6 }}><b>Жами: {money(summary.data.total)}</b> <span>(қолдиқ {summary.data.today} гача ҳисобланган)</span></div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function IssueBody({ list, reload }: { list: RentalList; reload: () => void }) {
   const act = useAction();
   const { user } = useApp();
@@ -349,6 +433,7 @@ function RentalSection({ kind }: { kind: Kind }) {
             <>
               <RentalBody kind={kind} list={list} objects={objs.filter((o) => o.active)} reload={q.reload} />
               {kind === 'tool' && <ActReader objects={objs.filter((o) => o.active)} reload={q.reload} />}
+              {kind === 'tool' && <ReturnSection tools={list.rows} />}
               <CorrectionPanel kind={kind} rows={list.rows} objects={objs.filter((o) => o.active)} reload={q.reload} />
             </>
           )}

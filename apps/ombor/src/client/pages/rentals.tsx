@@ -59,7 +59,7 @@ function IssueBody({ list, reload }: { list: RentalList; reload: () => void }) {
 
   /** Excel application to the director: the header, then the issued tools with brigade, date and taker. */
   const exportApplication = async () => {
-    const title = (text: string, bold = true) => [{ value: text, fontWeight: bold ? 'bold' as const : undefined, align: 'right' as const, span: 8 }];
+    const title = (text: string, bold = true, align: 'left' | 'right' | 'center' = 'right') => [{ value: text, fontWeight: bold ? 'bold' as const : undefined, align, span: 8 }];
     const head = ['№', 'Номи', 'Ед. изм.', 'Сони', 'Бригада', 'Қачон олган', 'Ким олган', 'Имзо'].map((h) => ({ value: h, fontWeight: 'bold' as const }));
     const body = list.rows.map((r, i) => [
       { value: i + 1 }, { value: r.name }, { value: r.unit }, { value: r.quantity }, { value: r.brigade },
@@ -68,7 +68,7 @@ function IssueBody({ list, reload }: { list: RentalList; reload: () => void }) {
     const rows = [
       title('OOO Atlant Construction'),
       title('Директор Мустафин Р.Г.га'),
-      title('АРИЗА'),
+      title('АРИЗА', true, 'center'),
       title('Асбоб-анжом қайси бригададан олингани бўйича', false),
       title(`Ижрочи: Омборчи ${user.name}`, false),
       [],

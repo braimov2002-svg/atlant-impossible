@@ -576,7 +576,7 @@ function RentalBody({ kind, list, objects, reload }: { kind: Kind; list: RentalL
             <div style={{ marginTop: 8 }}>
               {report.groups.map((g) => (
                 <div key={g.object} style={{ marginBottom: 12 }}>
-                  <b>{g.object}</b> — {g.lines.length} та қатор, сумма: {money(g.total)}
+                  <b>{g.object}</b> — {g.lines.length} та қатор{tool ? '' : `, жами соат: ${g.lines.reduce((acc, l) => acc + l.hours, 0)}`}, сумма: {money(g.total)}
                   <ul>
                     {g.lines.map((l) => (
                       <li key={l.id}>{l.name}{tool ? ` — ${l.quantity} ${l.unit}, ${l.days} кун` : ` — ${l.hours} соат`}: {money(l.amount)}</li>

@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import writeXlsxFile from 'write-excel-file';
+import { latinName } from '../filename';
 import { api } from '../api';
-import { ErrorLine, Empty, Field, Loaded, PageHead, useAction, useLoad } from '../ui';
+import { ErrorLine, Empty, Field, Loaded, PageHead, useAction, useApp, useLoad } from '../ui';
 
 type Kind = 'equipment' | 'tool' | 'issue';
 type RentalRow = {
@@ -41,6 +43,7 @@ function IssueSection() {
 
 function IssueBody({ list, reload }: { list: RentalList; reload: () => void }) {
   const act = useAction();
+  const { user } = useApp();
   const [name, setName] = useState('');
   const [unit, setUnit] = useState('');
   const [quantity, setQuantity] = useState('');
@@ -53,6 +56,31 @@ function IssueBody({ list, reload }: { list: RentalList; reload: () => void }) {
     kind: 'issue', name, unit, quantity, brigade, taken_by: takenBy, start_date: date,
   })).then(() => { setName(''); setUnit(''); setQuantity(''); setBrigade(''); setTakenBy(''); reload(); });
   const remove = (id: number) => act.run(() => api('DELETE', `/rentals/${id}`)).then(() => reload());
+
+  /** Excel application to the director: the header, then the issued tools with brigade, date and taker. */
+  const exportApplication = async () => {
+    const title = (text: string, bold = true) => [{ value: text, fontWeight: bold ? 'bold' as const : undefined, span: 8 }];
+    const head = ['№', 'Номи', 'Ед. изм.', 'Сони', 'Бригада', 'Қачон олган', 'Ким олган', 'Имзо'].map((h) => ({ value: h, fontWeight: 'bold' as const }));
+    const body = list.rows.map((r, i) => [
+      { value: i + 1 }, { value: r.name }, { value: r.unit }, { value: r.quantity }, { value: r.brigade },
+      { value: r.start_date }, { value: r.taken_by }, { value: '' },
+    ]);
+    const rows = [
+      title('OOO Atlant Construction'),
+      title('Директор Мустафин Р.Г.га'),
+      title('АРИЗА'),
+      title('Асбоб-анжом қайси бригададан олингани бўйича', false),
+      title(`Ижрочи: Омборчи ${user.name}`, false),
+      [],
+      head,
+      ...body,
+    ];
+    await writeXlsxFile(rows as never, {
+      sheets: ['Ариза'],
+      columns: [{ width: 6 }, { width: 32 }, { width: 12 }, { width: 10 }, { width: 22 }, { width: 14 }, { width: 24 }, { width: 14 }] as never,
+      fileName: latinName('Ариза асбоб анжом бригада', 'xlsx'),
+    });
+  };
 
   const printApplication = () => {
     const w = window.open('', '_blank');
@@ -119,7 +147,8 @@ function IssueBody({ list, reload }: { list: RentalList; reload: () => void }) {
           </table>
         )}
         <div style={{ marginTop: 8 }}>
-          <button className="btn" onClick={printApplication} disabled={list.rows.length === 0}>Ариза шаклида чоп этиш</button>
+          <button className="btn" onClick={printApplication} disabled={list.rows.length === 0}>Ариза шаклида чоп этиш</button>{' '}
+          <button className="btn" onClick={() => void exportApplication()} disabled={list.rows.length === 0}>Ариза (Excel)</button>
         </div>
       </div>
     </>

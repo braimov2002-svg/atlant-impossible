@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 import { only } from '../auth';
 import { all, bad, first, run, text, type Env } from '../db';
 import { PHOTO_MODEL } from '../photo';
-import { parseRentalReadings, rentalReadPrompt } from '../rental_read';
+import { parseReturnReadings, parseRentalReadings, rentalReadPrompt, returnReadPrompt } from '../rental_read';
 import { equipmentAmount, isRentalDate, isRentalKind, toolAmount, type RentalKind } from '../../shared/rentals';
 
 const app = new Hono<Env>();
@@ -113,6 +113,70 @@ app.post('/read', writers, async (c) => {
   const rows = parseRentalReadings(answer);
   if (rows.length === 0) bad('unreadable', 400);
   return c.json({ rows });
+});
+
+/** Reads a return act photo: the written rows, matched to tool lines by name on the client. */
+app.post('/returns/read', writers, async (c) => {
+  const b = await c.req.json();
+  const m = typeof b.data === 'string' ? /^data:(image\/(?:jpeg|png|webp));base64,(.+)$/.exec(b.data) : null;
+  if (!m) bad('invalid:image');
+  const bin = Uint8Array.from(atob(m![2]), (ch) => ch.charCodeAt(0));
+  if (bin.length === 0 || bin.length > MAX_PHOTO) bad('photo_too_large');
+  const ai: any = await c.env.AI.run(PHOTO_MODEL as any, {
+    messages: [{ role: 'user', content: [
+      { type: 'text', text: returnReadPrompt() },
+      { type: 'image_url', image_url: { url: b.data } },
+    ] }],
+    max_tokens: 1500,
+  });
+  const answer: string = typeof ai?.response === 'string' ? ai.response : '';
+  const rows = parseReturnReadings(answer);
+  if (rows.length === 0) bad('unreadable', 400);
+  return c.json({ rows });
+});
+
+/** Saves returns: one row per returned batch of a tool line. */
+app.post('/:id/returns', writers, async (c) => {
+  const id = Number(c.req.param('id'));
+  const r = await first<{ kind: string }>(c.env.DB, 'SELECT kind FROM rentals WHERE id = ?', id);
+  if (!r || r.kind !== 'tool') bad('not_found', 404);
+  const b = await c.req.json();
+  const qty = Number(b.quantity);
+  if (!Number.isFinite(qty) || qty <= 0) bad('invalid:quantity');
+  if (!isRentalDate(b.return_date)) bad('invalid:return_date');
+  await run(c.env.DB, 'INSERT INTO rental_returns (rental_id, quantity, return_date) VALUES (?, ?, ?)', id, qty, b.return_date);
+  return c.json({ ok: true });
+});
+
+/**
+ * Tool lines: received quantity, returned quantity, remaining quantity and the amount.
+ * Each returned batch is charged from the start date to its return date; the remainder
+ * is charged from the start date to today.
+ */
+app.get('/tools/summary', async (c) => {
+  const lines = await all<{ id: number; name: string; quantity: number; daily_price: number; start_date: string; object_name: string | null }>(
+    c.env.DB,
+    `SELECT r.id, r.name, r.quantity, r.daily_price, r.start_date, o.name AS object_name
+       FROM rentals r LEFT JOIN objects o ON o.id = r.object_id WHERE r.kind = 'tool' ORDER BY r.start_date, r.id`,
+  );
+  const returns = await all<{ rental_id: number; quantity: number; return_date: string }>(
+    c.env.DB, 'SELECT rental_id, quantity, return_date FROM rental_returns ORDER BY return_date, id',
+  );
+  const today = new Date().toISOString().slice(0, 10);
+  const days = (from: string, to: string) => Math.max(0, Math.round((Date.parse(to) - Date.parse(from)) / 86400000));
+  const rows = lines.map((l) => {
+    const mine = returns.filter((x) => x.rental_id === l.id);
+    const returned = mine.reduce((acc, x) => acc + x.quantity, 0);
+    const remaining = Math.max(0, l.quantity - returned);
+    const returnedAmount = mine.reduce((acc, x) => acc + x.quantity * l.daily_price * days(l.start_date, x.return_date), 0);
+    const remainingAmount = remaining * l.daily_price * days(l.start_date, today);
+    return {
+      id: l.id, name: l.name, object_name: l.object_name, received: l.quantity, returned, remaining,
+      daily_price: l.daily_price, start_date: l.start_date,
+      amount: Math.round((returnedAmount + remainingAmount) * 100) / 100,
+    };
+  });
+  return c.json({ rows, total: Math.round(rows.reduce((acc, r) => acc + r.amount, 0) * 100) / 100, today });
 });
 
 app.get('/photos/:pid', async (c) => {

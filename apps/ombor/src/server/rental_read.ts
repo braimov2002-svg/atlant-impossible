@@ -39,3 +39,32 @@ export function parseRentalReadings(answer: string): Record<string, string | num
   }
   return out;
 }
+
+export function returnReadPrompt(): string {
+  return [
+    'This is a photo of a return act (equipment returned to the supplier).',
+    'Return ONLY a JSON array, one object per table row whose "Количество" (quantity) cell has a handwritten number.',
+    'Skip every row where the quantity cell is empty. Do not invent values.',
+    'Keys: "name" (text, the Наименование plus the Размер), "quantity" (number, the handwritten count),',
+    '"return_date" (YYYY-MM-DD, the date of the act). Use null for a missing value. No prose, only the JSON array.',
+  ].join(' ');
+}
+
+export function parseReturnReadings(answer: string): { name: string; quantity: number; return_date: string | null }[] {
+  const start = answer.indexOf('[');
+  const end = answer.lastIndexOf(']');
+  if (start < 0 || end <= start) return [];
+  let parsed: unknown;
+  try { parsed = JSON.parse(answer.slice(start, end + 1)); } catch { return []; }
+  if (!Array.isArray(parsed)) return [];
+  const out: { name: string; quantity: number; return_date: string | null }[] = [];
+  for (const item of parsed.slice(0, 100)) {
+    if (!item || typeof item !== 'object') continue;
+    const o = item as Record<string, unknown>;
+    const q = typeof o.quantity === 'number' ? o.quantity : typeof o.quantity === 'string' ? Number(o.quantity.replace(/\s/g, '')) : NaN;
+    const name = typeof o.name === 'string' ? o.name.trim().slice(0, 200) : '';
+    const date = typeof o.return_date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(o.return_date) ? o.return_date : null;
+    if (name && Number.isFinite(q) && q > 0) out.push({ name, quantity: q, return_date: date });
+  }
+  return out;
+}

@@ -179,6 +179,40 @@ app.get('/tools/summary', async (c) => {
   return c.json({ rows, total: Math.round(rows.reduce((acc, r) => acc + r.amount, 0) * 100) / 100, today });
 });
 
+/** Totals by period (day, month, quarter, year) of the start date, for one section. */
+app.get('/periods', async (c) => {
+  const q = c.req.query('kind');
+  const kind: RentalKind = isRentalKind(q) ? q : bad('invalid:kind');
+  const period = c.req.query('period') ?? 'month';
+  if (!['day', 'month', 'quarter', 'year'].includes(period)) bad('invalid:period');
+  const rows = await all<Row>(
+    c.env.DB,
+    `SELECT r.id, r.kind, r.name, r.supplier, r.unit, r.quantity, r.daily_price, r.days, r.price, r.hours,
+            r.start_date, r.object_id, o.name AS object_name, r.brigade, r.taken_by
+       FROM rentals r LEFT JOIN objects o ON o.id = r.object_id WHERE r.kind = ?`,
+    kind,
+  );
+  const keyOf = (d: string): string => {
+    if (period === 'day') return d;
+    if (period === 'month') return d.slice(0, 7);
+    if (period === 'year') return d.slice(0, 4);
+    const m = Number(d.slice(5, 7));
+    return `${d.slice(0, 4)}-Q${Math.ceil(m / 3)}`;
+  };
+  const groups = new Map<string, { period: string; lines: number; hours: number; total: number }>();
+  for (const r of rows.map(withAmount)) {
+    const key = keyOf(r.start_date);
+    const g = groups.get(key) ?? { period: key, lines: 0, hours: 0, total: 0 };
+    g.lines += 1;
+    g.hours = Math.round((g.hours + (kind === 'equipment' ? r.hours : 0)) * 100) / 100;
+    g.total = Math.round((g.total + r.amount) * 100) / 100;
+    groups.set(key, g);
+  }
+  const list = [...groups.values()].sort((a, b) => a.period.localeCompare(b.period));
+  const total = Math.round(list.reduce((acc, g) => acc + g.total, 0) * 100) / 100;
+  return c.json({ period, groups: list, total });
+});
+
 app.get('/photos/:pid', async (c) => {
   const row = await first<{ mime: string; data: ArrayBuffer }>(
     c.env.DB, 'SELECT mime, data FROM rental_photos WHERE id = ?', Number(c.req.param('pid')),

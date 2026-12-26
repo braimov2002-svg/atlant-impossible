@@ -306,6 +306,41 @@ function ReturnSection({ tools }: { tools: RentalRow[] }) {
   );
 }
 
+/** Давр бўйича ҳисобот: кунлик, ойлик, чоракли ёки йиллик. */
+function PeriodReport({ kind }: { kind: Kind }) {
+  const [period, setPeriod] = useState<'day' | 'month' | 'quarter' | 'year'>('month');
+  const q = useLoad(() => api<{ period: string; groups: { period: string; lines: number; hours: number; total: number }[]; total: number }>(
+    'GET', `/rentals/periods?kind=${kind}&period=${period}`), [kind, period]);
+  const names = { day: 'Кунлик', month: 'Ойлик', quarter: 'Чоракли', year: 'Йиллик' } as const;
+  return (
+    <div className="card">
+      <b>{kind === 'equipment' ? 'Техника' : 'Асбоб-анжом'}: {names[period].toLowerCase()} ҳисобот</b>
+      <div style={{ display: 'flex', gap: 8, margin: '8px 0' }}>
+        {(Object.keys(names) as (keyof typeof names)[]).map((p) => (
+          <button key={p} className={`btn${period === p ? ' primary' : ''}`} onClick={() => setPeriod(p)}>{names[p]}</button>
+        ))}
+      </div>
+      <Loaded q={q}>
+        {(data) => data.groups.length === 0 ? <Empty /> : (
+          <table className="table">
+            <thead>
+              <tr><th>Давр</th><th>Қаторлар</th>{kind === 'equipment' && <th>Соат</th>}<th>Сумма</th></tr>
+            </thead>
+            <tbody>
+              {data.groups.map((g) => (
+                <tr key={g.period}>
+                  <td>{g.period}</td><td>{g.lines}</td>{kind === 'equipment' && <td>{g.hours}</td>}<td>{money(g.total)}</td>
+                </tr>
+              ))}
+              <tr><td><b>Жами</b></td><td /> {kind === 'equipment' && <td />}<td><b>{money(data.total)}</b></td></tr>
+            </tbody>
+          </table>
+        )}
+      </Loaded>
+    </div>
+  );
+}
+
 function IssueBody({ list, reload }: { list: RentalList; reload: () => void }) {
   const act = useAction();
   const { user } = useApp();
@@ -435,6 +470,7 @@ function RentalSection({ kind }: { kind: Kind }) {
               {kind === 'tool' && <ActReader objects={objs.filter((o) => o.active)} reload={q.reload} />}
               {kind === 'tool' && <ReturnSection tools={list.rows} />}
               <CorrectionPanel kind={kind} rows={list.rows} objects={objs.filter((o) => o.active)} reload={q.reload} />
+              <PeriodReport kind={kind} />
             </>
           )}
         </Loaded>

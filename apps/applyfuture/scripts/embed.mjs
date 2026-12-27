@@ -5,6 +5,7 @@
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { extname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = join(root, 'dist');
@@ -12,8 +13,14 @@ const out = join(root, '.embedded');
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2',
-  '.txt': 'text/plain; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8', '.wasm': 'application/wasm', '.traineddata': 'application/octet-stream',
 };
+/** What reads papers on the device (src/client/read) is larger than all the rest: it lies here packed as tightly as browsers can open it. */
+const READ = '/assets/read/';
+/** Cloudflare takes a Worker of 3 MB on the free plan and of 10 MB on the paid one (--paid), packed with gzip; 200 KB are for the server and for growth. */
+const ROOM = ((process.argv.includes('--paid') ? 10 : 3) * 1024 - 200) * 1024;
+/** Reading does without these, in this order, when there is no room: Russian letters in photos, one kind of picture in scanned PDFs. */
+const SPARE = [/\/openjpeg-[^/]+\.wasm$/, /\/rus-[^/]+\.traineddata$/];
 
 const walk = (dir) =>
   readdirSync(dir).flatMap((name) => {
@@ -21,13 +28,25 @@ const walk = (dir) =>
     return statSync(path).isDirectory() ? walk(path) : [path];
   });
 // _headers is an instruction for Cloudflare's own file server; here SECURITY does its work.
-const files = walk(dist).filter((path) => relative(dist, path) !== '_headers');
+const name = (path) => '/' + relative(dist, path).split('\\').join('/');
+let files = walk(dist).filter((path) => name(path) !== '/_headers');
 const unknown = files.filter((path) => !TYPES[extname(path)]);
 if (unknown.length) throw new Error(`No content type for ${unknown.map((p) => relative(dist, p))}`);
 
+const tight = (path) => brotliCompressSync(readFileSync(path), { params: { [constants.BROTLI_PARAM_LGWIN]: 24 } });
+const packed = new Map(files.filter((p) => name(p).startsWith(READ)).map((p) => [p, tight(p)]));
+const weight = new Map(files.map((p) => [p, packed.get(p)?.length ?? gzipSync(readFileSync(p)).length]));
+const total = () => files.reduce((n, p) => n + weight.get(p), 0);
+for (const spare of SPARE) {
+  if (total() <= ROOM) break;
+  const left = files.filter((p) => spare.test(name(p)));
+  files = files.filter((p) => !left.includes(p));
+  if (left.length) console.warn(`no room for ${left.map(name)}`);
+}
+
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out);
-files.forEach((path, i) => cpSync(path, join(out, `f${i}.bin`)));
+files.forEach((path, i) => (packed.has(path) ? writeFileSync(join(out, `f${i}.bin`), packed.get(path)) : cpSync(path, join(out, `f${i}.bin`))));
 
 writeFileSync(
   join(out, 'worker.ts'),
@@ -37,7 +56,7 @@ import { SECURITY } from '../src/server/headers';
 ${files.map((_, i) => `import f${i} from './f${i}.bin';`).join('\n')}
 
 const FILES: Record<string, [ArrayBuffer, string]> = {
-${files.map((p, i) => `  ${JSON.stringify('/' + relative(dist, p).split('\\').join('/'))}: [f${i}, ${JSON.stringify(TYPES[extname(p)])}],`).join('\n')}
+${files.map((p, i) => `  ${JSON.stringify(name(p))}: [f${i}, ${JSON.stringify(TYPES[extname(p)])}],`).join('\n')}
 };
 
 export default {
@@ -50,9 +69,13 @@ export default {
     // of an older version that is gone must not be answered with a page, though.
     const file = Object.hasOwn(FILES, pathname) ? FILES[pathname] : pathname.startsWith('/assets/') ? null : FILES['/index.html'];
     if (!file) return new Response(null, { status: 404, headers: SECURITY });
+    const read = pathname.startsWith('${READ}');
     return new Response(request.method === 'HEAD' ? null : file[0], {
+      ...(read && { encodeBody: 'manual' }),
       headers: {
         ...SECURITY,
+        // The workers that read papers run compiled code, the pages may not (see vite.config.ts).
+        ...(read && { 'content-encoding': 'br', 'content-security-policy': SECURITY['content-security-policy'] + "; script-src 'self' 'wasm-unsafe-eval'" }),
         'content-type': file[1],
         // Built files carry a hash in their name and never change; pages are always re-checked.
         'cache-control': pathname.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : 'no-cache',
@@ -70,4 +93,4 @@ config.main = 'worker.ts';
 config.rules = [{ type: 'Data', globs: ['**/*.bin'], fallthrough: false }];
 config.d1_databases[0].migrations_dir = '../migrations';
 writeFileSync(join(out, 'wrangler.json'), JSON.stringify(config, null, 2));
-console.log(`embedded ${files.length} files, ${Math.round(files.reduce((n, p) => n + statSync(p).size, 0) / 1024)} KB`);
+console.log(`embedded ${files.length} files, ${Math.round(files.reduce((n, p) => n + statSync(p).size, 0) / 1024)} KB, ${Math.round(total() / 1024)} KB packed`);

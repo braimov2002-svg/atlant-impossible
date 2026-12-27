@@ -23,16 +23,29 @@ const journey = async (t) => {
   // --- a stranger answers a few questions and sees where they can apply
   const s = await t.guest();
   await s.open('/');
-  for (const name of ['Bakalavr', 'IELTS', 'Maktabni tugatganman', '4,5', 'O‘zbekiston', 'Ha']) {
-    await s.page.getByRole('radio', { name, exact: true }).or(s.page.getByRole('checkbox', { name, exact: true })).check();
+  await s.type('O‘zingiz haqingizda yozing', 'Bakalavrda o‘qimoqchiman, IELTS 6.5, maktabni tugatganman, o‘rtacha baho 4.5 / 5, fuqaroligim O‘zbekiston');
+  await s.press('Yo‘limni ko‘rsatish');
+  // What was understood can be made more exact: the day of the exam.
+  await s.page.getByRole('button', { name: 'IELTS 6.5: to‘g‘rilash' }).click();
+  await day(sheet(s).getByRole('group', { name: 'Imtihon kuni' }), new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10));
+  await inSheet(s, 'Tayyor');
+  await sheet(s).waitFor({ state: 'detached' });
+  // The questions that decide most, one after the other.
+  const says = { parents: 'Ha', interview: 'Ingliz', studied_in: 'O‘zbek', grant: 'Yo‘q' };
+  for (let i = 1; i <= 3; i++) {
+    const ask = s.page.locator('.wy-ask');
+    if (!(await ask.getByText(new RegExp(`^${i}-savol`)).waitFor({ timeout: 3000 }).then(() => true, () => false))) break;
+    const q = await ask.locator('[data-q]').first().getAttribute('data-q');
+    if (says[q]) await ask.getByRole('radio', { name: says[q], exact: true }).or(ask.getByRole('checkbox', { name: says[q], exact: true })).check();
+    await ask.getByRole('button', { name: /^(Keyingisi|O‘tkazib yuborish)$/ }).click();
   }
-  await field(s, 'IELTS natijangiz').selectOption('6.5');
-  await day(group(s, 'Imtihon kuni'), new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10));
-  await s.page.locator('.la-strip .ls[aria-busy=false] a[href="/study?group=a"]').waitFor();
-  const open = Number(await s.page.locator('.la-strip .ls-n').first().innerText());
-  await s.press('Dasturlarni ko‘rish');
+  await s.page.locator('.wy-result[aria-busy=false]').waitFor();
+  const open = (await s.page.locator('.wy-group:is([data-group=now], [data-group=condition]) .wy-n').allInnerTexts()).reduce((n, x) => n + Number(x), 0);
+  t.check(open > 0, 'nothing can be applied to now');
+  await s.press('Barcha dasturlarni ko‘rish');
   await s.at('/study');
-  await s.page.locator('#results-a .rs-count').filter({ hasText: new RegExp(`^${open}$`) }).waitFor();
+  await s.page.locator('.ld-n').first().waitFor();
+  await t.until(async () => open === (await s.page.locator('.lds .ld-state').evaluateAll((all) => all.filter((x) => x.querySelector('.st-mark.now, .st-mark.condition')).reduce((n, x) => n + Number(x.querySelector('b').textContent.replace(/\D/g, '')), 0))), `${open} universities on the first page, another number in the results`);
 
   // --- a programme in Korea, and an account for it
   await s.page.locator('[data-land=KR] a').click();

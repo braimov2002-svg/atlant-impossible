@@ -1,15 +1,15 @@
 import { dict } from './index';
 
-/** The first page for visitors. The questions it shares with the questionnaire have their words in answers.ts. */
+/** The first page for visitors. What it says around the large field is in way.ts. */
 export const landing = dict({
   title: ['Qayerga topshira olasiz?', 'Куда вы можете подать заявку?', 'Where can you apply?'],
   lead: [
-    "IELTS bilan, koreys tili bilan yoki umuman sertifikatsiz: to'rtta savol chet eldagi qaysi dasturlarga hozir topshira olishingizni va qolganlari uchun nima yetishmasligini ko'rsatadi.",
-    'С IELTS, с корейским или совсем без сертификата: четыре вопроса покажут, на какие программы за рубежом можно подать заявку уже сейчас и чего не хватает для остальных.',
-    'With IELTS, with Korean or with no certificate at all: four questions show which programmes abroad you can apply to now, and what is missing for the rest.',
+    "Qaysi universitetlarga hozir topshirish mumkinligini va qolganlariga qanday yetishni ko'rsatamiz.",
+    'Покажем, в какие университеты можно подать заявку сейчас и как прийти к остальным.',
+    'We show which universities you can apply to now, and how to get to the others.',
   ],
 
-  // --- four questions
+  // --- a certificate, asked in place
   no_cert: ["Hali yo'q", 'Пока нет', 'None yet'],
   other_cert: ['Boshqasi', 'Другой', 'Another one'],
   which_cert: ['Qaysi sertifikat?', 'Какой сертификат?', 'Which certificate?'],
@@ -21,62 +21,14 @@ export const landing = dict({
     'A result is valid for {n}\u00a0{n:year|years}. Without the test date we cannot tell whether yours still is.',
   ],
   ended: ["Muddati {day} kuni tugagan, shuning uchun hisobga olinmaydi.", 'Срок истёк {day}, поэтому он не учитывается.', 'It expired on {day}, so it does not count.'],
-  q_lang: ['Qaysi chet tilini yaxshiroq bilasiz?', 'Какой иностранный язык вы знаете лучше всего?', 'Which foreign language do you know best?'],
-  no_lang: ['Hech qaysisini', 'Никакой', 'None'],
-  q_well: ['Uni qanchalik bilasiz?', 'Насколько хорошо?', 'How well do you know it?'],
-  interview: ["Shu tilda suhbatdan o'ta olaman", 'Смогу пройти на нём собеседование', 'I could do an interview in this language'],
-  interview_hint: ["Ba'zi universitetlar sertifikat o'rniga suhbat o'tkazadi.", 'Некоторые университеты вместо сертификата проводят собеседование.', 'Instead of a certificate some universities hold an interview.'],
-  q_stage: ["O'qishingiz qaysi bosqichda?", 'На каком этапе ваша учёба?', 'Where are you in your studies?'],
-  st_school: ["Maktabda o'qiyman", 'Учусь в школе', 'Still at school'],
-  st_left: ['Maktabni tugatganman', 'Школа окончена', 'Finished school'],
-  st_uni: ["Universitetda o'qiyman", 'Учусь в университете', 'At university'],
-  st_bachelor: ['Bakalavr diplomim bor', 'Есть диплом бакалавра', "Have a bachelor's degree"],
-  st_master: ['Magistr diplomim bor', 'Есть диплом магистра', "Have a master's degree"],
-  stage_hint: ['Bu yerda litsey va kollej ham maktab hisoblanadi.', 'Лицей и колледж здесь тоже считаются школой.', 'A lyceum or a college counts as school here.'],
-  mark_school: ["Maktabdagi o'rtacha bahoyingiz", 'Средний балл в школе', 'Your average mark at school'],
-  mark_uni: ["Universitetdagi o'rtacha bahoyingiz", 'Средний балл в университете', 'Your average mark at university'],
-  mark_hint: [
-    "5 ballik tizimda, eng yaqinini tanlang. Aniq bahoni yoki boshqa tizimni keyingi savollarda yozasiz.",
-    'По пятибалльной шкале, выберите ближайший. Точный балл или другую шкалу можно указать в следующих вопросах.',
-    'Out of 5: choose the nearest. You can give the exact mark, or another scale, in the questions that follow.',
-  ],
-  free: ["Ro'yxatdan o'tish shart emas, javoblaringiz shu qurilmada saqlanadi.", 'Регистрация не нужна, ответы хранятся на этом устройстве.', 'No account needed, and your answers stay on this device.'],
-  forget: ["Javoblarni o'chirish", 'Удалить ответы', 'Delete the answers'],
-
-  // --- the three letters beside them
-  board: ['Natija', 'Результат', 'Your result'],
-  over: ['{k}\u00a0ta davlatda {n}\u00a0ta dastur', '{n}\u00a0{n:программа|программы|программ} в\u00a0{k}\u00a0{k:стране|странах|странах}', '{n}\u00a0{n:programme|programmes} in {k}\u00a0{k:country|countries}'],
-  start: [
-    "Siz haqingizda hali hech narsa ma'lum emas, shuning uchun hammasi C guruhida. Har bir javobdan keyin harflar o'zgarishi mumkin.",
-    'О вас пока ничего не известно, поэтому у всех программ буква C. С каждым ответом буквы могут меняться.',
-    'We know nothing about you yet, so all of them are at C. Each answer can change that.',
-  ],
-  unlock: ['Ulardan {n}\u00a0tasi uchun faqat {x} yetishmayapti.', 'Для {n} из них не хватает только {x}.', '{x} is all that is missing for {n} of them.'],
-  unlock_new: ['Ulardan {n}\u00a0tasi uchun faqat yangi {x} yetishmayapti.', 'Для {n} из них не хватает только нового {x}.', 'A new {x} is all that is missing for {n} of them.'],
-  waiting: ['{n}\u00a0ta dastur qolgan javoblaringizni kutyapti.', '{n}\u00a0{n:программа ждёт|программы ждут|программ ждут} остальных ответов.', '{n}\u00a0{n:programme is|programmes are} waiting for your other answers.'],
-  settled: ["Hamma savolga javob berilgan: har bir dasturda yana nima qilish kerakligi yozilgan.", 'На все вопросы есть ответы: у каждой программы написано, что ещё сделать.', 'You have answered everything: each programme says what is left to do.'],
-  not_now: ["Yana {n}\u00a0tasiga hozircha topshirib bo'lmaydi", 'Ещё на {n} подать заявку пока не получится', '{n}\u00a0more {n:is|are} not possible for now'],
-  none_level: ["Ro'yxatimizda hozircha bu darajada dastur yo'q.", 'В нашем списке пока нет программ этого уровня.', 'Our list has no programmes at this level yet.'],
-  none_wishes: ["Hamma xohishingizga birdan mos keladigan dastur yo'q. Natijalar sahifasida qaysi biri xalaqit berayotgani yozilgan.", 'Нет программы, которая отвечала бы сразу всем пожеланиям. На странице результатов видно, какое из них мешает.', 'No programme matches all your wishes at once. The results page shows which one stands in the way.'],
-  first: ['Birinchi dasturlar tekshirilmoqda', 'Первые программы сейчас сверяются', 'The first programmes are being checked'],
-  first_text: [
-    "Har bir talab universitetning rasmiy sahifasi bilan solishtirilmoqda, shuning uchun hozircha ko'rsatadigan dastur yo'q. Savollarga hozir ham javob bersangiz bo'ladi: birinchi universitetlar qo'shilishi bilan harflar yonida sonlar paydo bo'ladi.",
-    'Каждое требование сверяется с официальной страницей университета, поэтому показать пока нечего. Ответить можно уже сейчас: как только появятся первые университеты, рядом с буквами будут числа.',
-    "Every requirement is being compared with the university's official page, so there is nothing to show yet. You can answer the questions now: the letters get their numbers as soon as the first universities are in.",
-  ],
-  go_all: ['Barcha savollarga javob berish', 'Ответить на все вопросы', 'Answer all the questions'],
-  go_rest: ['Qolgan savollarga javob berish', 'Ответить на остальные вопросы', 'Answer the other questions'],
-  go_change: ["Javoblarni o'zgartirish", 'Изменить ответы', 'Change your answers'],
-  see: ["Dasturlarni ko'rish", 'Посмотреть программы', 'See the programmes'],
-  nearest: ['Sizga eng yaqinlari', 'Ближе всего к вам', 'Nearest to you'],
 
   // --- how it works
   how: ['Bu qanday ishlaydi', 'Как это работает', 'How it works'],
-  how_answer: ['Siz javob berasiz', 'Вы отвечаете', 'You answer'],
+  how_answer: ['Siz yozasiz', 'Вы рассказываете', 'You tell us'],
   how_answer_text: [
-    "Nima o'qigansiz, qaysi tillarni bilasiz, qancha to'lay olasiz: beshta qisqa bosqich. «Bilmayman» ham javob: undan hech qaysi dastur yo'qolib qolmaydi.",
-    'Что вы окончили, какие языки знаете, сколько можете платить: пять коротких шагов. «Не знаю» тоже ответ: он ничего не исключает.',
-    "What you have finished, which languages you speak, what you can pay: five short steps. “I don't know” is an answer too, and it rules nothing out.",
+    "Nima o'qiganingizni va qaysi sertifikatlaringiz borligini o'z so'zingiz bilan yozasiz yoki hujjat qo'shasiz. Aniqroq natija uchun savollarga javob berasiz. «Bilmayman» ham javob: undan hech qaysi dastur yo'qolmaydi.",
+    'Своими словами пишете, что окончили и какие есть сертификаты, или добавляете документ. Для более точного результата отвечаете на вопросы. «Не знаю» — тоже ответ: из-за него ни одна программа не пропадёт.',
+    'You write in your own words what you have finished and which certificates you have, or add a document. For a more exact result you answer questions. “I don’t know” is an answer too, and it rules nothing out.',
   ],
   how_compare: ['Biz solishtiramiz', 'Мы сравниваем', 'We compare'],
   how_compare_text: [

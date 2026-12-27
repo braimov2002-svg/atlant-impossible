@@ -1,5 +1,6 @@
-// A student's home page: what matters today comes first. The next step of an application under way, what else waits,
-// where they can apply by country, and the answers that would settle something. Whoever is new gets one beginning.
+// A student's home page: what matters today comes first. The next step of an application under way; without one, the field
+// for telling about oneself and the whole way that follows from it. Then what else waits. The countries are counted only beside
+// a next step: under the whole way they would say the same again in other numbers.
 import { useMemo, type ReactNode } from 'react';
 import { tashkentToday } from '../../shared/dates';
 import { NO_FILTER, results, wishesOf, type Found, type Results } from '../../shared/find';
@@ -14,7 +15,6 @@ import { dueOf, groupOf, isLastDay, useOrder, wasSent } from '../applications/wh
 import { isOwn, useWays, whereOf } from '../applications/words';
 import { useApp, useErrorText, useFmt, useT } from '../context';
 import { useGet } from '../data';
-import { Letters } from '../home/letters';
 import { answers, asked } from '../i18n/answers';
 import { applications } from '../i18n/applications';
 import { common } from '../i18n/common';
@@ -35,6 +35,7 @@ import type { IconName } from '../ui/icons';
 import { Btn, Estimate, Icon, Page, Row, Rows, Section, Show } from '../ui/kit';
 import { Route, Steps } from '../ui/line';
 import { Summit } from '../ui/logo';
+import { useMyWay, WholeWay } from '../way';
 import '../css/applications.css';
 import '../css/home.css';
 import '../css/study.css';
@@ -63,9 +64,7 @@ function Today({ list }: { list: AppRow[] }) {
   const now: Now | null = 'app' in next ? next : won ? { kind: 'won', app: won } : null;
   const others = live.filter((a) => a.id !== now?.app.id);
   const mine = others.filter((a) => groupOf(a) === 'student').length;
-  // Nothing fits yet, and one answer might change that: then it is asked for before everything else.
-  const ask = !now && found && !found.groups.a.length && !found.groups.b.length ? open[0] : undefined;
-  const where = <Where {...chances} {...{ found, ask }} first={!now} />;
+  const me = useMyWay();
   /** Too late for a next step, but an application still waits for a word: whether it was submitted in time, for one. */
   const asks = !now && mine > 0;
   const also = <Also {...{ list, chances, found, now }} />;
@@ -78,9 +77,9 @@ function Today({ list }: { list: AppRow[] }) {
   return (
     <Page
       title={t('home')}
-      aside={<>{now && (told ? where : <Begin plain />)}<Questions open={open.filter((x) => x !== ask).slice(0, 3)} /><Help /></>}
+      aside={<>{now && (told ? <Where {...chances} found={found} /> : <Begin />)}{now && <Questions open={open.slice(0, 3)} />}<Help /></>}
     >
-      {now ? <NextPanel now={now} /> : told ? where : <Begin />}
+      {now ? <NextPanel now={now} /> : <WholeWay me={me}><div className="stack g12 home-begin"><h2 className="answer">{t('begin')}</h2><p className="lead">{t('begin_tell')}</p></div></WholeWay>}
       {asks ? <>{rows}{also}</> : <>{also}{rows}</>}
       {!now && !told && <How />}
     </Page>
@@ -142,17 +141,10 @@ function NextPanel({ now }: { now: Now }) {
   );
 }
 
-/** For somebody new. `plain`: an application is under way already, so this is not the first thing on the page. */
-function Begin({ plain }: { plain?: boolean }) {
+/** An application is under way already, and we know nothing about them yet: this is not the first thing on the page. */
+function Begin() {
   const t = useT(home);
-  if (plain) return <Section title={t('where')}><div className="stack g16"><p className="prose">{t('begin_text')}</p><div><Btn kind="soft" to="/study/answers">{t('begin_btn')}</Btn></div></div></Section>;
-  return (
-    <section className="panel brand home-next">
-      <h2 className="answer">{t('begin')}</h2>
-      <p className="lead">{t('begin_text')}</p>
-      <Btn size="l" to="/study/answers">{t('begin_btn')}</Btn>
-    </section>
-  );
+  return <Section title={t('where')}><div className="stack g16"><p className="prose">{t('begin_text')}</p><div><Btn kind="soft" to="/study/answers">{t('begin_btn')}</Btn></div></div></Section>;
 }
 function How() {
   const t = useT(home);
@@ -166,13 +158,8 @@ function How() {
 
 // --- where one can apply ---------------------------------------------------------
 
-/** How many universities in which countries, and the way to each. `first`: no application is under way, so this is the page's answer. */
-function Where({ all, catalog, profile, error, reload, found, ask, first }: Chances & {
-  found: Results | undefined;
-  /** The answer that would settle most. */
-  ask?: { question: Question; count: number };
-  first: boolean;
-}) {
+/** Beside an application under way: how many universities in which countries, and the way to each. */
+function Where({ all, catalog, profile, error, reload, found }: Chances & { found: Results | undefined }) {
   const t = useT(home);
   const s = useT(study);
   const c = useT(common);
@@ -184,36 +171,31 @@ function Where({ all, catalog, profile, error, reload, found, ask, first }: Chan
   const { countries } = profile.goals;
   const wishes = useMemo(() => wishesOf(profile), [profile]);
   const unis = useMemo(() => (all ? universitiesFor(all, wishes) : []), [all, wishes]);
-  const head = (title: string, text: string) => (first ? <><h2 className="answer">{title}</h2>{text && <p className="lead">{text}</p>}</> : text && <p>{text}</p>);
-  const go = (label: string) => first && <Btn size="l" to="/study">{label}</Btn>;
 
   const inside = ((): ReactNode => {
     if (!all || !catalog || !found) {
       if (!error) return <><span className="skeleton home-load" role="status" aria-label={c('loading')} /><span className="skeleton home-load lands" /></>;
-      return <>{first && <h2 className="h2">{t('where')}</h2>}<p className="home-failed" role="alert"><Icon name="warning-circle/fill" size={20} />{errorText(error)}</p><Btn kind="line" icon="arrow-clockwise" onClick={() => void reload()}>{c('retry')}</Btn></>;
+      return <><p className="home-failed" role="alert"><Icon name="warning-circle/fill" size={20} />{errorText(error)}</p><Btn kind="line" icon="arrow-clockwise" onClick={() => void reload()}>{c('retry')}</Btn></>;
     }
-    if (!all.length) return <>{head(s('wait_title'), s('wait_told'))}{first && <Letters found={undefined} blank />}{go(t('countries'))}</>;
+    if (!all.length) return <p>{s('wait_told')}</p>;
     const here = catalog.countries.filter((k) => !awaited(k)).map((k) => k.code);
-    if (countries.length && !countries.some((k) => here.includes(k))) return <>{head(t('soon', { names: countries.map(say.f.country).join(', ') }), t('soon_text'))}{go(t('countries'))}</>;
+    if (countries.length && !countries.some((k) => here.includes(k))) return <p>{t('soon_text')}</p>;
     const lost = unread.filter((k) => !countries.length || countries.includes(k)).map(say.f.country).join(', ');
-    const { over, title, text } = unis.length ? headline(unis, wishes) : { over: '', title: lost ? s('failed', { x: lost }) : t('none'), text: lost ? '' : t('none_text') };
+    const text = unis.length ? headline(unis, wishes).text : lost ? '' : t('none_text');
+    const words = [text, unis.length && lost ? s('not_counted', { x: lost }) : ''].filter(Boolean).join(' ');
     const only = (code?: Country) => hrefOf({ f: { ...NO_FILTER, countries: code ? [code] : countries, levels: wishes.levels, fields: wishes.fields }, saved: false, unlock: null }, wishes);
     const lands = catalog.countries.filter((k) => k.state === 'open' && (!countries.length || countries.includes(k.code)));
     return (
       <>
-        <div className="stack g12">{over && first && <p className="muted">{over}</p>}{head(title, [text, unis.length && lost ? s('not_counted', { x: lost }) : ''].filter(Boolean).join(' '))}</div>
-        <Lands all={all} f={wishes} list={unis} countries={lands} bare={only} unread={unread} onRetry={() => void reload()} to={(code) => hrefOf({ f: { ...wishes, countries: [code] }, saved: false, unlock: null }, wishes)} telling={telling} brief={!first} />
+        {words && <p>{words}</p>}
+        <Lands all={all} f={wishes} list={unis} countries={lands} bare={only} unread={unread} onRetry={() => void reload()} to={(code) => hrefOf({ f: { ...wishes, countries: [code] }, saved: false, unlock: null }, wishes)} telling={telling} brief />
         <Hidden all={all} f={wishes} end={<Link className="link" to={only()}>{s('show_hidden')}</Link>} />
-        {ask && first && <p>{t('settle', { ask: say.t(`q_${ask.question}`), n: ask.count })}</p>}
-        {ask ? <div className="cluster g12 home-both"><Btn size="l" to={`${askFor(ask.question)}&next=/`}>{say.t('t_answer')}</Btn><Btn size="l" kind="line" to="/study">{t('see')}</Btn></div> : go(t('see'))}
         <Estimate />
         {telling.sheet}
       </>
     );
   })();
-  return first
-    ? <section className="panel home-where">{inside}</section>
-    : <Section title={t('where')} action={<Link className="link nowrap" to="/study">{t('show_all')}</Link>}><div className="home-where">{inside}</div></Section>;
+  return <Section title={t('where')} action={<Link className="link nowrap" to="/study">{t('show_all')}</Link>}><div className="home-where">{inside}</div></Section>;
 }
 
 /** The answers that most programmes still wait for. */

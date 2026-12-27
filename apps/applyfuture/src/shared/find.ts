@@ -6,6 +6,7 @@ import { daysBetween, serverNow, todayIn } from './dates.ts';
 import { effortOf, judgeAll, type Check, type Group, type Judged } from './judge.ts';
 import { FIELDS, TESTS, type Country, type DocType, type Field, type Level, type TeachLang, type TestKey } from './names.ts';
 import type { Profile, Question } from './profile.ts';
+import { placeOf } from './ranking.ts';
 import { closeOf, inUsd, isOpen, yearlyUsd } from './rounds.ts';
 import { findUniversities, type Findable } from './search.ts';
 import type { Catalog, CatalogUniversity } from './types.ts';
@@ -118,7 +119,7 @@ const RULES: { [K in FilterKey]: (x: Found, v: Filter[K], found: Set<Findable> |
   open: (x, v) => x.open && (v === 'now' || (x.days !== null && x.days <= 30)),
   term: (x, v) => x.program.intakes.some((i) => i.term === v),
   fee: (x, v) => x.fee !== null && x.fee <= v!,
-  rank: (x, v) => !!x.university.qs_rank && x.university.qs_rank <= v!,
+  rank: (x, v) => placeOf(x.university) <= v!,
 };
 
 /** Those a filter lets through; `without` leaves one of its conditions aside. */

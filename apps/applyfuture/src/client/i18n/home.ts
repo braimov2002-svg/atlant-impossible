@@ -62,6 +62,11 @@ export const home = dict({
 
   // somebody new: one beginning
   begin: ['Qayerga topshira olishingizni bilib oling', 'Узнайте, куда вы можете подать заявку', 'Find out where you can apply'],
+  begin_tell: [
+    "O'zingiz haqingizda yozing: hozir qayerga topshirish mumkinligini va qolganlariga qanday yetishni ko'rsatamiz.",
+    'Расскажите о себе: мы покажем, куда можно подать заявку сейчас и как прийти к остальным.',
+    'Tell us about yourself: we show where you can apply now, and how to get to the others.',
+  ],
   begin_text: [
     "Nimani o'qigansiz, qaysi tillarni bilasiz, yiliga qancha to'lay olasiz: beshta qisqa bosqich. Sertifikat shart emas, «bilmayman» ham javob.",
     'Что вы окончили, какие языки знаете, сколько можете платить в год: пять коротких шагов. Сертификат не обязателен, «не знаю» тоже ответ.',
@@ -69,7 +74,7 @@ export const home = dict({
   ],
   begin_btn: ['Savollarga javob berish', 'Ответить на вопросы', 'Answer the questions'],
   steps: ['Ish qanday boradi', 'Как всё происходит', 'How it goes'],
-  step_answer: ['Savollarga javob berasiz', 'Вы отвечаете на вопросы', 'You answer the questions'],
+  step_answer: ["O'zingiz haqingizda aytasiz", 'Вы рассказываете о себе', 'You tell us about yourself'],
   step_answer_text: ["Javoblar profilingizda qoladi, istalgan payt o'zgartirasiz", 'Ответы остаются в профиле, их можно изменить в любой момент', 'The answers stay in your profile, and you can change them at any time'],
   step_choose: ['Dastur tanlaysiz', 'Выбираете программу', 'You choose a programme'],
   step_choose_text: ["A, B yoki C harfi unga topshira olish-olmasligingizni ko'rsatadi", 'Буква A, B или C показывает, можете ли вы подать на неё заявку', 'The letter A, B or C shows whether you can apply to it'],
@@ -78,17 +83,12 @@ export const home = dict({
   // where one can apply; the sentences over the numbers are those of the results page
   where: ['Qayerga topshira olasiz', 'Куда подать заявку', 'Where you can apply'],
   pick: ['Birini tanlab, ariza boshlang.', 'Выберите одну из них и начните заявку.', 'Pick one of them and start an application.'],
-  none: ["Hamma xohishingizga birdan mos keladigan dastur yo'q", 'Нет программы, которая отвечала бы сразу всем пожеланиям', 'No programme matches all your wishes at once'],
   none_text: ['Natijalar sahifasida qaysi biri xalaqit berayotgani yozilgan.', 'На странице результатов видно, какое из них мешает.', 'The results page shows which one stands in the way.'],
-  soon: ["{names}: tekshirilgan universitet hali yo'q", '{names}: проверенных университетов пока нет', '{names}: no checked universities yet'],
   soon_text: [
     "Boshqa davlatni ham qo'shing yoki u yer ochilganda xabar berishimizni so'rang.",
     'Добавьте ещё одну страну или попросите сообщить, когда там что-то откроется.',
     'Add another country, or ask us to tell you when something opens there.',
   ],
-  settle: ["{ask}: {n}\u00a0ta dastur shunga bog'liq.", '{ask}: от этого {n:зависит|зависят|зависит} {n}\u00a0{n:программа|программы|программ}.', '{ask}: {n}\u00a0{n:programme depends|programmes depend} on it.'],
-  see: ["Universitetlarni ko'rish", 'Посмотреть университеты', 'See the universities'],
-  countries: ["Davlatlarni ko'rish", 'Посмотреть страны', 'See the countries'],
 
   // what else waits
   also: ['Yana nimalar kutyapti', 'Что ещё ждёт вас', 'Also waiting for you'],

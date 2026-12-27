@@ -1,6 +1,7 @@
 // What it is: the line under the title, the programme in names and numbers, and where all of it is written.
 import type { ReactNode } from 'react';
 import { isAuto, isStale, type Program, type Proof, type University } from '../../shared/catalog';
+import { RANKING, rankOf } from '../../shared/ranking';
 import type { CatalogUniversity } from '../../shared/types';
 import { useFmt, useT } from '../context';
 import { program as words } from '../i18n/program';
@@ -73,12 +74,15 @@ function Recognition({ u, today }: { u: University; today: string }) {
 /** The institution in names and numbers. */
 export function useInstitution(u: CatalogUniversity, today: string): [ReactNode, ReactNode][] {
   const t = useT(words);
+  const f = useFmt();
+  const rank = rankOf(u);
   return [
     [t('f_accreditation'), <Recognition u={u} today={today} />],
-    [t('f_rank'), !!u.qs_rank && (
+    [t('f_rank'), rank && (
       <span className="pg-value">
-        <span>{t('rank', { n: u.qs_rank })}</span>
-        {u.qs_url && <Out href={u.qs_url}>{t('rank_open')}</Out>}
+        <span>{rank.by === 'qs' ? t('rank', { n: rank.world }) : t('rank_leiden', { n: f.num(rank.world), of: f.num(RANKING.of), year: RANKING.year, country: f.country(u.country), k: rank.country! })}</span>
+        {rank.by === 'leiden' && <small className="muted">{t('rank_what')}</small>}
+        {rank.url && <Out href={rank.url}>{t(rank.by === 'qs' ? 'rank_open' : 'rank_open_leiden')}</Out>}
       </span>
     )],
   ];

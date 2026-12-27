@@ -358,7 +358,7 @@ export default {
       ['By interview', (f) => f.getByText('By interview', { exact: true }).click(), 'interview'],
       ['Open for applications now', (f) => f.getByText('Open now', { exact: true }).click(), 'open'],
       ['Public university', (f) => f.getByText('Public', { exact: true }).click(), 'kind'],
-      ['Top 300 in the QS ranking', (f) => f.getByLabel('World ranking (QS)').selectOption('300'), 'rank'],
+      ['Top 300 in the world ranking', (f) => f.getByLabel('World ranking').selectOption('300'), 'rank'],
       ['No application fee', (f) => f.getByLabel('Application fee').selectOption('0'), 'fee'],
     ];
     for (const [chip, choice, key] of choose) {
@@ -481,7 +481,12 @@ export default {
     // They have everything that is asked for, only the days are not there yet: that is not «no programme fits».
     const fits = /^You cannot apply yet, but you meet the requirements of \d+ of them: only the intake has to open\. The first one opens on \d+\s\w+\.$/;
     await s.open('/');
-    await s.sees(fits);
+    await s.page.locator('.wy-result[aria-busy=false]').waitFor();
+    // The first page says the same in its own words: nothing is missing, and the day it opens stands with each.
+    const waits = s.page.locator('.wy-group[data-group=waiting]');
+    await waits.getByText(/^Nothing is known to be missing: applications are not open yet/).waitFor();
+    await waits.locator('.wy-stand').getByText(/^Opens on \d+\s\w+/).first().waitFor();
+    t.check(!(await s.page.locator('.wy-group:is([data-group=now], [data-group=condition])').count()), 'the first page has something open for September');
     await s.open('/study');
     await s.sees(fits);
     const n = await counts(s);

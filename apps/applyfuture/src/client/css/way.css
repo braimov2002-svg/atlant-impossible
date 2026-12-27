@@ -1,0 +1,104 @@
+/* Telling about oneself, and the whole way that follows. Prefix: wy- */
+.wy { container: wy / inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.wy.told { gap: 32px; }
+.wy-hint { color: var(--muted); max-width: 66ch; line-height: 1.45; }
+.wy .link { position: relative; padding-block: 12px; margin-block: -12px; }
+
+/* --- the field --- */
+.wy-tell, .wy-tell > form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.wy-tell > form { max-width: 52rem; }
+.wy-label { font: 700 1.3125rem/1.3 var(--text); letter-spacing: -0.016em; }
+textarea.wy-text { min-height: 8.5rem; padding: 16px 18px; border-width: 2px; border-color: var(--main); font-size: 1.1875rem; line-height: 1.5; }
+textarea.wy-text.more { min-height: 4.75rem; border-width: 1.5px; border-color: var(--edge); font-size: 1rem; }
+.wy-example { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; color: var(--muted); }
+.wy-example q { color: var(--ink); }
+.wy-do { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+.wy-add { position: relative; display: inline-flex; }
+.wy-add > .btn { cursor: pointer; }
+.wy-add > :focus-visible + .btn { outline: 3px solid var(--focus); outline-offset: 2px; }
+.wy-papers { display: grid; gap: 14px; max-width: 52rem; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); }
+.wy-papers > ul { display: grid; gap: 8px; }
+.wy-papers li + li { padding-top: 10px; border-top: 1px solid var(--line); }
+.wy-paper { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+.wy-paper > b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wy-reading { display: flex; align-items: center; gap: 10px; }
+
+/* --- what was understood --- */
+.wy-known { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.wy-known > h2, .wy-ask, .wy-only, .wy-papers, .wy-result > h2 { scroll-margin-top: calc(var(--top) + 20px); outline-offset: 6px; }
+.wy-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0; }
+.wy-chips > li { display: inline-flex; max-width: 100%; border: 1.5px solid var(--edge); border-radius: var(--r); background: var(--card); }
+.wy-fix { display: inline-flex; align-items: center; gap: 8px; min-width: 0; min-height: 46px; padding: 6px 4px 6px 14px; border-radius: var(--r) 0 0 var(--r); font-weight: 600; line-height: 1.25; text-align: start; overflow-wrap: anywhere; }
+button.wy-fix { cursor: pointer; }
+.wy-fix > .icon { flex: none; color: var(--link); }
+.wy-cut { display: grid; place-items: center; flex: none; width: 46px; min-height: 46px; border-radius: 0 var(--r) var(--r) 0; color: var(--muted); cursor: pointer; }
+@media (hover: hover) { button.wy-fix:hover, .wy-cut:hover { background: var(--tint); color: var(--ink); } }
+
+/* The answer in one line, close to what was told: the whole of it stands further down. */
+.wy-short { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; font-size: 1.0625rem; font-weight: 600; line-height: 1.4; }
+.wy-short > .link { display: inline-flex; align-items: center; gap: 8px; }
+.wy-only { display: grid; gap: 8px; max-width: 52rem; }
+:is(.wy-only, .wy-papers, .wy-result > h2):focus:not(:focus-visible) { outline: none; }
+
+/* --- a question --- */
+.wy-ask { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: 52rem; border-color: var(--link); }
+.wy-ask:focus:not(:focus-visible) { outline: none; }
+.wy-options { display: flex; flex-wrap: wrap; gap: 10px; }
+.wy-options > .btn { max-width: 100%; white-space: normal; text-align: start; }
+
+/* --- the result --- */
+.wy-result { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; transition: opacity 0.15s; }
+.wy-result[aria-busy='true'] { opacity: 0.6; }
+.wy-both { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: 8px; }
+.wy-groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; align-content: start; }
+.wy-group { display: grid; gap: 8px; }
+.wy-group > h3 { display: flex; align-items: center; gap: 10px; }
+.wy-mark { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--tint); color: var(--muted); }
+.now > h3 > .wy-mark { background: var(--ok); color: var(--card); }
+.condition > h3 > .wy-mark { background: var(--ok-soft); color: var(--ok); }
+.answers > h3 > .wy-mark { background: var(--path); color: var(--card); }
+.waiting > h3 > .wy-mark { background: var(--warn-soft); color: var(--warn); }
+.step > h3 > .wy-mark { background: var(--soft); color: var(--on-soft); }
+.wy-n { flex: none; min-width: 32px; padding: 2px 9px; border-radius: 8px; background: var(--tint); font-size: 1rem; text-align: center; font-variant-numeric: tabular-nums; }
+.wy-uni { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; padding: 16px 0; }
+.wy-uni + .wy-uni { border-top: 1px solid var(--line); }
+.wy-uni > .tile { border-radius: var(--r-tile); }
+.wy-uni > div { display: grid; gap: 4px; justify-items: start; min-width: 0; }
+.wy-name { color: var(--ink); font-size: 1.0625rem; font-weight: 700; line-height: 1.3; text-decoration: none; }
+.wy-name::after { content: ''; position: absolute; inset: 0; border-radius: var(--r); }
+.wy-name:focus-visible { outline: none; }
+.wy-name:focus-visible::after { outline: 3px solid var(--focus); outline-offset: -2px; }
+@media (hover: hover) { .wy-uni:hover .wy-name { color: var(--link); text-decoration: underline; } }
+.wy-place > :first-child { display: inline-block; vertical-align: -2px; margin-inline-end: 7px; }
+.wy-place > .tag { margin-inline-start: 7px; }
+.wy-place { line-height: 1.6; color: var(--muted); font-size: 0.9375rem; }
+.wy-program { font-size: 0.9375rem; line-height: 1.4; }
+.wy-stand { display: flex; gap: 8px; margin-top: 4px; font-weight: 600; line-height: 1.4; }
+.wy-stand > .icon { flex: none; margin-top: 2px; color: var(--link); }
+.wy-stand small { display: block; color: var(--muted); font-size: 0.9375rem; font-weight: 400; }
+.wy-ways { display: grid; gap: 16px; align-content: start; }
+.wy-way { display: grid; gap: 14px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); --paper: var(--card); }
+.wy-way.first { border-color: var(--link); }
+.wy-rest { display: grid; gap: 14px; padding-top: 6px; }
+.wy-names { display: grid; justify-items: start; }
+.wy .wy-names > .link { display: inline-flex; align-items: center; min-height: 48px; padding-block: 4px; margin-block: 0; text-align: start; }
+.wy-exact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+.wy-failed { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+@media (max-width: 599px) {
+  .wy-tell .wy-do > *, .wy-tell .wy-add > .btn { flex: 1 1 100%; justify-content: center; }
+  .wy.told .wy-tell .wy-do > * { flex: 1 1 auto; }
+  .wy.told .wy-tell .btn { padding-inline: 12px; }
+  .wy-exact .btn { flex: 1 1 auto; }
+}
+/* The way stands far below the universities where there is one column only. */
+.wy .wy-jump { display: inline-flex; align-items: center; gap: 8px; justify-self: start; }
+.wy-ways > h3 { scroll-margin-top: calc(var(--top) + 20px); }
+@container wy (min-width: 900px) {
+  .wy .wy-jump { display: none; }
+  .wy-both { grid-template-columns: minmax(0, 1fr) minmax(340px, 400px); gap: 56px; }
+}
+
+/* --- a certificate: the exam, the score, the day --- */
+.qk { display: grid; gap: 20px; }
+.qk-pair { display: grid; gap: 16px 20px; align-items: start; }
+@media (min-width: 600px) { .qk-pair { grid-template-columns: minmax(0, 13rem) minmax(0, 24rem); } }

@@ -10,6 +10,12 @@ const lands = async (p) => {
     return [x.dataset.land, { n: number(x.querySelector('.ld-n > b')), ...Object.fromEntries([...x.querySelectorAll('.ld-state')].map((y) => [y.querySelector('.st-mark').classList[1], number(y.querySelector('b'))])) }];
   })));
 };
+/** What the whole way counts: { now: 3, condition: 1, answers: 12, … } */
+const groups = async (p) => {
+  await p.page.locator('.wy-result[aria-busy=false]').waitFor();
+  const of = await p.page.locator('.wy-group').evaluateAll((all) => all.map((x) => [x.dataset.group, Number(x.querySelector('.wy-n').textContent.replace(/\D/g, ''))]));
+  return { now: 0, condition: 0, ...Object.fromEntries(of) };
+};
 const sum = (by, key) => Object.values(by).reduce((n, k) => n + (k[key] ?? 0), 0);
 /** How many programmes have each letter: only the results say so. */
 const letters = async (p) => {
@@ -29,10 +35,11 @@ const bare = (p) => p.page.route(/\/api\/catalog(\/[A-Z]+)?$/, async (r) => {
 const NO_TEST = { certs: [], no_certs: true };
 
 export default {
-  'a new student has one beginning, the questions, and sees how it goes on from there': async (t) => {
+  'a new student has one beginning, to tell about themselves, and sees how it goes on from there': async (t) => {
     const s = await t.student();
     await s.open('/');
-    await now(s).getByText('Qayerga topshira olishingizni bilib oling').waitFor();
+    await s.page.locator('.home-begin .answer', { hasText: 'Qayerga topshira olishingizni bilib oling' }).waitFor();
+    await s.page.getByLabel('O‘zingiz haqingizda yozing').waitFor();
     await s.page.getByRole('heading', { name: 'Ish qanday boradi' }).waitFor();
     t.check(!(await s.page.locator('.lds').count()), 'numbers are shown to somebody who has said nothing');
     await s.press('Savollarga javob berish');
@@ -41,17 +48,23 @@ export default {
 
   'the countries count as the results do, and each one leads to its list': async (t) => {
     const s = await t.student({ profile: ANYWHERE });
+    // Without an application the page counts once, in the whole way: no second count by country below it.
     await s.open('/');
-    const by = await lands(s);
-    t.check(Object.keys(by).length > 1 && sum(by, 'now') > 0, `nothing suits a full profile: ${JSON.stringify(by)}`);
-    await now(s).getByText(new RegExp(`^Bakalavr: ${Object.keys(by).length}\\sta davlatda ${sum(by, 'n')}\\sta universitet$`)).waitFor();
-    await s.press('Universitetlarni ko‘rish');
+    const way = await groups(s);
+    t.check(way.now > 0, `nothing suits a full profile: ${JSON.stringify(way)}`);
+    t.check(!(await s.page.locator('.lds, .home-where').count()), 'the countries are counted a second time below the way');
+    await s.press('Barcha dasturlarni ko‘rish');
     await s.at('/study');
     await s.ready();
     const there = await lands(s);
-    t.check(JSON.stringify(there) === JSON.stringify(by), `${JSON.stringify(by)} on the home page, ${JSON.stringify(there)} in the results`);
-    await s.page.goBack();
-    await s.at('/');
+    const all = Object.values(way).reduce((n, k) => n + k, 0);
+    await s.page.getByText(new RegExp(`^Bakalavr: ${Object.keys(there).length}\\sta davlatda ${sum(there, 'n')}\\sta universitet$`)).first().waitFor();
+    t.check(way.now + way.condition === sum(there, 'now') + sum(there, 'condition') && all === sum(there, 'n') - sum(there, 'no'), `${JSON.stringify(way)} on the home page, ${JSON.stringify(there)} in the results`);
+    // Beside an application the countries stand at the side, with the same numbers.
+    await t.application(s);
+    await s.open('/');
+    const by = await lands(s);
+    t.check(Object.keys(by).length > 1 && Object.entries(by).every(([k, x]) => Object.entries(x).every(([key, n]) => there[k][key] === n)), `${JSON.stringify(by)} beside an application, ${JSON.stringify(there)} in the results`);
     await s.page.locator('.home-where [data-land=IT] a').click();
     await s.at(/^\/study\?.*countries=IT/);
     await s.page.getByRole('heading', { name: new RegExp(`^Italiya: ${by.IT.n}\\sta universitet$`) }).waitFor();
@@ -61,22 +74,25 @@ export default {
     const s = await t.student({ profile: NO_TEST });
     const { c } = await letters(s);
     await s.open('/');
-    const before = await lands(s);
-    t.check(!sum(before, 'now') && !sum(before, 'condition') && sum(before, 'n') > 0, `without a certificate: ${JSON.stringify(before)}`);
-    const said = flat(await now(s).getByText(/^Suhbatga tayyor/).innerText());
-    const count = Number(/^Suhbatga tayyor yoki yo‘qligingizni belgilang: (\d+)\sta dastur shunga bog‘liq\.$/.exec(said)?.[1]);
+    await s.page.locator('.wy-result[aria-busy=false]').waitFor();
+    const before = await groups(s);
+    t.check(Object.keys(before).length > 2 && !before.now && !before.condition, `without a certificate: ${JSON.stringify(before)}`);
+    // Nothing is open yet: the page says what to do, and not a second time that nothing can be done.
+    t.check(!(await s.page.locator('.lds').count()), 'the countries say again that nothing can be applied to');
+    const ask = s.page.locator('.wy-ask');
+    const said = flat(await ask.getByText(/^1-savol/).innerText());
+    const count = Number(/(\d+)\sta dastur shu javobga bog‘liq\.$/.exec(said)?.[1]);
     t.check(count > 0 && count <= c, `asked for: ${said}, of ${c}`);
-    // It is asked once: not again among the other open questions.
-    t.check((await s.page.getByText('Suhbatga tayyorlik').count()) === 0, 'the same question stands on the page twice');
-    await s.press('Javob berish');
-    await s.at(/^\/study\/answers\?q=interview&next=/);
-    await s.ready();
-    await s.page.locator("[data-q='interview']").getByText('Ingliz', { exact: true }).click();
-    await s.page.locator("[data-q='interview']").getByRole('checkbox', { name: 'Ingliz', exact: true }).and(s.page.locator(':checked')).waitFor();
-    await s.press(/^(Oldingi sahifaga qaytish|Qaytish)$/);
-    await s.at('/');
-    await t.until(async () => { const after = await lands(s); return sum(after, 'now') + sum(after, 'condition') > 0; }, `${count} depended on the answer, and nothing has moved`);
-    await s.seesNot('Javob berish');
+    // It is asked once: not again among other open questions.
+    t.check((await s.page.locator('[data-q=interview]').count()) === 1 && !(await s.page.locator('a[href*="q=interview"]').count()) && (await s.page.getByText('Qaysi tilda suhbatga tayyorsiz?').count()) === 1, `the same question stands on the page twice, or another one is asked: ${await ask.innerText()}`);
+    await ask.getByRole('checkbox', { name: 'Ingliz', exact: true }).check();
+    await t.until(async () => { const after = await groups(s); return after.now + after.condition > 0; }, `${count} depended on the answer, and nothing has moved`);
+    // An interview still lies before them: these stand under a heading of their own, and nobody says that everything is met.
+    const on = s.page.locator('.wy-group[data-group=condition]');
+    await on.getByRole('heading', { name: /^Shart bilan topshirish mumkin/ }).waitFor();
+    t.check(!/Barcha rasmiy talablarga javob berasiz/.test(await on.innerText()), 'on a condition, and yet all requirements are said to be met');
+    await ask.getByRole('button', { name: 'Keyingisi' }).click();
+    await s.page.locator('[data-q=interview]').waitFor({ state: 'detached' });
     // As many programmes as were promised can be applied to now, not just one of them.
     const after = await letters(s);
     t.check(after.a + after.b >= count, `${count} depended on the answer, now ${JSON.stringify(after)}`);
@@ -158,9 +174,9 @@ export default {
     const s = await t.student({ profile: true });
     await bare(s);
     await s.open('/');
-    await now(s).getByText('Birinchi dasturlarni tekshiryapmiz').waitFor();
-    t.check(!(await s.page.locator('.ld-n').count()), 'there is something to count');
-    await s.press('Davlatlarni ko‘rish');
+    await s.page.locator('.wy').getByText('Birinchi universitetlar tekshirilmoqda').waitFor();
+    t.check(!(await s.page.locator('.ld-n, .wy-n').count()), 'there is something to count');
+    await s.press('Barcha dasturlarni ko‘rish');
     await s.at('/study');
     await s.ready();
   },
@@ -171,10 +187,11 @@ export default {
     let broken = true;
     await s.page.route(/\/api\/catalog/, (r) => (broken ? r.fulfill({ status: 503, json: {} }) : r.continue()));
     await s.open('/');
-    await s.page.locator('.home-failed').getByText(/^Bizda nosozlik chiqdi/).waitFor();
+    await s.page.locator('.wy-failed').getByText(/^Bizda nosozlik chiqdi/).waitFor();
+    t.check((await s.page.getByText(/^Bizda nosozlik chiqdi/).count()) === 1, 'the same error stands on the page twice');
     broken = false;
-    await s.page.locator('.home-where').getByRole('button', { name: 'Qayta urinish' }).click();
-    t.check(sum(await lands(s), 'n') > 0, 'nothing was counted after the second try');
+    await s.page.locator('.wy-failed').getByRole('button', { name: 'Qayta urinish' }).click();
+    t.check(Object.values(await groups(s)).some((n) => n > 0), 'nothing was counted after the second try');
   },
 
   'a page opened without internet says so, and opens by itself when it is back': async (t) => {

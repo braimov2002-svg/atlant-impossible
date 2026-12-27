@@ -21,34 +21,40 @@ const on = async (t, device) => {
 const heading = (p, name) => p.page.getByRole('heading', { name, exact: true }).waitFor();
 const file = (p) => p.page.getByRole('link', { name: 'Yuklab olish', exact: true }).filter({ visible: true });
 const flat = (s) => s.replace(/\u00a0/g, ' ').trim();
-/** Presses answers that can be chosen, one after the other. */
-const tell = async (p, ...answers) => {
-  for (const name of answers) await p.page.getByRole('radio', { name, exact: true }).or(p.page.getByRole('checkbox', { name, exact: true })).check();
+/** Writes about themselves, as somebody does who has never been here. */
+const tell = async (p, text) => {
+  const more = p.page.getByRole('button', { name: 'Yana yozish', exact: true });
+  const field = p.page.locator('.wy textarea');
+  await field.or(more).first().waitFor();
+  if (await more.count()) await more.click();
+  await field.fill(text);
+  await p.page.locator('.wy button[type=submit]').click();
 };
-const score = (p, test, value) => p.page.getByLabel(`${test} natijangiz`).selectOption(value);
-/** Sat two months ago: it still holds. */
-const sat = async (p, day = new Date(Date.now() - 60 * 864e5)) => {
-  const box = p.page.getByRole('group', { name: 'Imtihon kuni' });
-  await box.getByLabel('Kun').fill(String(day.getUTCDate()));
-  await box.getByLabel('Oy').selectOption(String(day.getUTCMonth() + 1));
-  await box.getByLabel('Yil').fill(String(day.getUTCFullYear()));
-};
-const told = (p) => p.page.locator('.la-ask').locator('input:checked').evaluateAll((all) => all.map((x) => x.closest('label').textContent.replace(/\u00a0/g, ' ').trim()));
-/** What stands beside the letters once the last answer is counted, and those that are not possible for now. */
+const chips = (p) => p.page.locator('.wy-chips > li .wy-fix').evaluateAll((all) => all.map((x) => x.textContent.replace(/\u00a0/g, ' ').trim()));
+/** How many universities stand in which group of the level that is open, once the last answer is counted. */
 const counted = async (p) => {
-  const found = await p.page.waitForFunction(() => {
-    const list = document.querySelector('.la-strip .ls');
-    const n = [...(list?.querySelectorAll('.ls-n') ?? [])].map((x) => Number(x.textContent.replace(/\D/g, '') || NaN));
-    return list?.ariaBusy === 'false' && n.length === 3 && !n.some(Number.isNaN) && n;
-  });
-  const [a, b, c] = await found.jsonValue();
-  const no = (await p.page.locator('.la-said a[href="/study?group=no"]').allTextContents()).map((x) => Number(x.replace(/\D/g, '')))[0] ?? 0;
-  return { a, b, c, no };
+  await p.page.locator('.wy-result[aria-busy=false]').waitFor();
+  const of = await p.page.locator('.wy-group').evaluateAll((all) => all.map((x) => [x.dataset.group, Number(x.querySelector('.wy-n').textContent.replace(/\D/g, ''))]));
+  return { now: 0, condition: 0, answers: 0, waiting: 0, step: 0, more: 0, ...Object.fromEntries(of) };
 };
-/** The same numbers in the results. */
-const listed = async (p) => Object.fromEntries(await p.page.locator('.rs-letters button').evaluateAll((all) => all.map((x) => [x.id.split('-').at(-1), Number(x.querySelector('.rs-count').textContent.replace(/\D/g, ''))])));
-const same = (t, x, y, what) => t.check(['a', 'b', 'c', 'no'].every((k) => x[k] === y[k]), `${what}: ${JSON.stringify(x)} and ${JSON.stringify(y)}`);
-const focused = (p) => p.page.evaluate(() => { const e = document.activeElement; return { text: (e.closest('label') ?? e).textContent, to: e.getAttribute('href') ?? '' }; });
+/** Shows every university of the level, not only the first of each group. */
+const unfold = async (p) => {
+  const more = p.page.locator('.wy-group > div > .btn');
+  while (await more.count()) await more.first().click();
+};
+const levels = (p) => p.page.locator('.wy-result [role=tab]').evaluateAll((all) => Object.fromEntries(all.map((x) => [x.firstChild.textContent, Number(x.querySelector('small').textContent.replace(/\D/g, ''))])));
+const total = (x) => Object.values(x).reduce((n, k) => n + k, 0);
+/** The universities of the results that can be applied to today, over all countries. */
+const listed = async (p) => {
+  await p.page.locator('.ld-n').first().waitFor();
+  return (await p.page.locator('.lds .ld-state').evaluateAll((all) => all.filter((x) => x.querySelector('.st-mark.now, .st-mark.condition')).map((x) => Number(x.querySelector('b').textContent.replace(/\D/g, ''))))).reduce((n, k) => n + k, 0);
+};
+/** Sat two months ago: it still holds. */
+const sat = (day = new Date(Date.now() - 60 * 864e5)) => ['Kun', 'Oy', 'Yil'].map((k, i) => [k, [day.getUTCDate(), day.getUTCMonth() + 1, day.getUTCFullYear()][i]]);
+const setDay = async (p, day) => {
+  const box = p.page.getByRole('group', { name: 'Imtihon kuni' });
+  for (const [k, v] of sat(day)) await (k === 'Oy' ? box.getByLabel(k).selectOption(String(v)) : box.getByLabel(k).fill(String(v)));
+};
 /** The catalog as it is on the first day: countries, and not one institution. */
 const bare = (p) => p.page.route(/\/api\/catalog(\/[A-Z]+)?$/, async (r) => {
   const response = await r.fetch();
@@ -90,105 +96,130 @@ export default {
     await g.at('/privacy');
   }),
 
-  'the numbers beside the letters move with the answers, and the results count the same': async (t) => {
+  'the numbers move with what is told, and the results count the same': async (t) => {
     const p = await t.guest();
-    const all = (await t.catalog(p)).universities.flatMap((u) => u.programs).length;
+    const { universities } = await t.catalog(p);
+    const all = universities.filter((u) => u.programs.some((x) => x.level === 'bachelor')).length;
     await p.open('/');
     await heading(p, 'Qayerga topshira olasiz?');
-    let before = await counted(p);
-    t.check(!(await told(p)).length && !before.a && !before.b && before.c === all, `before anybody has said a word: ${JSON.stringify(before)} of ${all}`);
-    t.check(!(await p.page.locator('.la .fr').count()), 'programmes are near to somebody who has said nothing');
-    const steps = [
-      () => tell(p, 'Bakalavr', 'Hali yo‘q', 'Ingliz', 'B1, kundalik mavzular', 'Maktabni tugatganman', 'O‘zbekiston', 'Ha'),
-      async () => (await tell(p, 'IELTS', '4,5'), await score(p, 'IELTS', '6'), await sat(p)),
-    ];
-    for (const [i, step] of steps.entries()) {
-      await step();
-      const now = await counted(p);
-      t.check(now.a + now.b > before.a + before.b, `after ${await told(p)}: ${JSON.stringify(now)}, before ${JSON.stringify(before)}`);
-      before = now;
-      // Whoever does not see the numbers hears them, once they have come to rest.
-      const say = `Hozir topshirish mumkin: ${now.a}. Shart bilan mumkin: ${now.b}. Bir qadam qoldi: ${now.c}.`;
-      await t.until(async () => flat(await p.page.locator('.la-board [role=status]').textContent()) === say, `not said: ${say}`);
-      // Three programmes, each at another institution, and every one says how it stands.
-      const near = await p.page.locator('.la .fr-title').allTextContents();
-      t.check(near.length === 3 && new Set(near).size === 3 && (await p.page.locator('.la .fr .verdict').count()) === 3, `nearest: ${near}`);
-      await p.sees('Biz javoblaringizni rasmiy talablar bilan solishtiramiz. Qabul qilish yoki qilmaslikni universitet hal qiladi.');
-      await p.press('Dasturlarni ko‘rish');
-      await p.at('/study');
-      await p.ready();
-      same(t, await listed(p), now, 'the results and the first page');
-      await p.page.goBack();
-      await p.at('/');
-      same(t, await counted(p), now, `on the way back, ${i + 1}`);
-    }
-    // Each letter opens its own list.
-    await p.page.locator('.la-strip').getByRole('link', { name: /Bir qadam qoldi/ }).click();
+    t.check(!(await p.page.locator('.wy-chips, .wy-result, .wy-ask').count()), 'something is known of somebody who has said nothing');
+    await tell(p, 'Bakalavrda o‘qimoqchiman, maktabni tugatganman, sertifikatim yo‘q');
+    const before = await counted(p);
+    t.check(total(before) > 0 && !before.now && !before.condition, `without a certificate: ${JSON.stringify(before)}`);
+    t.check((await levels(p)).Bakalavr === total(before) && total(before) <= all, `the tab says ${JSON.stringify(await levels(p))}, the groups ${JSON.stringify(before)}, the catalog ${all}`);
+    // Every university stands there once, and says how it stands.
+    await unfold(p);
+    const names = await p.page.locator('.wy-group .wy-name').evaluateAll((all) => all.map((x) => x.getAttribute('href').split('/')[2]));
+    t.check(names.length === total(before) && new Set(names).size === names.length, `listed: ${names}`);
+    t.check((await p.page.locator('.wy-group .wy-stand').evaluateAll((all) => all.filter((x) => x.textContent.trim()).length)) === names.length, 'one does not say how it stands');
+    await p.sees('Biz javoblaringizni rasmiy talablar bilan solishtiramiz. Qabul qilish yoki qilmaslikni universitet hal qiladi.');
+    // The rest is told in the questionnaire; then the first page and the results must agree to the last university.
+    const day = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10);
+    await p.page.evaluate((date) => {
+      const x = JSON.parse(localStorage.getItem('apply_guest'));
+      const full = { test: 'ielts', score: 7.5, date, number: '', sections: { listening: 7.5, reading: 7.5, writing: 7.5, speaking: 7.5 } };
+      localStorage.setItem('apply_guest', JSON.stringify({
+        ...x, certs: [full, { test: 'topik', score: 5, date, number: '' }], no_certs: false, person: { birth_date: '2006-05-04' }, school: { ...x.school, kind: 'school', years: 11, grade: 5, end_year: 2025 },
+        extra: { ...x.extra, citizenship: 'UZ', parents: 'same', savings: 60000, interview: ['en', 'ko'], studied_in: 'en', work_years: 0, gap_years: 0, levels: { en: 6, ko: 5 } },
+      }));
+    }, day);
+    await p.open('/');
+    const now = await counted(p);
+    t.check(now.now > before.now && total(now) === total(before), `with every answer: ${JSON.stringify(now)}, before ${JSON.stringify(before)}`);
+    // Whoever does not see the numbers hears them, once they have come to rest.
+    const say = `Bakalavr: ${total(now)} ta universitet. Hozir topshirish mumkin: ${now.now}.${now.condition ? ` Shart bilan: ${now.condition}.` : ''}`;
+    // Only those that ask for nothing more stand under «you meet all official requirements».
+    for (const [g, yes] of [['now', true], ['condition', false]]) if (now[g]) t.check(/Barcha rasmiy talablarga javob berasiz/.test(await p.page.locator(`.wy-group[data-group=${g}]`).innerText()) === yes, `the words over ${g}`);
+    await t.until(async () => (await p.page.locator('.wy-result [role=status]').allTextContents()).some((x) => flat(x) === say), `not said: ${say}`);
+    await p.press('Barcha dasturlarni ko‘rish');
     await p.at('/study');
-    await p.page.locator('#results-c[aria-pressed=true]').waitFor();
+    await p.ready();
+    const there = await listed(p);
+    t.check(there === now.now + now.condition, `${now.now} and ${now.condition} can be applied to on the first page, ${there} in the results`);
+    await p.page.goBack();
+    await p.at('/');
+    t.check(JSON.stringify(await counted(p)) === JSON.stringify(now), 'on the way back other numbers');
   },
 
   'a programme opens, and the answers are still there on the way back and after a reload; deleted, they leave nothing': async (t) => {
     const p = await t.guest();
     await p.open('/');
-    const answers = ['Magistratura', 'Hali yo‘q', 'Bakalavr diplomim bor', '4,5'];
-    await tell(p, ...answers);
+    await tell(p, 'Magistraturada o‘qimoqchiman, sertifikatim yo‘q, universitetni tugatganman');
     const n = await counted(p);
-    const first = p.page.locator('.la .fr-title').first();
+    const said = await chips(p);
+    t.check(said.join() === 'Bakalavr: tugatilgan,Sertifikat yo‘q,Maqsad: Magistratura', `understood: ${said}`);
+    const first = p.page.locator('.wy-name').first();
     const name = await first.textContent();
     await first.click();
     await p.at(/^\/u\/[^/]+\/[^/]+$/);
     await p.sees(name);
     await p.page.goBack();
     await p.at('/');
-    same(t, await counted(p), n, 'before and after the programme');
+    t.check(JSON.stringify(await counted(p)) === JSON.stringify(n), 'before and after the programme');
     await p.open('/');
-    t.check((await told(p)).join() === answers.join(), `after a reload: ${await told(p)}`);
-    same(t, await counted(p), n, 'before and after a reload');
+    t.check((await chips(p)).join() === said.join(), `after a reload: ${await chips(p)}`);
+    t.check(JSON.stringify(await counted(p)) === JSON.stringify(n), 'before and after a reload');
     await p.press('Javoblarni o‘chirish');
-    await p.page.locator('.la .fr').first().waitFor({ state: 'detached' });
-    t.check(!(await told(p)).length && !(await counted(p)).a, `left after deleting: ${await told(p)}`);
-    t.check((await focused(p)).text === 'Til kursi', `the focus is on «${(await focused(p)).text}»`);
+    await p.page.locator('.wy-result').waitFor({ state: 'detached' });
+    t.check(!(await chips(p)).length, `left after deleting: ${await chips(p)}`);
+    await t.until(() => p.page.evaluate(() => document.activeElement?.tagName === 'TEXTAREA'), 'the focus is not in the field');
     const kept = await p.page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('apply_guest')));
     t.check(!kept.length, `the device still keeps ${kept}`);
   },
 
-  'a certificate is told exactly, and opens the programmes the page has promised': async (t) => {
+  'a certificate is told exactly: without its score or its day it opens nothing, and one that has ended proves nothing': async (t) => {
     const p = await t.guest();
     await p.open('/');
-    await tell(p, 'Bakalavr', 'Hali yo‘q', 'Maktabni tugatganman', '4,5', 'O‘zbekiston', 'Ha');
+    await tell(p, 'IELTS bor, maktabni tugatganman, bakalavrda o‘qimoqchiman');
+    const ask = p.page.locator('.wy-ask');
+    await ask.getByText('Siz yozdingiz: «IELTS bor».').waitFor();
+    t.check(!(await chips(p)).some((x) => /IELTS/.test(x)), 'a certificate without a score counts');
     const none = await counted(p);
-    const said = flat(await p.page.locator('.la-said').textContent());
-    const promise = said.match(/Ulardan (\d+)\stasi uchun faqat (.+?) ([\d.]+) yetishmayapti/);
-    t.check(promise, `nothing about a certificate: ${said}`);
-    const [, many, test, least] = promise;
-    await tell(p, test);
-    t.check(!(await told(p)).includes('Hali yo‘q'), 'none, and one all the same');
-    same(t, await counted(p), none, 'a certificate without its score changes nothing');
-    await score(p, test, String(Number(least)));
-    await sat(p);
+    await ask.getByLabel('IELTS natijangiz').selectOption('7');
+    await t.until(async () => (await chips(p)).includes('IELTS 7.0'), `the score is not taken: ${await chips(p)}`);
+    const row = p.page.locator('.wy-stand', { hasText: 'imtihon kuni (IELTS)' });
+    await row.first().waitFor();
+    await setDay(p);
+    await row.first().waitFor({ state: 'detached' });
     const now = await counted(p);
-    t.check(now.a + now.b >= none.a + none.b + Number(many), `${JSON.stringify(none)} without, ${many} promised for ${test} ${least}, ${JSON.stringify(now)} with it`);
+    t.check(!none.now && !none.condition && total(now) === total(none), `${JSON.stringify(none)} without, ${JSON.stringify(now)} with it`);
     // One that lies back too far proves nothing any more.
-    await sat(p, new Date(Date.now() - 3 * 366 * 864e5));
-    await p.page.waitForFunction((a) => Number(document.querySelector('.la-strip .ls-n').textContent) < a, now.a);
+    await setDay(p, new Date(Date.now() - 3 * 366 * 864e5));
     await p.sees(/kuni tugagan, shuning uchun hisobga olinmaydi/);
-    await p.sees(new RegExp(`faqat yangi ${test}`));
-
     // One that few people have comes from the list of all, and stands among the others from then on.
-    await tell(p, 'Boshqasi');
+    await ask.getByRole('checkbox', { name: 'Boshqasi', exact: true }).check();
     await p.page.getByLabel('Qaysi sertifikat?').selectOption({ label: 'TestDaF' });
-    await score(p, 'TestDaF', '4');
+    await p.page.getByLabel('TestDaF natijangiz').selectOption('4');
+    await t.until(async () => (await chips(p)).some((x) => /TestDaF/.test(x)), 'the other certificate is not taken');
     await p.open('/');
-    t.check((await told(p)).join().includes(`${test},TestDaF`) && (await p.page.getByLabel('TestDaF natijangiz').inputValue()) === '4', `after a reload: ${await told(p)}`);
+    t.check((await chips(p)).filter((x) => /IELTS|TestDaF/.test(x)).length === 2, `after a reload: ${await chips(p)}`);
+  },
+
+  'a certificate opens the universities that the way has promised': async (t) => {
+    const p = await t.guest();
+    await p.open('/');
+    await tell(p, 'Bakalavrda o‘qimoqchiman, maktabni tugatganman, sertifikatim yo‘q, o‘rtacha baho 4.5 / 5, fuqaroligim O‘zbekiston');
+    await counted(p);
+    const one = p.page.locator('.wy-way', { hasText: /IELTS [\d.]+ yoki undan yuqorisini oling/ }).filter({ hasText: 'dasturga olib boradi' }).first();
+    const least = /IELTS ([\d.]+)/.exec(await one.innerText())[1];
+    const more = one.locator('.wy-names > button');
+    if (await more.count()) await more.click();
+    const promised = await one.locator('.wy-names a').evaluateAll((all) => all.map((x) => x.getAttribute('href').split('/')[2]));
+    t.check(promised.length > 0, 'the way leads nowhere');
+    await tell(p, `IELTS ${least}`);
+    await t.until(async () => (await chips(p)).includes(`IELTS ${Number(least).toFixed(1)}`), `not taken: ${await chips(p)}`);
+    await counted(p);
+    await unfold(p);
+    const missing = await p.page.locator('.wy-group:is([data-group=step], [data-group=more]) .wy-name').evaluateAll((all) => all.map((x) => x.getAttribute('href').split('/')[2]));
+    t.check(!promised.some((x) => missing.includes(x)), `promised for IELTS ${least}: ${promised}; still missing something: ${missing}`);
   },
 
   'the questionnaire goes on where the first page has stopped, and what is changed there stands here': async (t) => {
     const p = await t.guest();
     await p.open('/');
-    await tell(p, 'Bakalavr', 'Hali yo‘q');
+    await tell(p, 'Bakalavrda o‘qimoqchiman, sertifikatim yo‘q');
     await counted(p);
-    await p.press('Qolgan savollarga javob berish');
+    await p.press('Barcha savollar');
     await p.at('/study/answers');
     await p.open('/study/answers?q=level');
     const level = p.page.locator('[data-q=level]');
@@ -197,36 +228,38 @@ export default {
     await p.sees('Shu qurilmada saqlandi');
     await p.open('/');
     await counted(p);
-    t.check((await told(p)).join() === 'Magistratura,Hali yo‘q', `answered on the first page: ${await told(p)}`);
+    t.check((await chips(p)).join() === 'Sertifikat yo‘q,Maqsad: Magistratura', `on the first page: ${await chips(p)}`);
   },
 
-  'the numbers stay in view while one answers, and cover none of the answers': async (t) => {
+  'a question stays where it is while one answers, and the numbers below follow': async (t) => {
     const p = await t.guest();
     await p.open('/');
-    const strip = p.page.locator('.la-strip');
-    for (const name of ['Bakalavr', 'Hali yo‘q', 'Maktabni tugatganman', '4,5', 'O‘zbekiston']) {
-      await tell(p, name);
+    await tell(p, 'Bakalavrda o‘qimoqchiman, sertifikatim yo‘q, maktabni tugatganman');
+    await counted(p);
+    const ask = p.page.locator('.wy-ask');
+    for (let i = 0; i < 3; i++) {
+      await ask.getByText(`${i + 1}-savol, ko‘pi bilan 3 ta`).waitFor();
+      const chip = ask.locator('label:has(input:not(:disabled))').first();
+      await chip.evaluate((e) => e.scrollIntoView({ block: 'center' }));
+      await p.page.waitForTimeout(300);
+      const before = await chip.boundingBox();
+      await chip.click();
+      await ask.getByRole('button', { name: 'Keyingisi' }).waitFor();
       await counted(p);
-      // As a finger does it: until what was pressed can be seen, and no further.
-      const chip = p.page.locator('.la-ask label', { has: p.page.getByRole('radio', { name, exact: true }).or(p.page.getByRole('checkbox', { name, exact: true })) });
-      await chip.evaluate((e) => e.scrollIntoView({ block: 'nearest' }));
-      const board = await strip.boundingBox();
-      t.check(board.y >= 0 && board.y + board.height <= p.page.viewportSize().height + 1, `after «${name}» the numbers are at ${board.y}, ${board.height}px high`);
-      const pressed = await chip.boundingBox();
-      t.check(pressed.x + pressed.width <= board.x || pressed.y + pressed.height <= board.y + 1, `«${name}» lies under the numbers`);
+      const after = await chip.boundingBox();
+      // What was pressed may become a chip above: the browser keeps the place, give or take a line.
+      t.check(after && Math.abs(after.y - before.y) < 60 && after.y > 64 && after.y < p.page.viewportSize().height, `question ${i + 1}: pressed at ${before.y}, now at ${after?.y}`);
+      await ask.getByRole('button', { name: 'Keyingisi' }).click();
     }
-    // At the end they come to rest under the questions, with the way on below them.
-    const go = p.page.locator('.la-go');
-    await go.scrollIntoViewIfNeeded();
-    const board = await strip.boundingBox();
-    t.check(board.y + board.height <= (await go.boundingBox()).y, 'the numbers lie over the way on');
+    // Three are enough: nobody is asked a fourth time.
+    await ask.waitFor({ state: 'detached' });
   },
 
   'who signs up finds the answers in their profile': async (t) => {
     const p = await t.guest();
     await p.open('/');
-    await tell(p, 'Bakalavr', 'TOPIK', 'Maktabda o‘qiyman', '3,5', 'O‘zbekiston');
-    await score(p, 'TOPIK', '4');
+    await tell(p, 'Bakalavrda o‘qimoqchiman, TOPIK 4, maktabda o‘qiyman, o‘rtacha baho 3.5 / 5, fuqaroligim O‘zbekiston');
+    await counted(p);
     // From the countries that are still to come, or from the question about a university that is not there.
     if (t.phone) await p.press('Ro‘yxatdan o‘tish');
     else {
@@ -246,55 +279,68 @@ export default {
     t.check(got === 'bachelor 3.5 5 false topik 4 UZ', `in the profile: ${got}`);
   },
 
-  'the questions do not wait for the catalog, and a line that breaks says what to do': async (t) => {
+  'telling does not wait for the catalog, and a line that breaks says what to do': async (t) => {
     const p = await t.guest();
     let come;
     const held = new Promise((ok) => (come = ok));
     await p.page.route('**/api/catalog', async (r) => (await held, r.abort()));
     await p.open('/privacy');
     await p.page.goto(new URL('/', p.page.url()).href);
-    await tell(p, 'Bakalavr', 'Hali yo‘q');
-    t.check((await p.page.locator('.la-strip .ls').getAttribute('aria-busy')) === 'true', 'something is counted without a catalog');
+    await tell(p, 'Bakalavrda o‘qimoqchiman, sertifikatim yo‘q');
+    const said = 'Sertifikat yo‘q,Maqsad: Bakalavr';
+    await t.until(async () => (await chips(p)).join() === said, `understood: ${await chips(p)}`);
+    await p.page.getByRole('status', { name: 'Hisoblanmoqda' }).waitFor();
     come();
     await p.sees(/^Internetga ulanib bo‘lmadi/);
     await p.page.unroute('**/api/catalog');
-    await p.press('Qayta urinish');
-    t.check((await counted(p)).c > 0 && (await told(p)).join() === 'Bakalavr,Hali yo‘q', 'the answers did not count once the catalog had come');
+    await p.page.locator('.wy').getByRole('button', { name: 'Qayta urinish' }).click();
+    t.check(total(await counted(p)) > 0 && (await chips(p)).join() === said, 'what was told did not count once the catalog had come');
   },
 
-  'on the first day, with not one institution yet, the page says so and asks all the same': async (t) => {
+  'on the first day, with not one institution yet, the page says so and listens all the same': async (t) => {
     const p = await t.guest();
     await bare(p);
     await p.open('/');
-    await p.sees('Birinchi dasturlar tekshirilmoqda');
-    await tell(p, 'Bakalavr', 'Hali yo‘q', 'Maktabni tugatganman');
-    t.check(!(await p.page.locator('.la-strip .ls-n, .la-strip a, .la .fr, .la-example').count()), 'there is something to count or to show');
+    await tell(p, 'Bakalavrda o‘qimoqchiman, sertifikatim yo‘q, maktabni tugatganman');
+    await p.sees('Birinchi universitetlar tekshirilmoqda');
+    t.check(!(await p.page.locator('.wy-result, .wy-uni, .la-example').count()), 'there is something to count or to show');
     await p.sees('Birinchi universitetlar rasmiy sahifalari bilan solishtirilmoqda');
     t.check((await p.page.locator('.la-soon > li').count()) === 24, `${await p.page.locator('.la-soon > li').count()} countries are coming`);
     await p.seesNot(/tasi kiritilgan/);
-    await p.press('Qolgan savollarga javob berish');
+    await p.press('Barcha savollar');
     await p.at('/study/answers');
     await p.open('/');
-    t.check((await told(p)).join() === 'Bakalavr,Hali yo‘q,Maktabni tugatganman', `kept: ${await told(p)}`);
+    await t.until(async () => (await chips(p)).length === 3, `kept: ${await chips(p)}`);
   },
 
-  'with a keyboard the numbers come right after the questions, and a programme is one step': async (t) => {
+  'with a keyboard alone: write, go on to what was understood, and a programme is one step': async (t) => {
     if (t.phone) return;
     const p = await t.guest();
     await p.open('/');
-    await p.page.getByRole('radio', { name: 'Til kursi' }).focus();
-    await p.page.keyboard.press('ArrowRight');
-    t.check((await focused(p)).text !== 'Til kursi' && (await told(p)).length === 1, 'the arrows do not go through the answers');
-    await tell(p, 'Bakalavr');
+    await p.page.locator('.wy textarea').focus();
+    await p.page.keyboard.type('Bakalavrda o‘qimoqchiman, sertifikatim yo‘q');
+    await p.page.keyboard.press('Control+Enter');
     await counted(p);
-    const wanted = await p.page.locator('.la-board a, .la .fr-title').evaluateAll((all) => all.map((x) => x.getAttribute('href')));
-    t.check(wanted[0].startsWith('/study?group=') && wanted.includes('/study/answers') && wanted.filter((x) => x.startsWith('/u/')).length === 3, `the way on: ${wanted}`);
-    await p.page.getByRole('button', { name: 'Javoblarni o‘chirish' }).focus();
-    for (const to of wanted) {
+    await t.until(() => p.page.evaluate(() => document.activeElement?.textContent === 'Biz shuni tushundik'), 'the focus does not follow to what was understood');
+    const seen = [];
+    for (let i = 0; i < 60 && !seen.at(-1)?.startsWith('/u/'); i++) {
       await p.page.keyboard.press('Tab');
-      const at = await focused(p);
-      t.check(at.to === to, `not at ${to}, but at «${at.text}» ${at.to}`);
+      seen.push(await p.page.evaluate(() => document.activeElement.getAttribute('href') ?? document.activeElement.getAttribute('role') ?? document.activeElement.getAttribute('aria-label') ?? document.activeElement.textContent));
     }
+    const at = (x) => seen.findIndex((y) => y.startsWith(x));
+    t.check(at('Sertifikat yo‘q: to‘g‘rilash') === 0 && at('tab') > 0 && at('/u/') > at('tab'), `in this order: ${seen.join(' | ')}`);
+    // The answers of a question are one stop as well.
+    await p.page.locator('.wy-ask input:not(:disabled)').first().focus();
+    if ((await p.page.evaluate(() => document.activeElement.type)) === 'radio') {
+      const at = await p.page.evaluate(() => document.activeElement.closest('label').textContent);
+      await p.page.keyboard.press('ArrowRight');
+      t.check((await p.page.evaluate(() => document.activeElement.closest('label')?.textContent)) !== at && (await p.page.locator('.wy-ask input:checked').count()) === 1, 'the arrows do not go through the answers');
+    }
+    // The levels are one stop, and the arrows go through them.
+    const was = await levels(p);
+    await p.page.locator('.wy-result [role=tab][aria-selected=true]').focus();
+    await p.page.keyboard.press('ArrowRight');
+    t.check((await p.page.locator('.wy-result [role=tab][aria-selected=true]').textContent()) !== 'Bakalavr' && Object.keys(was).length > 1, 'the arrows do not open the next level');
   },
 
   'this device comes first with one way, and the others open below it': web(async (t) => {

@@ -507,7 +507,15 @@ function rest(program: Program, country: Country, i: Intake | null, p: Profile, 
           const gap = p.extra.gap_years ?? (last === null ? null : Math.max(0, Number(start.slice(0, 4)) - last));
           return row.value ? amount('gap', row, 'gap', gap, { most: row.value.max }, s) : vague('gap');
         }
-        case 'work': return row.value ? amount('work', row, 'work', p.extra.work_years, { need: row.value.years }, s) : vague('work');
+        case 'work': {
+          if (!row.value) return vague('work');
+          const c = amount('work', row, 'work', p.extra.work_years, { need: row.value.years }, s);
+          // «After the bachelor's», «in this field»: the years alone do not tell whether theirs are the ones that are meant.
+          if (c.why !== 'fine' || !row.note) return c;
+          const seal = sealOf(s.slug, row.note);
+          const said = p.extra.conditions[seal];
+          return { ...c, seal, ...(said === undefined ? { state: 'ask', why: 'note' } : said ? { why: 'agreed' } : { state: 'lack', why: 'refused' }) };
+        }
         case 'foreign': {
           if (!row.value) return vague('foreign');
           const { citizenship, parents } = p.extra;

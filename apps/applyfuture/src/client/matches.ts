@@ -128,7 +128,7 @@ export interface Chances {
   reload: () => Promise<void>;
 }
 /** What a student has uploaded needs no preparing: the verdict and the list of papers have to say the same. */
-function papersHere(docs: DocInfo[] = []): DocType[] {
+export function papersHere(docs: DocInfo[] = []): DocType[] {
   const today = tashkentToday();
   // A letter written for one place is no letter for another.
   const good = docs.filter((d) => d.part === 'main' && d.status !== 'rejected' && !(d.expires_on && d.expires_on < today) && (d.type === 'language_cert' || !ABOUT.includes(d.type)));

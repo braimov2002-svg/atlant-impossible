@@ -4,6 +4,7 @@
 import { ROUTE_KINDS, type RouteKind } from '../../shared/catalog';
 import { activeKeys, NO_FILTER, unlocks, type Filter, type FilterKey, type Found } from '../../shared/find';
 import type { Group } from '../../shared/judge';
+import { placeOf } from '../../shared/ranking';
 import type { UniversityFound } from '../../shared/standing';
 import { FIELDS, LEVELS, TEACH_LANGS, TESTS, type Country, type Field, type Level, type TeachLang, type TestKey } from '../../shared/names';
 
@@ -100,7 +101,7 @@ export const isWished = (f: Filter, wishes: Filter) => KEYS.every((k) => k === '
 // --- the list ----------------------------------------------------------------
 
 /** What has none comes last. */
-const BY: Record<Sort, (x: Found) => number> = { date: (x) => x.days ?? 1e9, price: (x) => x.price?.min ?? 1e9, rank: (x) => x.university.qs_rank || 1e9 };
+const BY: Record<Sort, (x: Found) => number> = { date: (x) => x.days ?? 1e9, price: (x) => x.price?.min ?? 1e9, rank: (x) => Math.min(placeOf(x.university), 1e9) };
 /** On top of the order they come in, which goes on among equals. */
 export const inOrder = (list: Found[], sort: Sort | '') => (sort ? [...list].sort((a, b) => BY[sort](a) - BY[sort](b)) : list);
 

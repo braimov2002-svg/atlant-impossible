@@ -1,49 +1,32 @@
-// The first page for visitors. It opens with the finder itself: four questions whose answers move the letters
-// at once, counted from the real catalog. Below it, in plain words: how that works, where the data comes from,
+// The first page for visitors. It opens with one large field: whoever tells about themselves gets their whole way,
+// counted from the real catalog. Below it, in plain words: how that works, where the data comes from,
 // which countries there are, what happens with an application, and what people ask.
-import { useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { activeKeys, results, unlocks, wishesOf, type Found, type Results } from '../../shared/find';
+import { useEffect, useMemo, type ReactNode } from 'react';
 import type { Fee, Proof } from '../../shared/catalog';
-import type { Profile } from '../../shared/profile';
-import { askedBy, isDone, NOTHING, ORDER, type Asked } from '../answers/steps';
-import { AutoNote, proofsIn } from '../auto';
+import { emptyProfile } from '../../shared/profile';
+import { AutoNote } from '../auto';
 import { useApp, useFmt, useT } from '../context';
 import '../css/landing.css';
 import { desktop } from '../desktop';
-import { forgetGuest } from '../guest';
-import { Letters } from '../home/letters';
-import { Questions } from '../home/quick';
-import { answers } from '../i18n/answers';
 import { landing } from '../i18n/landing';
 import { inApp } from '../install';
-import { useChances, useHead, usePerson } from '../matches';
+import { useChances, useHead } from '../matches';
 import { Link } from '../router';
 import { useSay } from '../say';
-import { FoundList, FoundRow, programPath } from '../study/row';
+import { programPath } from '../study/row';
 import { GroupLetter, Origin } from '../ui/checks';
-import { Banner, Btn, ErrorLine, Estimate, Flag, Fold, Icon, Skeleton, Tag, useHeading, useCalm } from '../ui/kit';
+import { Banner, Btn, ErrorLine, Flag, Fold, Icon, Skeleton, Tag, useHeading } from '../ui/kit';
 import { Steps } from '../ui/line';
+import { useMyWay, WholeWay } from '../way';
 
 export default function Landing() {
   const { online } = useApp();
   const t = useT(landing);
   const head = useHeading();
-  const { profile, told, tell } = usePerson();
-  // A pressed answer shows at once, the count follows it.
-  const later = useDeferredValue(profile);
-  const { all, error, reload } = useChances(later);
-  const found = useMemo(() => all && results(all, wishesOf(later)), [all, later]);
-  const asked = useMemo(() => (all ? askedBy(all, later) : NOTHING), [all, later]);
-  const open = useMemo(() => new Set(asked.open.keys()), [asked]);
+  const me = useMyWay();
   useEffect(() => {
     document.title = `${t('title')} — ApplyFuture`;
   }, [t]);
-  // Whoever deletes the answers begins again at the first question.
-  const ask = useRef<HTMLDivElement>(null);
-  const [round, setRound] = useState(0);
-  useEffect(() => {
-    if (round) ask.current?.querySelector('input')?.focus();
-  }, [round]);
   return (
     <div className="la">
       <div className="la-finder">
@@ -52,17 +35,10 @@ export default function Landing() {
           <h1 className="la-title" ref={head} tabIndex={-1}>{t('title')}</h1>
           <p className="lead">{t('lead')}</p>
         </header>
-        <div className="la-ask" ref={ask}>
-          <Questions key={round} {...{ tell, all, open }} p={profile} />
-          <p className="la-free">
-            {t('free')} {told && <button type="button" className="link" onClick={() => { forgetGuest(); setRound(round + 1); }}>{t('forget')}</button>}
-          </p>
-        </div>
-        <Board {...{ found, asked, told, error, reload }} empty={all?.length === 0} busy={later !== profile} p={later} />
+        <WholeWay me={me} />
       </div>
-      {told && found && found.total > 0 && <Nearest found={found} />}
       <How />
-      <Trust all={all} />
+      <Trust />
       <Lands />
       <Way />
       {!desktop && !inApp() && (
@@ -77,84 +53,6 @@ export default function Landing() {
         <Btn size="l" to="/study/answers">{t('begin')}</Btn>
       </div>
     </div>
-  );
-}
-
-// --- the letters, and the way on --------------------------------------------
-
-/** On a phone the letters stay at the lower edge while one answers, and come to rest below the questions. */
-function Board({ found, asked, told, error, reload, empty, busy, p }: {
-  found: Results | undefined; asked: Asked; told: boolean; error: unknown; reload: () => Promise<void>; /** No institution has been confirmed yet. */ empty: boolean; busy: boolean; p: Profile;
-}) {
-  const t = useT(landing);
-  const q = useT(answers);
-  const f = useFmt();
-  const { a = [], b = [], c = [], no = [] } = found?.groups ?? {};
-  const failed = !found && !!error;
-  const blank = empty || failed;
-  const lands = new Set([...a, ...b, ...c, ...no].map((x) => x.university.country)).size;
-  const over = t('over', { n: found?.total ?? 0, k: lands });
-  const calm = useCalm(told && found && !empty ? q('tally_sr', { a: a.length, b: b.length, c: c.length }) : '');
-  const done = ORDER.every((s) => isDone(s, p, asked));
-  const list = <Btn kind={done ? 'main' : 'line'} size="l" to="/study">{t('see')}</Btn>;
-  return (
-    <div className="la-board">
-      <h2 className="sr">{t('board')}</h2>
-      {!failed && (
-        <p className="la-over">
-          {empty ? t('first') : !found ? <span className="skeleton" /> : found.total > 0 ? (p.goals.level ? `${f.upper(f.level(p.goals.level))}: ${over}` : over) : t(activeKeys(wishesOf(p)).join() === 'levels' ? 'none_level' : 'none_wishes')}
-        </p>
-      )}
-      <div className={`la-strip${blank ? ' blank' : ''}`}>
-        <Letters {...{ found, blank, busy }} tall />
-        {failed && <div className="la-failed"><ErrorLine error={error} /><Btn kind="line" size="s" icon="arrow-clockwise" onClick={() => void reload()}>{t('retry')}</Btn></div>}
-      </div>
-      <p className="sr" role="status">{calm}</p>
-      <div className="la-said">
-        {empty ? <p>{t('first_text')}</p> : found && found.total > 0 && <Meaning {...{ c, no, told }} />}
-        <div className="la-go">
-          {done && list}
-          <Btn kind={done ? 'line' : 'main'} size="l" to="/study/answers">{t(done ? 'go_change' : told ? 'go_rest' : 'go_all')}</Btn>
-          {!done && !empty && list}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/** What stands behind the numbers: one certificate that would open several, and what still depends on answers. */
-function Meaning({ c, no, told }: { c: Found[]; no: Found[]; told: boolean }) {
-  const t = useT(landing);
-  const f = useFmt();
-  if (!told) return <p>{t('start')}</p>;
-  const [key] = unlocks(c);
-  /** They have had one: only a new one helps. */
-  const again = key && c.some((x) => x.steps.some((s) => s.checks.some((k) => k.why === 'cert_ended' && k.test === key.test)));
-  const waiting = c.filter((x) => x.steps.some((s) => s.kind === 'tell')).length;
-  return (
-    <>
-      <p>
-        {key && `${t(again ? 'unlock_new' : 'unlock', { n: key.count, x: f.result(key.test, key.min).replaceAll(' ', '\u00a0') })} `}
-        {waiting > 0 ? t('waiting', { n: waiting }) : !key && t('settled')}
-      </p>
-      {no.length > 0 && <p><Link className="link" to="/study?group=no">{t('not_now', { n: no.length })}</Link></p>}
-    </>
-  );
-}
-
-/** Three programmes to look at, each at another institution. */
-function Nearest({ found }: { found: Results }) {
-  const t = useT(landing);
-  const { a, b, c } = found.groups;
-  const seen = new Set<number>();
-  const best = [...a, ...b, ...c].filter(({ university: { id } }) => !seen.has(id) && seen.add(id)).slice(0, 3);
-  if (!best.length) return null;
-  return (
-    <Part title={t('nearest')}>
-      <FoundList label={t('nearest')}>{best.map((x) => <FoundRow key={x.university.id} f={x} />)}</FoundList>
-      <AutoNote proofs={proofsIn(best)} />
-      <Estimate />
-    </Part>
   );
 }
 
@@ -181,19 +79,22 @@ function How() {
   );
 }
 
-function Trust({ all }: { all: Found[] | undefined }) {
+function Trust() {
   const t = useT(landing);
   return (
     <Part title={t('trust')}>
       <p className="lead">{t('trust_lead')}</p>
-      <Example all={all} />
+      <Example />
       <ul className="la-list">{(['unknown', 'old', 'wrong'] as const).map((k) => <li key={k}>{t(`trust_${k}`)}</li>)}</ul>
     </Part>
   );
 }
 
+const nobody = emptyProfile();
 /** One real programme with what it asks for and what it costs, each with its page and day; best one where the page leaves something open. */
-function Example({ all }: { all: Found[] | undefined }) {
+function Example() {
+  // It shows a page and its days, not anybody's chances.
+  const { all } = useChances(nobody);
   const t = useT(landing);
   const say = useSay();
   const shown = useMemo(() => {

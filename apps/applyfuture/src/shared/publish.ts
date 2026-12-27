@@ -194,7 +194,8 @@ export function compile(record: CatalogRecord): University {
 /**
  * The institution as the lists need it. Notes are the long part of it: in three languages, and once more for every
  * citizenship with terms of its own. They are read on its page. A note stays where it is itself what is asked for,
- * or where the answer of the person is kept by it (judge.ts: a finished course, some certificates only, a test on the spot).
+ * or where the answer of the person is kept by it (judge.ts: a finished course, some certificates only, a test on the spot, work of a certain kind), and where it says
+ * under which condition no certificate is asked for (ways.ts).
  */
 export function briefOf(u: University): University {
   const bare = <T extends { note?: Text3 }>(list: T[], stays: (x: T) => boolean = () => false): T[] =>
@@ -205,8 +206,8 @@ export function briefOf(u: University): University {
     });
   const terms = (t: Partial<Terms> & Pick<Program, 'unlisted'>): Partial<Terms> =>
     Object.fromEntries(Object.entries({
-      intakes: t.intakes && bare(t.intakes), needs: t.needs && bare(t.needs, (x) => x.kind === 'other' || (x.kind === 'interview' && !x.soft && x.value?.place === 'onsite')),
-      routes: t.routes && bare(t.routes, (x) => (!!x.test && !!TESTS[x.test].course) || !!x.only || x.place === 'onsite'),
+      intakes: t.intakes && bare(t.intakes), needs: t.needs && bare(t.needs, (x) => x.kind === 'other' || x.kind === 'work' || (x.kind === 'interview' && !x.soft && x.value?.place === 'onsite')),
+      routes: t.routes && bare(t.routes, (x) => (!!x.test && !!TESTS[x.test].course) || !!x.only || x.place === 'onsite' || x.kind === 'none'),
       fees: t.fees && bare(t.fees), grants: t.grants && bare(t.grants), docs: t.docs && bare(t.docs), unlisted: t.unlisted && bare(t.unlisted),
     }).filter(([, v]) => v));
   return {

@@ -71,6 +71,13 @@ export const program = dict({
   acc_none: ['{day} holatiga amaldagisi topilmadi', 'На {day} действующей нет', 'None in force on {day}'],
   f_rank: ['Reyting', 'Рейтинг', 'Ranking'],
   rank: ["QS reytingida {n}-o'rin", '{n}-е место в рейтинге QS', 'No.\u00a0{n} in the QS ranking'],
+  rank_leiden: [
+    "Leiden {year}: dunyoda {n}-o'rin ({of} tadan), {country}: {k}-o'rin", 'Leiden {year}: {n}-е место в мире (из {of}), {country}: {k}-е место', 'Leiden {year}: No.\u00a0{n} in the world (of {of}), {country}: No.\u00a0{k}',
+  ],
+  rank_what: [
+    "Bu reyting ilmiy ishlarni o'lchaydi, o'qitish sifatini emas.", 'Этот рейтинг оценивает научные работы, а не качество обучения.', 'This ranking measures research, not the quality of teaching.',
+  ],
+  rank_open_leiden: ['Leiden reytingi sahifasi', 'Страница рейтинга Leiden', 'Page of the Leiden Ranking'],
   rank_open: ['QS reytingi sahifasi', 'Страница рейтинга QS', 'Page of the QS ranking'],
   f_site: ['Rasmiy sayt', 'Официальный сайт', 'Official site'],
   programs: ['Dasturlar', 'Программы', 'Programmes'],

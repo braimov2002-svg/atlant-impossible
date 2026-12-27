@@ -374,6 +374,19 @@ describe('school, marks, money and the rest', () => {
     expect(at({ kind: 'exam', value: { test: 'sat', min: 1200 } })).toEqual(['c', 'lack', 'cert_none']);
     expect(at({ kind: 'exam', value: { test: 'sat', min: 1200 } }, { certs: [{ test: 'ielts', score: 6, date: '2026-10-10' }, { test: 'sat', score: 1200, date: '2026-10-10' }] })).toEqual(['a', 'met', 'cert']);
   });
+  it('work of a certain kind: the years alone are not taken for it, only what the person says of the condition', () => {
+    const note = { en: "Full time, after the bachelor's.", uz: "To'liq stavkada, bakalavrdan keyin.", ru: 'На полную ставку, после бакалавриата.' };
+    const work = { kind: 'work' as const, value: { years: 2 }, note };
+    expect(at(work)).toEqual(['c', 'ask', 'untold']);
+    expect(at(work, { extra: { work_years: 1 } })).toEqual(['c', 'lack', 'below']);
+    expect(at(work, { extra: { work_years: 3 } })).toEqual(['c', 'ask', 'note']);
+    const { seal, have, note: said } = check(go({ needs: [EDU, need(work)] }, me({ extra: { work_years: 3 } })), 'work');
+    expect([typeof seal, have, said]).toEqual(['string', 3, note]);
+    expect(at(work, { extra: { work_years: 3, conditions: { [seal!]: true } } })).toEqual(['a', 'met', 'agreed']);
+    expect(at(work, { extra: { work_years: 3, conditions: { [seal!]: false } } })).toEqual(['c', 'lack', 'refused']);
+    // Whoever agrees has still to have the years.
+    expect(at(work, { extra: { work_years: 1, conditions: { [seal!]: true } } })).toEqual(['c', 'lack', 'below']);
+  });
   it('only for foreigners: citizenship picks the official rule and nothing else', () => {
     const foreign = { kind: 'foreign' as const, value: { parents: true } };
     expect(at(foreign)).toEqual(['a', 'met', 'parents']);

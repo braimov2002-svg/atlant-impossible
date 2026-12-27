@@ -85,6 +85,23 @@ describe('a draft', () => {
     expect((await s.c('POST', '/applications', { university_id: u, program_code: 'bachelor-en' })).status).toBe(404);
   });
 
+  it('its closing day ends by the clock of the university, in Seoul four hours before Tashkent', async () => {
+    const s = await ready();
+    const rounds = [{ term: month(200), close: today, sure: true }];
+    const seoul = await uni({ country: 'KR', programs: [live({ intakes: rounds })] });
+    const begin = async (at: string) => {
+      vi.useFakeTimers({ now: new Date(`${today}T${at}:00Z`), toFake: ['Date'] });
+      try {
+        return await s.c('POST', '/applications', { university_id: seoul, program_code: 'bachelor-en', term: month(200) });
+      } finally {
+        vi.useRealTimers();
+      }
+    };
+    // 21:00 in Tashkent is 01:00 of the next day in Seoul.
+    expect((await begin('16:00')).body.error).toBe('invalid:term');
+    expect((await begin('14:00')).status).toBe(200);
+  });
+
   it('its copy of the program counts among what one connection may write in a day', async () => {
     const [s, managed] = [await person({ email: `s${++n}@example.com` }), await person({ email: `s${++n}@example.com`, manager: staff.id })];
     await env.DB.prepare('DELETE FROM attempts').run();

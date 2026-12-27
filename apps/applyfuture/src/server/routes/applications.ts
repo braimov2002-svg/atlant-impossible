@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
 import type { Program, University } from '../../shared/catalog';
 import { askFor, type Need } from '../../shared/checklist';
-import { addDays, dayOf, tashkentToday } from '../../shared/dates';
+import { addDays, dayOf, tashkentToday, todayIn } from '../../shared/dates';
 import { DOC_TYPES, type DocType } from '../../shared/names';
 import { ownParams } from '../../shared/notify';
 import { aimFor, openIntakes, type Rules } from '../../shared/rounds';
@@ -30,18 +30,21 @@ app.post('/', studentOnly, async (c) => {
   const b = await body(c);
   await limit(db, `apply:${me.id}`, 60, 60);
   const uid = idOf(b.university_id);
-  const row = await first<{ data: string }>(db, 'SELECT data FROM institutions WHERE id = ? AND active = 1', uid);
+  const row = await first<{ data: string; zone: string | null }>(
+    db, 'SELECT n.data, k.time_zone AS zone FROM institutions n LEFT JOIN countries k ON k.code = n.country WHERE n.id = ? AND n.active = 1', uid,
+  );
   const u = parse<University | null>(row?.data, null);
   const studies = (await readStudies(db, [me.id])).get(me.id)!;
   const program = programOf(u, text(b.program_code, 60), studies);
   if (!u || !program) return bad('not_found', 404);
 
-  const today = tashkentToday();
+  // A closing day ends by the university's own clock: in Seoul four hours before Tashkent.
+  const today = todayIn(row?.zone ?? 'Asia/Tashkent');
   const wanted = text(b.term, 7);
   const { rules } = await getSettings(db);
   if (wanted && !openIntakes(program, today, rules).some((i) => i.term === wanted)) bad('invalid:term');
   const term = wanted || aimFor(program, studies, today, rules)?.term || '';
-  const d = datesOf(program, term, rules);
+  const d = datesOf(program, term, rules, today);
   const copy = JSON.stringify(programOf(u, program.code, studies, term));
   await share(c, copy);
   try {

@@ -254,9 +254,27 @@
       "kind": "official",
       "language": "en",
       "seen_at": "2026-12-23"
+    },
+    "wissenschaftsrat": {
+      "url": "https://www.wissenschaftsrat.de/assets/Publikationen/2026/3333-26.pdf",
+      "title": "Wissenschaftsrat: Empfehlungen zur Weiterentwicklung des privaten Hochschulsektors (Drs. 3333-26), Juli 2026",
+      "kind": "register",
+      "language": "de",
+      "seen_at": "2026-12-27"
     }
   },
-  "accreditations": [],
+  "accreditations": [
+    {
+      "body": "Land Bremen: state recognition (as listed by the Wissenschaftsrat)",
+      "source": "wissenschaftsrat",
+      "quote": "Das Bundesland bezieht sich auf den Sitz der staatlichen Anerkennung … Constructor University, Bremen HB 1.695 Reakk. 2008, 10 Jahre",
+      "note": {
+        "en": "In the Science Council's list of private universities of July 2026, with Bremen as the state that recognises it. The Council's own accreditation is from 2008, for 10 years; the list names no newer one.",
+        "uz": "Germaniya Fan kengashining 2026-yil iyuldagi xususiy universitetlar ro'yxatida bor, uni Bremen yeri tan olgan. Kengashning o'z akkreditatsiyasi 2008-yilda 10 yilga berilgan; ro'yxatda yangisi ko'rsatilmagan.",
+        "ru": "Есть в списке частных вузов Научного совета Германии за июль 2026 года; признан землёй Бремен. Аккредитация самого совета дана в 2008 году на 10 лет, более новой в списке нет."
+      }
+    }
+  ],
   "programs": [
     {
       "code": "pre-bachelor-semester",
@@ -452,34 +470,6 @@
           },
           "source": "presem-sheet",
           "quote": "Broadcasting Fee … € 28"
-        },
-        {
-          "kind": "dormitory",
-          "amount_min": 2100,
-          "currency": "EUR",
-          "per": "semester",
-          "year": 2027,
-          "note": {
-            "en": "From this price, for a bed in a room for two. First-year and preparatory students live on campus.",
-            "uz": "Shu narxdan boshlab, ikki kishilik xonadagi joy. Birinchi kurs va tayyorlov talabalari kampusda yashaydi.",
-            "ru": "От этой цены, место в комнате на двоих. Первокурсники и слушатели подготовки живут в кампусе."
-          },
-          "source": "presem-sheet",
-          "quote": "Room (starting at) … € 2,100"
-        },
-        {
-          "kind": "other",
-          "amount_min": 2625,
-          "currency": "EUR",
-          "per": "semester",
-          "year": 2027,
-          "note": {
-            "en": "Meal plan: money to spend in the places to eat on campus.",
-            "uz": "Ovqat puli: kampusdagi oshxonalarda ishlatiladi.",
-            "ru": "Питание: деньги, которые тратят в столовых кампуса."
-          },
-          "source": "presem-sheet",
-          "quote": "Board/Meal Plan … € 2,625"
         },
         {
           "kind": "other",
@@ -757,34 +747,6 @@
           },
           "source": "presem-sheet",
           "quote": "Broadcasting Fee … € 28"
-        },
-        {
-          "kind": "dormitory",
-          "amount_min": 2100,
-          "currency": "EUR",
-          "per": "semester",
-          "year": 2027,
-          "note": {
-            "en": "From this price, for a bed in a room for two. First-year and preparatory students live on campus.",
-            "uz": "Shu narxdan boshlab, ikki kishilik xonadagi joy. Birinchi kurs va tayyorlov talabalari kampusda yashaydi.",
-            "ru": "От этой цены, место в комнате на двоих. Первокурсники и слушатели подготовки живут в кампусе."
-          },
-          "source": "presem-sheet",
-          "quote": "Room (starting at) … € 2,100"
-        },
-        {
-          "kind": "other",
-          "amount_min": 2625,
-          "currency": "EUR",
-          "per": "semester",
-          "year": 2027,
-          "note": {
-            "en": "Meal plan: money to spend in the places to eat on campus.",
-            "uz": "Ovqat puli: kampusdagi oshxonalarda ishlatiladi.",
-            "ru": "Питание: деньги, которые тратят в столовых кампуса."
-          },
-          "source": "presem-sheet",
-          "quote": "Board/Meal Plan … € 2,625"
         },
         {
           "kind": "other",

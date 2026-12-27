@@ -152,9 +152,27 @@
       "kind": "official",
       "language": "en",
       "seen_at": "2026-12-23"
+    },
+    "bayhig": {
+      "url": "https://www.gesetze-bayern.de/Content/Document/BayHIG-1",
+      "title": "Bayerisches Hochschulinnovationsgesetz (BayHIG), Art. 1 Geltungsbereich - BAYERN.RECHT",
+      "kind": "register",
+      "language": "de",
+      "seen_at": "2026-12-27"
     }
   },
-  "accreditations": [],
+  "accreditations": [
+    {
+      "body": "Freistaat Bayern (Bayerisches Hochschulinnovationsgesetz, Art. 1)",
+      "source": "bayhig",
+      "quote": "Staatliche Hochschulen sind: … die Universitäten in Augsburg, Bamberg, Bayreuth, Erlangen-Nürnberg, München, Passau",
+      "note": {
+        "en": "The higher education act of Bavaria counts the university in Passau among the state universities.",
+        "uz": "Bavariya oliy ta'lim qonuni Passaudagi universitetni davlat universitetlari qatorida sanaydi.",
+        "ru": "Закон Баварии о высшей школе называет университет в Пассау среди государственных университетов."
+      }
+    }
+  ],
   "programs": [
     {
       "code": "bachelor-en",

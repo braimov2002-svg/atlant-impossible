@@ -264,9 +264,27 @@
       "kind": "official",
       "language": "en",
       "seen_at": "2026-12-23"
+    },
+    "saechshsg": {
+      "url": "https://www.revosax.sachsen.de/vorschrift/19986",
+      "title": "Sächsisches Hochschulgesetz, § 1 Geltungsbereich - REVOSax Landesrecht Sachsen",
+      "kind": "register",
+      "language": "de",
+      "seen_at": "2026-12-27"
     }
   },
-  "accreditations": [],
+  "accreditations": [
+    {
+      "body": "Freistaat Sachsen (Sächsisches Hochschulgesetz, § 1)",
+      "source": "saechshsg",
+      "quote": "für die folgenden Hochschulen im Freistaat Sachsen (Hochschulen): … die Universitäten … Universität Leipzig … Die Hochschulen sind rechtsfähige Körperschaften des öffentlichen Rechts",
+      "note": {
+        "en": "The higher education act of Saxony names it among the universities it governs, which are bodies under public law.",
+        "uz": "Saksoniya oliy ta'lim qonuni uni o'zi tartibga soladigan universitetlar qatorida nomma-nom keltiradi; ular ommaviy huquq asosidagi tashkilotlardir.",
+        "ru": "Закон Саксонии о высшей школе называет его среди университетов, на которые он распространяется; это учреждения публичного права."
+      }
+    }
+  ],
   "programs": [
     {
       "code": "studienkolleg",

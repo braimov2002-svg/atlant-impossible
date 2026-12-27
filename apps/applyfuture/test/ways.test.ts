@@ -1,6 +1,6 @@
 // The whole way for one person, asked of the facts in catalog/drafts as they would be if every row of them were confirmed.
 import { readdirSync, readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { readDraft } from '../src/shared/facts';
 import { findAll } from '../src/shared/find';
 import { sealOf, type Check } from '../src/shared/judge';
@@ -13,6 +13,9 @@ import { decisive, onCondition, readingOf, WAY_GROUPS, waysFor, type LevelWays, 
 import { demoCatalog, recordOf } from './demo';
 import { NOW } from './people';
 import { sure } from './sample';
+
+// The whole catalogue is judged again for every result a way names: that takes seconds on a slow computer.
+vi.setConfig({ testTimeout: 60_000 });
 
 const folder = (code: string) => new URL(`../catalog/drafts/${code}/`, import.meta.url);
 const universities = ['de', 'it', 'kr'].flatMap((code) =>

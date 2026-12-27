@@ -1,0 +1,1602 @@
+{
+  "slug": "unist",
+  "name": "UNIST (Ulsan National Institute of Science and Technology)",
+  "name_local": "울산과학기술원",
+  "country": "KR",
+  "city": "Ulsan",
+  "kind": "public",
+  "type": "university",
+  "website": "https://www.unist.ac.kr/",
+  "aliases": [
+    "unist",
+    "ulsan national institute of science and technology",
+    "ulsan",
+    "ulsan milliy fan va texnologiya instituti",
+    "юнист",
+    "ульсанский национальный институт науки и технологий",
+    "유니스트",
+    "울산과기원",
+    "울산과학기술원"
+  ],
+  "submit": "portal",
+  "about": {
+    "en": "A state institute of science and technology in Ulsan. Everything is taught in English.",
+    "uz": "Ulsandagi davlat ilm-fan va texnologiya instituti. Hammasi ingliz tilida o'qitiladi.",
+    "ru": "Государственный институт науки и технологий в Ульсане. Всё преподают на английском."
+  },
+  "sources": {
+    "register": {
+      "url": "https://www.korea.kr/common/download.do?fileId=198358744&tblKey=GMN",
+      "title": "교육국제화역량 인증대학 및 유학생 유치‧관리 실태조사 결과: list of certified universities, 12 February 2026 (PDF), p. 9",
+      "kind": "register",
+      "language": "ko",
+      "seen_at": "2026-12-24"
+    },
+    "ug": {
+      "url": "https://admu-intl.unist.ac.kr/admission-eng/admissions/admissions.do?mode=download&articleNo=306812&attachNo=591437",
+      "title": "Fall 2027 Undergraduate Admission Guidelines for International Applicants (PDF)",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-27"
+    },
+    "ug-scholarships": {
+      "url": "https://admu-intl.unist.ac.kr/admission-eng/life/scholarships.do",
+      "title": "Scholarships and tuition, undergraduate",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-27"
+    },
+    "ug-faq": {
+      "url": "https://admu-intl.unist.ac.kr/admission-eng/contact/faq.do",
+      "title": "FAQ, undergraduate admissions",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-27"
+    },
+    "grad": {
+      "url": "https://admg-intl.unist.ac.kr/admg-eng/admission/secondary-electric.do?mode=download&articleNo=285676&attachNo=591666",
+      "title": "Guidelines for 2027 Spring 2nd UNIST Graduate Admissions, for international applicants (PDF)",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-27"
+    },
+    "grad-page": {
+      "url": "https://admg-intl.unist.ac.kr/admg-eng/index.do",
+      "title": "Graduate admissions: steps to apply",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-27"
+    },
+    "grad-faq": {
+      "url": "https://admg-intl.unist.ac.kr/admg-eng/admission/faq.do",
+      "title": "FAQ, graduate admissions",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-27"
+    }
+  },
+  "accreditations": [
+    {
+      "body": "Ministry of Education and Ministry of Justice of the Republic of Korea (IEQAS)",
+      "note": {
+        "en": "Certified by the two ministries to admit and look after international students in degree programmes. It is checked every year and can be withdrawn.",
+        "uz": "Ikki vazirlik xorijiy talabalarni diplom dasturlariga qabul qilish va ular bilan ishlash uchun sertifikat bergan. U har yili tekshiriladi va bekor qilinishi mumkin.",
+        "ru": "Сертифицирован двумя министерствами для приёма и сопровождения иностранных студентов на программах с дипломом. Проверяется ежегодно и может быть отозван."
+      },
+      "source": "register",
+      "quote": "인증대학 – 학위과정(181교) … 울산과학기술원"
+    }
+  ],
+  "programs": [
+    {
+      "code": "bachelor-en",
+      "level": "bachelor",
+      "name": {
+        "en": "Bachelor's in English",
+        "uz": "Ingliz tilidagi bakalavr",
+        "ru": "Бакалавриат на английском"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "engineering",
+        "it",
+        "science",
+        "design",
+        "business"
+      ],
+      "majors": [
+        "Mechanical Engineering",
+        "Materials Science and Engineering",
+        "Energy and Chemical Engineering",
+        "Nuclear Engineering",
+        "Civil, Urban, Earth, and Environmental Engineering",
+        "Design",
+        "Biomedical Engineering",
+        "Industrial Engineering",
+        "Biological Sciences",
+        "Electrical Engineering",
+        "Computer Science and Engineering",
+        "Physics",
+        "Mathematical Sciences",
+        "Chemistry",
+        "Business Administration"
+      ],
+      "method": "portal",
+      "apply_url": "https://studyinkorea.go.kr/",
+      "note": {
+        "en": "You choose Engineering or Business when you apply and your major later. About 50 places.",
+        "uz": "Ariza berishda Engineering yoki Business tanlanadi, mutaxassislik keyinroq. 50 ga yaqin joy.",
+        "ru": "При подаче выбирают Engineering или Business, специальность позже. Около 50 мест."
+      },
+      "source": "ug-faq",
+      "quote": "UNIST operates 100% English lectures in all courses.",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "opens": "2026-12-02",
+          "closes": "2027-01-22",
+          "docs_by": "2027-01-22",
+          "result_on": "2027-05-07",
+          "note": {
+            "en": "Everything has to be uploaded and the fee paid by 16:00 in Korea (12:00 in Tashkent). A payment may take a day to show, so do not wait for the last day. The day of the result may still change. Those admitted pay a deposit from 7 to 18 May 2027; it is not given back, and the guide does not name the sum.",
+            "uz": "Hammasi yuklangan va to'lov qilingan bo'lishi kerak: Koreya vaqti bilan soat 16:00 gacha (Toshkentda 12:00). To'lov ko'rinishiga bir kun ketishi mumkin, oxirgi kunni kutmang. Natija kuni o'zgarishi mumkin. Qabul qilinganlar 2027-yil 7-maydan 18-maygacha depozit to'laydi; u qaytarilmaydi, summasi qo'llanmada aytilmagan.",
+            "ru": "Всё нужно загрузить и оплатить до 16:00 по Корее (12:00 в Ташкенте). Платёж может появиться только через день, не ждите последнего дня. День результата ещё может измениться. Принятые вносят залог с 7 по 18 мая 2027 года; его не возвращают, сумма в правилах не названа."
+          },
+          "source": "ug",
+          "quote": "Dec. 2, 2026 (Wed) 9:00 - … Jan. 22, 2027 (Fri) 16:00 (KST) … May 7, 2027 (Fri) Expected … May 7, 2027 (Fri) - May 18, 2027 (Tue) Deposit Payment"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "school",
+          "expected": true,
+          "term": "2027-09",
+          "note": {
+            "en": "School must be finished before the autumn semester of 2027 begins.",
+            "uz": "Maktab 2027-yil kuzgi semestr boshlanguncha bitirilgan bo'lishi kerak.",
+            "ru": "Школу нужно закончить до начала осеннего семестра 2027 года."
+          },
+          "source": "ug",
+          "quote": "Applicants who have graduated from high school or have attained an equivalent level of education by the beginning of the Fall 2027 semester"
+        },
+        {
+          "kind": "ordinary",
+          "term": "2027-09",
+          "source": "ug",
+          "quote": "Academic credentials earned through GED, homeschooling, or online/distance learning … programs are not recognized."
+        },
+        {
+          "kind": "foreign",
+          "parents": true,
+          "term": "2027-09",
+          "note": {
+            "en": "With a parent who is a Korean citizen you may apply only if you did all your school years outside Korea; then more papers are asked for.",
+            "uz": "Ota yoki onangiz Koreya fuqarosi bo'lsa, faqat maktabning hamma yillarini Koreyadan tashqarida o'qigan bo'lsangiz topshirasiz; unda qo'shimcha hujjatlar so'raladi.",
+            "ru": "Если один из родителей гражданин Кореи, подать можно, только если вся школа пройдена вне Кореи; тогда просят больше документов."
+          },
+          "source": "ug",
+          "quote": "For applicants with Foreign Citizenship: Neither of the applicant’s parents is a Korean citizen. … The applicant must have completed his or … her entire elementary, middle, and high school education outside of Korea"
+        },
+        {
+          "kind": "contest",
+          "term": "2027-09",
+          "note": {
+            "en": "The papers and the interview count half each, so meeting the conditions alone does not give a place.",
+            "uz": "Hujjatlar va suhbat teng yarmidan hisoblanadi, shuning uchun shartlarga to'g'ri kelishning o'zi joy bermaydi.",
+            "ru": "Документы и собеседование дают по половине оценки, поэтому одного соответствия условиям для места мало."
+          },
+          "source": "ug",
+          "quote": "The document screening evaluation involves a comprehensive assessment of the applicant's … academic abilities, study plans, potential for growth, and personal qualities"
+        },
+        {
+          "kind": "interview",
+          "mandatory": false,
+          "place": "online",
+          "term": "2027-09",
+          "note": {
+            "en": "Online, or in person if UNIST finds it necessary, between 29 March and 9 April 2027, only for those who pass the paper stage; it may be left out. The day you are given cannot be changed.",
+            "uz": "Onlayn (UNIST zarur deb bilsa, yuzma-yuz), 2027-yil 29-mart va 9-aprel orasida, faqat hujjatlar bosqichidan o'tganlar uchun; o'tkazilmasligi ham mumkin. Belgilangan kunni o'zgartirib bo'lmaydi.",
+            "ru": "Онлайн (если UNIST сочтёт нужным, лично), между 29 марта и 9 апреля 2027 года, только для прошедших отбор по документам; его могут и не проводить. Назначенный день изменить нельзя."
+          },
+          "source": "ug",
+          "quote": "Interviews will be conducted online. If necessary, in-person interviews may also be conducted … on-site. … If necessary, the interview evaluation may be omitted."
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 0,
+          "max_months": 24,
+          "term": "2027-09",
+          "note": {
+            "en": "The guide names no lowest score. The test must be from 22 January 2025 or later. Citizens of the USA, Canada, the UK, Australia, New Zealand and Ireland need none.",
+            "uz": "Qo'llanmada eng past ball aytilmagan. Test 2025-yil 22-yanvarda yoki undan keyin topshirilgan bo'lishi kerak. AQSh, Kanada, Buyuk Britaniya, Avstraliya, Yangi Zelandiya va Irlandiya fuqarolariga kerak emas.",
+            "ru": "Минимальный балл в правилах не назван. Тест должен быть сдан 22 января 2025 года или позже. Гражданам США, Канады, Великобритании, Австралии, Новой Зеландии и Ирландии он не нужен."
+          },
+          "source": "ug",
+          "quote": ":TOEFL(Code:8807), IELTS, TEPS, TOEIC … Only English proficiency test scores obtained within two years of the online application deadline … will be accepted."
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 0,
+          "max_months": 24,
+          "term": "2027-09",
+          "note": {
+            "en": "The guide names no lowest score. The test must be from 22 January 2025 or later. Citizens of the USA, Canada, the UK, Australia, New Zealand and Ireland need none.",
+            "uz": "Qo'llanmada eng past ball aytilmagan. Test 2025-yil 22-yanvarda yoki undan keyin topshirilgan bo'lishi kerak. AQSh, Kanada, Buyuk Britaniya, Avstraliya, Yangi Zelandiya va Irlandiya fuqarolariga kerak emas.",
+            "ru": "Минимальный балл в правилах не назван. Тест должен быть сдан 22 января 2025 года или позже. Гражданам США, Канады, Великобритании, Австралии, Новой Зеландии и Ирландии он не нужен."
+          },
+          "source": "ug",
+          "quote": ":TOEFL(Code:8807), IELTS, TEPS, TOEIC … Only English proficiency test scores obtained within two years of the online application deadline … will be accepted."
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 1,
+          "max_months": 24,
+          "term": "2027-09",
+          "note": {
+            "en": "The guide names no lowest score. The test must be from 22 January 2025 or later. Citizens of the USA, Canada, the UK, Australia, New Zealand and Ireland need none.",
+            "uz": "Qo'llanmada eng past ball aytilmagan. Test 2025-yil 22-yanvarda yoki undan keyin topshirilgan bo'lishi kerak. AQSh, Kanada, Buyuk Britaniya, Avstraliya, Yangi Zelandiya va Irlandiya fuqarolariga kerak emas.",
+            "ru": "Минимальный балл в правилах не назван. Тест должен быть сдан 22 января 2025 года или позже. Гражданам США, Канады, Великобритании, Австралии, Новой Зеландии и Ирландии он не нужен."
+          },
+          "source": "ug",
+          "quote": ":TOEFL(Code:8807), IELTS, TEPS, TOEIC … Only English proficiency test scores obtained within two years of the online application deadline … will be accepted."
+        },
+        {
+          "kind": "certificate",
+          "test": "teps",
+          "min_total": 0,
+          "max_months": 24,
+          "term": "2027-09",
+          "note": {
+            "en": "The guide names no lowest score. The test must be from 22 January 2025 or later. Citizens of the USA, Canada, the UK, Australia, New Zealand and Ireland need none.",
+            "uz": "Qo'llanmada eng past ball aytilmagan. Test 2025-yil 22-yanvarda yoki undan keyin topshirilgan bo'lishi kerak. AQSh, Kanada, Buyuk Britaniya, Avstraliya, Yangi Zelandiya va Irlandiya fuqarolariga kerak emas.",
+            "ru": "Минимальный балл в правилах не назван. Тест должен быть сдан 22 января 2025 года или позже. Гражданам США, Канады, Великобритании, Австралии, Новой Зеландии и Ирландии он не нужен."
+          },
+          "source": "ug",
+          "quote": ":TOEFL(Code:8807), IELTS, TEPS, TOEIC … Only English proficiency test scores obtained within two years of the online application deadline … will be accepted."
+        },
+        {
+          "kind": "certificate",
+          "test": "toeic",
+          "min_total": 10,
+          "max_months": 24,
+          "term": "2027-09",
+          "note": {
+            "en": "The guide names no lowest score. The test must be from 22 January 2025 or later. Citizens of the USA, Canada, the UK, Australia, New Zealand and Ireland need none.",
+            "uz": "Qo'llanmada eng past ball aytilmagan. Test 2025-yil 22-yanvarda yoki undan keyin topshirilgan bo'lishi kerak. AQSh, Kanada, Buyuk Britaniya, Avstraliya, Yangi Zelandiya va Irlandiya fuqarolariga kerak emas.",
+            "ru": "Минимальный балл в правилах не назван. Тест должен быть сдан 22 января 2025 года или позже. Гражданам США, Канады, Великобритании, Австралии, Новой Зеландии и Ирландии он не нужен."
+          },
+          "source": "ug",
+          "quote": ":TOEFL(Code:8807), IELTS, TEPS, TOEIC … Only English proficiency test scores obtained within two years of the online application deadline … will be accepted."
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "currency": "KRW",
+          "per": "semester",
+          "note": {
+            "en": "The page prints 3,316,500 won for engineering and 2,795,500 won for business and does not say for what time. Each student's first term is free; the free places after that depend on grades. Ask UNIST what a student outside the scholarship pays.",
+            "uz": "Sahifada muhandislik uchun 3 316 500 von, biznes uchun 2 795 500 von yozilgan, qaysi muddat uchunligi aytilmagan. Har bir talabaning birinchi semestri bepul, keyingisi baholarga bog'liq. Stipendiyasiz talaba qancha to'lashini UNISTdan so'rang.",
+            "ru": "На странице стоит 3 316 500 вон для инженерии и 2 795 500 вон для бизнеса, но не сказано, за какой срок. Первый семестр у каждого студента бесплатный, дальше всё зависит от оценок. Спросите UNIST, сколько платит студент без стипендии."
+          },
+          "source": "ug-scholarships",
+          "said": false
+        },
+        {
+          "kind": "application",
+          "amount_min": 50000,
+          "currency": "KRW",
+          "per": "once",
+          "term": "2027-09",
+          "note": {
+            "en": "Paid on the same site. The application counts only after the payment.",
+            "uz": "O'sha saytda to'lanadi. Ariza faqat to'lovdan keyin qabul qilingan hisoblanadi.",
+            "ru": "Платят на том же сайте. Заявка считается поданной только после оплаты."
+          },
+          "source": "ug",
+          "quote": "Application fee: 50,000 KRW … (The fee is non-refundable and cannot be waived.)"
+        },
+        {
+          "kind": "insurance",
+          "amount_min": 75000,
+          "currency": "KRW",
+          "per": "month",
+          "note": {
+            "en": "You pay it and UNIST gives it back when you show the receipt.",
+            "uz": "Uni to'laysiz, kvitansiyani ko'rsatsangiz, UNIST qaytarib beradi.",
+            "ru": "Вы платите, а UNIST возвращает деньги по квитанции."
+          },
+          "source": "ug-scholarships",
+          "quote": "National Health Insurance | 75,000KRW a month | All undergraduate students | The amount paid will be refunded from UNIST with submission of payment proof"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Tuition waiver",
+            "uz": "O'qish pulidan ozod qilish",
+            "ru": "Освобождение от платы"
+          },
+          "covers": "full",
+          "note": {
+            "en": "The first term is free for all new students, the second with 12 credits and an average of 2.0. Later a full waiver needs 12 credits and an average of 2.7 in the term before, half of it 12 credits and 2.0. The guide also speaks of places without a scholarship above the 50.",
+            "uz": "Birinchi semestr hamma yangi talabaga bepul, ikkinchisi 12 kredit va o'rtacha 2.0 bilan. Keyin to'liq ozod bo'lish uchun oldingi semestrda 12 kredit va o'rtacha 2.7, yarmi uchun 12 kredit va 2.0 kerak. Qo'llanmada 50 tadan tashqari stipendiyasiz joylar ham aytilgan.",
+            "ru": "Первый семестр бесплатный для всех новичков, второй при 12 кредитах и среднем 2.0. Дальше для полного освобождения нужны 12 кредитов и средний 2.7 за прошлый семестр, для половины 12 кредитов и 2.0. В правилах упомянуты и места без стипендии сверх 50."
+          },
+          "source": "ug-scholarships",
+          "quote": "Tuition Fees | Fully waived | [In the previous term] … Acquired credits: 12 … GPA: 2.7 or above … All Freshmen gets full scholarship in their 1st term … Half waived"
+        },
+        {
+          "name": {
+            "en": "Living scholarship: Gold, Silver or Global Dream",
+            "uz": "Yashash stipendiyasi: Gold, Silver yoki Global Dream",
+            "ru": "Стипендия на жизнь: Gold, Silver или Global Dream"
+          },
+          "note": {
+            "en": "Money to live on: 630,000, 330,000 or 130,000 won a month, with two meals a day during the semester. UNIST decides which one you get; you do not apply for it. Later it depends on your average.",
+            "uz": "Yashash uchun pul: oyiga 630 000, 330 000 yoki 130 000 von, semestr davomida kuniga ikki mahal ovqat bilan. Qaysi birini berishni UNIST hal qiladi, alohida ariza yo'q. Keyin o'rtacha bahoga bog'liq.",
+            "ru": "Деньги на жизнь: 630 000, 330 000 или 130 000 вон в месяц и двухразовое питание в течение семестра. Какую дать, решает UNIST, отдельно не подают. Дальше она зависит от среднего балла."
+          },
+          "source": "ug-scholarships",
+          "quote": "Global Uni-Star Scholarship [Gold] | 630,000KRW … a month … with meals … Global Uni-Star Scholarship [Silver] | 330,000KRW … Global Dream Scholarship | 130,000KRW"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "application_form",
+          "term": "2027-09",
+          "note": {
+            "en": "Filled in on studyinkorea.go.kr. All required papers go up as one PDF, the extra ones as a second.",
+            "uz": "studyinkorea.go.kr saytida to'ldiriladi. Shart hujjatlar bitta PDF, qo'shimchalari ikkinchi PDF qilib yuklanadi.",
+            "ru": "Заполняют на studyinkorea.go.kr. Обязательные документы загружают одним PDF, дополнительные вторым."
+          },
+          "source": "ug",
+          "quote": "The ‘Personal Statement and Study Plan’ must be completed directly through the online … application system."
+        },
+        {
+          "type": "motivation",
+          "term": "2027-09",
+          "note": {
+            "en": "Four questions, answered in English inside the form.",
+            "uz": "To'rtta savol, arizaning ichida ingliz tilida javob beriladi.",
+            "ru": "Четыре вопроса, отвечают на английском прямо в форме."
+          },
+          "source": "ug",
+          "quote": "The ‘Personal Statement and Study Plan’ must be completed directly through the online … application system."
+        },
+        {
+          "type": "school_transcript",
+          "apostille": "after",
+          "translate": [
+            "en"
+          ],
+          "original": "after",
+          "term": "2027-09",
+          "note": {
+            "en": "The last three years; two if high school in your country lasts two. In English or with a notarised translation. After admission it is sent with an apostille.",
+            "uz": "Oxirgi uch yil; davlatingizda yuqori bosqich ikki yil bo'lsa, ikki yil. Ingliz tilida yoki notarial tarjima bilan. Qabuldan keyin apostil bilan yuboriladi.",
+            "ru": "За последние три года; если старшая школа в стране длится два года, за два. На английском или с нотариальным переводом. После зачисления его отправляют с апостилем."
+          },
+          "source": "ug",
+          "quote": "High school transcript (Recent 3 years) … Original or certified copy … Any document in another language must be … accompanied by a notarized English translation. … an apostilled (or legalized) high school diploma, transcript"
+        },
+        {
+          "type": "school_diploma",
+          "apostille": "after",
+          "translate": [
+            "en"
+          ],
+          "original": "after",
+          "term": "2027-09",
+          "note": {
+            "en": "Before you finish: a certificate that says when you will, with the seal of the head of the school. After admission the diploma is sent with an apostille.",
+            "uz": "Bitirishdan oldin: qachon tugatishingiz yozilgan, direktor muhri bilan tasdiqlangan ma'lumotnoma. Qabuldan keyin attestat apostil bilan yuboriladi.",
+            "ru": "До выпуска: справка о том, когда вы заканчиваете, с печатью директора. После зачисления аттестат отправляют с апостилем."
+          },
+          "source": "ug",
+          "quote": "Certificate of expected graduation with Principal's … official seal … All admitted applicants must submit an apostilled (or legalized) high school diploma"
+        },
+        {
+          "type": "language_cert",
+          "term": "2027-09",
+          "source": "ug",
+          "quote": "An official English test report must be included in the … required PDF"
+        },
+        {
+          "type": "passport",
+          "term": "2027-09",
+          "note": {
+            "en": "An ID card will do as well.",
+            "uz": "ID-karta ham bo'ladi.",
+            "ru": "Подойдёт и ID-карта."
+          },
+          "source": "ug",
+          "quote": "Copy of the applicant's passport or national ID card … (Indicating their nationality)"
+        },
+        {
+          "type": "parents_passport",
+          "term": "2027-09",
+          "source": "ug",
+          "quote": "Copy of both parents' passports or official … documents indicating their nationalities"
+        },
+        {
+          "type": "birth_certificate",
+          "translate": [
+            "en"
+          ],
+          "term": "2027-09",
+          "note": {
+            "en": "For example a birth certificate, with a notarised English translation.",
+            "uz": "Masalan, tug'ilganlik haqidagi guvohnoma, inglizcha notarial tarjimasi bilan.",
+            "ru": "Например, свидетельство о рождении с нотариальным переводом на английский."
+          },
+          "source": "ug",
+          "quote": "Official document specifying parent-child … relationship"
+        },
+        {
+          "type": "other",
+          "required": false,
+          "term": "2027-09",
+          "note": {
+            "en": "If you have them: up to five school awards, results of a national exam, SAT, ACT, IB, A-Level or TOPIK, and a profile of your school.",
+            "uz": "Bo'lsa: beshtagacha maktab mukofoti, davlat imtihoni, SAT, ACT, IB, A-Level yoki TOPIK natijalari va maktab haqida ma'lumot.",
+            "ru": "Если есть: до пяти школьных наград, результаты государственного экзамена, SAT, ACT, IB, A-Level или TOPIK и сведения о школе."
+          },
+          "source": "ug",
+          "quote": "Awards obtained during high school (Up to 5 certificates) … High School Graduation Examination or College Entrance Examination … Standardized official test score report (IB, GCE A-Level, SAT, ACT etc) … High school introduction/profile(s)"
+        }
+      ]
+    },
+    {
+      "code": "master-en",
+      "level": "master",
+      "name": {
+        "en": "Master's in English",
+        "uz": "Ingliz tilidagi magistratura",
+        "ru": "Магистратура на английском"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "engineering",
+        "it",
+        "science",
+        "design",
+        "business",
+        "health"
+      ],
+      "majors": [
+        "Mechanical Engineering",
+        "Materials Science and Engineering",
+        "Energy and Chemical Engineering",
+        "Nuclear Engineering",
+        "Urban Infrastructure Engineering",
+        "Water-Energy Nexus",
+        "Disaster Management Engineering",
+        "Environmental Science Engineering",
+        "Carbon Neutrality",
+        "Design",
+        "Biomedical Engineering",
+        "Industrial Engineering",
+        "Health Science and Technology",
+        "Health Innovation and Entrepreneurship",
+        "Artificial Intelligence",
+        "Electrical Engineering",
+        "Computer Science and Engineering",
+        "Physics",
+        "Applied Physics",
+        "Mathematical Sciences",
+        "Chemistry",
+        "Biological Sciences",
+        "Management Engineering"
+      ],
+      "method": "portal",
+      "apply_url": "https://admg-intl.unist.ac.kr/admg-eng/index.do",
+      "note": {
+        "en": "The conditions are those of the guide for March 2027; the one for September is not out. Semiconductor Materials and Devices takes no foreigners.",
+        "uz": "Shartlar 2027-yil mart qo'llanmasidan; sentabrniki hali chiqmagan. Semiconductor Materials and Devices chet elliklarni olmaydi.",
+        "ru": "Условия из правил на март 2027 года; на сентябрь их ещё нет. Semiconductor Materials and Devices иностранцев не берёт."
+      },
+      "source": "grad-faq",
+      "quote": "All courses at UNIST are conducted in English.",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "note": {
+            "en": "No days are published yet. The page says only that for an autumn start the paper stage is decided around late April and the interview is around late May, so the form opens before that: look at the site from February.",
+            "uz": "Sanalar hali e'lon qilinmagan. Sahifada faqat kuzgi qabulda hujjatlar bosqichi aprel oxirida, suhbat may oxirida bo'lishi aytilgan, demak ariza undan oldin ochiladi: fevraldan saytni kuzating.",
+            "ru": "Дни ещё не опубликованы. На странице сказано только, что для осеннего набора отбор по документам решают примерно в конце апреля, а собеседование в конце мая, значит, приём откроется раньше: следите за сайтом с февраля."
+          },
+          "source": "grad-page",
+          "said": false
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "expected": true,
+          "note": {
+            "en": "The degree must be there by the first day of classes. From the guide for March 2027, whose round is closed.",
+            "uz": "Diplom darslarning birinchi kunigacha bo'lishi kerak. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Диплом нужен к первому дню занятий. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Applicants who hold a bachelor’s degree or are expected to receive a bachelor’s degree by the first day of class"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "You do not choose Health Innovation and Entrepreneurship, or you have a medical doctor's degree. From the guide for March 2027, whose round is closed.",
+            "uz": "Siz Health Innovation and Entrepreneurship ni tanlamaysiz yoki shifokor diplomingiz bor. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Вы не выбираете Health Innovation and Entrepreneurship или у вас диплом врача. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "“Health Innovation and Entrepreneurship” major only accepts “Medical Doctor (or Equivalent) Degree”"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "You have no job, or you leave it before classes begin, or you study without a UNIST or government scholarship. From the guide for March 2027, whose round is closed.",
+            "uz": "Ishlamaysiz yoki darslar boshlanguncha ishdan bo'shaysiz yoki UNIST va davlat stipendiyasisiz o'qiysiz. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Вы не работаете, или уволитесь до начала занятий, или учитесь без стипендии UNIST и государства. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Applicants who are currently employed can apply … this category in case they resign before the first day … of class. (If they fail to resign, admission offers will … be withdrawn.)"
+        },
+        {
+          "kind": "contest",
+          "note": {
+            "en": "Papers first, then the interview: meeting the conditions alone does not give a place. From the guide for March 2027, whose round is closed.",
+            "uz": "Avval hujjatlar, keyin suhbat: shartlarga to'g'ri kelishning o'zi joy bermaydi. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Сначала документы, потом собеседование: одного соответствия условиям для места мало. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Evaluating the applicant’s potential, knowledge in field based on the submitted … documents"
+        },
+        {
+          "kind": "interview",
+          "note": {
+            "en": "For everybody who passes the paper stage, online or in person. Whoever misses it is out. From the guide for March 2027, whose round is closed.",
+            "uz": "Hujjatlar bosqichidan o'tganlarning hammasi uchun, onlayn yoki yuzma-yuz. Kelmagan chiqariladi. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Для всех, кто прошёл отбор по документам, онлайн или лично. Кто пропустит, выбывает. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Interview may be conducted online or face-to-face. … fail to attend Stage 2(Interview) will be disqualified"
+        },
+        {
+          "kind": "funds",
+          "amount": 13000,
+          "currency": "USD",
+          "mandatory": false,
+          "term": "2027-03",
+          "note": {
+            "en": "Only for those who study without a UNIST or government scholarship, after admission. From the guide for March 2027, whose round is closed.",
+            "uz": "Faqat UNIST va davlat stipendiyasisiz o'qiydiganlar uchun, qabuldan keyin. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Только для тех, кто учится без стипендии UNIST и государства, после зачисления. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "[Candidates who select Other scholarship] … More than 13,000 USD"
+        },
+        {
+          "kind": "funds",
+          "amount": 5500,
+          "currency": "USD",
+          "mandatory": false,
+          "term": "2027-03",
+          "note": {
+            "en": "Only for Management Engineering, after admission. From the guide for March 2027, whose round is closed.",
+            "uz": "Faqat Management Engineering uchun, qabuldan keyin. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Только для Management Engineering, после зачисления. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "[Only for Management Engineering Candidates] … Master’s / Master’s-Ph.D. Integrated: More than 5,500 USD"
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 0,
+          "max_months": 24,
+          "only": true,
+          "note": {
+            "en": "No lowest score is named. IELTS Academic, also taken online; IELTS Indicator does not count, and neither does Duolingo. From the guide for March 2027, whose round is closed.",
+            "uz": "Eng past ball aytilmagan. IELTS Academic, onlayn topshirilgani ham; IELTS Indicator va Duolingo o'tmaydi. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Минимальный балл не назван. IELTS Academic, в том числе онлайн; IELTS Indicator и Duolingo не подходят. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Acceptable list of EPSR : TOEIC, TOEIC S/W, TOEFL(Code: 8807), IELTS, TEPS(New TEPS), G-TELP, OPIc … The test date shall be within 2 years of the online application deadline. … Institutional or self-administered test(e.g., Duolingo English Test, IELTS Indicator) are not accepted"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 0,
+          "max_months": 24,
+          "note": {
+            "en": "No lowest score is named. The Home Edition counts. From the guide for March 2027, whose round is closed.",
+            "uz": "Eng past ball aytilmagan. Home Edition ham o'tadi. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Минимальный балл не назван. Home Edition подходит. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Acceptable list of EPSR : TOEIC, TOEIC S/W, TOEFL(Code: 8807), IELTS, TEPS(New TEPS), G-TELP, OPIc … The test date shall be within 2 years of the online application deadline."
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 1,
+          "max_months": 24,
+          "note": {
+            "en": "No lowest score is named. The Home Edition counts. From the guide for March 2027, whose round is closed.",
+            "uz": "Eng past ball aytilmagan. Home Edition ham o'tadi. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Минимальный балл не назван. Home Edition подходит. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Acceptable list of EPSR : TOEIC, TOEIC S/W, TOEFL(Code: 8807), IELTS, TEPS(New TEPS), G-TELP, OPIc … The test date shall be within 2 years of the online application deadline."
+        },
+        {
+          "kind": "certificate",
+          "test": "toeic",
+          "min_total": 10,
+          "max_months": 24,
+          "note": {
+            "en": "No lowest score is named. TOEIC Speaking and Writing, G-TELP and OPIc count as well. From the guide for March 2027, whose round is closed.",
+            "uz": "Eng past ball aytilmagan. TOEIC Speaking va Writing, G-TELP va OPIc ham o'tadi. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Минимальный балл не назван. Подходят и TOEIC Speaking and Writing, G-TELP и OPIc. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Acceptable list of EPSR : TOEIC, TOEIC S/W, TOEFL(Code: 8807), IELTS, TEPS(New TEPS), G-TELP, OPIc … The test date shall be within 2 years of the online application deadline."
+        },
+        {
+          "kind": "certificate",
+          "test": "teps",
+          "min_total": 0,
+          "max_months": 24,
+          "note": {
+            "en": "No lowest score is named. From the guide for March 2027, whose round is closed.",
+            "uz": "Eng past ball aytilmagan. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Минимальный балл не назван. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Acceptable list of EPSR : TOEIC, TOEIC S/W, TOEFL(Code: 8807), IELTS, TEPS(New TEPS), G-TELP, OPIc … The test date shall be within 2 years of the online application deadline."
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "note": {
+            "en": "A certificate from your university that the bachelor's or a higher degree was taught in English. No test is needed either if you are a citizen of, or finished a bachelor's or higher in person in, the UK, the USA, Canada, Australia, New Zealand, Ireland, Malta or one of the Caribbean states on the list. From the guide for March 2027, whose round is closed.",
+            "uz": "Universitetingizdan bakalavr yoki undan yuqori daraja ingliz tilida o'qitilgani haqida ma'lumotnoma. Buyuk Britaniya, AQSH, Kanada, Avstraliya, Yangi Zelandiya, Irlandiya, Malta yoki ro'yxatdagi Karib davlatlari fuqarolariga va u yerda bakalavr yoki undan yuqori darajani joyida o'qib tugatganlarga ham test kerak emas. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Справка вуза о том, что бакалавриат или более высокая степень были на английском. Тест не нужен и гражданам Великобритании, США, Канады, Австралии, Новой Зеландии, Ирландии, Мальты и карибских стран из списка, и тем, кто очно закончил там бакалавриат или выше. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "f you submit a certificate issued from the university that notes your study’s(Bachelor degree or higher) medium of instruction is … English … f you have physically studied and completed a Bachelor Degree or higher from the university in the country list below"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 3840000,
+          "currency": "KRW",
+          "per": "semester",
+          "note": {
+            "en": "Both the government and the UNIST scholarship pay it. Only those who study without them pay it themselves. From the guide for March 2027, whose round is closed.",
+            "uz": "Uni davlat va UNIST stipendiyalari to'laydi. Faqat ularsiz o'qiydiganlar o'zi to'laydi. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Её покрывают и государственная, и стипендия UNIST. Сами платят только те, кто учится без них. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Full tuition support (Amount: 3,840,000 KRW per semester)"
+        },
+        {
+          "kind": "application",
+          "amount_min": 50000,
+          "currency": "KRW",
+          "per": "once",
+          "note": {
+            "en": "It is not given back. From the guide for March 2027, whose round is closed.",
+            "uz": "Qaytarilmaydi. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Не возвращается. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Foreign Nationality: 50,000 KRW"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Government scholarship",
+            "uz": "Davlat stipendiyasi",
+            "ru": "Государственная стипендия"
+          },
+          "covers": "full",
+          "term": "2027-03",
+          "note": {
+            "en": "No tuition and at least 800,000 won a month (240,000 in Management Engineering). UNIST decides after admission who gets this one and who the UNIST one. From the guide for March 2027, whose round is closed.",
+            "uz": "O'qish puli yo'q va oyiga kamida 800 000 von (Management Engineering da 240 000). Kimga buni, kimga UNISTnikini berishni qabuldan keyin UNIST hal qiladi. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Без платы за учёбу и не меньше 800 000 вон в месяц (в Management Engineering 240 000). Кому дать её, а кому стипендию UNIST, вуз решает после зачисления. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Full tuition support (Amount: 3,840,000 KRW per semester) … Master’s: More than 9,600,000 KRW annually (800,000 KRW monthly)"
+        },
+        {
+          "name": {
+            "en": "UNIST scholarship",
+            "uz": "UNIST stipendiyasi",
+            "ru": "Стипендия UNIST"
+          },
+          "covers": "full",
+          "term": "2027-03",
+          "note": {
+            "en": "You pay the tuition first and get it back during the semester with the stipend: together at least 17,280,000 won a year (less in Management Engineering). From the guide for March 2027, whose round is closed.",
+            "uz": "O'qish pulini avval o'zingiz to'laysiz, semestr davomida stipendiya bilan qaytariladi: birga yiliga kamida 17 280 000 von (Management Engineering da kamroq). 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Сначала вы платите за учёбу сами, в течение семестра деньги возвращают вместе со стипендией: всего не меньше 17 280 000 вон в год (в Management Engineering меньше). Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Full tuition support-reimbursed through stipend … Final candidates will pay the tuition out of their pockets … Master’s: More than 17,280,000 KRW annually"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "application_form",
+          "note": {
+            "en": "Filled in on the application site from a computer, not a phone, and uploaded with all papers as one PDF of up to 32 MB, together with the checklist (Form 1). From the guide for March 2027, whose round is closed.",
+            "uz": "Ariza saytida kompyuterda (telefonda emas) to'ldiriladi va hamma hujjat, jumladan ro'yxat (Form 1) bilan 32 MB gacha bitta PDF qilib yuklanadi. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Заполняют на сайте с компьютера, не с телефона, и загружают со всеми документами и списком (Form 1) одним PDF до 32 МБ. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Complete the ‘Application Form’, ‘Study Plan and Personal Statement’, ‘Check List of Documents’."
+        },
+        {
+          "type": "motivation",
+          "note": {
+            "en": "On Form 2 of UNIST. From the guide for March 2027, whose round is closed.",
+            "uz": "UNISTning Form 2 shaklida. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "На бланке Form 2 UNIST. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Study Plan and Personal Statement ○ ○ ○ UNIST Form 2"
+        },
+        {
+          "type": "uni_diploma",
+          "apostille": "after",
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "original": "after",
+          "note": {
+            "en": "Of the bachelor's; before graduation a certificate that says when you finish. After admission it is sent with an apostille. That certificate may not be older than two months on the first day of applications. From the guide for March 2027, whose round is closed.",
+            "uz": "Bakalavrniki; bitirishdan oldin qachon tugatishingiz haqida ma'lumotnoma. Qabuldan keyin apostil bilan yuboriladi. Bu ma'lumotnoma ariza qabuli boshlangan kunda ikki oydan eski bo'lmasligi kerak. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Бакалавра; до выпуска справка о том, когда вы заканчиваете. После зачисления его отправляют с апостилем. Этой справке в первый день приёма должно быть не больше двух месяцев. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "English Version: Submit both Transcript & Certificate of Expected Graduate OR Certificate of … Overseas … [Original form-Copy is prohibited] Apostille or Embassy-verified version of Final … Document Issue Date: Within 2 months from the start of the application period"
+        },
+        {
+          "type": "uni_transcript",
+          "apostille": "after",
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "original": "after",
+          "note": {
+            "en": "From every university you attended. From the guide for March 2027, whose round is closed.",
+            "uz": "O'qigan har bir universitetingizdan. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Из каждого вуза, где вы учились. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Transfer students must submit all attended universities transcripts. … please submit a notarized English(or Korean) translated version"
+        },
+        {
+          "type": "language_cert",
+          "note": {
+            "en": "Or the certificate that your degree was in English. From the guide for March 2027, whose round is closed.",
+            "uz": "Yoki diplomingiz ingliz tilida bo'lgani haqidagi ma'lumotnoma. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Или справка о том, что ваш диплом был на английском. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "English Proficiency Score Report … (Foreign Nationality)"
+        },
+        {
+          "type": "other",
+          "required": false,
+          "note": {
+            "en": "If you have them: papers that show your achievements. From the guide for March 2027, whose round is closed.",
+            "uz": "Bo'lsa: yutuqlaringizni ko'rsatadigan hujjatlar. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Если есть: документы о ваших достижениях. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "9 Proof of Excellence △ △ △ Optional"
+        },
+        {
+          "type": "bank_statement",
+          "required": false,
+          "later": true,
+          "original": "after",
+          "note": {
+            "en": "Only for Management Engineering and for those without a UNIST or government scholarship; in your own name, in English. From the guide for March 2027, whose round is closed.",
+            "uz": "Faqat Management Engineering hamda UNIST va davlat stipendiyasisizlar uchun; o'z nomingizga, ingliz tilida. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Только для Management Engineering и для тех, кто без стипендии UNIST и государства; на ваше имя, на английском. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Submit a ‘Bank Certificate of Balance’ or ‘Bank Statement’ in your own bank account"
+        },
+        {
+          "type": "photo",
+          "note": {
+            "en": "In colour, 3 by 4 cm, taken within the last three months. From the guide for March 2027, whose round is closed.",
+            "uz": "Rangli, 3x4 sm, oxirgi uch oyda olingan. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Цветное, 3 на 4 см, снятое за последние три месяца. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Photos(3×4 cm) taken within 3 months recently are acceptable. (Only color photos are allowed.)"
+        }
+      ]
+    },
+    {
+      "code": "phd-integrated",
+      "level": "phd",
+      "name": {
+        "en": "Master's and doctorate in one, in English",
+        "uz": "Magistratura va doktorantura birga, ingliz tilida",
+        "ru": "Магистратура и докторантура вместе, на английском"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "engineering",
+        "it",
+        "science",
+        "design",
+        "business",
+        "health"
+      ],
+      "majors": [
+        "Mechanical Engineering",
+        "Materials Science and Engineering",
+        "Energy and Chemical Engineering",
+        "Nuclear Engineering",
+        "Urban Infrastructure Engineering",
+        "Water-Energy Nexus",
+        "Disaster Management Engineering",
+        "Environmental Science Engineering",
+        "Carbon Neutrality",
+        "Design",
+        "Biomedical Engineering",
+        "Industrial Engineering",
+        "Health Science and Technology",
+        "Medical Science and Technology",
+        "Quantum Science and Technology",
+        "Artificial Intelligence",
+        "Electrical Engineering",
+        "Computer Science and Engineering",
+        "Physics",
+        "Applied Physics",
+        "Mathematical Sciences",
+        "Chemistry",
+        "Biological Sciences",
+        "Management Engineering"
+      ],
+      "method": "portal",
+      "apply_url": "https://admg-intl.unist.ac.kr/admg-eng/index.do",
+      "note": {
+        "en": "The conditions are those of the guide for March 2027; the one for September is not out. Semiconductor Materials and Devices takes no foreigners.",
+        "uz": "Shartlar 2027-yil mart qo'llanmasidan; sentabrniki hali chiqmagan. Semiconductor Materials and Devices chet elliklarni olmaydi.",
+        "ru": "Условия из правил на март 2027 года; на сентябрь их ещё нет. Semiconductor Materials and Devices иностранцев не берёт."
+      },
+      "source": "grad-faq",
+      "quote": "All courses at UNIST are conducted in English.",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "note": {
+            "en": "No days are published yet. The page says only that for an autumn start the paper stage is decided around late April and the interview is around late May, so the form opens before that: look at the site from February.",
+            "uz": "Sanalar hali e'lon qilinmagan. Sahifada faqat kuzgi qabulda hujjatlar bosqichi aprel oxirida, suhbat may oxirida bo'lishi aytilgan, demak ariza undan oldin ochiladi: fevraldan saytni kuzating.",
+            "ru": "Дни ещё не опубликованы. На странице сказано только, что для осеннего набора отбор по документам решают примерно в конце апреля, а собеседование в конце мая, значит, приём откроется раньше: следите за сайтом с февраля."
+          },
+          "source": "grad-page",
+          "said": false
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "bachelor",
+          "expected": true,
+          "note": {
+            "en": "The degree must be there by the first day of classes. From the guide for March 2027, whose round is closed.",
+            "uz": "Diplom darslarning birinchi kunigacha bo'lishi kerak. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Диплом нужен к первому дню занятий. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Applicants who hold a bachelor’s degree or are expected to receive a bachelor’s degree by the first day of class"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "You have no job, or you leave it before classes begin, or you study without a UNIST or government scholarship. From the guide for March 2027, whose round is closed.",
+            "uz": "Ishlamaysiz yoki darslar boshlanguncha ishdan bo'shaysiz yoki UNIST va davlat stipendiyasisiz o'qiysiz. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Вы не работаете, или уволитесь до начала занятий, или учитесь без стипендии UNIST и государства. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Applicants who are currently employed can apply … this category in case they resign before the first day … of class. (If they fail to resign, admission offers will … be withdrawn.)"
+        },
+        {
+          "kind": "contest",
+          "note": {
+            "en": "Papers first, then the interview: meeting the conditions alone does not give a place. From the guide for March 2027, whose round is closed.",
+            "uz": "Avval hujjatlar, keyin suhbat: shartlarga to'g'ri kelishning o'zi joy bermaydi. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Сначала документы, потом собеседование: одного соответствия условиям для места мало. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Evaluating the applicant’s potential, knowledge in field based on the submitted … documents"
+        },
+        {
+          "kind": "interview",
+          "note": {
+            "en": "For everybody who passes the paper stage, online or in person. Whoever misses it is out. From the guide for March 2027, whose round is closed.",
+            "uz": "Hujjatlar bosqichidan o'tganlarning hammasi uchun, onlayn yoki yuzma-yuz. Kelmagan chiqariladi. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Для всех, кто прошёл отбор по документам, онлайн или лично. Кто пропустит, выбывает. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Interview may be conducted online or face-to-face. … fail to attend Stage 2(Interview) will be disqualified"
+        },
+        {
+          "kind": "funds",
+          "amount": 13000,
+          "currency": "USD",
+          "mandatory": false,
+          "term": "2027-03",
+          "note": {
+            "en": "Only for those who study without a UNIST or government scholarship, after admission. From the guide for March 2027, whose round is closed.",
+            "uz": "Faqat UNIST va davlat stipendiyasisiz o'qiydiganlar uchun, qabuldan keyin. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Только для тех, кто учится без стипендии UNIST и государства, после зачисления. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "[Candidates who select Other scholarship] … More than 13,000 USD"
+        },
+        {
+          "kind": "funds",
+          "amount": 5500,
+          "currency": "USD",
+          "mandatory": false,
+          "term": "2027-03",
+          "note": {
+            "en": "Only for Management Engineering, after admission. From the guide for March 2027, whose round is closed.",
+            "uz": "Faqat Management Engineering uchun, qabuldan keyin. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Только для Management Engineering, после зачисления. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "[Only for Management Engineering Candidates] … Master’s / Master’s-Ph.D. Integrated: More than 5,500 USD"
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 0,
+          "max_months": 24,
+          "only": true,
+          "note": {
+            "en": "No lowest score is named. IELTS Academic, also taken online; IELTS Indicator does not count, and neither does Duolingo. From the guide for March 2027, whose round is closed.",
+            "uz": "Eng past ball aytilmagan. IELTS Academic, onlayn topshirilgani ham; IELTS Indicator va Duolingo o'tmaydi. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Минимальный балл не назван. IELTS Academic, в том числе онлайн; IELTS Indicator и Duolingo не подходят. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Acceptable list of EPSR : TOEIC, TOEIC S/W, TOEFL(Code: 8807), IELTS, TEPS(New TEPS), G-TELP, OPIc … The test date shall be within 2 years of the online application deadline. … Institutional or self-administered test(e.g., Duolingo English Test, IELTS Indicator) are not accepted"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 0,
+          "max_months": 24,
+          "note": {
+            "en": "No lowest score is named. The Home Edition counts. From the guide for March 2027, whose round is closed.",
+            "uz": "Eng past ball aytilmagan. Home Edition ham o'tadi. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Минимальный балл не назван. Home Edition подходит. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Acceptable list of EPSR : TOEIC, TOEIC S/W, TOEFL(Code: 8807), IELTS, TEPS(New TEPS), G-TELP, OPIc … The test date shall be within 2 years of the online application deadline."
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 1,
+          "max_months": 24,
+          "note": {
+            "en": "No lowest score is named. The Home Edition counts. From the guide for March 2027, whose round is closed.",
+            "uz": "Eng past ball aytilmagan. Home Edition ham o'tadi. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Минимальный балл не назван. Home Edition подходит. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Acceptable list of EPSR : TOEIC, TOEIC S/W, TOEFL(Code: 8807), IELTS, TEPS(New TEPS), G-TELP, OPIc … The test date shall be within 2 years of the online application deadline."
+        },
+        {
+          "kind": "certificate",
+          "test": "toeic",
+          "min_total": 10,
+          "max_months": 24,
+          "note": {
+            "en": "No lowest score is named. TOEIC Speaking and Writing, G-TELP and OPIc count as well. From the guide for March 2027, whose round is closed.",
+            "uz": "Eng past ball aytilmagan. TOEIC Speaking va Writing, G-TELP va OPIc ham o'tadi. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Минимальный балл не назван. Подходят и TOEIC Speaking and Writing, G-TELP и OPIc. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Acceptable list of EPSR : TOEIC, TOEIC S/W, TOEFL(Code: 8807), IELTS, TEPS(New TEPS), G-TELP, OPIc … The test date shall be within 2 years of the online application deadline."
+        },
+        {
+          "kind": "certificate",
+          "test": "teps",
+          "min_total": 0,
+          "max_months": 24,
+          "note": {
+            "en": "No lowest score is named. From the guide for March 2027, whose round is closed.",
+            "uz": "Eng past ball aytilmagan. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Минимальный балл не назван. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Acceptable list of EPSR : TOEIC, TOEIC S/W, TOEFL(Code: 8807), IELTS, TEPS(New TEPS), G-TELP, OPIc … The test date shall be within 2 years of the online application deadline."
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "note": {
+            "en": "A certificate from your university that the bachelor's or a higher degree was taught in English. No test is needed either if you are a citizen of, or finished a bachelor's or higher in person in, the UK, the USA, Canada, Australia, New Zealand, Ireland, Malta or one of the Caribbean states on the list. From the guide for March 2027, whose round is closed.",
+            "uz": "Universitetingizdan bakalavr yoki undan yuqori daraja ingliz tilida o'qitilgani haqida ma'lumotnoma. Buyuk Britaniya, AQSH, Kanada, Avstraliya, Yangi Zelandiya, Irlandiya, Malta yoki ro'yxatdagi Karib davlatlari fuqarolariga va u yerda bakalavr yoki undan yuqori darajani joyida o'qib tugatganlarga ham test kerak emas. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Справка вуза о том, что бакалавриат или более высокая степень были на английском. Тест не нужен и гражданам Великобритании, США, Канады, Австралии, Новой Зеландии, Ирландии, Мальты и карибских стран из списка, и тем, кто очно закончил там бакалавриат или выше. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "f you submit a certificate issued from the university that notes your study’s(Bachelor degree or higher) medium of instruction is … English … f you have physically studied and completed a Bachelor Degree or higher from the university in the country list below"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 3840000,
+          "currency": "KRW",
+          "per": "semester",
+          "note": {
+            "en": "Both the government and the UNIST scholarship pay it. Only those who study without them pay it themselves. From the guide for March 2027, whose round is closed.",
+            "uz": "Uni davlat va UNIST stipendiyalari to'laydi. Faqat ularsiz o'qiydiganlar o'zi to'laydi. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Её покрывают и государственная, и стипендия UNIST. Сами платят только те, кто учится без них. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Full tuition support (Amount: 3,840,000 KRW per semester)"
+        },
+        {
+          "kind": "application",
+          "amount_min": 50000,
+          "currency": "KRW",
+          "per": "once",
+          "note": {
+            "en": "It is not given back. From the guide for March 2027, whose round is closed.",
+            "uz": "Qaytarilmaydi. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Не возвращается. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Foreign Nationality: 50,000 KRW"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Government scholarship",
+            "uz": "Davlat stipendiyasi",
+            "ru": "Государственная стипендия"
+          },
+          "covers": "full",
+          "term": "2027-03",
+          "note": {
+            "en": "No tuition and at least 800,000 won a month (240,000 in Management Engineering). UNIST decides after admission who gets this one and who the UNIST one. From the guide for March 2027, whose round is closed. The guide names this sum for the master's and gives none for the joint programme; a doctoral student gets more.",
+            "uz": "O'qish puli yo'q va oyiga kamida 800 000 von (Management Engineering da 240 000). Kimga buni, kimga UNISTnikini berishni qabuldan keyin UNIST hal qiladi. 2027-yil mart qo'llanmasidan, u qabul yopilgan. Qo'llanmada bu summa magistratura uchun yozilgan, birlashgan dastur uchun alohida aytilmagan; doktorant ko'proq oladi.",
+            "ru": "Без платы за учёбу и не меньше 800 000 вон в месяц (в Management Engineering 240 000). Кому дать её, а кому стипендию UNIST, вуз решает после зачисления. Из правил на март 2027 года, тот приём закрыт. Эта сумма в правилах названа для магистратуры, для объединённой программы отдельной нет; докторант получает больше."
+          },
+          "source": "grad",
+          "quote": "Full tuition support (Amount: 3,840,000 KRW per semester) … Master’s: More than 9,600,000 KRW annually (800,000 KRW monthly)"
+        },
+        {
+          "name": {
+            "en": "UNIST scholarship",
+            "uz": "UNIST stipendiyasi",
+            "ru": "Стипендия UNIST"
+          },
+          "covers": "full",
+          "term": "2027-03",
+          "note": {
+            "en": "You pay the tuition first and get it back during the semester with the stipend: together at least 17,280,000 won a year (less in Management Engineering). From the guide for March 2027, whose round is closed. The guide names this sum for the master's and gives none for the joint programme; a doctoral student gets more.",
+            "uz": "O'qish pulini avval o'zingiz to'laysiz, semestr davomida stipendiya bilan qaytariladi: birga yiliga kamida 17 280 000 von (Management Engineering da kamroq). 2027-yil mart qo'llanmasidan, u qabul yopilgan. Qo'llanmada bu summa magistratura uchun yozilgan, birlashgan dastur uchun alohida aytilmagan; doktorant ko'proq oladi.",
+            "ru": "Сначала вы платите за учёбу сами, в течение семестра деньги возвращают вместе со стипендией: всего не меньше 17 280 000 вон в год (в Management Engineering меньше). Из правил на март 2027 года, тот приём закрыт. Эта сумма в правилах названа для магистратуры, для объединённой программы отдельной нет; докторант получает больше."
+          },
+          "source": "grad",
+          "quote": "Full tuition support-reimbursed through stipend … Final candidates will pay the tuition out of their pockets … Master’s: More than 17,280,000 KRW annually"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "application_form",
+          "note": {
+            "en": "Filled in on the application site from a computer, not a phone, and uploaded with all papers as one PDF of up to 32 MB, together with the checklist (Form 1). From the guide for March 2027, whose round is closed.",
+            "uz": "Ariza saytida kompyuterda (telefonda emas) to'ldiriladi va hamma hujjat, jumladan ro'yxat (Form 1) bilan 32 MB gacha bitta PDF qilib yuklanadi. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Заполняют на сайте с компьютера, не с телефона, и загружают со всеми документами и списком (Form 1) одним PDF до 32 МБ. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Complete the ‘Application Form’, ‘Study Plan and Personal Statement’, ‘Check List of Documents’."
+        },
+        {
+          "type": "motivation",
+          "note": {
+            "en": "On Form 2 of UNIST. From the guide for March 2027, whose round is closed.",
+            "uz": "UNISTning Form 2 shaklida. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "На бланке Form 2 UNIST. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Study Plan and Personal Statement ○ ○ ○ UNIST Form 2"
+        },
+        {
+          "type": "uni_diploma",
+          "apostille": "after",
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "original": "after",
+          "note": {
+            "en": "Of the bachelor's; before graduation a certificate that says when you finish. After admission it is sent with an apostille. That certificate may not be older than two months on the first day of applications. From the guide for March 2027, whose round is closed.",
+            "uz": "Bakalavrniki; bitirishdan oldin qachon tugatishingiz haqida ma'lumotnoma. Qabuldan keyin apostil bilan yuboriladi. Bu ma'lumotnoma ariza qabuli boshlangan kunda ikki oydan eski bo'lmasligi kerak. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Бакалавра; до выпуска справка о том, когда вы заканчиваете. После зачисления его отправляют с апостилем. Этой справке в первый день приёма должно быть не больше двух месяцев. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "English Version: Submit both Transcript & Certificate of Expected Graduate OR Certificate of … Overseas … [Original form-Copy is prohibited] Apostille or Embassy-verified version of Final … Document Issue Date: Within 2 months from the start of the application period"
+        },
+        {
+          "type": "uni_transcript",
+          "apostille": "after",
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "original": "after",
+          "note": {
+            "en": "From every university you attended. From the guide for March 2027, whose round is closed.",
+            "uz": "O'qigan har bir universitetingizdan. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Из каждого вуза, где вы учились. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Transfer students must submit all attended universities transcripts. … please submit a notarized English(or Korean) translated version"
+        },
+        {
+          "type": "language_cert",
+          "note": {
+            "en": "Or the certificate that your degree was in English. From the guide for March 2027, whose round is closed.",
+            "uz": "Yoki diplomingiz ingliz tilida bo'lgani haqidagi ma'lumotnoma. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Или справка о том, что ваш диплом был на английском. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "English Proficiency Score Report … (Foreign Nationality)"
+        },
+        {
+          "type": "other",
+          "required": false,
+          "note": {
+            "en": "If you have them: papers that show your achievements. From the guide for March 2027, whose round is closed.",
+            "uz": "Bo'lsa: yutuqlaringizni ko'rsatadigan hujjatlar. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Если есть: документы о ваших достижениях. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "9 Proof of Excellence △ △ △ Optional"
+        },
+        {
+          "type": "bank_statement",
+          "required": false,
+          "later": true,
+          "original": "after",
+          "note": {
+            "en": "Only for Management Engineering and for those without a UNIST or government scholarship; in your own name, in English. From the guide for March 2027, whose round is closed.",
+            "uz": "Faqat Management Engineering hamda UNIST va davlat stipendiyasisizlar uchun; o'z nomingizga, ingliz tilida. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Только для Management Engineering и для тех, кто без стипендии UNIST и государства; на ваше имя, на английском. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Submit a ‘Bank Certificate of Balance’ or ‘Bank Statement’ in your own bank account"
+        },
+        {
+          "type": "photo",
+          "note": {
+            "en": "In colour, 3 by 4 cm, taken within the last three months. From the guide for March 2027, whose round is closed.",
+            "uz": "Rangli, 3x4 sm, oxirgi uch oyda olingan. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Цветное, 3 на 4 см, снятое за последние три месяца. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Photos(3×4 cm) taken within 3 months recently are acceptable. (Only color photos are allowed.)"
+        }
+      ]
+    },
+    {
+      "code": "phd-en",
+      "level": "phd",
+      "name": {
+        "en": "Doctorate in English",
+        "uz": "Ingliz tilidagi doktorantura",
+        "ru": "Докторантура на английском"
+      },
+      "teach": [
+        "en"
+      ],
+      "fields": [
+        "engineering",
+        "it",
+        "science",
+        "design",
+        "business",
+        "health"
+      ],
+      "majors": [
+        "Mechanical Engineering",
+        "Materials Science and Engineering",
+        "Energy and Chemical Engineering",
+        "Nuclear Engineering",
+        "Urban Infrastructure Engineering",
+        "Water-Energy Nexus",
+        "Disaster Management Engineering",
+        "Environmental Science Engineering",
+        "Carbon Neutrality",
+        "Design",
+        "Biomedical Engineering",
+        "Industrial Engineering",
+        "Health Science and Technology",
+        "Medical Science and Technology",
+        "Quantum Science and Technology",
+        "Artificial Intelligence",
+        "Electrical Engineering",
+        "Computer Science and Engineering",
+        "Physics",
+        "Applied Physics",
+        "Mathematical Sciences",
+        "Chemistry",
+        "Biological Sciences",
+        "Management Engineering"
+      ],
+      "method": "portal",
+      "apply_url": "https://admg-intl.unist.ac.kr/admg-eng/index.do",
+      "note": {
+        "en": "The conditions are those of the guide for March 2027; the one for September is not out. Semiconductor Materials and Devices takes no foreigners.",
+        "uz": "Shartlar 2027-yil mart qo'llanmasidan; sentabrniki hali chiqmagan. Semiconductor Materials and Devices chet elliklarni olmaydi.",
+        "ru": "Условия из правил на март 2027 года; на сентябрь их ещё нет. Semiconductor Materials and Devices иностранцев не берёт."
+      },
+      "source": "grad-faq",
+      "quote": "All courses at UNIST are conducted in English.",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "note": {
+            "en": "No days are published yet. The page says only that for an autumn start the paper stage is decided around late April and the interview is around late May, so the form opens before that: look at the site from February.",
+            "uz": "Sanalar hali e'lon qilinmagan. Sahifada faqat kuzgi qabulda hujjatlar bosqichi aprel oxirida, suhbat may oxirida bo'lishi aytilgan, demak ariza undan oldin ochiladi: fevraldan saytni kuzating.",
+            "ru": "Дни ещё не опубликованы. На странице сказано только, что для осеннего набора отбор по документам решают примерно в конце апреля, а собеседование в конце мая, значит, приём откроется раньше: следите за сайтом с февраля."
+          },
+          "source": "grad-page",
+          "said": false
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "master",
+          "expected": true,
+          "note": {
+            "en": "With a bachelor's alone you can apply to the integrated master's and doctorate. From the guide for March 2027, whose round is closed.",
+            "uz": "Faqat bakalavr bilan magistratura va doktoranturaning birlashgan dasturiga topshirish mumkin. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "С одним бакалавриатом можно подать на объединённую магистратуру и докторантуру. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Applicants who hold a Master’s degree or are expected to receive a Master’s degree by the first day of class"
+        },
+        {
+          "kind": "other",
+          "note": {
+            "en": "You have no job, or you leave it before classes begin, or you study without a UNIST or government scholarship. From the guide for March 2027, whose round is closed.",
+            "uz": "Ishlamaysiz yoki darslar boshlanguncha ishdan bo'shaysiz yoki UNIST va davlat stipendiyasisiz o'qiysiz. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Вы не работаете, или уволитесь до начала занятий, или учитесь без стипендии UNIST и государства. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Applicants who are currently employed can apply … this category in case they resign before the first day … of class. (If they fail to resign, admission offers will … be withdrawn.)"
+        },
+        {
+          "kind": "contest",
+          "note": {
+            "en": "Papers first, then the interview: meeting the conditions alone does not give a place. From the guide for March 2027, whose round is closed.",
+            "uz": "Avval hujjatlar, keyin suhbat: shartlarga to'g'ri kelishning o'zi joy bermaydi. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Сначала документы, потом собеседование: одного соответствия условиям для места мало. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Evaluating the applicant’s potential, knowledge in field based on the submitted … documents"
+        },
+        {
+          "kind": "interview",
+          "note": {
+            "en": "For everybody who passes the paper stage, online or in person. Whoever misses it is out. From the guide for March 2027, whose round is closed.",
+            "uz": "Hujjatlar bosqichidan o'tganlarning hammasi uchun, onlayn yoki yuzma-yuz. Kelmagan chiqariladi. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Для всех, кто прошёл отбор по документам, онлайн или лично. Кто пропустит, выбывает. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Interview may be conducted online or face-to-face. … fail to attend Stage 2(Interview) will be disqualified"
+        },
+        {
+          "kind": "funds",
+          "amount": 13000,
+          "currency": "USD",
+          "mandatory": false,
+          "term": "2027-03",
+          "note": {
+            "en": "Only for those who study without a UNIST or government scholarship, after admission. From the guide for March 2027, whose round is closed.",
+            "uz": "Faqat UNIST va davlat stipendiyasisiz o'qiydiganlar uchun, qabuldan keyin. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Только для тех, кто учится без стипендии UNIST и государства, после зачисления. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "[Candidates who select Other scholarship] … More than 13,000 USD"
+        },
+        {
+          "kind": "funds",
+          "amount": 4000,
+          "currency": "USD",
+          "mandatory": false,
+          "term": "2027-03",
+          "note": {
+            "en": "Only for Management Engineering, after admission. From the guide for March 2027, whose round is closed.",
+            "uz": "Faqat Management Engineering uchun, qabuldan keyin. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Только для Management Engineering, после зачисления. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "[Only for Management Engineering Candidates] … Doctoral: More than 4,000 USD"
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "ielts",
+          "min_total": 0,
+          "max_months": 24,
+          "only": true,
+          "note": {
+            "en": "No lowest score is named. IELTS Academic, also taken online; IELTS Indicator does not count, and neither does Duolingo. From the guide for March 2027, whose round is closed.",
+            "uz": "Eng past ball aytilmagan. IELTS Academic, onlayn topshirilgani ham; IELTS Indicator va Duolingo o'tmaydi. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Минимальный балл не назван. IELTS Academic, в том числе онлайн; IELTS Indicator и Duolingo не подходят. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Acceptable list of EPSR : TOEIC, TOEIC S/W, TOEFL(Code: 8807), IELTS, TEPS(New TEPS), G-TELP, OPIc … The test date shall be within 2 years of the online application deadline. … Institutional or self-administered test(e.g., Duolingo English Test, IELTS Indicator) are not accepted"
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl",
+          "min_total": 0,
+          "max_months": 24,
+          "note": {
+            "en": "No lowest score is named. The Home Edition counts. From the guide for March 2027, whose round is closed.",
+            "uz": "Eng past ball aytilmagan. Home Edition ham o'tadi. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Минимальный балл не назван. Home Edition подходит. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Acceptable list of EPSR : TOEIC, TOEIC S/W, TOEFL(Code: 8807), IELTS, TEPS(New TEPS), G-TELP, OPIc … The test date shall be within 2 years of the online application deadline."
+        },
+        {
+          "kind": "certificate",
+          "test": "toefl6",
+          "min_total": 1,
+          "max_months": 24,
+          "note": {
+            "en": "No lowest score is named. The Home Edition counts. From the guide for March 2027, whose round is closed.",
+            "uz": "Eng past ball aytilmagan. Home Edition ham o'tadi. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Минимальный балл не назван. Home Edition подходит. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Acceptable list of EPSR : TOEIC, TOEIC S/W, TOEFL(Code: 8807), IELTS, TEPS(New TEPS), G-TELP, OPIc … The test date shall be within 2 years of the online application deadline."
+        },
+        {
+          "kind": "certificate",
+          "test": "toeic",
+          "min_total": 10,
+          "max_months": 24,
+          "note": {
+            "en": "No lowest score is named. TOEIC Speaking and Writing, G-TELP and OPIc count as well. From the guide for March 2027, whose round is closed.",
+            "uz": "Eng past ball aytilmagan. TOEIC Speaking va Writing, G-TELP va OPIc ham o'tadi. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Минимальный балл не назван. Подходят и TOEIC Speaking and Writing, G-TELP и OPIc. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Acceptable list of EPSR : TOEIC, TOEIC S/W, TOEFL(Code: 8807), IELTS, TEPS(New TEPS), G-TELP, OPIc … The test date shall be within 2 years of the online application deadline."
+        },
+        {
+          "kind": "certificate",
+          "test": "teps",
+          "min_total": 0,
+          "max_months": 24,
+          "note": {
+            "en": "No lowest score is named. From the guide for March 2027, whose round is closed.",
+            "uz": "Eng past ball aytilmagan. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Минимальный балл не назван. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Acceptable list of EPSR : TOEIC, TOEIC S/W, TOEFL(Code: 8807), IELTS, TEPS(New TEPS), G-TELP, OPIc … The test date shall be within 2 years of the online application deadline."
+        },
+        {
+          "kind": "moi",
+          "language": "en",
+          "note": {
+            "en": "A certificate from your university that the bachelor's or a higher degree was taught in English. No test is needed either if you are a citizen of, or finished a bachelor's or higher in person in, the UK, the USA, Canada, Australia, New Zealand, Ireland, Malta or one of the Caribbean states on the list. From the guide for March 2027, whose round is closed.",
+            "uz": "Universitetingizdan bakalavr yoki undan yuqori daraja ingliz tilida o'qitilgani haqida ma'lumotnoma. Buyuk Britaniya, AQSH, Kanada, Avstraliya, Yangi Zelandiya, Irlandiya, Malta yoki ro'yxatdagi Karib davlatlari fuqarolariga va u yerda bakalavr yoki undan yuqori darajani joyida o'qib tugatganlarga ham test kerak emas. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Справка вуза о том, что бакалавриат или более высокая степень были на английском. Тест не нужен и гражданам Великобритании, США, Канады, Австралии, Новой Зеландии, Ирландии, Мальты и карибских стран из списка, и тем, кто очно закончил там бакалавриат или выше. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "f you submit a certificate issued from the university that notes your study’s(Bachelor degree or higher) medium of instruction is … English … f you have physically studied and completed a Bachelor Degree or higher from the university in the country list below"
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 3840000,
+          "currency": "KRW",
+          "per": "semester",
+          "note": {
+            "en": "Both the government and the UNIST scholarship pay it. Only those who study without them pay it themselves. From the guide for March 2027, whose round is closed.",
+            "uz": "Uni davlat va UNIST stipendiyalari to'laydi. Faqat ularsiz o'qiydiganlar o'zi to'laydi. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Её покрывают и государственная, и стипендия UNIST. Сами платят только те, кто учится без них. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Full tuition support (Amount: 3,840,000 KRW per semester)"
+        },
+        {
+          "kind": "application",
+          "amount_min": 50000,
+          "currency": "KRW",
+          "per": "once",
+          "note": {
+            "en": "It is not given back. From the guide for March 2027, whose round is closed.",
+            "uz": "Qaytarilmaydi. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Не возвращается. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Foreign Nationality: 50,000 KRW"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Government scholarship",
+            "uz": "Davlat stipendiyasi",
+            "ru": "Государственная стипендия"
+          },
+          "covers": "full",
+          "term": "2027-03",
+          "note": {
+            "en": "No tuition and at least 1,100,000 won a month (395,000 in Management Engineering). UNIST decides after admission who gets this one and who the UNIST one. From the guide for March 2027, whose round is closed.",
+            "uz": "O'qish puli yo'q va oyiga kamida 1 100 000 von (Management Engineering da 395 000). Kimga buni, kimga UNISTnikini berishni qabuldan keyin UNIST hal qiladi. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Без платы за учёбу и не меньше 1 100 000 вон в месяц (в Management Engineering 395 000). Кому дать её, а кому стипендию UNIST, вуз решает после зачисления. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Full tuition support (Amount: 3,840,000 KRW per semester) … Doctoral: More than 13,200,000 KRW annually (1,100,000 KRW monthly)"
+        },
+        {
+          "name": {
+            "en": "UNIST scholarship",
+            "uz": "UNIST stipendiyasi",
+            "ru": "Стипендия UNIST"
+          },
+          "covers": "full",
+          "term": "2027-03",
+          "note": {
+            "en": "You pay the tuition first and get it back during the semester with the stipend: together at least 20,880,000 won a year (less in Management Engineering). From the guide for March 2027, whose round is closed.",
+            "uz": "O'qish pulini avval o'zingiz to'laysiz, semestr davomida stipendiya bilan qaytariladi: birga yiliga kamida 20 880 000 von (Management Engineering da kamroq). 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Сначала вы платите за учёбу сами, в течение семестра деньги возвращают вместе со стипендией: всего не меньше 20 880 000 вон в год (в Management Engineering меньше). Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Full tuition support-reimbursed through stipend … Final candidates will pay the tuition out of their pockets … Doctoral: More than 20,880,000 KRW annually"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "application_form",
+          "note": {
+            "en": "Filled in on the application site from a computer, not a phone, and uploaded with all papers as one PDF of up to 32 MB, together with the checklist (Form 1). From the guide for March 2027, whose round is closed.",
+            "uz": "Ariza saytida kompyuterda (telefonda emas) to'ldiriladi va hamma hujjat, jumladan ro'yxat (Form 1) bilan 32 MB gacha bitta PDF qilib yuklanadi. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Заполняют на сайте с компьютера, не с телефона, и загружают со всеми документами и списком (Form 1) одним PDF до 32 МБ. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Complete the ‘Application Form’, ‘Study Plan and Personal Statement’, ‘Check List of Documents’."
+        },
+        {
+          "type": "motivation",
+          "note": {
+            "en": "On Form 2 of UNIST. From the guide for March 2027, whose round is closed.",
+            "uz": "UNISTning Form 2 shaklida. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "На бланке Form 2 UNIST. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Study Plan and Personal Statement ○ ○ ○ UNIST Form 2"
+        },
+        {
+          "type": "uni_diploma",
+          "apostille": "after",
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "original": "after",
+          "note": {
+            "en": "Of the bachelor's and the master's; before graduation a certificate that says when you finish. After admission the last degree is sent with an apostille. That certificate may not be older than two months on the first day of applications. From the guide for March 2027, whose round is closed.",
+            "uz": "Bakalavrniki va magistrniki; bitirishdan oldin qachon tugatishingiz haqida ma'lumotnoma. Qabuldan keyin oxirgi diplom apostil bilan yuboriladi. Bu ma'lumotnoma ariza qabuli boshlangan kunda ikki oydan eski bo'lmasligi kerak. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Бакалавра и магистра; до выпуска справка о том, когда вы заканчиваете. После зачисления последний диплом отправляют с апостилем. Этой справке в первый день приёма должно быть не больше двух месяцев. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "English Version: Submit both Transcript & Certificate of Expected Graduate OR Certificate of … Overseas … [Original form-Copy is prohibited] Apostille or Embassy-verified version of Final … Document Issue Date: Within 2 months from the start of the application period"
+        },
+        {
+          "type": "uni_transcript",
+          "apostille": "after",
+          "translate": [
+            "en",
+            "ko"
+          ],
+          "original": "after",
+          "note": {
+            "en": "From every university you attended. From the guide for March 2027, whose round is closed.",
+            "uz": "O'qigan har bir universitetingizdan. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Из каждого вуза, где вы учились. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Transfer students must submit all attended universities transcripts. … please submit a notarized English(or Korean) translated version"
+        },
+        {
+          "type": "language_cert",
+          "note": {
+            "en": "Or the certificate that your degree was in English. From the guide for March 2027, whose round is closed.",
+            "uz": "Yoki diplomingiz ingliz tilida bo'lgani haqidagi ma'lumotnoma. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Или справка о том, что ваш диплом был на английском. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "English Proficiency Score Report … (Foreign Nationality)"
+        },
+        {
+          "type": "other",
+          "required": false,
+          "note": {
+            "en": "If you have them: papers that show your achievements. From the guide for March 2027, whose round is closed.",
+            "uz": "Bo'lsa: yutuqlaringizni ko'rsatadigan hujjatlar. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Если есть: документы о ваших достижениях. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "9 Proof of Excellence △ △ △ Optional"
+        },
+        {
+          "type": "bank_statement",
+          "required": false,
+          "later": true,
+          "original": "after",
+          "note": {
+            "en": "Only for Management Engineering and for those without a UNIST or government scholarship; in your own name, in English. From the guide for March 2027, whose round is closed.",
+            "uz": "Faqat Management Engineering hamda UNIST va davlat stipendiyasisizlar uchun; o'z nomingizga, ingliz tilida. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Только для Management Engineering и для тех, кто без стипендии UNIST и государства; на ваше имя, на английском. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Submit a ‘Bank Certificate of Balance’ or ‘Bank Statement’ in your own bank account"
+        },
+        {
+          "type": "photo",
+          "note": {
+            "en": "In colour, 3 by 4 cm, taken within the last three months. From the guide for March 2027, whose round is closed.",
+            "uz": "Rangli, 3x4 sm, oxirgi uch oyda olingan. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",
+            "ru": "Цветное, 3 на 4 см, снятое за последние три месяца. Из правил на март 2027 года, тот приём закрыт."
+          },
+          "source": "grad",
+          "quote": "Photos(3×4 cm) taken within 3 months recently are acceptable. (Only color photos are allowed.)"
+        }
+      ]
+    }
+  ]
+}

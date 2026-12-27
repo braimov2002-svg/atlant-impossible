@@ -296,12 +296,12 @@ export function ratesFrom(list: unknown, old: Rates): { rates: Rates; on: string
   return { rates: cleanRates(rates), on: `${y}-${m}-${d}` };
 }
 
-/** `first`: what stands there was typed by hand, perhaps wrongly, and says nothing about the bank's list. */
+/** `first`: what stands there was typed by hand, perhaps wrongly, and says nothing about the bank's list. Somebody waits for it on a page then. */
 export async function newRates({ DB: db }: Bindings, first = false) {
   const { rates, rates_on, rates_auto } = await getSettings(db);
   if (!rates_auto) return;
   const old: Rates = first || daysBetween(rates_on, tashkentToday()) > WEEK ? {} : rates;
-  const res = await fetch(BANK, { signal: AbortSignal.timeout(10_000) });
+  const res = await fetch(BANK, { signal: AbortSignal.timeout(first ? 5_000 : 10_000) });
   const fresh = res.ok ? ratesFrom(await res.json(), old) : null;
   if (!fresh) throw new Error(`no usable rates (${res.status}); the old ones stay`);
   await run(

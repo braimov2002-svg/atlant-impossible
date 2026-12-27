@@ -8,12 +8,17 @@ import type { University } from './catalog.ts';
 export const RANKING = { year: 2026, of: 3049, url: 'https://open.leidenranking.com/ranking/2026/list' } as const;
 
 const PLACES: Record<string, readonly [world: number, country: number]> = {
+  catholic: [590, 15], // Catholic University of Korea, ror.org/01fpnj063
   chonnam: [591, 16], // Chonnam National University, ror.org/05kzjxq56
+  chosun: [1351, 36], // Chosun University, ror.org/01zt9a375
   chungang: [475, 11], // Chung-Ang University, ror.org/01r024a98
   dankook: [1123, 32], // Dankook University, ror.org/058pdbn81
+  donga: [1737, 50], // Dong-a University, ror.org/03qvtpc38
   dongguk: [746, 22], // Dongguk University, ror.org/057q6n778
   ewha: [768, 23], // Ewha Womans University, ror.org/053fp5c05
   gachon: [514, 14], // Gachon University, ror.org/03ryywt80
+  gnu: [832, 26], // Gyeongsang National University, ror.org/00saywf64
+  hallym: [998, 29], // Hallym University, ror.org/03sbhge02
   hanyang: [280, 6], // Hanyang University, ror.org/046865y68
   hufs: [2329, 60], // Hankuk University of Foreign Studies, ror.org/051q2m369
   incheon: [1374, 37], // Incheon National University, ror.org/02xf7p935
@@ -24,21 +29,26 @@ const PLACES: Record<string, readonly [world: number, country: number]> = {
   konkuk: [792, 25], // Konkuk University, ror.org/025h1m602
   kookmin: [1646, 48], // Kookmin University, ror.org/0049erg63
   korea: [193, 4], // Korea University, ror.org/047dqcg40
+  kwangwoon: [1386, 38], // Kwangwoon University, ror.org/02e9zc863
   kyunghee: [326, 7], // Kyung Hee University, ror.org/01zqcg218
   naples: [125, 3], // University of Naples Federico II, ror.org/05290cv24
   passau: [2238, 70], // University of Passau, ror.org/05ydjnb78
   polimi: [221, 7], // Politecnico di Milano, ror.org/01nffqt88
   polito: [359, 12], // Politecnico di Torino, ror.org/00bgk9508
+  postech: [493, 12], // Pohang University of Science and Technology, ror.org/04xysgw12
   pusan: [470, 10], // Pusan National University, ror.org/01an57a31
   'rwth-aachen': [224, 5], // RWTH Aachen University, ror.org/04xfq0f34
   sapienza: [95, 1], // Sapienza University of Rome, ror.org/02be6w209
   sejong: [512, 13], // Sejong University, ror.org/00aft1q37
+  seoultech: [1242, 34], // Seoul National University of Science and Technology, ror.org/00chfja07
   skku: [176, 3], // Sungkyunkwan University, ror.org/04q78tk20
   soongsil: [1493, 44], // Soongsil University, ror.org/017xnm587
   'uni-bremen': [912, 41], // University of Bremen, ror.org/04ers2y35
   'uni-hamburg': [199, 4], // Universität Hamburg, ror.org/00g30e956
   'uni-leipzig': [450, 22], // Leipzig University, ror.org/03s7gtk40
   'uni-stuttgart': [711, 33], // University of Stuttgart, ror.org/04vnq7t77
+  unist: [603, 18], // Ulsan National Institute of Science and Technology, ror.org/017cjz748
+  uos: [1473, 42], // University of Seoul, ror.org/05en5nh73
   yonsei: [104, 2], // Yonsei University, ror.org/01wjejq96
 };
 

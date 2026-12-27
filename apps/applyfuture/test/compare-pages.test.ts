@@ -1,9 +1,11 @@
 // scripts/compare-pages.mjs: a program says "it still stands there" only where nothing speaks against it.
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error a script without types
 import { judge as judged, listed, pageOf, rowsOf as rowsIn } from '../scripts/compare-pages.mjs';
 // @ts-expect-error a script without types
-import { allowed, textOf } from '../scripts/pages.mjs';
+import { allowed, Reader, textOf } from '../scripts/pages.mjs';
 // @ts-expect-error a script without types
 import { doubts } from '../scripts/proof.mjs';
 import { topicOf, type FactRow, type FactTable } from '../src/shared/facts';
@@ -36,6 +38,18 @@ describe('robots.txt', () => {
     expect(allowed('User-agent: *\nCrawl-delay: 10', 'https://uni.example/').delay).toBe(10);
   });
 });
+
+it.each([[403, false], [401, false], [404, true]])('a host that answers %i to robots.txt: its page is asked for: %s', async (status, asked) => {
+  const seen: string[] = [];
+  const server = createServer((q, r) => { seen.push(q.url!); r.writeHead(q.url === '/robots.txt' ? status : 200, { 'content-type': 'text/html' }).end('<p>The fee is 700 EUR.</p>'); });
+  await new Promise<void>((done) => { server.listen(0, '127.0.0.1', done); });
+  try {
+    const read = new Reader().visit(`http://127.0.0.1:${(server.address() as AddressInfo).port}/fees`);
+    if (asked) await expect(read).resolves.toMatchObject({ kind: 'html' });
+    else await expect(read).rejects.toThrow(`: ${status}`);
+    expect(seen).toEqual(asked ? ['/robots.txt', '/fees'] : ['/robots.txt']);
+  } finally { server.close(); }
+}, 20_000);
 
 it('of a page only what it tells its readers is taken', () => {
   const text = textOf('<title>Fees</title><!-- 900 € --><script>if (1 < 2) "800 €"</script><p title="a > b">Geb&uuml;hr:&nbsp;700&#8364; &lt; 1&#x30;00</p><style>p{}</style>');

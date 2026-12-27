@@ -86,7 +86,8 @@ export class Reader {
         const r = await get(at);
         const to = r.status >= 300 && r.status < 400 && r.headers.get('location');
         if (to) { at = new URL(to, at).href; await r.body?.cancel(); continue; }
-        if (r.status >= 500 || r.status === 429) throw new Refused(`robots.txt of ${host}: ${r.status}`);
+        // 401 and 403: the rules are there, and we are not let near them. That is no yes.
+        if (r.status >= 500 || [401, 403, 429].includes(r.status)) throw new Refused(`robots.txt of ${host}: ${r.status}`);
         const text = r.ok ? await r.text() : '';
         return /^\s*</.test(text) ? '' : text;
       }

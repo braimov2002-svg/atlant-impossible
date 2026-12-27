@@ -1,15 +1,16 @@
 // The whole way at one look: every level with how many universities it has for them, the universities sorted by what still
 // stands in between, and the steps that lead on. What is only unanswered never stands among what is really missing.
-import { useRef, useState, type ReactNode, type RefObject } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import type { Level } from '../../shared/names';
 import { RANKING, rankOf } from '../../shared/ranking';
 import { onCondition, type LevelWays, type UniversityWay, type Way, type WayGroup, type WayStep } from '../../shared/ways';
 import { AutoNote, proofsIn } from '../auto';
+import { Pick, PickHint, usePicks } from '../choose/pick';
 import { useFmt, useT } from '../context';
 import { asked } from '../i18n/answers';
 import { common } from '../i18n/common';
 import { way } from '../i18n/way';
-import { Link } from '../router';
+import { Link, setQuery, useRoute } from '../router';
 import { small, useSay } from '../say';
 import { useUnread } from '../matches';
 import { programPath } from '../study/row';
@@ -42,7 +43,20 @@ export function Result({ me, levels, level, head }: { me: MyWay; levels: LevelWa
   ] satisfies [Shown, UniversityWay[]][]).filter(([, list]) => list.length);
   const unread = useUnread().filter((k) => !me.profile.goals.countries.length || me.profile.goals.countries.includes(k));
   const closed = level.closed[0];
+  const picks = usePicks();
   const ways = useRef<HTMLHeadingElement>(null);
+  /** Come back for one more university: not to the field, to the results. */
+  const come = useRoute().query.has('at');
+  useEffect(() => {
+    if (!come) return;
+    // After the page itself has been put at its top (router.tsx).
+    const timer = setTimeout(() => {
+      setQuery({ at: null });
+      head.current?.scrollIntoView({ block: 'start' });
+      head.current?.focus({ preventScroll: true });
+    });
+    return () => clearTimeout(timer);
+  }, [come]);
   return (
     <section className="wy-result" aria-busy={me.busy}>
       <h2 className="h1" ref={head} tabIndex={-1}>{t('result')}</h2>
@@ -55,6 +69,7 @@ export function Result({ me, levels, level, head }: { me: MyWay; levels: LevelWa
             ? <div className="wy-failed"><p>{t('unread', { x: unread.map(f.country).join(', ') })}</p><Btn kind="line" icon="arrow-clockwise" onClick={() => void me.reload()}>{c('retry')}</Btn></div>
             : <Choices {...{ me, level, head }} />}
           {!level.open && closed && <Banner tone="warn">{t('closed', { x: small(say.need(closed.check)) })}</Banner>}
+          {picks && shown.some(([g]) => g !== 'more') && <PickHint />}
           {shown.map(([g, list]) => <Group key={`${level.level} ${g}`} g={g} list={list} />)}
           {level.groups.no.length > 0 && <Fold title={`${t('g_no')}: ${level.groups.no.length}`}><p className="wy-hint">{t('g_no_text')}</p><List list={level.groups.no} /></Fold>}
           {level.hidden > 0 && <p className="wy-hint">{t('hidden', { n: level.hidden })}</p>}
@@ -99,6 +114,7 @@ function Uni({ u }: { u: UniversityWay }) {
   const { university: x, best } = u;
   const rank = rankOf(x);
   const { text, also, asks, note, instead } = stand(u);
+  const picks = usePicks(u.group);
   return (
     <li className="wy-uni">
       <Tile word={x.slug} size={48} plain={u.group === 'no'} />
@@ -108,6 +124,7 @@ function Uni({ u }: { u: UniversityWay }) {
         <span className="wy-program">{f.text(best.found.program.name)}. <span className="muted">{say.price(best.found.price)}</span></span>
         <span className="wy-stand"><Icon name={LOOK[u.group === 'now' && onCondition(best) ? 'condition' : u.group]} size={18} /><span>{f.upper(text)}{asks && <small>{asks}</small>}{note && <small>{note}</small>}{instead && <small>{instead}</small>}{also > 0 && <small>{t('r_also', { n: also })}</small>}</span></span>
       </div>
+      {picks && <Pick u={u} />}
     </li>
   );
 }

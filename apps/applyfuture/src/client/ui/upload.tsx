@@ -13,9 +13,10 @@ import { upload } from '../files';
 import { dict } from '../i18n';
 import { useProfile } from '../matches';
 import { useDrop } from '../papers/drop';
+import { fileOf, isPdf, isPicture, isRealPdf } from '../papers/make';
 import { Pages, type PageShot } from '../papers/pages';
 import { go, useGuard } from '../router';
-import { draw, openPicture, pdfOf, toJpeg, type Picture } from '../scan';
+import { draw, openPicture, toJpeg } from '../scan';
 import { Guide, useDocName, useExams, useGuide } from './docs';
 import { confirm, Sheet, toast, unask } from './float';
 import { Banner, Btn, DateField, ErrorLine, Fold, Icon, Input, Meter, Select, Spinner, stopAtWrong } from './kit';
@@ -112,30 +113,7 @@ const NAMED: DocType[] = ['other', 'recommendation', 'portfolio', 'experience'];
 /** Below this the letters of an A4 sheet are hard to read. */
 const SMALL = 900;
 
-// Windows does not know what a HEIC is and tells no type: then the name decides.
-const isPdf = (x: File) => x.type === 'application/pdf' || /\.pdf$/i.test(x.name);
-/** As the server looks at it: an empty file or a web page saved as «.pdf» is none. */
-const isRealPdf = async (x: File) => new TextDecoder('latin1').decode(await x.slice(0, 1024).arrayBuffer()).includes('%PDF-');
-const isPicture = (x: File) => (x.type ? x.type.startsWith('image/') : /\.(jpe?g|png|webp|heic|heif|avif|gif|bmp|tiff?)$/i.test(x.name));
 let lastId = 0;
-
-/** Photos as one PDF; smaller and smaller until it fits. A «photo» stays a picture: universities ask for a JPG. */
-async function build(pages: PageShot[], type: DocType): Promise<File> {
-  if (type === 'photo' && !pages[0].turns) return new File([pages[0].blob], 'foto.jpg', { type: 'image/jpeg' });
-  for (const [long, quality] of [[2000, 0.82], [1600, 0.72], [1300, 0.6]] as const) {
-    const list: Picture[] = [];
-    // One after another: a phone cannot hold ten opened photos at once.
-    for (const p of pages) {
-      const img = await openPicture(p.blob);
-      list.push(await toJpeg(draw(img, p.turns, long), quality));
-      img.close();
-    }
-    const single = type === 'photo';
-    const blob = single ? new Blob([list[0].jpeg], { type: 'image/jpeg' }) : pdfOf(list);
-    if (blob.size <= FILE_MAX) return new File([blob], single ? 'foto.jpg' : `${type}.pdf`, { type: blob.type });
-  }
-  throw new ApiError('file_big', 413);
-}
 
 export function UploadSheet({ what, student, files, about, next, onClose, onDone }: {
   what: UploadWhat;
@@ -260,7 +238,7 @@ export function UploadSheet({ what, student, files, about, next, onClose, onDone
       began.current = Date.now();
       setWay(null);
       try {
-        if (!pdf && made.current?.pages !== pages) made.current = { pages, file: await build(pages, what.type) };
+        if (!pdf && made.current?.pages !== pages) made.current = { pages, file: await fileOf(pages, what.type) };
         signal.throwIfAborted();
         const { id } = await upload<{ id: number }>('/documents', {
           file: pdf ?? made.current!.file, type: paper.type, part: what.part ?? 'main', lang: lang || undefined, about: paper.about || undefined, title: title || undefined,

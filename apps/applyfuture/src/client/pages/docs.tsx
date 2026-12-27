@@ -3,12 +3,16 @@ import { SEVERAL, type Part } from '../../shared/checklist';
 import { tashkentToday } from '../../shared/dates';
 import type { DocType, TeachLang, TestKey } from '../../shared/names';
 import type { AppRow, DocInfo, Needed } from '../../shared/types';
+import { Bring } from '../choose/bring';
+import { doesFor, useHeld } from '../choose/device';
+import { SendAll, SendReady, useReady } from '../choose/send';
 import { useFmt, useT } from '../context';
 import { forgetShared, useGet } from '../data';
+import { choose as chosen } from '../i18n/choose';
 import { papers } from '../i18n/papers';
 import { useProfile } from '../matches';
 import { Which } from '../papers/add';
-import { Answer } from '../papers/answer';
+import { Answer, sendsAll } from '../papers/answer';
 import { useDrop } from '../papers/drop';
 import { Mine } from '../papers/mine';
 import { Asked, NeededList } from '../papers/needed';
@@ -65,9 +69,17 @@ function Papers({ needed, apps, docs, profile, reload }: Known & { reload: () =>
   const [adding, setAdding] = useState(false);
   const plan = useMemo(() => planOf({ needed, apps, docs, profile }, today, done), [needed, apps, docs, profile, today, done]);
   const line = lineOf(plan);
+  const c = useT(chosen);
+  // Kept on this device by the same person, and not agreed to yet: asking for it once more would be asking twice.
+  const held = useHeld();
+  const waits = useMemo(() => new Set(plan.items.filter((i) => i.state === 'missing' && held?.some((h) => h.mine && doesFor(h, i))).map(keyOf)), [plan, held]);
+  const ready = useReady(apps);
+  const [sending, setSending] = useState(false);
   // One after another: the next one is the first that is open after the one just uploaded.
-  const next = line.slice(line.findIndex((i) => keyOf(i) === last) + 1).find((i) => plan.open.includes(i)) ?? plan.open[0];
+  const next = line.slice(line.findIndex((i) => keyOf(i) === last) + 1).find((i) => plan.open.includes(i) && !waits.has(keyOf(i))) ?? plan.open.find((i) => !waits.has(keyOf(i)));
 
+  /** Come from the choice: so many applications have just been prepared. */
+  const made = Math.trunc(Number(query.get('made'))) || 0;
   const openId = Number(query.get('doc'));
   /** Its new version is on the way or has just arrived: until that one can be shown the old one stays in view. */
   const [swapping, setSwapping] = useState(false);
@@ -187,7 +199,7 @@ function Papers({ needed, apps, docs, profile, reload }: Known & { reload: () =>
   }, [last, lastItem]);
 
   const add = () => setAdding(true);
-  const list = <NeededList plan={plan} bare={!wide} apps={apps} today={today} next={next} onUpload={(i) => start(i)} />;
+  const list = <NeededList plan={plan} bare={!wide} apps={apps} today={today} next={next} waits={waits} onUpload={(i) => start(i)} />;
   const mine = <Mine docs={docs} items={plan.items} apps={apps} today={today} openId={wide ? openId : 0} beside={wide} onAdd={add} />;
   const tab = query.get('tab') === 'mine' ? 'mine' : 'need';
   const others = plan.open.filter((i) => !up?.item || keyOf(i) !== keyOf(up.item));
@@ -203,7 +215,10 @@ function Papers({ needed, apps, docs, profile, reload }: Known & { reload: () =>
       {openId > 0 && !opened && <Banner title={t('gone')}>{t('gone_text')}</Banner>}
       {beside ? <Opened key={beside.id} d={beside} need={needFor(beside, plan.items)} today={today} replace={replace && <div>{replace}</div>} onGone={removed} /> : (
         <>
-          <Answer plan={plan} apps={apps} today={today} next={next} onNext={() => latest.current()} />
+          {made > 0 && apps.some((a) => a.status === 'draft') && <Banner tone="ok">{c('made', { n: made })}</Banner>}
+          <Bring />
+          <Answer plan={plan} apps={apps} today={today} next={next} onNext={() => latest.current()} waits={plan.open.filter((i) => waits.has(keyOf(i))).length} ready={ready} onSend={() => setSending(true)} />
+          {(plan.open.length > 0 || ready.length > 1) && !sendsAll(plan, ready) && <SendReady ready={ready} beside onOpen={() => setSending(true)} />}
           {wide ? list : line.length > 0 ? (
             <>
               <Tabs label={t('docs')} value={tab} onChange={(k) => setQuery({ tab: k === 'mine' ? k : null })} tabs={[{ key: 'need', label: t('tab_need'), count: plan.open.length }, { key: 'mine', label: t('tab_mine'), count: docs.length }]} />
@@ -213,6 +228,7 @@ function Papers({ needed, apps, docs, profile, reload }: Known & { reload: () =>
         </>
       )}
       {!wide && opened && <Sheet title={name(opened)} onClose={close} foot={replace} wide tall routed={inside}><Opened key={opened.id} d={opened} need={needFor(opened, plan.items)} today={today} onGone={removed} /></Sheet>}
+      {sending && <SendAll apps={apps} onClose={() => setSending(false)} />}
       {adding && (
         <Which
           title={t('which')} docs={docs} items={plan.items} today={today} onClose={() => setAdding(false)}

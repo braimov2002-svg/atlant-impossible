@@ -1,5 +1,7 @@
 // What we understood, as pieces: each can be pressed to correct it, and taken away.
 import { useRef, useState, type RefObject } from 'react';
+import { forgetHeld } from '../choose/device';
+import { forgetChoice } from '../choose/store';
 import { useApp, useErrorText, useFmt, useT } from '../context';
 import { forgetGuest } from '../guest';
 import { way } from '../i18n/way';
@@ -56,7 +58,7 @@ export function Known({ me, head, onForget }: { me: MyWay; /** The heading: whoe
         })}
       </ul>
       <Wishes me={me} />
-      {!user && <p className="wy-hint">{t('kept_here')} <button type="button" className="link" onClick={() => { forgetGuest(); forgetLeft(); onForget(); }}>{t('forget')}</button></p>}
+      {!user && <p className="wy-hint">{t('kept_here')} <button type="button" className="link" onClick={() => { forgetGuest(); forgetLeft(); forgetChoice(); void forgetHeld(); onForget(); }}>{t('forget')}</button></p>}
       {open?.ask && <Fix q={open.ask} me={me} title={text(open, me.profile)} onClose={() => setOpen(null)} />}
     </section>
   );

@@ -3,6 +3,7 @@ import { atDesk, Consent, NewPassword, orIn, useEnter, useForm, useKept, useWay,
 import { Frame } from '../account/frame';
 import { Google } from '../account/google';
 import { api } from '../api';
+import { joining } from '../choose/device';
 import { useApp, useT } from '../context';
 import { useGuest } from '../guest';
 import { account } from '../i18n/account';
@@ -22,6 +23,7 @@ export default function Register() {
   const [consent, setConsent] = useState(false);
   const f = useForm({ name: !name.trim() && 'required:name', email: wrongEmail(email), password: wrongPassword(password), consent: !consent && 'consent' }, async (tried) => {
     await api('POST', '/auth/register', { name, email, password, lang, consent }).catch(orIn(tried, 'email_taken', email, password));
+    joining();
     await enter();
     if (features.mail) toast(t('reg_mail'));
   });

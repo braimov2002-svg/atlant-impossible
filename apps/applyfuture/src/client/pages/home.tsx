@@ -1,7 +1,7 @@
 // A student's home page: what matters today comes first. The next step of an application under way; without one, the field
 // for telling about oneself and the whole way that follows from it. Then what else waits. The countries are counted only beside
 // a next step: under the whole way they would say the same again in other numbers.
-import { useMemo, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { tashkentToday } from '../../shared/dates';
 import { NO_FILTER, results, wishesOf, type Found, type Results } from '../../shared/find';
 import { nextStep, type Next } from '../../shared/next';
@@ -13,10 +13,14 @@ import { askedBy, stillOpen } from '../answers/steps';
 import { AppLine } from '../applications/row';
 import { dueOf, groupOf, isLastDay, useOrder, wasSent } from '../applications/when';
 import { isOwn, useWays, whereOf } from '../applications/words';
+import { Bring } from '../choose/bring';
+import { ChoiceBar } from '../choose/pick';
+import { SendAll, SendReady, useReady } from '../choose/send';
 import { useApp, useErrorText, useFmt, useT } from '../context';
 import { useGet } from '../data';
 import { answers, asked } from '../i18n/answers';
 import { applications } from '../i18n/applications';
+import { choose } from '../i18n/choose';
 import { common } from '../i18n/common';
 import { home, homeOwn } from '../i18n/home';
 import { own } from '../i18n/own';
@@ -25,7 +29,7 @@ import { useChances, useProfile, useUnread, type Chances } from '../matches';
 import { useDue, useNeedName } from '../papers/needed';
 import { isBroken, planOf } from '../papers/plan';
 import { useSaved } from '../places/saved';
-import { Link } from '../router';
+import { Link, useRoute } from '../router';
 import { askFor, small, useSay } from '../say';
 import { hrefOf } from '../study/address';
 import { awaited, useTelling } from '../study/countries';
@@ -62,14 +66,23 @@ function Today({ list }: { list: AppRow[] }) {
   const live = order(list.filter((a) => a.turn !== 'nobody' || a.status === 'enrolled'));
   const won = live.find((a) => a.status === 'enrolled');
   const now: Now | null = 'app' in next ? next : won ? { kind: 'won', app: won } : null;
-  const others = live.filter((a) => a.id !== now?.app.id);
+  const ready = useReady(list);
+  const [sending, setSending] = useState(false);
+  /** Several can go with one press, and nothing is more urgent: then that is the one thing to do, and no single one of them. */
+  const bulk = ready.length > 1 && (now?.kind === 'wait' || (now?.kind === 'send' && !isLastDay(now.app)));
+  /** Beside another next step; a single one that is the next step itself is not said twice. */
+  const beside = !!now && !bulk && ready.some((a) => a.id !== now.app.id || now.kind !== 'send');
+  const others = live.filter((a) => bulk || a.id !== now?.app.id);
   const mine = others.filter((a) => groupOf(a) === 'student').length;
   const me = useMyWay();
+  const more = useT(choose);
+  /** Come for more universities, although an application is under way. */
+  const way = useRoute().query.has('way');
   /** Too late for a next step, but an application still waits for a word: whether it was submitted in time, for one. */
   const asks = !now && mine > 0;
   const also = <Also {...{ list, chances, found, now }} />;
   const rows = others.length > 0 && (
-    <Section title={t(now ? 'others' : 'my_apps')} action={<Link className="link nowrap" to="/apps">{t('show_all')}</Link>}>
+    <Section title={t(now && !bulk ? 'others' : 'my_apps')} action={<Link className="link nowrap" to="/apps">{t('show_all')}</Link>}>
       <div className="ap-list"><Rows>{others.slice(0, Math.min(5, Math.max(3, mine))).map((a) => <AppLine key={a.id} a={a} />)}</Rows></div>
     </Section>
   );
@@ -79,9 +92,12 @@ function Today({ list }: { list: AppRow[] }) {
       title={t('home')}
       aside={<>{now && (told ? <Where {...chances} found={found} /> : <Begin />)}{now && <Questions open={open.slice(0, 3)} />}<Help /></>}
     >
-      {now ? <NextPanel now={now} /> : <WholeWay me={me}><div className="stack g12 home-begin"><h2 className="answer">{t('begin')}</h2><p className="lead">{t('begin_tell')}</p></div></WholeWay>}
+      <Bring />
+      {now && !way ? <>{bulk ? <SendReady ready={ready} onOpen={() => setSending(true)} /> : <NextPanel now={now} />}{beside && <SendReady ready={ready} beside onOpen={() => setSending(true)} />}<div><Btn kind="soft" icon="plus" to="/?way=1&at=results">{more('back_to')}</Btn></div></> : <WholeWay me={me}><div className="stack g12 home-begin"><h2 className="answer">{t('begin')}</h2><p className="lead">{t('begin_tell')}</p></div></WholeWay>}
       {asks ? <>{rows}{also}</> : <>{also}{rows}</>}
       {!now && !told && <How />}
+      {now && !way && <ChoiceBar />}
+      {sending && <SendAll apps={list} onClose={() => setSending(false)} />}
     </Page>
   );
 }

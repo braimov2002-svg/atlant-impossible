@@ -1,6 +1,8 @@
 // Telling about oneself and getting the whole way: the field, what was understood, up to three questions, the result.
 // The first page for visitors and a student's home page both begin with it.
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { HeldPapers } from '../choose/keep';
+import { ChoiceBar, usePicks } from '../choose/pick';
 import { useApp, useT } from '../context';
 import { common } from '../i18n/common';
 import { way } from '../i18n/way';
@@ -38,6 +40,7 @@ export function WholeWay({ me, children }: { me: MyWay; /** Stands above the fie
   const { user } = useApp();
   const left = useLeft();
   const some = me.chips.length > 0;
+  const picks = usePicks();
   const { levels } = me;
   const level = levels?.find((l) => l.level === left.level) ?? levels?.[0];
   /** Only what is unclear, or what they aim for: there is nothing to count yet, but it was read. */
@@ -68,6 +71,7 @@ export function WholeWay({ me, children }: { me: MyWay; /** Stands above the fie
       )}
       {field}
       {only && <section className="wy-only" tabIndex={-1} aria-label={t('known')}><Wishes me={me} /><p>{t('wish_more')}</p></section>}
+      <HeldPapers />
       {asks}
       {some && (
         me.failed && !levels
@@ -82,6 +86,7 @@ export function WholeWay({ me, children }: { me: MyWay; /** Stands above the fie
           <div className="wy-do"><Btn kind="line" to="/study/answers">{t('exact_go')}</Btn><Btn kind={user ? 'line' : 'soft'} to="/study">{t('see_all')}</Btn></div>
         </div>
       )}
+      {picks && <ChoiceBar />}
     </div>
   );
 }

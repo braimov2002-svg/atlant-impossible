@@ -51,8 +51,9 @@ const start = async () => {
   return { app, page };
 };
 const opened = (app) => app.evaluate(() => globalThis.opened);
+// Windows takes its time to say that nobody answers at an address.
 const until = async (what, test) => {
-  for (let i = 0; i < 80; i++) {
+  for (let i = 0; i < 250; i++) {
     if (await test()) return;
     await new Promise((r) => setTimeout(r, 100));
   }

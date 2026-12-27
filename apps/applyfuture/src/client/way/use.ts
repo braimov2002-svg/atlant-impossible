@@ -2,10 +2,9 @@
 import { useDeferredValue, useMemo } from 'react';
 import { serverNow } from '../../shared/dates';
 import type { Profile } from '../../shared/profile';
-import type { Catalog, DocInfo } from '../../shared/types';
+import type { Catalog } from '../../shared/types';
 import { waysFor, type LevelWays } from '../../shared/ways';
-import { useApp } from '../context';
-import { useGet } from '../data';
+import { useHere } from '../choose/here';
 import { papersHere, useCatalog, usePerson, type Person } from '../matches';
 import { chipsOf, type Chip } from './facts';
 
@@ -22,18 +21,17 @@ export interface MyWay extends Person {
   reload: () => Promise<void>;
 }
 export function useMyWay(): MyWay {
-  const { user } = useApp();
   const me = usePerson();
   const cat = useCatalog();
-  const docs = useGet<{ documents: DocInfo[] }>(user?.role === 'student' ? '/documents' : null);
+  const here = useHere();
   const counted = useDeferredValue(me.profile);
   const chips = useMemo(() => chipsOf(me.profile), [me.profile]);
   const hour = Math.floor(+serverNow() / 3_600_000);
-  const wait = me.wait || docs.loading;
+  const wait = me.wait || here.wait;
   const some = chips.length > 0;
   const levels = useMemo(
-    () => (cat.data && !wait && some ? waysFor(cat.data, counted, undefined, papersHere(docs.data?.documents)) : undefined),
-    [cat.data, wait, some, counted, docs.data, hour], // eslint-disable-line react-hooks/exhaustive-deps
+    () => (cat.data && !wait && some ? waysFor(cat.data, counted, undefined, papersHere(here.docs)) : undefined),
+    [cat.data, wait, some, counted, here.docs, hour], // eslint-disable-line react-hooks/exhaustive-deps
   );
   return { ...me, chips, levels, counted, busy: counted !== me.profile, catalog: cat.data, failed: levels ? null : (cat.error ?? me.error), reload: cat.reload };
 }

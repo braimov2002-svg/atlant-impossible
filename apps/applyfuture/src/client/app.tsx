@@ -5,9 +5,12 @@ import type { AuthState, Pulse, Role } from '../shared/types';
 import { api, ApiError, NEEDS_CONSENT, offline, SIGNED_OUT } from './api';
 import { Ctx, type AppCtx, type Theme } from './context';
 import { CHANGED, forget, forgetShared, hasNewVersion, keepAsking, mend, outdate, unsent } from './data';
+import { forgetHeld, hereIs } from './choose/device';
+import { forgetChoice } from './choose/store';
 import { desktop } from './desktop';
 import { Renew, tooOld, usePhone } from './phone-app';
 import { moveGuest } from './guest';
+import { choose } from './i18n/choose';
 import { common } from './i18n/common';
 import { errorText } from './i18n/errors';
 import { translator } from './i18n';
@@ -34,6 +37,7 @@ const PAGES: Entry[] = [
   page('/', 'student', () => import('./pages/home')),
   page('/study', 'all', () => import('./pages/study')),
   page('/study/answers', 'all', () => import('./pages/answers')),
+  page('/choose', 'all', () => import('./pages/choose')),
   page('/u/:slug', 'all', () => import('./pages/university')),
   page('/u/:slug/:code', 'all', () => import('./pages/program')),
   page('/login', 'guest', () => import('./pages/login'), true),
@@ -139,6 +143,9 @@ export function App() {
   const reload = useCallback(async () => {
     try {
       const s = await api<AuthState>('GET', '/auth/state');
+      // The session ran out while the page was closed: whoever opens it now may be somebody else.
+      if (!s.user && read(WAS)) forgetChoice();
+      hereIs(s.user);
       setAuth(s);
       write(WAS, s.user?.role ?? '');
       setFailed(null);
@@ -153,8 +160,16 @@ export function App() {
     }
   }, []);
 
-  const leave = useCallback(() => {
+  const words = useRef(lang);
+  words.current = lang;
+  /** Nobody is signed in any more. Papers that wait for an upload are put out of sight, for the same person to find again; `gone`: with the account they go too. */
+  const leave = useCallback((gone = false) => {
     forget();
+    forgetChoice();
+    write(WAS, '');
+    const waiting = hereIs(null);
+    if (gone) void forgetHeld();
+    else if (waiting) toast(translator<typeof choose>(words.current, choose)('held_out', { n: waiting }), { tone: 'warn' });
     pushForget();
     setOver(false);
     setPulse(null);
@@ -167,7 +182,10 @@ export function App() {
   }, [reload]);
   useEffect(() => {
     void reload();
-    const out = (e: Event) => ((e as CustomEvent).detail !== 'gone' && (unsaved() || unsent()) ? setOver(true) : leave());
+    const out = (e: Event) => {
+      const gone = (e as CustomEvent).detail === 'gone';
+      return !gone && (unsaved() || unsent()) ? setOver(true) : leave(gone);
+    };
     const consent = () => void reload();
     const net = () => {
       setOnline(navigator.onLine);
@@ -317,7 +335,9 @@ export function App() {
       return toast(errorText(e, lang), { tone: 'bad' });
     }
     await forgetShared().catch(() => {});
+    await forgetHeld();
     forget();
+    forgetChoice();
     setPulse(null);
     // Both in one step: no page may see itself without its person, or ask them whether to leave.
     setAuth((s) => (s ? { ...s, user: null } : s));
@@ -381,7 +401,7 @@ export function App() {
       <p className="sr" role="status">{online ? stale && t('new_version') : t('offline')}</p>
       {stale && <div className="update"><span>{t('new_version')}</span><Btn size="s" onClick={() => location.reload()}>{t('update_now')}</Btn></div>}
       {user && user.consent && !mine?.bare ? <Shell slim={slim}>{body}</Shell> : <PublicShell bare={mine?.bare}>{body}</PublicShell>}
-      {over && user && <Suspense><Again user={user} onDone={back} onLeave={leave} /></Suspense>}
+      {over && user && <Suspense><Again user={user} onDone={back} onLeave={() => leave()} /></Suspense>}
       <Floats />
     </Ctx.Provider>
   );

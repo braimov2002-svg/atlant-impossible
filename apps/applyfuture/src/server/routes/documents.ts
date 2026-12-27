@@ -2,7 +2,7 @@
 import { Hono } from 'hono';
 import { ABOUT, PARTS, SEVERAL, type Part } from '../../shared/checklist';
 import { tashkentToday } from '../../shared/dates';
-import { FILE_MAX } from '../../shared/limits';
+import { DOCS_BYTES, DOCS_MAX, FILE_MAX } from '../../shared/limits';
 import { certEnds } from '../../shared/rounds';
 import { DOC_TYPES, TEACH_LANGS, TESTS, type DocType } from '../../shared/names';
 import type { DocInfo, DocReview } from '../../shared/types';
@@ -17,10 +17,9 @@ import { again } from './profile';
 
 const app = new Hono<Env>();
 
-const MB = 1024 * 1024;
 /** What one student may upload; the free database holds 500 MB altogether. */
-const MAX_DOCS = 80;
-const MAX_STORED = 40 * MB;
+const MAX_DOCS = DOCS_MAX;
+const MAX_STORED = DOCS_BYTES;
 
 const ORDER = Object.keys(DOC_TYPES);
 /** What student ?1 has uploaded for papers, without what our staff refused. A file without a paper is on its way, or was left by an upload that was given up. */

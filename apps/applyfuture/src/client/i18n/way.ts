@@ -41,9 +41,9 @@ export const way = dict({
   reading: ["O'qilmoqda: {page}-sahifa, jami {pages}", 'Читаем: страница {page} из {pages}', 'Reading page {page} of {pages}'],
   stop: ["To'xtatish", 'Остановить', 'Stop'],
   confirm: [
-    "Hujjatga qarab tekshiring. Belgilanganlari javoblaringizga qo'shiladi.",
-    'Сверьте с документом. Отмеченное добавится к вашим ответам.',
-    'Compare with the document. What is ticked goes into your answers.',
+    "Hujjatga qarab tekshiring. Belgilangan ma'lumotlar javoblaringizga qo'shiladi.",
+    'Сверьте с документом. Отмеченные сведения добавятся к вашим ответам.',
+    'Compare with the document. The facts you tick go into your answers.',
   ],
   unsure: ["Aniq o'qilmadi. To'g'ri bo'lsa, belgilang.", 'Прочитано неуверенно. Отметьте, если верно.', 'Not read clearly. Tick it if it is right.'],
   photo: ["Rasmdan o'qildi: har bir sonni solishtiring.", 'Прочитано с фото: сверьте каждую цифру.', 'Read from a photo: compare every number.'],

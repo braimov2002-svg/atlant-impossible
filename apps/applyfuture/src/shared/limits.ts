@@ -13,6 +13,9 @@ export const FILE_MAX = 10 * 1024 * 1024;
  * the files that are there already were cut by it.
  */
 export const FILE_PART = 512 * 1024;
+/** Papers one student may have, and how large all of them may be together (a guest's on their own device as well). */
+export const DOCS_MAX = 80;
+export const DOCS_BYTES = 40 * 1024 * 1024;
 /** Certificates in one profile. */
 export const CERTS_MAX = 12;
 /** Answers to conditions in words a profile keeps; the oldest go first. */

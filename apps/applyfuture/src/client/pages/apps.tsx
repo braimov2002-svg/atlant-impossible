@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import type { AppRow } from '../../shared/types';
 import { Others } from '../applications/others';
 import { AppLine } from '../applications/row';
 import { groupOf, useOrder, type Group } from '../applications/when';
 import { isOwn } from '../applications/words';
+import { SendAll, SendReady, useReady } from '../choose/send';
 import { useT } from '../context';
 import { useGet } from '../data';
 import { applications } from '../i18n/applications';
@@ -34,6 +36,8 @@ function List({ list }: { list: AppRow[] }) {
   const over = at('nobody');
   const ended = over.length === list.length;
   const { query } = useRoute();
+  const ready = useReady(list);
+  const [sending, setSending] = useState(false);
   const away = [...at('staff'), ...at('university')];
   /** What the university says about these it says to the student. */
   const theirs = at('university').filter(isOwn);
@@ -45,6 +49,8 @@ function List({ list }: { list: AppRow[] }) {
         {says === 'nothing_now' && <p className="lead muted">{[theirs.length < away.length && t('nothing_now_text'), theirs.length > 0 && t('nothing_now_own')].filter(Boolean).join(' ')}</p>}
         {(says === 'none_open' || says === 'shut_big') && <Btn size="l" to="/study">{t('choose_uni')}</Btn>}
       </div>
+      <SendReady ready={ready} onOpen={() => setSending(true)} />
+      {sending && <SendAll apps={list} onClose={() => setSending(false)} />}
       {GROUPS.map(([g, name]) => at(g).length > 0 && <Section key={g} title={name !== says && !(g === 'shut' && says === 'shut_big') && t(name)}>{rows(at(g))}</Section>)}
       {over.length > 0 && (
         // The address remembers it: whoever comes back from one of them finds the list as it was left.

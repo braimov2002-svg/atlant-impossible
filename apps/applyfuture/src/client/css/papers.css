@@ -2,7 +2,7 @@
 
 /* --- the answer ---------------------------------------------------------- */
 .pa-answer { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 14px; }
-.pa-answer > .btn { margin-top: 10px; }
+.pa-answer > :is(.btn, .cluster) { margin-top: 10px; }
 .pa-progress { display: grid; gap: 6px; width: min(100%, 440px); font-weight: 600; }
 .pa-progress .st-dot { transition: background-color 0.3s, border-color 0.3s; }
 .pa-progress .route li.next { --c: var(--on-brand-2); }
@@ -114,3 +114,5 @@
 .pa-thumb { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 8px; background: var(--tint); overflow: hidden; }
 .pa-thumb > img { width: 100%; height: 100%; object-fit: cover; }
 .pa-as-tile { width: 44px; height: 44px; }
+/* Beside the button that sends them all: to look into one first. */
+.pa-open { display: inline-flex; align-items: center; min-height: 48px; }

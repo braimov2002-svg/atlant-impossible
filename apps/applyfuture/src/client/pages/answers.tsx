@@ -7,6 +7,8 @@ import { ASK, AskedBox, lead } from '../answers/questions';
 import { beginAt, isDone, ORDER, questionIn, questionsOf, RARE, stepIn, stepOf, stillOpen, type Step } from '../answers/steps';
 import { TallyBar, TallyPanel, useTally, type Tally } from '../answers/tally';
 import { useApp, useT } from '../context';
+import { forgetHeld } from '../choose/device';
+import { forgetChoice } from '../choose/store';
 import { forgetGuest } from '../guest';
 import { answers, asked as about, steps, steps_short } from '../i18n/answers';
 import { profile } from '../i18n/profile';
@@ -196,6 +198,8 @@ function Keep() {
     if (!(await confirm({ title: t('forget_ask'), yes: t('forget'), danger: true }))) return;
     await save();
     forgetGuest();
+    forgetChoice();
+    await forgetHeld();
     toast(t('forgotten'));
     stay(true);
     await go('/study/answers?step=you');

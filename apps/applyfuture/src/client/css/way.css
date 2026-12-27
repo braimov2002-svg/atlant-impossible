@@ -2,7 +2,7 @@
 .wy { container: wy / inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
 .wy.told { gap: 32px; }
 .wy-hint { color: var(--muted); max-width: 66ch; line-height: 1.45; }
-.wy .link { position: relative; padding-block: 12px; margin-block: -12px; }
+.wy .link { position: relative; padding-block: 13px; margin-block: -13px; }
 
 /* --- the field --- */
 .wy-tell, .wy-tell > form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
@@ -28,10 +28,10 @@ textarea.wy-text.more { min-height: 4.75rem; border-width: 1.5px; border-color: 
 .wy-known > h2, .wy-ask, .wy-only, .wy-papers, .wy-result > h2 { scroll-margin-top: calc(var(--top) + 20px); outline-offset: 6px; }
 .wy-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0; }
 .wy-chips > li { display: inline-flex; max-width: 100%; border: 1.5px solid var(--edge); border-radius: var(--r); background: var(--card); }
-.wy-fix { display: inline-flex; align-items: center; gap: 8px; min-width: 0; min-height: 46px; padding: 6px 4px 6px 14px; border-radius: var(--r) 0 0 var(--r); font-weight: 600; line-height: 1.25; text-align: start; overflow-wrap: anywhere; }
+.wy-fix { display: inline-flex; align-items: center; gap: 8px; min-width: 0; min-height: 48px; padding: 6px 4px 6px 14px; border-radius: var(--r) 0 0 var(--r); font-weight: 600; line-height: 1.25; text-align: start; overflow-wrap: anywhere; }
 button.wy-fix { cursor: pointer; }
 .wy-fix > .icon { flex: none; color: var(--link); }
-.wy-cut { display: grid; place-items: center; flex: none; width: 46px; min-height: 46px; border-radius: 0 var(--r) var(--r) 0; color: var(--muted); cursor: pointer; }
+.wy-cut { display: grid; place-items: center; flex: none; width: 48px; min-height: 48px; border-radius: 0 var(--r) var(--r) 0; color: var(--muted); cursor: pointer; }
 @media (hover: hover) { button.wy-fix:hover, .wy-cut:hover { background: var(--tint); color: var(--ink); } }
 
 /* The answer in one line, close to what was told: the whole of it stands further down. */
@@ -102,3 +102,4 @@ button.wy-fix { cursor: pointer; }
 .qk { display: grid; gap: 20px; }
 .qk-pair { display: grid; gap: 16px 20px; align-items: start; }
 @media (min-width: 600px) { .qk-pair { grid-template-columns: minmax(0, 13rem) minmax(0, 24rem); } }
+.wy .tick { padding-block: 12px; }

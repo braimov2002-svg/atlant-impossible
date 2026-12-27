@@ -4,6 +4,7 @@ import { daysBetween } from '../../shared/dates';
 import { senderOf, type Sender } from '../../shared/status';
 import type { AppRow, Needed } from '../../shared/types';
 import { useFmt, useT } from '../context';
+import { choose } from '../i18n/choose';
 import { own } from '../i18n/own';
 import { papers } from '../i18n/papers';
 import { Link, useRoute } from '../router';
@@ -18,6 +19,8 @@ interface Acts {
   today: string;
   /** The one whose button stands out. */
   next: Needed | undefined;
+  /** Those that lie on this device and wait for a word (choose/bring.tsx). */
+  waits?: ReadonlySet<string>;
   onUpload: (i: Needed) => void;
 }
 
@@ -200,7 +203,7 @@ export function Lines({ items, stop, ...acts }: { items: Needed[]; /** The appli
   );
 }
 
-function Line({ i, part, same, stop, apps, today, next, onUpload }: { i: Needed; part: boolean; /** For the same universities as the line above. */ same: boolean; stop?: number } & Acts) {
+function Line({ i, part, same, stop, apps, today, next, waits, onUpload }: { i: Needed; part: boolean; /** For the same universities as the line above. */ same: boolean; stop?: number } & Acts) {
   const t = useT(papers);
   const f = useFmt();
   const name = useNeedName();
@@ -213,6 +216,7 @@ function Line({ i, part, same, stop, apps, today, next, onUpload }: { i: Needed;
   // Several universities may say different things: all of it stands in the upload sheet.
   const said = f.text((here ?? (i.type === 'other' || i.for.length === 1 ? i.for[0] : undefined))?.note);
   const note = i.type === 'other' ? split(said)[1] : said || (i.tests && i.tests.length > 1 && exams(i.tests));
+  const c = useT(choose);
   const first = next && keyOf(next) === keyOf(i);
   const broken = isBroken(i);
   const wanted = isWanted(i);
@@ -240,7 +244,7 @@ function Line({ i, part, same, stop, apps, today, next, onUpload }: { i: Needed;
         )}
         {broken && i.doc_id && <Link className="link pa-see" to={doc(i.doc_id)}>{t('see_mine')}</Link>}
       </span>
-      {wanted
+      {waits?.has(keyOf(i)) ? <span className="doc-state"><Icon name="clock" size={18} />{c('held_waits')}</span> : wanted
         ? <Btn kind="soft" size="s" icon={broken ? 'swap' : 'upload-simple'} className={`pa-do pa-whole ${first ? 'pa-next' : ''}`} aria-label={`${name(i)}: ${t(broken ? 'replace' : 'upload')}`} onClick={() => onUpload(i)}>{t(broken ? 'replace' : 'upload')}</Btn>
         : <DocState state={i.state} />}
     </div>

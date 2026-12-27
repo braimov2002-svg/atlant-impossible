@@ -1,12 +1,13 @@
 // The catalog, the person, and what each programme says to them.
 import { useCallback, useMemo } from 'react';
-import { ABOUT } from '../shared/checklist';
+import { ABOUT, type DocLike } from '../shared/checklist';
 import { serverNow, tashkentToday } from '../shared/dates';
 import type { Country, DocType } from '../shared/names';
 import { cleanProfile, emptyProfile, type Profile } from '../shared/profile';
 import { findAll, type Found } from '../shared/find';
-import type { Catalog, CatalogCountry, CatalogHead, CatalogOne, DocInfo, Place, ProfileInfo } from '../shared/types';
+import type { Catalog, CatalogCountry, CatalogHead, CatalogOne, Place, ProfileInfo } from '../shared/types';
 import { api, ApiError } from './api';
+import { useHere } from './choose/here';
 import { callCountries, useApp } from './context';
 import { invalidate, put, stillHere, useGet, useMany, type Query } from './data';
 import { useGiven } from './given';
@@ -127,8 +128,8 @@ export interface Chances {
   error: unknown;
   reload: () => Promise<void>;
 }
-/** What a student has uploaded needs no preparing: the verdict and the list of papers have to say the same. */
-export function papersHere(docs: DocInfo[] = []): DocType[] {
+/** What is here already needs no preparing: the verdict and the list of papers have to say the same. */
+export function papersHere(docs: Pick<DocLike, 'type' | 'part' | 'status' | 'expires_on'>[] = []): DocType[] {
   const today = tashkentToday();
   // A letter written for one place is no letter for another.
   const good = docs.filter((d) => d.part === 'main' && d.status !== 'rejected' && !(d.expires_on && d.expires_on < today) && (d.type === 'language_cert' || !ABOUT.includes(d.type)));
@@ -138,14 +139,13 @@ export function papersHere(docs: DocInfo[] = []): DocType[] {
 export const useChances = (about?: Profile): Chances => useChancesIn(useCatalog(), about);
 /** In a part of the catalog. */
 export function useChancesIn(cat: Query<Catalog>, about?: Profile): Chances {
-  const { user } = useApp();
   const me = usePerson();
   // A student sees nobody's chances but their own, also while an answer is still being typed.
-  const docs = useGet<{ documents: DocInfo[] }>(user?.role === 'student' ? '/documents' : null);
+  const here = useHere();
   const profile = about ?? me.profile;
-  const wait = (!about && me.wait) || docs.loading;
+  const wait = (!about && me.wait) || here.wait;
   // A page left open: by now it may be another day in one of the countries.
   const hour = Math.floor(+serverNow() / 3_600_000);
-  const all = useMemo(() => (cat.data && !wait ? findAll(cat.data, profile, undefined, papersHere(docs.data?.documents)) : undefined), [cat.data, profile, docs.data, wait, hour]); // eslint-disable-line react-hooks/exhaustive-deps
+  const all = useMemo(() => (cat.data && !wait ? findAll(cat.data, profile, undefined, papersHere(here.docs)) : undefined), [cat.data, profile, here.docs, wait, hour]); // eslint-disable-line react-hooks/exhaustive-deps
   return { all, catalog: cat.data, profile, told: !!about || me.told, error: all ? null : (cat.error ?? me.error), reload: cat.reload };
 }

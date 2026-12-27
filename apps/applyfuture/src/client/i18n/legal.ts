@@ -196,6 +196,7 @@ Parents may ask to see, correct or erase the data of their child. Please contact
 - Ilovaning o'z fayllari, tez va yomon aloqada ham ochilishi uchun. Ularda siz haqingizda hech narsa yo'q.
 - Boshqa ilovadan shu yerga yuborgan faylingiz, uni hujjatlaringizga qo'shguningizcha yoki hisobdan chiqquningizcha.
 - Ro'yxatdan o'tishdan oldin bergan javoblaringiz. Ular faqat shu qurilmada turadi, ro'yxatdan o'tganingizda profilingizga o'tadi.
+- Ro'yxatdan o'tishdan oldin «Bu hujjatni saqlab qo'yish» deb belgilagan hujjatlaringiz. Ular faqat shu qurilmada turadi. Ro'yxatdan o'tganingizdan keyin rozi bo'lsangiz hisobingizga yuklanadi, javoblaringizni o'chirsangiz yoki hisobdan chiqsangiz o'chadi. Hisobga kirgan vaqtingiz tugab qolsa, ular faqat o'zingiz qayta kirganingizda ko'rinadi, shu qurilmada boshqa odam kirsa, o'chadi.
 - Bir narsa ikki marta so'ralmasligi va ko'rsatilmasligi uchun kichik belgilar: kirishdan oldin qaysi mamlakatni so'raganingiz, qabul qilinganingiz haqidagi xabarni ko'rganingiz va arizani topshirayotganda qaysi qadamlarni bajarganingiz.
 
 Bildirishnoma signalini qurilmangizga Google, Apple, Microsoft yoki Mozilla yetkazadi. Signalning o'zida siz haqingizda hech narsa yo'q.`,
@@ -206,6 +207,7 @@ Bildirishnoma signalini qurilmangizga Google, Apple, Microsoft yoki Mozilla yetk
 - Файлы самого приложения, чтобы оно открывалось быстро и при плохой связи. О вас в них ничего нет.
 - Файл, который вы отправили сюда из другого приложения, пока не добавите его в документы или не выйдете из аккаунта.
 - Ответы, которые вы дали до регистрации. Они хранятся только на этом устройстве, а после регистрации переходят в ваш профиль.
+- Документы, которые вы до регистрации отметили «Сохранить этот документ». Они хранятся только на этом устройстве. После регистрации, если вы согласитесь, они загрузятся в аккаунт; удалятся, когда вы удалите ответы или выйдете из аккаунта. Если вход прервётся сам, их увидите только вы, когда войдёте снова; если на этом устройстве войдёт другой человек, они удалятся.
 - Небольшие пометки, чтобы не спрашивать и не показывать одно и то же дважды: о какой стране вы спросили до входа, что вы уже видели новость о зачислении и какие шаги подачи заявки уже сделали.
 
 Сигнал об уведомлении доставляет на устройство Google, Apple, Microsoft или Mozilla. В самом сигнале о вас ничего нет.`,
@@ -216,6 +218,7 @@ Bildirishnoma signalini qurilmangizga Google, Apple, Microsoft yoki Mozilla yetk
 - The files of the app itself, so that it opens fast even on a bad connection. They say nothing about you.
 - A file you sent here from another app, until you add it to your documents or sign out.
 - The answers you gave before signing up. They stay on this device only, and go into your profile when you sign up.
+- Documents you marked “Keep this document” before signing up. They stay on this device only. After you sign up they are uploaded to your account if you agree, and they are deleted when you delete your answers or sign out. If your session ends by itself, only you see them, once you sign in again; if somebody else signs in on this device, they are deleted.
 - Small notes, so that nothing is asked or shown twice: which country you asked about before signing in, that you have seen the news of an admission, and which steps of submitting an application you have done.
 
 The signal for a notification is delivered to your device by Google, Apple, Microsoft or Mozilla. The signal itself says nothing about you.`,

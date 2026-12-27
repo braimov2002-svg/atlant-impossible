@@ -26,7 +26,7 @@ interface Place { to: string; icon: IconName; label: keyof typeof common; count?
 const STUDENT: Place[] = [
   { to: '/', icon: 'house', label: 'home', also: ['/messages', '/notifications'] },
   // Of the five sections only this one is ready; the others join the menu when they are.
-  { to: '/study', icon: 'graduation-cap', label: 'study', also: ['/u', '/requests'] },
+  { to: '/study', icon: 'graduation-cap', label: 'study', also: ['/u', '/requests', '/choose'] },
   { to: '/apps', icon: 'paper-plane-tilt', label: 'apps' },
   { to: '/docs', icon: 'files', label: 'docs' },
   { to: '/profile', icon: 'user-circle', label: 'profile', also: ['/settings'] },

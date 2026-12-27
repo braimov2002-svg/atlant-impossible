@@ -1,17 +1,18 @@
 // For everybody: those who hear the pages, who use only the keys, who need large letters or large buttons. As far as a script
 // can tell, that is WCAG 2.2, A and AA. Every route of src/client/app.tsx is gone through; a new one belongs into ROUTES.
 import { readFileSync } from 'node:fs';
+import { pdf as page } from './paper.mjs';
 import { pdf, photo, sends } from '../../scripts/people.mjs';
 
 const UNI = '/u/demo-hangang';
 const ROUTES = {
   guest: [
-    '/', '/study', '/study?countries=KR&group=c', '/study?q=zzzz', '/study/answers', '/study/answers?step=goals', '/study/answers?step=languages', '/study/answers?step=money', '/study/answers?step=papers',
+    '/', '/study', '/study?countries=KR&group=c', '/study?q=zzzz', '/study/answers', '/study/answers?step=goals', '/study/answers?step=languages', '/study/answers?step=money', '/study/answers?step=papers', '/choose',
     UNI, `${UNI}/bachelor-en`, '/u/no-such-place', `${UNI}/nothing`, '/login', '/register', '/forgot', '/reset/nothing', '/setup',
     '/desktop-login', '/desktop-login?code=abc', '/desktop-login?error=google_denied', '/install', '/privacy', '/terms', '/nowhere',
   ],
   student: [
-    '/study', '/study?group=c', '/study/answers', UNI, `${UNI}/bachelor-en`, '/profile', '/profile/goals', '/profile/study', '/profile/certs', '/profile/person', '/profile/family',
+    '/study', '/study?group=c', '/study/answers', '/choose', UNI, `${UNI}/bachelor-en`, '/profile', '/profile/goals', '/profile/study', '/profile/certs', '/profile/person', '/profile/family',
     '/docs', '/docs?tab=mine', '/share', '/apps', '/requests', '/messages', '/notifications', '/settings', '/verify/nothing', '/welcome',
   ],
   staff: [
@@ -327,6 +328,52 @@ export default {
   },
   'somebody new: every page can be read, heard and pressed': long(async (t) => every(t, await t.guest('ru'), 'guest')),
   'a student: every page can be read, heard and pressed': long(async (t) => every(t, await t.student({ profile: true }), 'student')),
+  'chosen universities, their papers, and sending what is ready: so can they': async (t) => {
+    const s = await t.student({ profile: true });
+    const places = t.openPlaces((await t.catalog(s)).universities).slice(0, 3);
+    await s.open('/');
+    await s.page.evaluate((v) => localStorage.setItem('apply_choice', JSON.stringify(v)), places.map((x) => ({ id: x.university_id, program: x.program_code })));
+    await through(t, s, ['/choose', '/?way=1'], () => look(t, s));
+    for (const nth of [0, 1]) await t.application(s, { papers: true, nth });
+    await through(t, s, ['/docs', '/', '/apps'], () => look(t, s));
+    await s.press('Tekshiruvga yuborish');
+    await s.page.getByRole('dialog').locator('.ch-go').first().waitFor();
+    const bad = await look(t, s);
+    t.check(!bad?.length, `the sheet: ${JSON.stringify(bad)}`);
+  },
+  'a paper kept from the first field: its kind, the list on this device, and the question after signing up': async (t) => {
+    const g = await t.guest();
+    await g.open('/');
+    await g.page.locator('.wy textarea').fill('IELTS 5, universitetni bitirganman');
+    await g.page.locator('.wy button[type=submit]').click();
+    await g.page.locator('.wy-result[aria-busy=false]').waitFor();
+    const right = async (what) => {
+      const bad = await look(t, g);
+      t.check(!bad?.length, `${what}: ${JSON.stringify(bad)}`);
+    };
+    await g.page.locator('.wy input[type=file]').setInputFiles({ name: 'varaq.pdf', mimeType: 'application/pdf', buffer: page('Good morning, the weather is fine today and tomorrow.') });
+    const box = g.page.locator('.wy-papers');
+    await box.getByRole('checkbox', { name: /^Bu hujjatni saqlab qo‘yish/ }).check({ timeout: 60_000 });
+    await box.getByRole('button', { name: 'Saqlash', exact: true }).click();
+    await box.getByText('Hujjat turini tanlang.').waitFor();
+    await right('a kind that is missing');
+    await box.getByLabel('Bu qaysi hujjat?').selectOption('language_cert');
+    await box.getByLabel('Qaysi imtihon?').selectOption('ielts');
+    await box.getByRole('button', { name: 'Saqlash', exact: true }).click();
+    await g.page.locator('.ch-held [data-held]').waitFor();
+    // The word that it is kept lies over the foot of the page while it is there.
+    await g.page.locator('.toast').first().waitFor();
+    await g.page.locator('.toast').first().waitFor({ state: 'detached' });
+    await right('the papers on this device');
+    await g.open('/register');
+    await g.type('Ism va familiya', 'Malika Karimova');
+    await g.type('Email', `e${Date.now()}-${Math.random().toString(36).slice(2, 7)}@example.com`);
+    await g.type('Parol', t.PASSWORD);
+    await g.page.getByRole('checkbox').check();
+    await g.press('Ro‘yxatdan o‘tish');
+    await g.page.locator('.ch-held.bring').waitFor();
+    await right('the question after signing up');
+  },
   'a student with an application: so can the pages that speak of it': async (t) => {
     const s = await t.student({ profile: true });
     const { slug, program_code } = await t.application(s);

@@ -625,6 +625,9 @@ function cefrAt(r: Reader, i: number): number | null {
   return CEFR_LETTER[t.f] + n.num;
 }
 
+/** The fields a name of studies speaks of: «Computer Science», «iqtisod fakulteti». None: it is not one we know. */
+export const fieldsOf = (major: string): Field[] => [...new Set(new Reader(major.slice(0, 200)).all('field').map((m) => m.t.field))];
+
 export function tell(input: string, today = tashkentToday()): Told {
   const text = input.slice(0, TELL_MAX);
   const r = new Reader(text);

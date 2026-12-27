@@ -214,6 +214,18 @@ describe('order and wishes', () => {
     const days = step.filter((u) => placeOf(u.university) === Infinity).map((u) => u.best.found.days ?? 9999);
     expect(days).toEqual([...days].sort((a, b) => a - b));
   });
+  it('of one institution the programme in the field they have studied is named, where nothing is known to be missing in either', () => {
+    const p = { uni: { ...bachelor, major: 'informatika', end_year: 2025 }, certs: [{ test: 'ielts', score: 6.5, date: '2026-09-12' }], extra: { citizenship: 'UZ' }, goals: { countries: ['DE'] } };
+    const leipzig = (q: unknown) => WAY_GROUPS.flatMap((g) => at(ask(q), 'master').groups[g]).find((u) => u.university.slug === 'uni-leipzig')!;
+    const { best, more } = leipzig(p);
+    const clear = ['answers', 'waiting'];
+    expect(clear).toContain(best.group);
+    expect(more.some((r) => clear.includes(r.group) && !r.own)).toBe(true);
+    expect([best.own, best.found.program.fields.includes('it')]).toEqual([true, true]);
+    expect(leipzig({ ...p, uni: bachelor }).more.some((r) => r.own)).toBe(false);
+    // Another bachelor's may be in any field.
+    expect(readings(at(ask(p), 'bachelor')).some((r) => r.own)).toBe(false);
+  });
   it('only the wanted countries and fields, and how many are left out for it', () => {
     const p = { ...PEOPLE['IELTS 5, a finished bachelor'], goals: { countries: ['DE'], fields: ['it'] } };
     const master = at(ask(p), 'master');

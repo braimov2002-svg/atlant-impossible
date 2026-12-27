@@ -2,7 +2,7 @@
 // do not have («-»). What only follows from an answer is looked at apart.
 import { describe, expect, it } from 'vitest';
 import { cleanProfile, emptyProfile } from '../src/shared/profile';
-import { tell, TELL_MAX, withFacts, type Fact, type Told } from '../src/shared/tell';
+import { fieldsOf, tell, TELL_MAX, withFacts, type Fact, type Told } from '../src/shared/tell';
 
 const TODAY = '2026-12-27';
 const value = (f: Fact) =>
@@ -420,4 +420,10 @@ describe('the answers in the profile', () => {
       for (const { from } of [...told.found, ...told.asks, ...told.without]) expect(text.slice(from.start, from.end), text).toBe(from.text);
     }
   });
+});
+
+it('knows the field from the name of the studies, in three languages, and says nothing about one it does not know', () => {
+  for (const major of ['Computer Science', 'informatika', 'Информатика']) expect([major, fieldsOf(major)]).toEqual([major, ['it']]);
+  expect(fieldsOf('iqtisod fakulteti')).toEqual(['business']);
+  expect(fieldsOf('Qwxz')).toEqual([]);
 });

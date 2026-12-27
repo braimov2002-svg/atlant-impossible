@@ -10,6 +10,7 @@ import { LEVELS, TESTS, type DocType, type Level, type TeachLang, type Text3 } f
 import type { Profile, Question } from './profile.ts';
 import { placeOf } from './ranking.ts';
 import { hasBachelor } from './rounds.ts';
+import { fieldsOf } from './tell.ts';
 import type { Catalog, CatalogUniversity } from './types.ts';
 
 /**
@@ -23,6 +24,8 @@ export type WayGroup = (typeof WAY_GROUPS)[number];
 
 /** One programme, taken apart. The checks and steps are those of the judge. */
 export interface Reading {
+  /** A master's or a doctorate in the field they have studied. */
+  own?: true;
   found: Found;
   group: WayGroup;
   /** Questions of the questionnaire this person has not answered yet. */
@@ -149,8 +152,10 @@ const less = (a: number, b: number) => (a === b ? 0 : a - b);
 const openOf = (r: Reading) => r.lacks.length * 100 + r.asks.length + r.reads.length + r.unsaid.length;
 /** Without a condition comes before with one. */
 const tied = (r: Reading) => Number(r.group === 'now' && onCondition(r));
-/** Of the programmes of one institution: what stands best, then what closes first. */
-const betterOf = (a: Reading, b: Reading) => nth(a.group) - nth(b.group) || tied(a) - tied(b) || openOf(a) - openOf(b) || less(a.found.days ?? 9999, b.found.days ?? 9999) || a.found.effort - b.found.effort;
+/** Of the programmes of one institution: what stands best, in their own field first, then what closes first. */
+/** `answers` and `waiting` are one here: in both nothing is known to be missing, and then what they have studied counts more. */
+const tier = (r: Reading) => nth(r.group === 'waiting' ? 'answers' : r.group);
+const betterOf = (a: Reading, b: Reading) => tier(a) - tier(b) || Number(!!b.own) - Number(!!a.own) || nth(a.group) - nth(b.group) || tied(a) - tied(b) || openOf(a) - openOf(b) || less(a.found.days ?? 9999, b.found.days ?? 9999) || a.found.effort - b.found.effort;
 
 /** One entry for each institution: by group, in it without a condition first, then by ranking where one is known, then by the closing day. */
 export function universityWays(list: Reading[]): UniversityWay[] {
@@ -300,7 +305,9 @@ export function waysFor(c: Source, profile: Profile, now = serverNow(), here?: D
   const wanted = (all: Found[]) => new Set(Object.values(results(all, wish).groups).flat());
   const found = findAll(c, profile, now, here);
   const mine = wanted(found);
-  const all = found.filter((x) => mine.has(x)).map(readingOf);
+  const studied = profile.uni?.major ? fieldsOf(profile.uni.major) : [];
+  const own = (x: Found) => (x.program.level === 'master' || x.program.level === 'phd') && x.program.fields.some((f) => studied.includes(f));
+  const all = found.filter((x) => mine.has(x)).map((x) => ({ ...readingOf(x), ...(own(x) && { own: true as const }) }));
   // A course is taken in the language one needs, whatever language the studies are wanted in.
   const near = found.filter((x) => !profile.goals.countries.length || profile.goals.countries.includes(x.university.country)).map(readingOf).filter(isClear);
   const courses = near.filter((r) => r.found.program.level === 'language');

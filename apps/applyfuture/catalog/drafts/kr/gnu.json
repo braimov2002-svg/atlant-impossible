@@ -1,0 +1,2235 @@
+{
+ "slug": "gnu",
+ "name": "Gyeongsang National University",
+ "name_local": "경상국립대학교",
+ "country": "KR",
+ "city": "Jinju",
+ "kind": "public",
+ "type": "university",
+ "website": "https://www.gnu.ac.kr/",
+ "aliases": [
+  "gnu",
+  "gyeongsang",
+  "gyeongsang national",
+  "gyeongsang universiteti",
+  "gyeongsang milliy universiteti",
+  "kyongsang",
+  "kyungsang national university",
+  "кёнсан",
+  "кёнсанский университет",
+  "кёнсанский национальный университет",
+  "кёнсан чинджу",
+  "гёнсан",
+  "경상국립대",
+  "경상대",
+  "경상대학교"
+ ],
+ "submit": "portal",
+ "about": {
+  "en": "National university in the south of Korea: its main campus is in Jinju, with others in Tongyeong and Changwon.",
+  "uz": "Koreya janubidagi davlat universiteti: asosiy kampusi Jinjuda, boshqalari Tongyeong va Changwonda.",
+  "ru": "Государственный университет на юге Кореи: главный кампус в Чинджу, другие в Тонъёне и Чханвоне."
+ },
+ "sources": {
+  "register": {
+   "url": "https://www.korea.kr/common/download.do?fileId=198358744&tblKey=GMN",
+   "title": "교육국제화역량 인증대학 및 유학생 유치‧관리 실태조사 결과: list of certified universities, 12 February 2026 (PDF), p. 9",
+   "kind": "register",
+   "language": "ko",
+   "seen_at": "2026-12-24"
+  },
+  "ug": {
+   "url": "https://www.gnu.ac.kr/international/cm/cntnts/cntntsView.do?mi=8327&cntntsId=4367",
+   "title": "Admission guide page of the Office of International Affairs: undergraduate, spring 2027 (2nd round)",
+   "kind": "official",
+   "language": "ko",
+   "seen_at": "2026-12-27"
+  },
+  "glob": {
+   "url": "https://www.gnu.ac.kr/global/cm/cntnts/cntntsView.do?mi=42556&cntntsId=19507",
+   "title": "Global Interdisciplinary Studies: about the division",
+   "kind": "official",
+   "language": "ko",
+   "seen_at": "2026-12-27"
+  },
+  "globcur": {
+   "url": "https://www.gnu.ac.kr/global/cm/cntnts/cntntsView.do?mi=42568&cntntsId=19513",
+   "title": "Global Interdisciplinary Studies: curriculum",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-27"
+  },
+  "gltest": {
+   "url": "https://www.gnu.ac.kr/global/na/ntt/selectNttInfo.do?mi=42583&bbsId=12079&nttSn=6602270",
+   "title": "Notice of 22 April 2026: Korean test for admission to Global Interdisciplinary Studies, fall 2026",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-27"
+  },
+  "ugsch": {
+   "url": "https://www.gnu.ac.kr/international/cm/cntnts/cntntsView.do?mi=32370&cntntsId=14576",
+   "title": "Scholarships for international students (undergraduate)",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-27"
+  },
+  "grad-notice": {
+   "url": "https://www.gnu.ac.kr/engraduate/na/ntt/selectNttInfo.do?mi=15381&bbsId=4374&nttSn=9534406",
+   "title": "2027 spring additional graduate school admission for international students, notice of 3 December 2026",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-27"
+  },
+  "qual": {
+   "url": "https://www.gnu.ac.kr/graduate/cm/cntnts/cntntsView.do?mi=6975&cntntsId=3768",
+   "title": "Graduate School: qualifications of international students, spring 2026 (page of 10 October 2025)",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-27"
+  },
+  "gradsch": {
+   "url": "https://www.gnu.ac.kr/engraduate/cm/cntnts/cntntsView.do?mi=15402&cntntsId=7080",
+   "title": "Graduate School: scholarships",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-27"
+  },
+  "thesis": {
+   "url": "https://www.gnu.ac.kr/engraduate/cm/cntnts/cntntsView.do?mi=15395&cntntsId=7074",
+   "title": "Graduate School: foreign language test before the thesis",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-27"
+  },
+  "dep-hum": {
+   "url": "https://www.gnu.ac.kr/engraduate/cm/cntnts/cntntsView.do?mi=15371&cntntsId=7477",
+   "title": "Graduate School: departments, humanities and social science",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-27"
+  },
+  "lang": {
+   "url": "https://www.gnu.ac.kr/sle/cm/cntnts/cntntsView.do?mi=7765&cntntsId=4135",
+   "title": "Korean language course: outline and dates of 2027 (English)",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-27"
+  },
+  "lang-ko": {
+   "url": "https://www.gnu.ac.kr/sle/cm/cntnts/cntntsView.do?mi=7764&cntntsId=4134",
+   "title": "Korean language course: outline and dates of 2027 (Korean)",
+   "kind": "official",
+   "language": "ko",
+   "seen_at": "2026-12-27"
+  },
+  "lang-apply": {
+   "url": "https://www.gnu.ac.kr/sle/cm/cntnts/cntntsView.do?mi=7773&cntntsId=4141",
+   "title": "Korean language course: admission, papers and fees (English)",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-27"
+  },
+  "lang-apply-ko": {
+   "url": "https://www.gnu.ac.kr/sle/cm/cntnts/cntntsView.do?mi=7772&cntntsId=4140",
+   "title": "Korean language course: admission, papers and fees (Korean)",
+   "kind": "official",
+   "language": "ko",
+   "seen_at": "2026-12-27"
+  }
+ },
+ "accreditations": [
+  {
+   "body": "Ministry of Education and Ministry of Justice of the Republic of Korea (IEQAS)",
+   "source": "register",
+   "quote": "인증대학 – 학위과정(181교) … 경상국립대학교",
+   "note": {
+    "en": "Certified by the two ministries to admit and look after international students in degree programmes. It is checked every year and can be withdrawn.",
+    "uz": "Ikki vazirlik xorijiy talabalarni diplom dasturlariga qabul qilish va ular bilan ishlash uchun sertifikat bergan. U har yili tekshiriladi va bekor qilinishi mumkin.",
+    "ru": "Сертифицирован двумя министерствами для приёма и сопровождения иностранных студентов на программах с дипломом. Проверяется ежегодно и может быть отозван."
+   }
+  }
+ ],
+ "programs": [
+  {
+   "code": "bachelor-ko",
+   "level": "bachelor",
+   "name": {
+    "en": "Bachelor's",
+    "uz": "Bakalavr",
+    "ru": "Бакалавриат"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "humanities",
+    "languages",
+    "social",
+    "media",
+    "law",
+    "business",
+    "science",
+    "engineering",
+    "it",
+    "architecture",
+    "agriculture",
+    "health",
+    "education",
+    "design",
+    "sport"
+   ],
+   "method": "national",
+   "apply_url": "https://www.studyinkorea.go.kr/ko/receipt/OnlineReceipt11.do",
+   "note": {
+    "en": "First-year entry to the ordinary departments; transfer has an application of its own. The page does not name the language of teaching: we write Korean because the scholarships of new students go by TOPIK. Which departments take foreigners stands in the guide.",
+    "uz": "Oddiy fakultetlarning birinchi kursiga qabul; o'qishni ko'chirish uchun alohida ariza bor. Sahifada dars tili aytilmagan: yangi talabalar grantlari TOPIK ga qarab berilgani uchun koreys tili deb yozdik. Qaysi yo'nalishlar chet elliklarni olishi qo'llanmada yozilgan.",
+    "ru": "Приём на первый курс обычных факультетов; для перевода отдельная заявка. Язык обучения на странице не назван: мы указали корейский, потому что стипендии новых студентов зависят от TOPIK. Какие отделения берут иностранцев, сказано в правилах."
+   },
+   "source": "ug",
+   "quote": "온라인 원서접수(신입) … Announcement on Undergraduate Program Admission Spring 2027(2nd Round)",
+   "intakes": [
+    {
+     "term": "2027-03",
+     "note": {
+      "en": "A second round for March 2027 is announced on the page, but its days stand only in the guide, a file we have not read. It may be closing now or be over: open the guide today.",
+      "uz": "Sahifada 2027-yil mart uchun ikkinchi bosqich e'lon qilingan, lekin kunlari faqat qo'llanma faylida, biz uni o'qimaganmiz. Bosqich hozir yopilayotgan yoki tugagan bo'lishi mumkin: qo'llanmani bugun oching.",
+      "ru": "На странице объявлен второй приём на март 2027 года, но даты есть только в файле правил, который мы не читали. Приём может закрываться сейчас или уже закончиться: откройте правила сегодня."
+     },
+     "source": "ug",
+     "said": false
+    },
+    {
+     "term": "2027-09",
+     "note": {
+      "en": "Nothing is published for September 2027 yet.",
+      "uz": "2027-yil sentabr uchun hali hech narsa e'lon qilinmagan.",
+      "ru": "На сентябрь 2027 года пока ничего не опубликовано."
+     },
+     "source": "ug",
+     "said": false
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "foreign",
+     "parents": true,
+     "note": {
+      "en": "The admission is for foreigners whose parents are both foreigners too.",
+      "uz": "Bu qabul ota-onasining ikkalasi ham chet el fuqarosi bo'lgan chet elliklar uchun.",
+      "ru": "Этот приём для иностранцев, у которых и оба родителя иностранцы."
+     },
+     "source": "ug",
+     "quote": "2027학년도 전기(2차) 외국인(부모가 모두 외국인인 외국인) 특별전형 입학요강 [English: spring 2027 (2nd round), guide to the special admission for foreigners whose parents are both foreigners]",
+     "term": "2027-03"
+    },
+    {
+     "kind": "education",
+     "note": {
+      "en": "The page itself does not say which schooling it asks for. It refers to its admission guide, a file we have not read: open it on the page or ask the university.",
+      "uz": "Sahifaning o'zida so'raladigan ma'lumot (necha yil maktab) aytilmagan. U qabul qo'llanmasi fayliga yo'naltiradi, biz uni o'qimaganmiz: faylni sahifada oching yoki universitetdan so'rang.",
+      "ru": "На самой странице не сказано, какое школьное образование нужно. Страница отсылает к файлу правил приёма, который мы не читали: откройте его там или спросите вуз."
+     },
+     "source": "ug",
+     "said": false
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "note": {
+      "en": "The page itself does not say which language results it asks for. It refers to its admission guide, a file we have not read: open it on the page or ask the university.",
+      "uz": "Sahifaning o'zida so'raladigan til natijalari aytilmagan. U qabul qo'llanmasi fayliga yo'naltiradi, biz uni o'qimaganmiz: faylni sahifada oching yoki universitetdan so'rang.",
+      "ru": "На самой странице не сказано, какие результаты по языку нужны. Страница отсылает к файлу правил приёма, который мы не читали: откройте его там или спросите вуз."
+     },
+     "source": "ug",
+     "said": false
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "note": {
+      "en": "The page itself does not say what the tuition is. It refers to its admission guide, a file we have not read: open it on the page or ask the university.",
+      "uz": "Sahifaning o'zida o'qish puli aytilmagan. U qabul qo'llanmasi fayliga yo'naltiradi, biz uni o'qimaganmiz: faylni sahifada oching yoki universitetdan so'rang.",
+      "ru": "На самой странице не сказано, сколько стоит обучение. Страница отсылает к файлу правил приёма, который мы не читали: откройте его там или спросите вуз."
+     },
+     "source": "ug",
+     "said": false
+    },
+    {
+     "kind": "application",
+     "note": {
+      "en": "The page itself does not say what the application costs. It refers to its admission guide, a file we have not read: open it on the page or ask the university.",
+      "uz": "Sahifaning o'zida ariza to'lovi aytilmagan. U qabul qo'llanmasi fayliga yo'naltiradi, biz uni o'qimaganmiz: faylni sahifada oching yoki universitetdan so'rang.",
+      "ru": "На самой странице не сказано, сколько стоит заявка. Страница отсылает к файлу правил приёма, который мы не читали: откройте его там или спросите вуз."
+     },
+     "source": "ug",
+     "said": false
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Step-Up Leaders: first semester free with TOPIK 4",
+      "uz": "Step-Up Leaders: TOPIK 4 bilan birinchi semestr bepul",
+      "ru": "Step-Up Leaders: первый семестр бесплатно с TOPIK 4"
+     },
+     "covers": "full",
+     "note": {
+      "en": "Only the first semester: all tuition and fees with TOPIK 4 or higher; with TOPIK 5 or 6 also 500,000 won once for living. Only the TOPIK result sent with your application counts, and it must be valid on the first day of the semester. It is paid within the budget of each semester; the page does not say whether it is taken off the bill or paid back later, so ask.",
+      "uz": "Faqat birinchi semestr: TOPIK 4 va undan yuqori bilan butun to'lov; TOPIK 5 yoki 6 bilan yana bir marta yashash uchun 500 000 von. Faqat ariza bilan topshirilgan TOPIK natijasi hisobga olinadi va u semestrning birinchi kunida amal qilishi kerak. Grant har semestr budjeti doirasida beriladi; to'lovdan chegiriladimi yoki keyin qaytariladimi, sahifada aytilmagan, so'rang.",
+      "ru": "Только первый семестр: вся оплата с TOPIK 4 и выше; с TOPIK 5 или 6 ещё 500 000 вон один раз на жизнь. Считается только результат TOPIK, поданный вместе с заявкой, и он должен действовать в первый день семестра. Выплаты идут в пределах бюджета каждого семестра; вычитают ли сумму из счёта или возвращают потом, страница не говорит: спросите."
+     },
+     "source": "ugsch",
+     "quote": "Only the TOPIK score submitted with your admission application is accepted. … Full tuition and fees for the first semester … Level 5 or 6 … Full tuition and fees for the first semester+ KRW 500,000 living allowance (one time) … Your TOPIK score must be valid on the first day of the semester. … Scholarships are awarded within each semester’s budget."
+    },
+    {
+     "name": {
+      "en": "Step-Up Leaders scholarship, later semesters",
+      "uz": "Step-Up Leaders granti, keyingi semestrlar",
+      "ru": "Стипендия Step-Up Leaders в следующих семестрах"
+     },
+     "covers": "part",
+     "note": {
+      "en": "With TOPIK 4 or higher and at least 10 credits in the semester before: half of the tuition from an average of 3.0, two thirds from 3.5, all of it from 4.0. Paid within the budget of each semester.",
+      "uz": "TOPIK 4 va undan yuqori hamda oldingi semestrda kamida 10 kredit bilan: o'rtacha 3.0 dan o'qish pulining yarmi, 3.5 dan uchdan ikkisi, 4.0 dan hammasi. Har semestr budjeti doirasida beriladi.",
+      "ru": "С TOPIK 4 и выше и минимум 10 кредитами в прошлом семестре: половина оплаты при среднем от 3.0, две трети от 3.5, вся оплата от 4.0. Выплачивается в пределах бюджета каждого семестра."
+     },
+     "source": "ugsch",
+     "quote": "Level 4 or higher … At least 10 credits and a GPA of 3.0 or higher in the previous semester … 1/2 of tuition … GPA of 3.5 or higher in the previous semester … 2/3 of tuition … GPA of 4.0 or higher in the previous semester … Full tuition … Scholarships are awarded within each semester’s budget."
+    },
+    {
+     "name": {
+      "en": "Eutteum Gaecheok scholarship",
+      "uz": "Eutteum Gaecheok granti",
+      "ru": "Стипендия Eutteum Gaecheok"
+     },
+     "covers": "part",
+     "note": {
+      "en": "For the best new students with TOPIK 4 or higher, ranked by TOPIK (60%) and the admission score (40%). How much is taken off depends on the money available.",
+      "uz": "TOPIK 4 va undan yuqori bo'lgan eng yaxshi yangi talabalarga; o'rin TOPIK (60%) va qabul bali (40%) bo'yicha belgilanadi. Chegirma miqdori mavjud mablag'ga bog'liq.",
+      "ru": "Для лучших новых студентов с TOPIK 4 и выше, по TOPIK (60%) и баллу приёма (40%). Размер скидки зависит от имеющихся средств."
+     },
+     "source": "ugsch",
+     "quote": "Top-ranked entrants among those with TOPIK (Test of Proficiency in Korean) Level 4 or higher- Ranked by TOPIK score (60%) + total admission score (40%) … The amount and rate of reduction vary depending on available scholarship funds."
+    },
+    {
+     "name": {
+      "en": "Family Love scholarship",
+      "uz": "Family Love granti",
+      "ru": "Стипендия Family Love"
+     },
+     "note": {
+      "en": "When two or more brothers or sisters study for a bachelor's here at the same time, one of them gets it, with at least 10 credits and an average of 2.5 in the semester before. The page names no sum.",
+      "uz": "Ikki yoki undan ko'p aka-uka yoki opa-singil bir vaqtda shu yerda bakalavrda o'qisa, ulardan biriga beriladi: oldingi semestrda kamida 10 kredit va o'rtacha 2.5 kerak. Summasi sahifada aytilmagan.",
+      "ru": "Если двое или больше братьев и сестёр одновременно учатся здесь в бакалавриате, её получает один из них: нужны 10 кредитов и среднее от 2.5 в прошлом семестре. Сумма на странице не названа."
+     },
+     "source": "ugsch",
+     "quote": "When two or more siblings are enrolled in GNU undergraduate programs at the same time, one of them receives the scholarship- At least 10 credits and a GPA of 2.5 or higher in the previous semester"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "required": true,
+     "original": "yes",
+     "note": {
+      "en": "The form is a file on the page. You also apply online on the national portal Study in Korea; the original papers then go to the Office of International Affairs in Jinju by post, or you bring them.",
+      "uz": "Ariza shakli sahifada fayl ko'rinishida bor. Bundan tashqari Study in Korea davlat portalida onlayn ariza beriladi; asl hujjatlar Jinjudagi Office of International Affairs ga pochta bilan yuboriladi yoki o'zingiz olib borasiz.",
+      "ru": "Бланк лежит файлом на странице. Кроме того, заявку подают онлайн на государственном портале Study in Korea; оригиналы бумаг отправляют почтой в Office of International Affairs в Чинджу или приносят сами."
+     },
+     "source": "ug",
+     "quote": "지원서 서식 파일(Application Form) … 원본 서류 우편 또는 방문 제출 [English: application form … original papers by post or in person]"
+    },
+    {
+     "type": "school_diploma",
+     "note": {
+      "en": "The page itself does not say which papers it asks for. It refers to its admission guide, a file we have not read: open it on the page or ask the university.",
+      "uz": "Sahifaning o'zida hujjatlar ro'yxati aytilmagan. U qabul qo'llanmasi fayliga yo'naltiradi, biz uni o'qimaganmiz: faylni sahifada oching yoki universitetdan so'rang.",
+      "ru": "На самой странице не сказано, какие документы нужны. Страница отсылает к файлу правил приёма, который мы не читали: откройте его там или спросите вуз."
+     },
+     "source": "ug",
+     "said": false
+    }
+   ]
+  },
+  {
+   "code": "bachelor-global",
+   "level": "bachelor",
+   "name": {
+    "en": "Bachelor's, Global Interdisciplinary Studies (for foreigners only)",
+    "uz": "Bakalavr, Global Interdisciplinary Studies (faqat chet elliklar uchun)",
+    "ru": "Бакалавриат Global Interdisciplinary Studies (только для иностранцев)"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "languages",
+    "education",
+    "business"
+   ],
+   "majors": [
+    "Global Korean Language Education",
+    "Global Business"
+   ],
+   "method": "national",
+   "apply_url": "https://www.studyinkorea.go.kr/ko/receipt/OnlineReceipt11.do",
+   "note": {
+    "en": "You enter without a major. The first year is intensive Korean and general subjects; from the second you go to an ordinary department or to one of the two majors named here.",
+    "uz": "Mutaxassisliksiz kiriladi. Birinchi yil jadal koreys tili va umumiy fanlar; ikkinchi kursdan oddiy fakultet yoki bu yerda aytilgan ikki yo'nalishdan biri tanlanadi.",
+    "ru": "Поступают без специальности. Первый год: интенсивный корейский и общие предметы; со второго выбирают обычное отделение или одно из двух названных здесь направлений."
+   },
+   "source": "glob",
+   "quote": "글로벌자율전공학부는 외국인 유학생을 위한 특별 교육과정을 운영하는 외국인 전용 학부입니다. … 1학년 무전공 체제로 운영되며, 한국어 집중교육과 기초 교양과정을 통해 … 글로벌한국어교육전공, 글로벌경영전공 [English: a division only for foreigners … the first year without a major, with intensive Korean and basic general courses … majors Global Korean Education, Global Business]",
+   "intakes": [
+    {
+     "term": "2027-03",
+     "note": {
+      "en": "A second round for March 2027 is announced on the page, but its days stand only in the guide, a file we have not read. It may be closing now or be over: open the guide today.",
+      "uz": "Sahifada 2027-yil mart uchun ikkinchi bosqich e'lon qilingan, lekin kunlari faqat qo'llanma faylida, biz uni o'qimaganmiz. Bosqich hozir yopilayotgan yoki tugagan bo'lishi mumkin: qo'llanmani bugun oching.",
+      "ru": "На странице объявлен второй приём на март 2027 года, но даты есть только в файле правил, который мы не читали. Приём может закрываться сейчас или уже закончиться: откройте правила сегодня."
+     },
+     "source": "ug",
+     "said": false
+    },
+    {
+     "term": "2027-09",
+     "note": {
+      "en": "Nothing is published for September 2027 yet.",
+      "uz": "2027-yil sentabr uchun hali hech narsa e'lon qilinmagan.",
+      "ru": "На сентябрь 2027 года пока ничего не опубликовано."
+     },
+     "source": "ug",
+     "said": false
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "foreign",
+     "parents": true,
+     "note": {
+      "en": "The admission is for foreigners whose parents are both foreigners too.",
+      "uz": "Bu qabul ota-onasining ikkalasi ham chet el fuqarosi bo'lgan chet elliklar uchun.",
+      "ru": "Этот приём для иностранцев, у которых и оба родителя иностранцы."
+     },
+     "source": "ug",
+     "quote": "2027학년도 전기(2차) 외국인(부모가 모두 외국인인 외국인) 특별전형 입학요강 [English: spring 2027 (2nd round), guide to the special admission for foreigners whose parents are both foreigners]",
+     "term": "2027-03"
+    },
+    {
+     "kind": "education",
+     "note": {
+      "en": "The page itself does not say which schooling it asks for. It refers to its admission guide, a file we have not read: open it on the page or ask the university.",
+      "uz": "Sahifaning o'zida so'raladigan ma'lumot (necha yil maktab) aytilmagan. U qabul qo'llanmasi fayliga yo'naltiradi, biz uni o'qimaganmiz: faylni sahifada oching yoki universitetdan so'rang.",
+      "ru": "На самой странице не сказано, какое школьное образование нужно. Страница отсылает к файлу правил приёма, который мы не читали: откройте его там или спросите вуз."
+     },
+     "source": "ug",
+     "said": false
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "note": {
+      "en": "What is asked for in 2027 stands in the admission guide, a file we have not read. For autumn 2026 the university held its own Korean test in Jinju, on 2 May 2026, only for applicants without TOPIK 3 who already lived in Korea. No test for 2027 is announced here.",
+      "uz": "2027-yilda nima so'ralishi qabul qo'llanmasi faylida yozilgan, biz uni o'qimaganmiz. 2026-yil kuzi uchun universitet 2026-yil 2-mayda Jinjuda o'z koreys tili testini o'tkazgan, faqat TOPIK 3 bo'lmagan va Koreyada yashab turgan abituriyentlarga. 2027-yil uchun test bu yerda e'lon qilinmagan.",
+      "ru": "Что нужно в 2027 году, сказано в файле правил приёма, который мы не читали. На осень 2026 года вуз проводил свой тест по корейскому 2 мая 2026 года в Чинджу, только для поступающих без TOPIK 3, которые уже жили в Корее. Тест на 2027 год здесь не объявлен."
+     },
+     "source": "gltest",
+     "said": false
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "note": {
+      "en": "The page itself does not say what the tuition is. It refers to its admission guide, a file we have not read: open it on the page or ask the university.",
+      "uz": "Sahifaning o'zida o'qish puli aytilmagan. U qabul qo'llanmasi fayliga yo'naltiradi, biz uni o'qimaganmiz: faylni sahifada oching yoki universitetdan so'rang.",
+      "ru": "На самой странице не сказано, сколько стоит обучение. Страница отсылает к файлу правил приёма, который мы не читали: откройте его там или спросите вуз."
+     },
+     "source": "ug",
+     "said": false
+    },
+    {
+     "kind": "application",
+     "note": {
+      "en": "The page itself does not say what the application costs. It refers to its admission guide, a file we have not read: open it on the page or ask the university.",
+      "uz": "Sahifaning o'zida ariza to'lovi aytilmagan. U qabul qo'llanmasi fayliga yo'naltiradi, biz uni o'qimaganmiz: faylni sahifada oching yoki universitetdan so'rang.",
+      "ru": "На самой странице не сказано, сколько стоит заявка. Страница отсылает к файлу правил приёма, который мы не читали: откройте его там или спросите вуз."
+     },
+     "source": "ug",
+     "said": false
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Step-Up Leaders: first semester free with TOPIK 4",
+      "uz": "Step-Up Leaders: TOPIK 4 bilan birinchi semestr bepul",
+      "ru": "Step-Up Leaders: первый семестр бесплатно с TOPIK 4"
+     },
+     "covers": "full",
+     "note": {
+      "en": "Only the first semester: all tuition and fees with TOPIK 4 or higher; with TOPIK 5 or 6 also 500,000 won once for living. Only the TOPIK result sent with your application counts, and it must be valid on the first day of the semester. It is paid within the budget of each semester; the page does not say whether it is taken off the bill or paid back later, so ask.",
+      "uz": "Faqat birinchi semestr: TOPIK 4 va undan yuqori bilan butun to'lov; TOPIK 5 yoki 6 bilan yana bir marta yashash uchun 500 000 von. Faqat ariza bilan topshirilgan TOPIK natijasi hisobga olinadi va u semestrning birinchi kunida amal qilishi kerak. Grant har semestr budjeti doirasida beriladi; to'lovdan chegiriladimi yoki keyin qaytariladimi, sahifada aytilmagan, so'rang.",
+      "ru": "Только первый семестр: вся оплата с TOPIK 4 и выше; с TOPIK 5 или 6 ещё 500 000 вон один раз на жизнь. Считается только результат TOPIK, поданный вместе с заявкой, и он должен действовать в первый день семестра. Выплаты идут в пределах бюджета каждого семестра; вычитают ли сумму из счёта или возвращают потом, страница не говорит: спросите."
+     },
+     "source": "ugsch",
+     "quote": "Only the TOPIK score submitted with your admission application is accepted. … Full tuition and fees for the first semester … Level 5 or 6 … Full tuition and fees for the first semester+ KRW 500,000 living allowance (one time) … Your TOPIK score must be valid on the first day of the semester. … Scholarships are awarded within each semester’s budget."
+    },
+    {
+     "name": {
+      "en": "Step-Up Leaders scholarship, later semesters",
+      "uz": "Step-Up Leaders granti, keyingi semestrlar",
+      "ru": "Стипендия Step-Up Leaders в следующих семестрах"
+     },
+     "covers": "part",
+     "note": {
+      "en": "With TOPIK 4 or higher and at least 10 credits in the semester before: half of the tuition from an average of 3.0, two thirds from 3.5, all of it from 4.0. Paid within the budget of each semester.",
+      "uz": "TOPIK 4 va undan yuqori hamda oldingi semestrda kamida 10 kredit bilan: o'rtacha 3.0 dan o'qish pulining yarmi, 3.5 dan uchdan ikkisi, 4.0 dan hammasi. Har semestr budjeti doirasida beriladi.",
+      "ru": "С TOPIK 4 и выше и минимум 10 кредитами в прошлом семестре: половина оплаты при среднем от 3.0, две трети от 3.5, вся оплата от 4.0. Выплачивается в пределах бюджета каждого семестра."
+     },
+     "source": "ugsch",
+     "quote": "Level 4 or higher … At least 10 credits and a GPA of 3.0 or higher in the previous semester … 1/2 of tuition … GPA of 3.5 or higher in the previous semester … 2/3 of tuition … GPA of 4.0 or higher in the previous semester … Full tuition … Scholarships are awarded within each semester’s budget."
+    },
+    {
+     "name": {
+      "en": "Eutteum Gaecheok scholarship",
+      "uz": "Eutteum Gaecheok granti",
+      "ru": "Стипендия Eutteum Gaecheok"
+     },
+     "covers": "part",
+     "note": {
+      "en": "For the best new students with TOPIK 4 or higher, ranked by TOPIK (60%) and the admission score (40%). How much is taken off depends on the money available.",
+      "uz": "TOPIK 4 va undan yuqori bo'lgan eng yaxshi yangi talabalarga; o'rin TOPIK (60%) va qabul bali (40%) bo'yicha belgilanadi. Chegirma miqdori mavjud mablag'ga bog'liq.",
+      "ru": "Для лучших новых студентов с TOPIK 4 и выше, по TOPIK (60%) и баллу приёма (40%). Размер скидки зависит от имеющихся средств."
+     },
+     "source": "ugsch",
+     "quote": "Top-ranked entrants among those with TOPIK (Test of Proficiency in Korean) Level 4 or higher- Ranked by TOPIK score (60%) + total admission score (40%) … The amount and rate of reduction vary depending on available scholarship funds."
+    },
+    {
+     "name": {
+      "en": "Family Love scholarship",
+      "uz": "Family Love granti",
+      "ru": "Стипендия Family Love"
+     },
+     "note": {
+      "en": "When two or more brothers or sisters study for a bachelor's here at the same time, one of them gets it, with at least 10 credits and an average of 2.5 in the semester before. The page names no sum.",
+      "uz": "Ikki yoki undan ko'p aka-uka yoki opa-singil bir vaqtda shu yerda bakalavrda o'qisa, ulardan biriga beriladi: oldingi semestrda kamida 10 kredit va o'rtacha 2.5 kerak. Summasi sahifada aytilmagan.",
+      "ru": "Если двое или больше братьев и сестёр одновременно учатся здесь в бакалавриате, её получает один из них: нужны 10 кредитов и среднее от 2.5 в прошлом семестре. Сумма на странице не названа."
+     },
+     "source": "ugsch",
+     "quote": "When two or more siblings are enrolled in GNU undergraduate programs at the same time, one of them receives the scholarship- At least 10 credits and a GPA of 2.5 or higher in the previous semester"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "required": true,
+     "original": "yes",
+     "note": {
+      "en": "The form is a file on the page. You also apply online on the national portal Study in Korea; the original papers then go to the Office of International Affairs in Jinju by post, or you bring them.",
+      "uz": "Ariza shakli sahifada fayl ko'rinishida bor. Bundan tashqari Study in Korea davlat portalida onlayn ariza beriladi; asl hujjatlar Jinjudagi Office of International Affairs ga pochta bilan yuboriladi yoki o'zingiz olib borasiz.",
+      "ru": "Бланк лежит файлом на странице. Кроме того, заявку подают онлайн на государственном портале Study in Korea; оригиналы бумаг отправляют почтой в Office of International Affairs в Чинджу или приносят сами."
+     },
+     "source": "ug",
+     "quote": "지원서 서식 파일(Application Form) … 원본 서류 우편 또는 방문 제출 [English: application form … original papers by post or in person]"
+    },
+    {
+     "type": "school_diploma",
+     "note": {
+      "en": "The page itself does not say which papers it asks for. It refers to its admission guide, a file we have not read: open it on the page or ask the university.",
+      "uz": "Sahifaning o'zida hujjatlar ro'yxati aytilmagan. U qabul qo'llanmasi fayliga yo'naltiradi, biz uni o'qimaganmiz: faylni sahifada oching yoki universitetdan so'rang.",
+      "ru": "На самой странице не сказано, какие документы нужны. Страница отсылает к файлу правил приёма, который мы не читали: откройте его там или спросите вуз."
+     },
+     "source": "ug",
+     "said": false
+    }
+   ]
+  },
+  {
+   "code": "master",
+   "level": "master",
+   "name": {
+    "en": "Master's, with Korean",
+    "uz": "Magistratura, koreys tili bilan",
+    "ru": "Магистратура, с корейским"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "business",
+    "social",
+    "law",
+    "humanities",
+    "languages",
+    "education",
+    "design",
+    "media",
+    "science",
+    "agriculture",
+    "health",
+    "engineering",
+    "it",
+    "architecture",
+    "sport"
+   ],
+   "majors": [
+    "Aerospace Policy",
+    "Management Information Systems",
+    "Business Administration",
+    "Economics",
+    "Education",
+    "Korean Language & Literature",
+    "International Trade",
+    "Agriculture Economics",
+    "German Studies",
+    "Russian Studies",
+    "Ethnic Dance",
+    "Law",
+    "French Language & Literature",
+    "History",
+    "Social Welfare",
+    "Sociology",
+    "Industrial Management",
+    "Fisheries Business Administration",
+    "Smart Distribution and Logistics",
+    "Psychology",
+    "Child & Family",
+    "English Education",
+    "English Language & Literature",
+    "Ethics Education",
+    "Convergence English Contents",
+    "Social Studies Education",
+    "Political Science",
+    "Chinese Language & Literature",
+    "Geography",
+    "Philosophy",
+    "Korean Classics in Chinese",
+    "Public Administration",
+    "Accounting",
+    "Applied Life Science",
+    "Crop Science",
+    "Nursing",
+    "Science Education (Physics Education)",
+    "Science Education (Biology Education)",
+    "Science Education (Chemistry Education)",
+    "Agricultural Engineering",
+    "Agricultural Chemistry",
+    "Animal Bioscience & Integrated Biotechnology",
+    "Physics",
+    "Microbiology",
+    "Biosystems Engineering",
+    "Biomaterials Science",
+    "Forest Convergence",
+    "Forest Resources",
+    "Biology",
+    "Mathematics",
+    "Plant Medicine",
+    "Smart Agro-industry",
+    "Food Science & Technology",
+    "Food Science",
+    "Food and Nutrition",
+    "Pharmacy",
+    "Horticultural Science",
+    "Convergence Medical Science",
+    "Clothing & Textiles",
+    "Forest Products",
+    "Information and Statistics",
+    "Pharmaceutical Engineering",
+    "Geology",
+    "Animal Science",
+    "Maritime Police and Production System",
+    "Marine Biology and Aquaculture",
+    "Chemistry",
+    "Mechanical and Aerospace Engineering (Mechanical Engineering)",
+    "Mechanical and Aerospace Engineering (Mechanical Design)",
+    "Mechanical and Aerospace Engineering (Aerospace Engineering)",
+    "Materials Science & Engineering (Polymer Science and Engineering)",
+    "Materials Science & Engineering (Metallurgical and Materials Engineering)",
+    "Materials Science & Engineering (Ceramic Engineering)",
+    "Aerospace and Defense Convergence",
+    "Civil and Infrastructure Engineering",
+    "Architectural Engineering",
+    "Architecture",
+    "Mechanical Engineering",
+    "Mechanical System Engineering",
+    "Materials Engineering and Convergence Technology",
+    "Urban Engineering",
+    "Mechatronics Engineering",
+    "Semiconductor Engineering",
+    "Industry and System Engineering",
+    "Energy Engineering",
+    "Energy and Mechanical Engineering",
+    "Convergence Electronic Engineering",
+    "Interior Materials Engineering",
+    "Future Automotive Engineering",
+    "Electrical Engineering",
+    "Electrical and Electronic Engineering",
+    "Electronic Engineering",
+    "Information and Communication Engineering",
+    "Control and Robot Engineering",
+    "Landscape Architecture",
+    "Naval Architecture and Ocean Engineering",
+    "Computer Science & Engineering",
+    "Civil Engineering",
+    "Aerospace Software Engineering",
+    "Seafood Science and Technology",
+    "Ocean Civil Engineering",
+    "Marine Environmental Engineering",
+    "Chemical Engineering",
+    "Environmental Engineering",
+    "AI Convergence Engineering",
+    "Veterinary Medicine",
+    "Medicine",
+    "Science and Technology Policy",
+    "Mechanical Convergence Engineering",
+    "Management of Technology",
+    "Urban system Engineering",
+    "Cultural Convergence",
+    "Culture Contents",
+    "Bio & Medical Big Data",
+    "GreenBio Science",
+    "Bio-technology and Veterinary Science",
+    "Smart City and Construction",
+    "Smart Farm",
+    "Energy System Engineering",
+    "Japanese Studies",
+    "Political Economy",
+    "Convergence of Intellectual Property",
+    "Ocean System Engineering",
+    "Area Studies",
+    "Environmental Protection",
+    "Fine Art",
+    "Music",
+    "Physical Education",
+    "Design and Business"
+   ],
+   "method": "portal",
+   "note": {
+    "en": "The additional round for March 2027 was open from 7 to 16 December 2026 and is over. The conditions here are of the page for March 2026; the guide of the new round can change them. Departments with an English Track stand apart. The list of departments is of May 2025; the guide decides which ones admit.",
+    "uz": "2027-yil mart uchun qo'shimcha bosqich 2026-yil 7-16-dekabrda bo'lgan va tugagan. Bu yerdagi shartlar 2026-yil mart qabuli sahifasidan; yangi qabul qo'llanmasi ularni o'zgartirishi mumkin. English Track bor kafedralar alohida berilgan. Kafedralar ro'yxati 2025-yil mayniki; qaysilari qabul qilishini qo'llanma belgilaydi.",
+    "ru": "Дополнительный приём на март 2027 года шёл с 7 по 16 декабря 2026 года и окончен. Условия здесь взяты со страницы приёма на март 2026 года; правила нового набора могут их изменить. Кафедры с English Track указаны отдельно. Список кафедр от мая 2025 года; какие из них принимают, решают правила."
+   },
+   "source": "dep-hum",
+   "quote": "Introducing the Department of Humanities and Social Sciences. … Business Administration경영학과 … MA/Ph.D.",
+   "intakes": [
+    {
+     "term": "2027-09",
+     "note": {
+      "en": "No days are published for September 2027 yet. The last round for March 2027 ended on 16 December 2026.",
+      "uz": "2027-yil sentabr uchun kunlar hali e'lon qilinmagan. 2027-yil mart uchun oxirgi bosqich 2026-yil 16-dekabrda tugagan.",
+      "ru": "Даты на сентябрь 2027 года ещё не опубликованы. Последний приём на март 2027 года закончился 16 декабря 2026 года."
+     },
+     "source": "grad-notice",
+     "said": false
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "foreign",
+     "term": "2026-03",
+     "source": "qual",
+     "quote": "An applicant and their both parents must be citizens of countries other than Korea. … An applicant who holds dual nationality is not eligible to apply as a foreign student but can apply through general admission."
+    },
+    {
+     "kind": "other",
+     "term": "2026-03",
+     "note": {
+      "en": "Neither of your parents is a citizen of Korea, or you did all of your schooling and university studies outside Korea.",
+      "uz": "Ota-onangizning hech biri Koreya fuqarosi emas yoki siz maktab va universitetda faqat Koreyadan tashqarida o'qigansiz.",
+      "ru": "Ни один из ваших родителей не гражданин Кореи, или вы учились в школе и университете только за пределами Кореи."
+     },
+     "source": "qual",
+     "quote": "International Students Type Ⅰ An applicant and their both parents must be citizens of countries other than Korea. … International Students Type Ⅱ: An applicant must have completed primary, Secondary and university education outside Korea equivalent to Korea."
+    },
+    {
+     "kind": "other",
+     "term": "2026-03",
+     "note": {
+      "en": "You do not hold two citizenships. With two you cannot apply as a foreign student.",
+      "uz": "Sizda ikki fuqarolik yo'q. Ikki fuqaroligi borlar xorijiy talaba sifatida topshira olmaydi.",
+      "ru": "У вас нет двойного гражданства. С двумя гражданствами подать заявку как иностранный студент нельзя."
+     },
+     "source": "qual",
+     "quote": "An applicant who holds dual nationality is not eligible to apply as a foreign student but can apply through general admission."
+    },
+    {
+     "kind": "education",
+     "need": "bachelor",
+     "expected": true,
+     "term": "2026-03",
+     "note": {
+      "en": "For studies from March 2026 the degree had to be there by February 2026. The day for a later start stands in its guide.",
+      "uz": "2026-yil martda boshlanadigan o'qish uchun diplom 2026-yil fevralgacha olinishi kerak edi. Keyingi qabullar uchun muddat o'sha qabul qo'llanmasida yoziladi.",
+      "ru": "Для учёбы с марта 2026 года диплом нужно было получить до февраля 2026 года. Срок для следующих наборов указан в их правилах."
+     },
+     "source": "qual",
+     "quote": "An applicant who applies for a master’s program should hold a Bachelor’s degree or equivalent (or those who are expected to earn a degree by February 2026)."
+    },
+    {
+     "kind": "years",
+     "said": false,
+     "note": {
+      "en": "School and university must be equivalent to those in Korea. The page gives no number of years: ask whether 11 years of school in Uzbekistan are enough.",
+      "uz": "Maktab va universitet ta'limi Koreyadagiga teng bo'lishi kerak. Necha yil ekani sahifada aytilmagan: O'zbekistondagi 11 yillik maktab yetadimi, so'rang.",
+      "ru": "Школа и университет должны соответствовать корейским. Число лет на странице не названо: спросите, достаточно ли 11 лет школы в Узбекистане."
+     },
+     "source": "qual"
+    },
+    {
+     "kind": "other",
+     "mandatory": false,
+     "note": {
+      "en": "Korean before the thesis: you may hand it in only with TOPIK 4 or after passing a Korean course the Graduate School approves.",
+      "uz": "Dissertatsiyadan oldin koreys tili: uni faqat TOPIK 4 bilan yoki Graduate School tasdiqlagan koreys tili kursini muvaffaqiyatli tugatgandan keyin topshirish mumkin.",
+      "ru": "Корейский перед диссертацией: её можно сдать только с TOPIK 4 или после успешного курса корейского, одобренного Graduate School."
+     },
+     "source": "qual",
+     "quote": "International students must satisfy the Korean language requirement (TOPIK Level 4 or higher, or a successful completion of the Korean course approved by GNU Graduate School) in order to submit a thesis for graduation."
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "topik",
+     "min_total": 3,
+     "issued_from": "2023-10-14",
+     "term": "2026-03",
+     "note": {
+      "en": "Who finished the degree before this one at GNU itself does not need TOPIK, but has to be in Korea when applying. The first day that counts is of the round for March 2026; the new guide can name a later one.",
+      "uz": "Oldingi darajani GNU ning o'zida olganlarga TOPIK kerak emas, lekin ular ariza topshirayotganda Koreyada bo'lishi kerak. Sertifikat qaysi kundan boshlab hisobga olinishi 2026-yil mart qabuliga tegishli; yangi qo'llanmada keyinroq sana bo'lishi mumkin.",
+      "ru": "Кто получил предыдущую степень в самом GNU, тому TOPIK не нужен, но при подаче он должен находиться в Корее. День, с которого засчитывают сертификаты, относится к приёму на март 2026 года; в новых правилах он может быть позже."
+     },
+     "source": "qual",
+     "quote": "Korean : TOPIK Level 3 or higher … ※ Certificates which were issued after Oct 14th, 2023, will be only valid."
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "application",
+     "amount_min": 70000,
+     "amount_max": 70000,
+     "currency": "KRW",
+     "per": "once",
+     "term": "2027-03",
+     "note": {
+      "en": "Paid by bank transfer within the application period, exactly this sum.",
+      "uz": "Ariza muddati ichida bank orqali, aynan shu summada o'tkaziladi.",
+      "ru": "Платят банковским переводом в срок подачи, ровно эту сумму."
+     },
+     "source": "grad-notice",
+     "quote": "전형료(Application Fee) … 70,000 KRW"
+    },
+    {
+     "kind": "tuition",
+     "note": {
+      "en": "The page itself does not say what the tuition is. It refers to its admission guide, a file we have not read: open it on the page or ask the university.",
+      "uz": "Sahifaning o'zida o'qish puli aytilmagan. U qabul qo'llanmasi fayliga yo'naltiradi, biz uni o'qimaganmiz: faylni sahifada oching yoki universitetdan so'rang.",
+      "ru": "На самой странице не сказано, сколько стоит обучение. Страница отсылает к файлу правил приёма, который мы не читали: откройте его там или спросите вуз."
+     },
+     "source": "grad-notice",
+     "said": false
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Full-time scholarship",
+      "uz": "Full-Time granti",
+      "ru": "Стипендия Full-Time"
+     },
+     "covers": "part",
+     "note": {
+      "en": "From 2026 all of the tuition in the first semester and 70% from the second on. For full-time students without a job whom the professor recommends and who help with research and teaching; the last degree must be less than five years old on the day of entry. You need 3.0 or higher in the semester before, from the third semester further conditions hold, and it cannot be combined with other tuition scholarships.",
+      "uz": "2026-yildan birinchi semestrda o'qish pulining hammasi, ikkinchidan boshlab 70%. Kunduzgi, ishlamaydigan, professor tavsiya qilgan, tadqiqot va o'qitishda yordam beradigan talabalarga; oldingi diplom o'qishga kirish kunida besh yildan kam muddatli bo'lishi kerak. Oldingi semestrda 3.0 yoki undan yuqori baho kerak, uchinchi semestrdan qo'shimcha shartlar bor, o'qish puli uchun boshqa grantlar bilan birga berilmaydi.",
+      "ru": "С 2026 года вся оплата в первом семестре и 70% со второго. Для неработающих студентов очной формы по рекомендации профессора, которые помогают в исследованиях и преподавании; прежнему диплому на день поступления меньше пяти лет. Нужно от 3.0 в прошлом семестре, с третьего семестра действуют дополнительные условия, с другими стипендиями на оплату учёбы не совмещается."
+     },
+     "source": "gradsch",
+     "quote": "those who are unemployed and are part of the academic successor generation (those who have obtained their previous degree within five years prior to the admission date) … recommended by their academic advisor … minimum grade of 3.0 in the previous semester … From the third semester onwards, only students who meet the criteria for continued scholarship eligibility will be selected. … Starting from the 2026 academic year, the scholarship will be tiered by semester: 100% coverage for the first semester, and 70% coverage for the second semester onwards. … Students cannot receive multiple tuition-based scholarships"
+    },
+    {
+     "name": {
+      "en": "BK21 FOUR project scholarship",
+      "uz": "BK21 FOUR loyihasi granti",
+      "ru": "Стипендия проекта BK21 FOUR"
+     },
+     "note": {
+      "en": "1,000,000 won a month, only for members of the project in eight departments: Applied Life Science, Mechanical and Aerospace Engineering, Chemistry, Convergence Medical Science, AI Convergence Engineering, Materials Engineering and Convergence Technology, Psychology, Bio & Medical Big Data. Chosen each semester; it excludes the scholarships of the university.",
+      "uz": "Oyiga 1 000 000 von, faqat sakkiz kafedradagi loyiha ishtirokchilariga: Applied Life Science, Mechanical and Aerospace Engineering, Chemistry, Convergence Medical Science, AI Convergence Engineering, Materials Engineering and Convergence Technology, Psychology, Bio & Medical Big Data. Har semestr tanlanadi; universitet grantlari bilan birga berilmaydi.",
+      "ru": "1 000 000 вон в месяц, только участникам проекта на восьми кафедрах: Applied Life Science, Mechanical and Aerospace Engineering, Chemistry, Convergence Medical Science, AI Convergence Engineering, Materials Engineering and Convergence Technology, Psychology, Bio & Medical Big Data. Отбор каждый семестр; со стипендиями вуза не совмещается."
+     },
+     "source": "gradsch",
+     "quote": "Master’s : KRW1,000,000 (per month) … BK(Brain Korea) 21 FOUR Project participating students only(Scholarship beneficiary will be decided each semester.)"
+    },
+    {
+     "name": {
+      "en": "Special scholarship",
+      "uz": "Maxsus grant",
+      "ru": "Специальная стипендия"
+     },
+     "covers": "part",
+     "note": {
+      "en": "For students in financial need or with a disability: the admission fee and the part of the tuition called Tuition Fee 1. Papers have to prove it.",
+      "uz": "Moddiy qiynalgan yoki nogironligi bor talabalarga: kirish to'lovi va o'qish pulining Tuition Fee 1 deb ataladigan qismi. Hujjat bilan tasdiqlanadi.",
+      "ru": "Для нуждающихся студентов и студентов с инвалидностью: вступительный взнос и часть оплаты под названием Tuition Fee 1. Нужны подтверждающие документы."
+     },
+     "source": "gradsch",
+     "quote": "For Financially Disadvantaged and Disabled Students: Full coverage of admission fees and Tuition Fee 1, with the submission of relevant supporting documents."
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "required": true,
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "The forms are a file on the page of the notice. All papers go by post to the office of the Graduate School in Jinju within the application period.",
+      "uz": "Shakllar e'lon sahifasida fayl ko'rinishida bor. Barcha hujjatlar ariza muddati ichida Jinjudagi Graduate School idorasiga pochta bilan yuboriladi.",
+      "ru": "Бланки лежат файлом на странице объявления. Все бумаги отправляют почтой в офис Graduate School в Чинджу в срок подачи."
+     },
+     "source": "grad-notice",
+     "quote": "Submit all the necessary documents by post during the application period … The forms are referred to the attached file"
+    },
+    {
+     "type": "uni_diploma",
+     "note": {
+      "en": "The page itself does not say which papers it asks for. It refers to its admission guide, a file we have not read: open it on the page or ask the university.",
+      "uz": "Sahifaning o'zida hujjatlar ro'yxati aytilmagan. U qabul qo'llanmasi fayliga yo'naltiradi, biz uni o'qimaganmiz: faylni sahifada oching yoki universitetdan so'rang.",
+      "ru": "На самой странице не сказано, какие документы нужны. Страница отсылает к файлу правил приёма, который мы не читали: откройте его там или спросите вуз."
+     },
+     "source": "grad-notice",
+     "said": false
+    }
+   ],
+   "apply_url": "https://ais.gnu.ac.kr/nxui/launch.html?screenid=screen_simple&pgm=ege_0213_u01"
+  },
+  {
+   "code": "master-en",
+   "level": "master",
+   "name": {
+    "en": "Master's, English Track",
+    "uz": "Magistratura, English Track (ingliz tilida)",
+    "ru": "Магистратура, English Track (на английском)"
+   },
+   "teach": [
+    "en"
+   ],
+   "fields": [
+    "business",
+    "social",
+    "languages",
+    "science",
+    "agriculture",
+    "health",
+    "engineering",
+    "it"
+   ],
+   "majors": [
+    "Management Information Systems",
+    "Political Science",
+    "English Language & Literature",
+    "Convergence English Contents",
+    "Smart Distribution and Logistics",
+    "Applied Life Science",
+    "Agricultural Chemistry",
+    "Physics",
+    "Biosystems Engineering",
+    "Biology",
+    "Pharmacy",
+    "Convergence Medical Science",
+    "Forest Products",
+    "Maritime Police and Production System",
+    "Chemistry",
+    "Marine Biology and Aquaculture",
+    "Mechanical and Aerospace Engineering (Mechanical Engineering)",
+    "Mechanical and Aerospace Engineering (Mechanical Design)",
+    "Mechanical and Aerospace Engineering (Aerospace Engineering)",
+    "Mechanical Engineering",
+    "Materials Engineering and Convergence Technology",
+    "Industry and System Engineering",
+    "Energy and Mechanical Engineering",
+    "Civil Engineering",
+    "Aerospace Software Engineering",
+    "Seafood Science and Technology",
+    "Marine Environmental Engineering",
+    "Chemical Engineering",
+    "AI Convergence Engineering",
+    "Mechanical System Engineering",
+    "Electronic Engineering",
+    "Mechatronics Engineering",
+    "Convergence Electronic Engineering",
+    "Veterinary Medicine",
+    "Bio & Medical Big Data",
+    "GreenBio Science",
+    "Bio-technology and Veterinary Science",
+    "Smart Farm",
+    "Energy System Engineering"
+   ],
+   "method": "portal",
+   "note": {
+    "en": "The additional round for March 2027 was open from 7 to 16 December 2026 and is over. The conditions here are of the page for March 2026; the guide of the new round can change them. The page does not say whether every course of these departments is in English: ask the department.",
+    "uz": "2027-yil mart uchun qo'shimcha bosqich 2026-yil 7-16-dekabrda bo'lgan va tugagan. Bu yerdagi shartlar 2026-yil mart qabuli sahifasidan; yangi qabul qo'llanmasi ularni o'zgartirishi mumkin. Bu kafedralardagi hamma darslar ingliz tilidami, sahifada aytilmagan: kafedradan so'rang.",
+    "ru": "Дополнительный приём на март 2027 года шёл с 7 по 16 декабря 2026 года и окончен. Условия здесь взяты со страницы приёма на март 2026 года; правила нового набора могут их изменить. Все ли занятия на этих кафедрах идут на английском, страница не говорит: спросите кафедру."
+   },
+   "source": "qual",
+   "quote": "Departments which offer English Track. … Management Information Systems, Political Science, English Language and Literature … Master’s",
+   "intakes": [
+    {
+     "term": "2027-09",
+     "note": {
+      "en": "No days are published for September 2027 yet. The last round for March 2027 ended on 16 December 2026.",
+      "uz": "2027-yil sentabr uchun kunlar hali e'lon qilinmagan. 2027-yil mart uchun oxirgi bosqich 2026-yil 16-dekabrda tugagan.",
+      "ru": "Даты на сентябрь 2027 года ещё не опубликованы. Последний приём на март 2027 года закончился 16 декабря 2026 года."
+     },
+     "source": "grad-notice",
+     "said": false
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "foreign",
+     "term": "2026-03",
+     "source": "qual",
+     "quote": "An applicant and their both parents must be citizens of countries other than Korea. … An applicant who holds dual nationality is not eligible to apply as a foreign student but can apply through general admission."
+    },
+    {
+     "kind": "other",
+     "term": "2026-03",
+     "note": {
+      "en": "Neither of your parents is a citizen of Korea, or you did all of your schooling and university studies outside Korea.",
+      "uz": "Ota-onangizning hech biri Koreya fuqarosi emas yoki siz maktab va universitetda faqat Koreyadan tashqarida o'qigansiz.",
+      "ru": "Ни один из ваших родителей не гражданин Кореи, или вы учились в школе и университете только за пределами Кореи."
+     },
+     "source": "qual",
+     "quote": "International Students Type Ⅰ An applicant and their both parents must be citizens of countries other than Korea. … International Students Type Ⅱ: An applicant must have completed primary, Secondary and university education outside Korea equivalent to Korea."
+    },
+    {
+     "kind": "other",
+     "term": "2026-03",
+     "note": {
+      "en": "You do not hold two citizenships. With two you cannot apply as a foreign student.",
+      "uz": "Sizda ikki fuqarolik yo'q. Ikki fuqaroligi borlar xorijiy talaba sifatida topshira olmaydi.",
+      "ru": "У вас нет двойного гражданства. С двумя гражданствами подать заявку как иностранный студент нельзя."
+     },
+     "source": "qual",
+     "quote": "An applicant who holds dual nationality is not eligible to apply as a foreign student but can apply through general admission."
+    },
+    {
+     "kind": "education",
+     "need": "bachelor",
+     "expected": true,
+     "term": "2026-03",
+     "note": {
+      "en": "For studies from March 2026 the degree had to be there by February 2026. The day for a later start stands in its guide.",
+      "uz": "2026-yil martda boshlanadigan o'qish uchun diplom 2026-yil fevralgacha olinishi kerak edi. Keyingi qabullar uchun muddat o'sha qabul qo'llanmasida yoziladi.",
+      "ru": "Для учёбы с марта 2026 года диплом нужно было получить до февраля 2026 года. Срок для следующих наборов указан в их правилах."
+     },
+     "source": "qual",
+     "quote": "An applicant who applies for a master’s program should hold a Bachelor’s degree or equivalent (or those who are expected to earn a degree by February 2026)."
+    },
+    {
+     "kind": "years",
+     "said": false,
+     "note": {
+      "en": "School and university must be equivalent to those in Korea. The page gives no number of years: ask whether 11 years of school in Uzbekistan are enough.",
+      "uz": "Maktab va universitet ta'limi Koreyadagiga teng bo'lishi kerak. Necha yil ekani sahifada aytilmagan: O'zbekistondagi 11 yillik maktab yetadimi, so'rang.",
+      "ru": "Школа и университет должны соответствовать корейским. Число лет на странице не названо: спросите, достаточно ли 11 лет школы в Узбекистане."
+     },
+     "source": "qual"
+    },
+    {
+     "kind": "other",
+     "term": "2026-03",
+     "note": {
+      "en": "You live in Korea when you apply and can change to or extend a D-2 visa there, or the university has told you that you can apply from abroad. The page asks people who apply without TOPIK to be in Korea and does not say clearly whether that goes for the English Track too.",
+      "uz": "Ariza topshirayotganda Koreyada yashaysiz va u yerda D-2 vizasiga o'ta olasiz yoki uni uzaytira olasiz, yoxud universitet sizga chet eldan topshirsa bo'lishini aytgan. Sahifada TOPIK siz topshiradiganlar Koreyada bo'lishi kerak deyilgan, bu English Track ga ham tegishlimi, aniq aytilmagan.",
+      "ru": "При подаче вы живёте в Корее и можете там перейти на визу D-2 или продлить её, либо вуз сообщил вам, что подавать можно из-за рубежа. Страница требует, чтобы поступающие без TOPIK находились в Корее, и не говорит ясно, касается ли это и English Track."
+     },
+     "source": "qual",
+     "quote": "or applies for a department which offers English Track. The applicant should stay in Korea at the time of application(who can extend or change her/his to a D2 visa)"
+    },
+    {
+     "kind": "other",
+     "mandatory": false,
+     "note": {
+      "en": "Korean before the thesis: you may hand it in only with TOPIK 4 or after passing a Korean course the Graduate School approves. That goes for the English Track too.",
+      "uz": "Dissertatsiyadan oldin koreys tili: uni faqat TOPIK 4 bilan yoki Graduate School tasdiqlagan koreys tili kursini muvaffaqiyatli tugatgandan keyin topshirish mumkin. Bu English Track ga ham tegishli.",
+      "ru": "Корейский перед диссертацией: её можно сдать только с TOPIK 4 или после успешного курса корейского, одобренного Graduate School. Это касается и English Track."
+     },
+     "source": "qual",
+     "quote": "International students must satisfy the Korean language requirement (TOPIK Level 4 or higher, or a successful completion of the Korean course approved by GNU Graduate School) in order to submit a thesis for graduation."
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "ielts",
+     "min_total": 5.5,
+     "issued_from": "2023-10-14",
+     "term": "2026-03",
+     "note": {
+      "en": "The first day that counts is of the round for March 2026; the new guide can name a later one.",
+      "uz": "Sertifikat qaysi kundan boshlab hisobga olinishi 2026-yil mart qabuliga tegishli; yangi qo'llanmada keyinroq sana bo'lishi mumkin.",
+      "ru": "День, с которого засчитывают сертификаты, относится к приёму на март 2026 года; в новых правилах он может быть позже."
+     },
+     "source": "qual",
+     "quote": "English (Only applicable to the departments which offer English Track) TOEFL(PBT 530, CBT 197, iBT 71), IELTS 5.5, CEFR B2, TEPS 600(New TEPS 327) or higher results … ※ Certificates which were issued after Oct 14th, 2023, will be only valid."
+    },
+    {
+     "kind": "certificate",
+     "test": "toefl",
+     "min_total": 71,
+     "issued_from": "2023-10-14",
+     "term": "2026-03",
+     "note": {
+      "en": "Also accepted: TOEFL PBT 530 and CBT 197. The page does not name a score on the new scale of 1 to 6. The first day that counts is of the round for March 2026; the new guide can name a later one.",
+      "uz": "TOEFL PBT 530 va CBT 197 ham qabul qilinadi. Yangi 1–6 shkala bo'yicha ball sahifada aytilmagan. Sertifikat qaysi kundan boshlab hisobga olinishi 2026-yil mart qabuliga tegishli; yangi qo'llanmada keyinroq sana bo'lishi mumkin.",
+      "ru": "Принимают также TOEFL PBT 530 и CBT 197. Балл по новой шкале 1–6 страница не называет. День, с которого засчитывают сертификаты, относится к приёму на март 2026 года; в новых правилах он может быть позже."
+     },
+     "source": "qual",
+     "quote": "English (Only applicable to the departments which offer English Track) TOEFL(PBT 530, CBT 197, iBT 71), IELTS 5.5, CEFR B2, TEPS 600(New TEPS 327) or higher results … ※ Certificates which were issued after Oct 14th, 2023, will be only valid."
+    },
+    {
+     "kind": "certificate",
+     "test": "teps",
+     "min_total": 327,
+     "issued_from": "2023-10-14",
+     "term": "2026-03",
+     "note": {
+      "en": "Of the old TEPS 600. The first day that counts is of the round for March 2026; the new guide can name a later one.",
+      "uz": "Eski TEPS bo'yicha 600. Sertifikat qaysi kundan boshlab hisobga olinishi 2026-yil mart qabuliga tegishli; yangi qo'llanmada keyinroq sana bo'lishi mumkin.",
+      "ru": "По старому TEPS 600. День, с которого засчитывают сертификаты, относится к приёму на март 2026 года; в новых правилах он может быть позже."
+     },
+     "source": "qual",
+     "quote": "English (Only applicable to the departments which offer English Track) TOEFL(PBT 530, CBT 197, iBT 71), IELTS 5.5, CEFR B2, TEPS 600(New TEPS 327) or higher results … ※ Certificates which were issued after Oct 14th, 2023, will be only valid."
+    },
+    {
+     "kind": "certificate",
+     "test": "cefr_en",
+     "min_total": 4,
+     "issued_from": "2023-10-14",
+     "term": "2026-03",
+     "note": {
+      "en": "The page does not say which certificates of level B2 it means, so ask. The first day that counts is of the round for March 2026; the new guide can name a later one.",
+      "uz": "Qaysi B2 sertifikatlari nazarda tutilgani sahifada aytilmagan, so'rang. Sertifikat qaysi kundan boshlab hisobga olinishi 2026-yil mart qabuliga tegishli; yangi qo'llanmada keyinroq sana bo'lishi mumkin.",
+      "ru": "Какие именно сертификаты уровня B2 имеются в виду, страница не говорит: спросите. День, с которого засчитывают сертификаты, относится к приёму на март 2026 года; в новых правилах он может быть позже."
+     },
+     "source": "qual",
+     "quote": "English (Only applicable to the departments which offer English Track) TOEFL(PBT 530, CBT 197, iBT 71), IELTS 5.5, CEFR B2, TEPS 600(New TEPS 327) or higher results … ※ Certificates which were issued after Oct 14th, 2023, will be only valid."
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "application",
+     "amount_min": 70000,
+     "amount_max": 70000,
+     "currency": "KRW",
+     "per": "once",
+     "term": "2027-03",
+     "note": {
+      "en": "Paid by bank transfer within the application period, exactly this sum.",
+      "uz": "Ariza muddati ichida bank orqali, aynan shu summada o'tkaziladi.",
+      "ru": "Платят банковским переводом в срок подачи, ровно эту сумму."
+     },
+     "source": "grad-notice",
+     "quote": "전형료(Application Fee) … 70,000 KRW"
+    },
+    {
+     "kind": "tuition",
+     "note": {
+      "en": "The page itself does not say what the tuition is. It refers to its admission guide, a file we have not read: open it on the page or ask the university.",
+      "uz": "Sahifaning o'zida o'qish puli aytilmagan. U qabul qo'llanmasi fayliga yo'naltiradi, biz uni o'qimaganmiz: faylni sahifada oching yoki universitetdan so'rang.",
+      "ru": "На самой странице не сказано, сколько стоит обучение. Страница отсылает к файлу правил приёма, который мы не читали: откройте его там или спросите вуз."
+     },
+     "source": "grad-notice",
+     "said": false
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Full-time scholarship",
+      "uz": "Full-Time granti",
+      "ru": "Стипендия Full-Time"
+     },
+     "covers": "part",
+     "note": {
+      "en": "From 2026 all of the tuition in the first semester and 70% from the second on. For full-time students without a job whom the professor recommends and who help with research and teaching; the last degree must be less than five years old on the day of entry. You need 3.0 or higher in the semester before, from the third semester further conditions hold, and it cannot be combined with other tuition scholarships.",
+      "uz": "2026-yildan birinchi semestrda o'qish pulining hammasi, ikkinchidan boshlab 70%. Kunduzgi, ishlamaydigan, professor tavsiya qilgan, tadqiqot va o'qitishda yordam beradigan talabalarga; oldingi diplom o'qishga kirish kunida besh yildan kam muddatli bo'lishi kerak. Oldingi semestrda 3.0 yoki undan yuqori baho kerak, uchinchi semestrdan qo'shimcha shartlar bor, o'qish puli uchun boshqa grantlar bilan birga berilmaydi.",
+      "ru": "С 2026 года вся оплата в первом семестре и 70% со второго. Для неработающих студентов очной формы по рекомендации профессора, которые помогают в исследованиях и преподавании; прежнему диплому на день поступления меньше пяти лет. Нужно от 3.0 в прошлом семестре, с третьего семестра действуют дополнительные условия, с другими стипендиями на оплату учёбы не совмещается."
+     },
+     "source": "gradsch",
+     "quote": "those who are unemployed and are part of the academic successor generation (those who have obtained their previous degree within five years prior to the admission date) … recommended by their academic advisor … minimum grade of 3.0 in the previous semester … From the third semester onwards, only students who meet the criteria for continued scholarship eligibility will be selected. … Starting from the 2026 academic year, the scholarship will be tiered by semester: 100% coverage for the first semester, and 70% coverage for the second semester onwards. … Students cannot receive multiple tuition-based scholarships"
+    },
+    {
+     "name": {
+      "en": "BK21 FOUR project scholarship",
+      "uz": "BK21 FOUR loyihasi granti",
+      "ru": "Стипендия проекта BK21 FOUR"
+     },
+     "note": {
+      "en": "1,000,000 won a month, only for members of the project in eight departments: Applied Life Science, Mechanical and Aerospace Engineering, Chemistry, Convergence Medical Science, AI Convergence Engineering, Materials Engineering and Convergence Technology, Psychology, Bio & Medical Big Data. Chosen each semester; it excludes the scholarships of the university.",
+      "uz": "Oyiga 1 000 000 von, faqat sakkiz kafedradagi loyiha ishtirokchilariga: Applied Life Science, Mechanical and Aerospace Engineering, Chemistry, Convergence Medical Science, AI Convergence Engineering, Materials Engineering and Convergence Technology, Psychology, Bio & Medical Big Data. Har semestr tanlanadi; universitet grantlari bilan birga berilmaydi.",
+      "ru": "1 000 000 вон в месяц, только участникам проекта на восьми кафедрах: Applied Life Science, Mechanical and Aerospace Engineering, Chemistry, Convergence Medical Science, AI Convergence Engineering, Materials Engineering and Convergence Technology, Psychology, Bio & Medical Big Data. Отбор каждый семестр; со стипендиями вуза не совмещается."
+     },
+     "source": "gradsch",
+     "quote": "Master’s : KRW1,000,000 (per month) … BK(Brain Korea) 21 FOUR Project participating students only(Scholarship beneficiary will be decided each semester.)"
+    },
+    {
+     "name": {
+      "en": "Special scholarship",
+      "uz": "Maxsus grant",
+      "ru": "Специальная стипендия"
+     },
+     "covers": "part",
+     "note": {
+      "en": "For students in financial need or with a disability: the admission fee and the part of the tuition called Tuition Fee 1. Papers have to prove it.",
+      "uz": "Moddiy qiynalgan yoki nogironligi bor talabalarga: kirish to'lovi va o'qish pulining Tuition Fee 1 deb ataladigan qismi. Hujjat bilan tasdiqlanadi.",
+      "ru": "Для нуждающихся студентов и студентов с инвалидностью: вступительный взнос и часть оплаты под названием Tuition Fee 1. Нужны подтверждающие документы."
+     },
+     "source": "gradsch",
+     "quote": "For Financially Disadvantaged and Disabled Students: Full coverage of admission fees and Tuition Fee 1, with the submission of relevant supporting documents."
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "required": true,
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "The forms are a file on the page of the notice. All papers go by post to the office of the Graduate School in Jinju within the application period.",
+      "uz": "Shakllar e'lon sahifasida fayl ko'rinishida bor. Barcha hujjatlar ariza muddati ichida Jinjudagi Graduate School idorasiga pochta bilan yuboriladi.",
+      "ru": "Бланки лежат файлом на странице объявления. Все бумаги отправляют почтой в офис Graduate School в Чинджу в срок подачи."
+     },
+     "source": "grad-notice",
+     "quote": "Submit all the necessary documents by post during the application period … The forms are referred to the attached file"
+    },
+    {
+     "type": "uni_diploma",
+     "note": {
+      "en": "The page itself does not say which papers it asks for. It refers to its admission guide, a file we have not read: open it on the page or ask the university.",
+      "uz": "Sahifaning o'zida hujjatlar ro'yxati aytilmagan. U qabul qo'llanmasi fayliga yo'naltiradi, biz uni o'qimaganmiz: faylni sahifada oching yoki universitetdan so'rang.",
+      "ru": "На самой странице не сказано, какие документы нужны. Страница отсылает к файлу правил приёма, который мы не читали: откройте его там или спросите вуз."
+     },
+     "source": "grad-notice",
+     "said": false
+    }
+   ],
+   "apply_url": "https://ais.gnu.ac.kr/nxui/launch.html?screenid=screen_simple&pgm=ege_0213_u01"
+  },
+  {
+   "code": "phd",
+   "level": "phd",
+   "name": {
+    "en": "Doctorate, with Korean",
+    "uz": "Doktorantura, koreys tili bilan",
+    "ru": "Докторантура, с корейским"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "business",
+    "social",
+    "law",
+    "humanities",
+    "languages",
+    "education",
+    "design",
+    "media",
+    "science",
+    "agriculture",
+    "health",
+    "engineering",
+    "it",
+    "architecture",
+    "sport"
+   ],
+   "majors": [
+    "Aerospace Policy",
+    "Management Information Systems",
+    "Business Administration",
+    "Economics",
+    "Education",
+    "Korean Language Education",
+    "Korean Language & Literature",
+    "International Trade",
+    "Agriculture Economics",
+    "German Studies",
+    "Ethnic Dance",
+    "Law",
+    "French Language & Literature",
+    "History",
+    "Social Education",
+    "Social Welfare",
+    "Sociology",
+    "Industrial Management",
+    "Fisheries Business Administration",
+    "Smart Distribution and Logistics",
+    "Psychology",
+    "English Education",
+    "English Language & Literature",
+    "Early Childhood Education",
+    "Ethics Education",
+    "Convergence English Contents",
+    "Political Science",
+    "Chinese Language & Literature",
+    "Philosophy",
+    "Korean Classics in Chinese",
+    "Public Administration",
+    "Accounting",
+    "Applied Life Science",
+    "Crop Science",
+    "Nursing",
+    "Science Education (Physics Education)",
+    "Science Education (Biology Education)",
+    "Science Education (Chemistry Education)",
+    "Agricultural Engineering",
+    "Agricultural Chemistry",
+    "Animal Bioscience & Integrated Biotechnology",
+    "Physics",
+    "Microbiology",
+    "Biosystems Engineering",
+    "Forest Convergence",
+    "Forest Resources",
+    "Biology",
+    "Mathematics",
+    "Mathematics Educations",
+    "Plant Medicine",
+    "Food Science & Technology",
+    "Food Science",
+    "Food and Nutrition",
+    "Pharmacy",
+    "Horticultural Science",
+    "Convergence Medical Science",
+    "Clothing & Textiles",
+    "Forest Products",
+    "Information and Statistics",
+    "Pharmaceutical Engineering",
+    "Geology",
+    "Animal Science",
+    "Maritime Police and Production System",
+    "Marine Biology and Aquaculture",
+    "Chemistry",
+    "Mechanical and Aerospace Engineering (Mechanical Engineering)",
+    "Mechanical and Aerospace Engineering (Mechanical Design)",
+    "Mechanical and Aerospace Engineering (Aerospace Engineering)",
+    "Materials Science & Engineering (Polymer Science and Engineering)",
+    "Materials Science & Engineering (Metallurgical and Materials Engineering)",
+    "Materials Science & Engineering (Ceramic Engineering)",
+    "Aerospace and Defense Convergence",
+    "Civil and Infrastructure Engineering",
+    "Architectural Engineering",
+    "Mechanical Engineering",
+    "Mechanical System Engineering",
+    "Materials Engineering and Convergence Technology",
+    "Urban Engineering",
+    "Mechatronics Engineering",
+    "Semiconductor Engineering",
+    "Industry and System Engineering",
+    "Energy Engineering",
+    "Energy and Mechanical Engineering",
+    "Convergence Electronic Engineering",
+    "Future Automotive Engineering",
+    "Electrical Engineering",
+    "Electrical and Electronic Engineering",
+    "Electronic Engineering",
+    "Information and Communication Engineering",
+    "Control and Robot Engineering",
+    "Landscape Architecture",
+    "Computer Science & Engineering",
+    "Civil Engineering",
+    "Aerospace Software Engineering",
+    "Seafood Science and Technology",
+    "Ocean Civil Engineering",
+    "Marine Environmental Engineering",
+    "Chemical Engineering",
+    "AI Convergence Engineering",
+    "Veterinary Medicine",
+    "Medicine",
+    "Science and Technology Policy",
+    "Mechanical Convergence Engineering",
+    "Management of Technology",
+    "Urban system Engineering",
+    "Cultural Convergence",
+    "Culture Contents",
+    "Bio & Medical Big Data",
+    "GreenBio Science",
+    "Bio-technology and Veterinary Science",
+    "Smart City and Construction",
+    "Smart Farm",
+    "Plant Resources",
+    "Energy System Engineering",
+    "Japanese Studies",
+    "Political Economy",
+    "Convergence of Intellectual Property",
+    "Computermechatronics Engineering",
+    "Ocean System Engineering",
+    "Environmental Protection",
+    "Physical Education"
+   ],
+   "method": "portal",
+   "note": {
+    "en": "The additional round for March 2027 was open from 7 to 16 December 2026 and is over. The conditions here are of the page for March 2026; the guide of the new round can change them. Departments with an English Track stand apart. The list of departments is of May 2025; the guide decides which ones admit.",
+    "uz": "2027-yil mart uchun qo'shimcha bosqich 2026-yil 7-16-dekabrda bo'lgan va tugagan. Bu yerdagi shartlar 2026-yil mart qabuli sahifasidan; yangi qabul qo'llanmasi ularni o'zgartirishi mumkin. English Track bor kafedralar alohida berilgan. Kafedralar ro'yxati 2025-yil mayniki; qaysilari qabul qilishini qo'llanma belgilaydi.",
+    "ru": "Дополнительный приём на март 2027 года шёл с 7 по 16 декабря 2026 года и окончен. Условия здесь взяты со страницы приёма на март 2026 года; правила нового набора могут их изменить. Кафедры с English Track указаны отдельно. Список кафедр от мая 2025 года; какие из них принимают, решают правила."
+   },
+   "source": "dep-hum",
+   "quote": "Introducing the Department of Humanities and Social Sciences. … Business Administration경영학과 … MA/Ph.D.",
+   "intakes": [
+    {
+     "term": "2027-09",
+     "note": {
+      "en": "No days are published for September 2027 yet. The last round for March 2027 ended on 16 December 2026.",
+      "uz": "2027-yil sentabr uchun kunlar hali e'lon qilinmagan. 2027-yil mart uchun oxirgi bosqich 2026-yil 16-dekabrda tugagan.",
+      "ru": "Даты на сентябрь 2027 года ещё не опубликованы. Последний приём на март 2027 года закончился 16 декабря 2026 года."
+     },
+     "source": "grad-notice",
+     "said": false
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "foreign",
+     "term": "2026-03",
+     "source": "qual",
+     "quote": "An applicant and their both parents must be citizens of countries other than Korea. … An applicant who holds dual nationality is not eligible to apply as a foreign student but can apply through general admission."
+    },
+    {
+     "kind": "other",
+     "term": "2026-03",
+     "note": {
+      "en": "Neither of your parents is a citizen of Korea, or you did all of your schooling and university studies outside Korea.",
+      "uz": "Ota-onangizning hech biri Koreya fuqarosi emas yoki siz maktab va universitetda faqat Koreyadan tashqarida o'qigansiz.",
+      "ru": "Ни один из ваших родителей не гражданин Кореи, или вы учились в школе и университете только за пределами Кореи."
+     },
+     "source": "qual",
+     "quote": "International Students Type Ⅰ An applicant and their both parents must be citizens of countries other than Korea. … International Students Type Ⅱ: An applicant must have completed primary, Secondary and university education outside Korea equivalent to Korea."
+    },
+    {
+     "kind": "other",
+     "term": "2026-03",
+     "note": {
+      "en": "You do not hold two citizenships. With two you cannot apply as a foreign student.",
+      "uz": "Sizda ikki fuqarolik yo'q. Ikki fuqaroligi borlar xorijiy talaba sifatida topshira olmaydi.",
+      "ru": "У вас нет двойного гражданства. С двумя гражданствами подать заявку как иностранный студент нельзя."
+     },
+     "source": "qual",
+     "quote": "An applicant who holds dual nationality is not eligible to apply as a foreign student but can apply through general admission."
+    },
+    {
+     "kind": "education",
+     "need": "master",
+     "expected": true,
+     "term": "2026-03",
+     "note": {
+      "en": "For studies from March 2026 the degree had to be there by February 2026. The day for a later start stands in its guide.",
+      "uz": "2026-yil martda boshlanadigan o'qish uchun diplom 2026-yil fevralgacha olinishi kerak edi. Keyingi qabullar uchun muddat o'sha qabul qo'llanmasida yoziladi.",
+      "ru": "Для учёбы с марта 2026 года диплом нужно было получить до февраля 2026 года. Срок для следующих наборов указан в их правилах."
+     },
+     "source": "qual",
+     "quote": "An applicant who applies for a doctoral program must hold a Master’s degree or equivalent (or those who are expected to earn a degree by February 2026)."
+    },
+    {
+     "kind": "years",
+     "said": false,
+     "note": {
+      "en": "School and university must be equivalent to those in Korea. The page gives no number of years: ask whether 11 years of school in Uzbekistan are enough.",
+      "uz": "Maktab va universitet ta'limi Koreyadagiga teng bo'lishi kerak. Necha yil ekani sahifada aytilmagan: O'zbekistondagi 11 yillik maktab yetadimi, so'rang.",
+      "ru": "Школа и университет должны соответствовать корейским. Число лет на странице не названо: спросите, достаточно ли 11 лет школы в Узбекистане."
+     },
+     "source": "qual"
+    },
+    {
+     "kind": "other",
+     "mandatory": false,
+     "note": {
+      "en": "Korean before the thesis: you may hand it in only with TOPIK 4 or after passing a Korean course the Graduate School approves.",
+      "uz": "Dissertatsiyadan oldin koreys tili: uni faqat TOPIK 4 bilan yoki Graduate School tasdiqlagan koreys tili kursini muvaffaqiyatli tugatgandan keyin topshirish mumkin.",
+      "ru": "Корейский перед диссертацией: её можно сдать только с TOPIK 4 или после успешного курса корейского, одобренного Graduate School."
+     },
+     "source": "qual",
+     "quote": "International students must satisfy the Korean language requirement (TOPIK Level 4 or higher, or a successful completion of the Korean course approved by GNU Graduate School) in order to submit a thesis for graduation."
+    },
+    {
+     "kind": "other",
+     "mandatory": false,
+     "note": {
+      "en": "Duties of the full-time scholarship: who receives it can hand in the doctoral thesis only after they are done.",
+      "uz": "Full-Time granti majburiyatlari: grant olganlar doktorlik dissertatsiyasini faqat ularni bajargandan keyin topshira oladi.",
+      "ru": "Обязанности по стипендии Full-Time: её получатели могут сдать докторскую диссертацию только после их выполнения."
+     },
+     "source": "thesis",
+     "quote": "Full-time doctoral scholarship students cannot submit their thesis until completing their obligations"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "topik",
+     "min_total": 3,
+     "issued_from": "2023-10-14",
+     "term": "2026-03",
+     "note": {
+      "en": "Who finished the degree before this one at GNU itself does not need TOPIK, but has to be in Korea when applying. The first day that counts is of the round for March 2026; the new guide can name a later one.",
+      "uz": "Oldingi darajani GNU ning o'zida olganlarga TOPIK kerak emas, lekin ular ariza topshirayotganda Koreyada bo'lishi kerak. Sertifikat qaysi kundan boshlab hisobga olinishi 2026-yil mart qabuliga tegishli; yangi qo'llanmada keyinroq sana bo'lishi mumkin.",
+      "ru": "Кто получил предыдущую степень в самом GNU, тому TOPIK не нужен, но при подаче он должен находиться в Корее. День, с которого засчитывают сертификаты, относится к приёму на март 2026 года; в новых правилах он может быть позже."
+     },
+     "source": "qual",
+     "quote": "Korean : TOPIK Level 3 or higher … ※ Certificates which were issued after Oct 14th, 2023, will be only valid."
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "application",
+     "amount_min": 70000,
+     "amount_max": 70000,
+     "currency": "KRW",
+     "per": "once",
+     "term": "2027-03",
+     "note": {
+      "en": "Paid by bank transfer within the application period, exactly this sum.",
+      "uz": "Ariza muddati ichida bank orqali, aynan shu summada o'tkaziladi.",
+      "ru": "Платят банковским переводом в срок подачи, ровно эту сумму."
+     },
+     "source": "grad-notice",
+     "quote": "전형료(Application Fee) … 70,000 KRW"
+    },
+    {
+     "kind": "tuition",
+     "note": {
+      "en": "The page itself does not say what the tuition is. It refers to its admission guide, a file we have not read: open it on the page or ask the university.",
+      "uz": "Sahifaning o'zida o'qish puli aytilmagan. U qabul qo'llanmasi fayliga yo'naltiradi, biz uni o'qimaganmiz: faylni sahifada oching yoki universitetdan so'rang.",
+      "ru": "На самой странице не сказано, сколько стоит обучение. Страница отсылает к файлу правил приёма, который мы не читали: откройте его там или спросите вуз."
+     },
+     "source": "grad-notice",
+     "said": false
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Full-time scholarship",
+      "uz": "Full-Time granti",
+      "ru": "Стипендия Full-Time"
+     },
+     "covers": "part",
+     "note": {
+      "en": "From 2026 all of the tuition in the first semester and 70% from the second on. For full-time students without a job whom the professor recommends and who help with research and teaching; the last degree must be less than five years old on the day of entry. You need 3.0 or higher in the semester before, from the third semester further conditions hold, and it cannot be combined with other tuition scholarships.",
+      "uz": "2026-yildan birinchi semestrda o'qish pulining hammasi, ikkinchidan boshlab 70%. Kunduzgi, ishlamaydigan, professor tavsiya qilgan, tadqiqot va o'qitishda yordam beradigan talabalarga; oldingi diplom o'qishga kirish kunida besh yildan kam muddatli bo'lishi kerak. Oldingi semestrda 3.0 yoki undan yuqori baho kerak, uchinchi semestrdan qo'shimcha shartlar bor, o'qish puli uchun boshqa grantlar bilan birga berilmaydi.",
+      "ru": "С 2026 года вся оплата в первом семестре и 70% со второго. Для неработающих студентов очной формы по рекомендации профессора, которые помогают в исследованиях и преподавании; прежнему диплому на день поступления меньше пяти лет. Нужно от 3.0 в прошлом семестре, с третьего семестра действуют дополнительные условия, с другими стипендиями на оплату учёбы не совмещается."
+     },
+     "source": "gradsch",
+     "quote": "those who are unemployed and are part of the academic successor generation (those who have obtained their previous degree within five years prior to the admission date) … recommended by their academic advisor … minimum grade of 3.0 in the previous semester … From the third semester onwards, only students who meet the criteria for continued scholarship eligibility will be selected. … Starting from the 2026 academic year, the scholarship will be tiered by semester: 100% coverage for the first semester, and 70% coverage for the second semester onwards. … Students cannot receive multiple tuition-based scholarships"
+    },
+    {
+     "name": {
+      "en": "BK21 FOUR project scholarship",
+      "uz": "BK21 FOUR loyihasi granti",
+      "ru": "Стипендия проекта BK21 FOUR"
+     },
+     "note": {
+      "en": "1,600,000 won a month, only for members of the project in eight departments: Applied Life Science, Mechanical and Aerospace Engineering, Chemistry, Convergence Medical Science, AI Convergence Engineering, Materials Engineering and Convergence Technology, Psychology, Bio & Medical Big Data. Chosen each semester; it excludes the scholarships of the university.",
+      "uz": "Oyiga 1 600 000 von, faqat sakkiz kafedradagi loyiha ishtirokchilariga: Applied Life Science, Mechanical and Aerospace Engineering, Chemistry, Convergence Medical Science, AI Convergence Engineering, Materials Engineering and Convergence Technology, Psychology, Bio & Medical Big Data. Har semestr tanlanadi; universitet grantlari bilan birga berilmaydi.",
+      "ru": "1 600 000 вон в месяц, только участникам проекта на восьми кафедрах: Applied Life Science, Mechanical and Aerospace Engineering, Chemistry, Convergence Medical Science, AI Convergence Engineering, Materials Engineering and Convergence Technology, Psychology, Bio & Medical Big Data. Отбор каждый семестр; со стипендиями вуза не совмещается."
+     },
+     "source": "gradsch",
+     "quote": "Ph.D. : KRW1,600,000 (per month) … BK(Brain Korea) 21 FOUR Project participating students only(Scholarship beneficiary will be decided each semester.)"
+    },
+    {
+     "name": {
+      "en": "Special scholarship",
+      "uz": "Maxsus grant",
+      "ru": "Специальная стипендия"
+     },
+     "covers": "part",
+     "note": {
+      "en": "For students in financial need or with a disability: the admission fee and the part of the tuition called Tuition Fee 1. Papers have to prove it.",
+      "uz": "Moddiy qiynalgan yoki nogironligi bor talabalarga: kirish to'lovi va o'qish pulining Tuition Fee 1 deb ataladigan qismi. Hujjat bilan tasdiqlanadi.",
+      "ru": "Для нуждающихся студентов и студентов с инвалидностью: вступительный взнос и часть оплаты под названием Tuition Fee 1. Нужны подтверждающие документы."
+     },
+     "source": "gradsch",
+     "quote": "For Financially Disadvantaged and Disabled Students: Full coverage of admission fees and Tuition Fee 1, with the submission of relevant supporting documents."
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "required": true,
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "The forms are a file on the page of the notice. All papers go by post to the office of the Graduate School in Jinju within the application period.",
+      "uz": "Shakllar e'lon sahifasida fayl ko'rinishida bor. Barcha hujjatlar ariza muddati ichida Jinjudagi Graduate School idorasiga pochta bilan yuboriladi.",
+      "ru": "Бланки лежат файлом на странице объявления. Все бумаги отправляют почтой в офис Graduate School в Чинджу в срок подачи."
+     },
+     "source": "grad-notice",
+     "quote": "Submit all the necessary documents by post during the application period … The forms are referred to the attached file"
+    },
+    {
+     "type": "uni_diploma",
+     "note": {
+      "en": "The page itself does not say which papers it asks for. It refers to its admission guide, a file we have not read: open it on the page or ask the university.",
+      "uz": "Sahifaning o'zida hujjatlar ro'yxati aytilmagan. U qabul qo'llanmasi fayliga yo'naltiradi, biz uni o'qimaganmiz: faylni sahifada oching yoki universitetdan so'rang.",
+      "ru": "На самой странице не сказано, какие документы нужны. Страница отсылает к файлу правил приёма, который мы не читали: откройте его там или спросите вуз."
+     },
+     "source": "grad-notice",
+     "said": false
+    }
+   ],
+   "apply_url": "https://ais.gnu.ac.kr/nxui/launch.html?screenid=screen_simple&pgm=ege_0213_u01"
+  },
+  {
+   "code": "phd-en",
+   "level": "phd",
+   "name": {
+    "en": "Doctorate, English Track",
+    "uz": "Doktorantura, English Track (ingliz tilida)",
+    "ru": "Докторантура, English Track (на английском)"
+   },
+   "teach": [
+    "en"
+   ],
+   "fields": [
+    "business",
+    "social",
+    "languages",
+    "science",
+    "agriculture",
+    "health",
+    "engineering",
+    "it"
+   ],
+   "majors": [
+    "Management Information Systems",
+    "Political Science",
+    "English Language & Literature",
+    "Convergence English Contents",
+    "Smart Distribution and Logistics",
+    "Applied Life Science",
+    "Agricultural Chemistry",
+    "Physics",
+    "Biosystems Engineering",
+    "Biology",
+    "Pharmacy",
+    "Convergence Medical Science",
+    "Forest Products",
+    "Maritime Police and Production System",
+    "Chemistry",
+    "Marine Biology and Aquaculture",
+    "Mechanical and Aerospace Engineering (Mechanical Engineering)",
+    "Mechanical and Aerospace Engineering (Mechanical Design)",
+    "Mechanical and Aerospace Engineering (Aerospace Engineering)",
+    "Mechanical Engineering",
+    "Materials Engineering and Convergence Technology",
+    "Industry and System Engineering",
+    "Energy and Mechanical Engineering",
+    "Civil Engineering",
+    "Aerospace Software Engineering",
+    "Seafood Science and Technology",
+    "Marine Environmental Engineering",
+    "Chemical Engineering",
+    "AI Convergence Engineering",
+    "Mechanical System Engineering",
+    "Electronic Engineering",
+    "Mechatronics Engineering",
+    "Convergence Electronic Engineering",
+    "Veterinary Medicine",
+    "Bio & Medical Big Data",
+    "GreenBio Science",
+    "Bio-technology and Veterinary Science",
+    "Smart Farm",
+    "Energy System Engineering"
+   ],
+   "method": "portal",
+   "note": {
+    "en": "The additional round for March 2027 was open from 7 to 16 December 2026 and is over. The conditions here are of the page for March 2026; the guide of the new round can change them. The page does not say whether every course of these departments is in English: ask the department.",
+    "uz": "2027-yil mart uchun qo'shimcha bosqich 2026-yil 7-16-dekabrda bo'lgan va tugagan. Bu yerdagi shartlar 2026-yil mart qabuli sahifasidan; yangi qabul qo'llanmasi ularni o'zgartirishi mumkin. Bu kafedralardagi hamma darslar ingliz tilidami, sahifada aytilmagan: kafedradan so'rang.",
+    "ru": "Дополнительный приём на март 2027 года шёл с 7 по 16 декабря 2026 года и окончен. Условия здесь взяты со страницы приёма на март 2026 года; правила нового набора могут их изменить. Все ли занятия на этих кафедрах идут на английском, страница не говорит: спросите кафедру."
+   },
+   "source": "qual",
+   "quote": "Departments which offer English Track. … Management Information Systems, Political Science, English Language and Literature … Ph.D.",
+   "intakes": [
+    {
+     "term": "2027-09",
+     "note": {
+      "en": "No days are published for September 2027 yet. The last round for March 2027 ended on 16 December 2026.",
+      "uz": "2027-yil sentabr uchun kunlar hali e'lon qilinmagan. 2027-yil mart uchun oxirgi bosqich 2026-yil 16-dekabrda tugagan.",
+      "ru": "Даты на сентябрь 2027 года ещё не опубликованы. Последний приём на март 2027 года закончился 16 декабря 2026 года."
+     },
+     "source": "grad-notice",
+     "said": false
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "foreign",
+     "term": "2026-03",
+     "source": "qual",
+     "quote": "An applicant and their both parents must be citizens of countries other than Korea. … An applicant who holds dual nationality is not eligible to apply as a foreign student but can apply through general admission."
+    },
+    {
+     "kind": "other",
+     "term": "2026-03",
+     "note": {
+      "en": "Neither of your parents is a citizen of Korea, or you did all of your schooling and university studies outside Korea.",
+      "uz": "Ota-onangizning hech biri Koreya fuqarosi emas yoki siz maktab va universitetda faqat Koreyadan tashqarida o'qigansiz.",
+      "ru": "Ни один из ваших родителей не гражданин Кореи, или вы учились в школе и университете только за пределами Кореи."
+     },
+     "source": "qual",
+     "quote": "International Students Type Ⅰ An applicant and their both parents must be citizens of countries other than Korea. … International Students Type Ⅱ: An applicant must have completed primary, Secondary and university education outside Korea equivalent to Korea."
+    },
+    {
+     "kind": "other",
+     "term": "2026-03",
+     "note": {
+      "en": "You do not hold two citizenships. With two you cannot apply as a foreign student.",
+      "uz": "Sizda ikki fuqarolik yo'q. Ikki fuqaroligi borlar xorijiy talaba sifatida topshira olmaydi.",
+      "ru": "У вас нет двойного гражданства. С двумя гражданствами подать заявку как иностранный студент нельзя."
+     },
+     "source": "qual",
+     "quote": "An applicant who holds dual nationality is not eligible to apply as a foreign student but can apply through general admission."
+    },
+    {
+     "kind": "education",
+     "need": "master",
+     "expected": true,
+     "term": "2026-03",
+     "note": {
+      "en": "For studies from March 2026 the degree had to be there by February 2026. The day for a later start stands in its guide.",
+      "uz": "2026-yil martda boshlanadigan o'qish uchun diplom 2026-yil fevralgacha olinishi kerak edi. Keyingi qabullar uchun muddat o'sha qabul qo'llanmasida yoziladi.",
+      "ru": "Для учёбы с марта 2026 года диплом нужно было получить до февраля 2026 года. Срок для следующих наборов указан в их правилах."
+     },
+     "source": "qual",
+     "quote": "An applicant who applies for a doctoral program must hold a Master’s degree or equivalent (or those who are expected to earn a degree by February 2026)."
+    },
+    {
+     "kind": "years",
+     "said": false,
+     "note": {
+      "en": "School and university must be equivalent to those in Korea. The page gives no number of years: ask whether 11 years of school in Uzbekistan are enough.",
+      "uz": "Maktab va universitet ta'limi Koreyadagiga teng bo'lishi kerak. Necha yil ekani sahifada aytilmagan: O'zbekistondagi 11 yillik maktab yetadimi, so'rang.",
+      "ru": "Школа и университет должны соответствовать корейским. Число лет на странице не названо: спросите, достаточно ли 11 лет школы в Узбекистане."
+     },
+     "source": "qual"
+    },
+    {
+     "kind": "other",
+     "term": "2026-03",
+     "note": {
+      "en": "You live in Korea when you apply and can change to or extend a D-2 visa there, or the university has told you that you can apply from abroad. The page asks people who apply without TOPIK to be in Korea and does not say clearly whether that goes for the English Track too.",
+      "uz": "Ariza topshirayotganda Koreyada yashaysiz va u yerda D-2 vizasiga o'ta olasiz yoki uni uzaytira olasiz, yoxud universitet sizga chet eldan topshirsa bo'lishini aytgan. Sahifada TOPIK siz topshiradiganlar Koreyada bo'lishi kerak deyilgan, bu English Track ga ham tegishlimi, aniq aytilmagan.",
+      "ru": "При подаче вы живёте в Корее и можете там перейти на визу D-2 или продлить её, либо вуз сообщил вам, что подавать можно из-за рубежа. Страница требует, чтобы поступающие без TOPIK находились в Корее, и не говорит ясно, касается ли это и English Track."
+     },
+     "source": "qual",
+     "quote": "or applies for a department which offers English Track. The applicant should stay in Korea at the time of application(who can extend or change her/his to a D2 visa)"
+    },
+    {
+     "kind": "other",
+     "mandatory": false,
+     "note": {
+      "en": "Korean before the thesis: you may hand it in only with TOPIK 4 or after passing a Korean course the Graduate School approves. That goes for the English Track too.",
+      "uz": "Dissertatsiyadan oldin koreys tili: uni faqat TOPIK 4 bilan yoki Graduate School tasdiqlagan koreys tili kursini muvaffaqiyatli tugatgandan keyin topshirish mumkin. Bu English Track ga ham tegishli.",
+      "ru": "Корейский перед диссертацией: её можно сдать только с TOPIK 4 или после успешного курса корейского, одобренного Graduate School. Это касается и English Track."
+     },
+     "source": "qual",
+     "quote": "International students must satisfy the Korean language requirement (TOPIK Level 4 or higher, or a successful completion of the Korean course approved by GNU Graduate School) in order to submit a thesis for graduation."
+    },
+    {
+     "kind": "other",
+     "mandatory": false,
+     "note": {
+      "en": "Duties of the full-time scholarship: who receives it can hand in the doctoral thesis only after they are done.",
+      "uz": "Full-Time granti majburiyatlari: grant olganlar doktorlik dissertatsiyasini faqat ularni bajargandan keyin topshira oladi.",
+      "ru": "Обязанности по стипендии Full-Time: её получатели могут сдать докторскую диссертацию только после их выполнения."
+     },
+     "source": "thesis",
+     "quote": "Full-time doctoral scholarship students cannot submit their thesis until completing their obligations"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "ielts",
+     "min_total": 5.5,
+     "issued_from": "2023-10-14",
+     "term": "2026-03",
+     "note": {
+      "en": "The first day that counts is of the round for March 2026; the new guide can name a later one.",
+      "uz": "Sertifikat qaysi kundan boshlab hisobga olinishi 2026-yil mart qabuliga tegishli; yangi qo'llanmada keyinroq sana bo'lishi mumkin.",
+      "ru": "День, с которого засчитывают сертификаты, относится к приёму на март 2026 года; в новых правилах он может быть позже."
+     },
+     "source": "qual",
+     "quote": "English (Only applicable to the departments which offer English Track) TOEFL(PBT 530, CBT 197, iBT 71), IELTS 5.5, CEFR B2, TEPS 600(New TEPS 327) or higher results … ※ Certificates which were issued after Oct 14th, 2023, will be only valid."
+    },
+    {
+     "kind": "certificate",
+     "test": "toefl",
+     "min_total": 71,
+     "issued_from": "2023-10-14",
+     "term": "2026-03",
+     "note": {
+      "en": "Also accepted: TOEFL PBT 530 and CBT 197. The page does not name a score on the new scale of 1 to 6. The first day that counts is of the round for March 2026; the new guide can name a later one.",
+      "uz": "TOEFL PBT 530 va CBT 197 ham qabul qilinadi. Yangi 1–6 shkala bo'yicha ball sahifada aytilmagan. Sertifikat qaysi kundan boshlab hisobga olinishi 2026-yil mart qabuliga tegishli; yangi qo'llanmada keyinroq sana bo'lishi mumkin.",
+      "ru": "Принимают также TOEFL PBT 530 и CBT 197. Балл по новой шкале 1–6 страница не называет. День, с которого засчитывают сертификаты, относится к приёму на март 2026 года; в новых правилах он может быть позже."
+     },
+     "source": "qual",
+     "quote": "English (Only applicable to the departments which offer English Track) TOEFL(PBT 530, CBT 197, iBT 71), IELTS 5.5, CEFR B2, TEPS 600(New TEPS 327) or higher results … ※ Certificates which were issued after Oct 14th, 2023, will be only valid."
+    },
+    {
+     "kind": "certificate",
+     "test": "teps",
+     "min_total": 327,
+     "issued_from": "2023-10-14",
+     "term": "2026-03",
+     "note": {
+      "en": "Of the old TEPS 600. The first day that counts is of the round for March 2026; the new guide can name a later one.",
+      "uz": "Eski TEPS bo'yicha 600. Sertifikat qaysi kundan boshlab hisobga olinishi 2026-yil mart qabuliga tegishli; yangi qo'llanmada keyinroq sana bo'lishi mumkin.",
+      "ru": "По старому TEPS 600. День, с которого засчитывают сертификаты, относится к приёму на март 2026 года; в новых правилах он может быть позже."
+     },
+     "source": "qual",
+     "quote": "English (Only applicable to the departments which offer English Track) TOEFL(PBT 530, CBT 197, iBT 71), IELTS 5.5, CEFR B2, TEPS 600(New TEPS 327) or higher results … ※ Certificates which were issued after Oct 14th, 2023, will be only valid."
+    },
+    {
+     "kind": "certificate",
+     "test": "cefr_en",
+     "min_total": 4,
+     "issued_from": "2023-10-14",
+     "term": "2026-03",
+     "note": {
+      "en": "The page does not say which certificates of level B2 it means, so ask. The first day that counts is of the round for March 2026; the new guide can name a later one.",
+      "uz": "Qaysi B2 sertifikatlari nazarda tutilgani sahifada aytilmagan, so'rang. Sertifikat qaysi kundan boshlab hisobga olinishi 2026-yil mart qabuliga tegishli; yangi qo'llanmada keyinroq sana bo'lishi mumkin.",
+      "ru": "Какие именно сертификаты уровня B2 имеются в виду, страница не говорит: спросите. День, с которого засчитывают сертификаты, относится к приёму на март 2026 года; в новых правилах он может быть позже."
+     },
+     "source": "qual",
+     "quote": "English (Only applicable to the departments which offer English Track) TOEFL(PBT 530, CBT 197, iBT 71), IELTS 5.5, CEFR B2, TEPS 600(New TEPS 327) or higher results … ※ Certificates which were issued after Oct 14th, 2023, will be only valid."
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "application",
+     "amount_min": 70000,
+     "amount_max": 70000,
+     "currency": "KRW",
+     "per": "once",
+     "term": "2027-03",
+     "note": {
+      "en": "Paid by bank transfer within the application period, exactly this sum.",
+      "uz": "Ariza muddati ichida bank orqali, aynan shu summada o'tkaziladi.",
+      "ru": "Платят банковским переводом в срок подачи, ровно эту сумму."
+     },
+     "source": "grad-notice",
+     "quote": "전형료(Application Fee) … 70,000 KRW"
+    },
+    {
+     "kind": "tuition",
+     "note": {
+      "en": "The page itself does not say what the tuition is. It refers to its admission guide, a file we have not read: open it on the page or ask the university.",
+      "uz": "Sahifaning o'zida o'qish puli aytilmagan. U qabul qo'llanmasi fayliga yo'naltiradi, biz uni o'qimaganmiz: faylni sahifada oching yoki universitetdan so'rang.",
+      "ru": "На самой странице не сказано, сколько стоит обучение. Страница отсылает к файлу правил приёма, который мы не читали: откройте его там или спросите вуз."
+     },
+     "source": "grad-notice",
+     "said": false
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Full-time scholarship",
+      "uz": "Full-Time granti",
+      "ru": "Стипендия Full-Time"
+     },
+     "covers": "part",
+     "note": {
+      "en": "From 2026 all of the tuition in the first semester and 70% from the second on. For full-time students without a job whom the professor recommends and who help with research and teaching; the last degree must be less than five years old on the day of entry. You need 3.0 or higher in the semester before, from the third semester further conditions hold, and it cannot be combined with other tuition scholarships.",
+      "uz": "2026-yildan birinchi semestrda o'qish pulining hammasi, ikkinchidan boshlab 70%. Kunduzgi, ishlamaydigan, professor tavsiya qilgan, tadqiqot va o'qitishda yordam beradigan talabalarga; oldingi diplom o'qishga kirish kunida besh yildan kam muddatli bo'lishi kerak. Oldingi semestrda 3.0 yoki undan yuqori baho kerak, uchinchi semestrdan qo'shimcha shartlar bor, o'qish puli uchun boshqa grantlar bilan birga berilmaydi.",
+      "ru": "С 2026 года вся оплата в первом семестре и 70% со второго. Для неработающих студентов очной формы по рекомендации профессора, которые помогают в исследованиях и преподавании; прежнему диплому на день поступления меньше пяти лет. Нужно от 3.0 в прошлом семестре, с третьего семестра действуют дополнительные условия, с другими стипендиями на оплату учёбы не совмещается."
+     },
+     "source": "gradsch",
+     "quote": "those who are unemployed and are part of the academic successor generation (those who have obtained their previous degree within five years prior to the admission date) … recommended by their academic advisor … minimum grade of 3.0 in the previous semester … From the third semester onwards, only students who meet the criteria for continued scholarship eligibility will be selected. … Starting from the 2026 academic year, the scholarship will be tiered by semester: 100% coverage for the first semester, and 70% coverage for the second semester onwards. … Students cannot receive multiple tuition-based scholarships"
+    },
+    {
+     "name": {
+      "en": "BK21 FOUR project scholarship",
+      "uz": "BK21 FOUR loyihasi granti",
+      "ru": "Стипендия проекта BK21 FOUR"
+     },
+     "note": {
+      "en": "1,600,000 won a month, only for members of the project in eight departments: Applied Life Science, Mechanical and Aerospace Engineering, Chemistry, Convergence Medical Science, AI Convergence Engineering, Materials Engineering and Convergence Technology, Psychology, Bio & Medical Big Data. Chosen each semester; it excludes the scholarships of the university.",
+      "uz": "Oyiga 1 600 000 von, faqat sakkiz kafedradagi loyiha ishtirokchilariga: Applied Life Science, Mechanical and Aerospace Engineering, Chemistry, Convergence Medical Science, AI Convergence Engineering, Materials Engineering and Convergence Technology, Psychology, Bio & Medical Big Data. Har semestr tanlanadi; universitet grantlari bilan birga berilmaydi.",
+      "ru": "1 600 000 вон в месяц, только участникам проекта на восьми кафедрах: Applied Life Science, Mechanical and Aerospace Engineering, Chemistry, Convergence Medical Science, AI Convergence Engineering, Materials Engineering and Convergence Technology, Psychology, Bio & Medical Big Data. Отбор каждый семестр; со стипендиями вуза не совмещается."
+     },
+     "source": "gradsch",
+     "quote": "Ph.D. : KRW1,600,000 (per month) … BK(Brain Korea) 21 FOUR Project participating students only(Scholarship beneficiary will be decided each semester.)"
+    },
+    {
+     "name": {
+      "en": "Special scholarship",
+      "uz": "Maxsus grant",
+      "ru": "Специальная стипендия"
+     },
+     "covers": "part",
+     "note": {
+      "en": "For students in financial need or with a disability: the admission fee and the part of the tuition called Tuition Fee 1. Papers have to prove it.",
+      "uz": "Moddiy qiynalgan yoki nogironligi bor talabalarga: kirish to'lovi va o'qish pulining Tuition Fee 1 deb ataladigan qismi. Hujjat bilan tasdiqlanadi.",
+      "ru": "Для нуждающихся студентов и студентов с инвалидностью: вступительный взнос и часть оплаты под названием Tuition Fee 1. Нужны подтверждающие документы."
+     },
+     "source": "gradsch",
+     "quote": "For Financially Disadvantaged and Disabled Students: Full coverage of admission fees and Tuition Fee 1, with the submission of relevant supporting documents."
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "required": true,
+     "original": "yes",
+     "term": "2027-03",
+     "note": {
+      "en": "The forms are a file on the page of the notice. All papers go by post to the office of the Graduate School in Jinju within the application period.",
+      "uz": "Shakllar e'lon sahifasida fayl ko'rinishida bor. Barcha hujjatlar ariza muddati ichida Jinjudagi Graduate School idorasiga pochta bilan yuboriladi.",
+      "ru": "Бланки лежат файлом на странице объявления. Все бумаги отправляют почтой в офис Graduate School в Чинджу в срок подачи."
+     },
+     "source": "grad-notice",
+     "quote": "Submit all the necessary documents by post during the application period … The forms are referred to the attached file"
+    },
+    {
+     "type": "uni_diploma",
+     "note": {
+      "en": "The page itself does not say which papers it asks for. It refers to its admission guide, a file we have not read: open it on the page or ask the university.",
+      "uz": "Sahifaning o'zida hujjatlar ro'yxati aytilmagan. U qabul qo'llanmasi fayliga yo'naltiradi, biz uni o'qimaganmiz: faylni sahifada oching yoki universitetdan so'rang.",
+      "ru": "На самой странице не сказано, какие документы нужны. Страница отсылает к файлу правил приёма, который мы не читали: откройте его там или спросите вуз."
+     },
+     "source": "grad-notice",
+     "said": false
+    }
+   ],
+   "apply_url": "https://ais.gnu.ac.kr/nxui/launch.html?screenid=screen_simple&pgm=ege_0213_u01"
+  },
+  {
+   "code": "language",
+   "level": "language",
+   "name": {
+    "en": "Korean language course",
+    "uz": "Koreys tili kursi",
+    "ru": "Курс корейского языка"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "languages"
+   ],
+   "method": "post",
+   "apply_url": "https://www.gnu.ac.kr/sle/cm/cntnts/cntntsView.do?mi=7773&cntntsId=4141",
+   "note": {
+    "en": "Four terms a year of 10 weeks and 200 hours each, 15 to 20 people in a class. For the spring term of 2027 those who need a language visa could apply until 23 December 2026; who already has a visa for Korea can until 18 February 2027. A class that is not filled may not open.",
+    "uz": "Yiliga to'rt mavsum, har biri 10 hafta va 200 soat, guruhda 15-20 kishi. 2027-yil bahorgi mavsumiga til vizasi kerak bo'lganlar 2026-yil 23-dekabrgacha ariza bera olgan; Koreya vizasi borlar 2027-yil 18-fevralgacha bera oladi. Guruh to'lmasa, ochilmasligi mumkin.",
+    "ru": "Четыре семестра в год по 10 недель и 200 часов, в группе 15–20 человек. На весну 2027 года те, кому нужна языковая виза, могли подать до 23 декабря 2026 года; у кого виза в Корею уже есть, могут до 18 февраля 2027 года. Если группа не наберётся, её могут не открыть."
+   },
+   "source": "lang-ko",
+   "quote": "한국어와 한국 문화를 배울 수 있는 과정 … 봄학기 | 2026. 12. 23. | 2027. 2. 18. … 10주 200시간 … 학급 규모: 한 학급당 15~20명 내외(충원이 되지 않을 때는 반이 개설되지 않을 수도 있음) [English: a course to learn Korean language and culture … spring term … 10 weeks, 200 hours … about 15 to 20 people in a class; a class may not open if it is not filled]",
+   "intakes": [
+    {
+     "term": "2027-06",
+     "closes": "2027-03-19",
+     "starts_on": "2027-06-01",
+     "note": {
+      "en": "The plan of 2027 says that dates can change. 19 March is the last day for those who need a language visa; who already has a visa for Korea can apply until 14 May.",
+      "uz": "2027-yil rejasida sanalar o'zgarishi mumkinligi aytilgan. 19-mart til vizasi kerak bo'lganlar uchun oxirgi kun; Koreya vizasi borlar 14-maygacha ariza bera oladi.",
+      "ru": "В плане на 2027 год сказано, что даты могут измениться. 19 марта: последний день для тех, кому нужна языковая виза; у кого виза в Корею уже есть, могут подать до 14 мая."
+     },
+     "source": "lang-ko",
+     "quote": "어학 연수 비자 신청자 | 비자 소지자 … 여름학기 | 2027. 3. 19. | 2027. 5. 14. | 2027. 6. 1. ~ 2027. 8. 10. [English: applicants for a language visa | holders of a visa … summer term]"
+    },
+    {
+     "term": "2027-09",
+     "closes": "2027-06-30",
+     "note": {
+      "en": "The plan of 2027 says that dates can change. 30 June is for those who need a language visa, 18 August for holders of a visa. Classes begin on 2 September by the Korean page and on 1 September by the English one. The Chinese page names 18 June for a visa: apply before that day.",
+      "uz": "2027-yil rejasida sanalar o'zgarishi mumkinligi aytilgan. 30-iyun til vizasi kerak bo'lganlar uchun, 18-avgust vizasi borlar uchun. Darslar koreyscha sahifada 2-sentabrda, inglizchasida 1-sentabrda boshlanadi. Xitoycha sahifada viza kerak bo'lganlar uchun 18-iyun yozilgan: shu kundan oldin topshiring.",
+      "ru": "В плане на 2027 год сказано, что даты могут измениться. 30 июня для тех, кому нужна языковая виза, 18 августа для тех, у кого виза есть. Занятия по корейской странице начинаются 2 сентября, по английской 1 сентября. На китайской странице для тех, кому нужна виза, стоит 18 июня: подавайте до этого дня."
+     },
+     "source": "lang-ko",
+     "quote": "어학 연수 비자 신청자 | 비자 소지자 … 가을학기 | 2027. 6. 30. | 2027. 8. 18. | 2027. 9. 2. ~ 2027. 11. 19. [English: applicants for a language visa | holders of a visa … autumn term]"
+    },
+    {
+     "term": "2027-11",
+     "closes": "2027-09-22",
+     "note": {
+      "en": "The plan of 2027 says that dates can change. 22 September is for those who need a language visa, 10 November for holders of a visa. Classes begin on 29 November by the Korean page and on 30 November by the English one. The Chinese page names 10 September for a visa: apply before that day.",
+      "uz": "2027-yil rejasida sanalar o'zgarishi mumkinligi aytilgan. 22-sentabr til vizasi kerak bo'lganlar uchun, 10-noyabr vizasi borlar uchun. Darslar koreyscha sahifada 29-noyabrda, inglizchasida 30-noyabrda boshlanadi. Xitoycha sahifada viza kerak bo'lganlar uchun 10-sentabr yozilgan: shu kundan oldin topshiring.",
+      "ru": "В плане на 2027 год сказано, что даты могут измениться. 22 сентября для тех, кому нужна языковая виза, 10 ноября для тех, у кого виза есть. Занятия по корейской странице начинаются 29 ноября, по английской 30 ноября. На китайской странице для тех, кому нужна виза, стоит 10 сентября: подавайте до этого дня."
+     },
+     "source": "lang-ko",
+     "quote": "어학 연수 비자 신청자 | 비자 소지자 … 겨울학기 | 2027. 9. 22. | 2027. 11. 10. | 2027. 11. 29. ~ 2028. 2. 10. [English: applicants for a language visa | holders of a visa … winter term]"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "source": "lang",
+     "quote": "Any foreigners or Koreans overseas who have a high-school diploma or higher may apply for this course"
+    },
+    {
+     "kind": "funds",
+     "amount": 8000000,
+     "currency": "KRW",
+     "note": {
+      "en": "It must have lain in the bank for six months or longer, in your name or your parents' name.",
+      "uz": "Pul bankda olti oy yoki undan uzoq, o'zingiz yoki ota-onangiz nomida turgan bo'lishi kerak.",
+      "ru": "Деньги должны пролежать в банке шесть месяцев или дольше, на вашем счёте или счёте родителей."
+     },
+     "source": "lang-apply",
+     "quote": "A bank balance proving over 8,000,000won held up for at least six months issued by applicant’s or parents’ name"
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "By the day you apply, the needed sum, 8,000,000 won, has been in the bank for at least six months, in your own or a parent's name.",
+      "uz": "Ariza topshiradigan kuningizgacha kerakli pul, 8 000 000 von, o'zingiz yoki ota-onangizdan birining nomida bankda kamida olti oy turgan bo'ladi.",
+      "ru": "Ко дню подачи заявки нужная сумма, 8 000 000 вон, пролежит в банке не меньше шести месяцев на ваше имя или имя одного из родителей."
+     },
+     "source": "lang-apply",
+     "quote": "A bank balance proving over 8,000,000won held up for at least six months issued by applicant’s or parents’ name"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "note": {
+      "en": "No language certificate is on the list of papers. The page does not say outright that none is needed: ask whether it is.",
+      "uz": "Hujjatlar ro'yxatida til sertifikati yo'q. Sertifikat kerak emasligi sahifada ochiq aytilmagan: kerakmi, shuni so'rang.",
+      "ru": "В списке документов языкового сертификата нет. Прямо, что он не нужен, страница не говорит: уточните это."
+     },
+     "source": "lang-apply",
+     "said": false
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "amount_min": 1200000,
+     "amount_max": 1200000,
+     "currency": "KRW",
+     "per": "term",
+     "note": {
+      "en": "Textbooks included. The table of fees counts two terms: 2,400,000 won. If the visa is refused, the money is paid back.",
+      "uz": "Darsliklar narxi ichida. To'lovlar jadvalida ikki mavsum hisoblangan: 2 400 000 von. Viza berilmasa, pul qaytariladi.",
+      "ru": "Учебники включены. В таблице оплаты посчитаны два семестра: 2 400 000 вон. Если визу не дадут, деньги вернут."
+     },
+     "source": "lang-apply-ko",
+     "quote": "수업료 (2학기제) | 2,400,000원 | 학기당 120만 원 (교재비 포함) … 비자를 받지 못한 경우에는 학생 본인 계좌로 납부액 환불 처리됨 [English: tuition for 2 terms 2,400,000 won, 1,200,000 won a term with textbooks; if no visa is given, what was paid goes back to the student's account]"
+    },
+    {
+     "kind": "dormitory",
+     "amount_min": 2400000,
+     "amount_max": 2400000,
+     "currency": "KRW",
+     "per": "total",
+     "note": {
+      "en": "About this much for six months, with meals at weekends too.",
+      "uz": "Olti oy uchun taxminan shuncha, dam olish kunlari ham ovqat beriladi.",
+      "ru": "Примерно столько за шесть месяцев, питание есть и в выходные."
+     },
+     "source": "lang-apply-ko",
+     "quote": "생활관비 (6개월) | 약 2,400,000원 | 토요일·일요일에도 식사 제공 [English: dormitory for 6 months, about 2,400,000 won, meals on Saturday and Sunday too]"
+    },
+    {
+     "kind": "insurance",
+     "amount_min": 170000,
+     "amount_max": 170000,
+     "currency": "KRW",
+     "per": "year",
+     "note": {
+      "en": "About this much by the English page; the Korean page says about 100,000 won. After six months in Korea you join the national health insurance, which is paid apart.",
+      "uz": "Inglizcha sahifada taxminan shuncha; koreyscha sahifada taxminan 100 000 von deyilgan. Koreyada olti oydan keyin davlat tibbiy sug'urtasiga o'tiladi, u alohida to'lanadi.",
+      "ru": "Примерно столько по английской странице; на корейской указано около 100 000 вон. Через шесть месяцев в Корее вас включают в государственную медстраховку, она оплачивается отдельно."
+     },
+     "source": "lang-apply",
+     "quote": "Insurance (12 months) | App. KRW170,000 | individual burden"
+    },
+    {
+     "kind": "application",
+     "note": {
+      "en": "The table of fees names no application fee and does not say that there is none.",
+      "uz": "To'lovlar jadvalida ariza to'lovi yo'q, lekin uning yo'qligi ham aytilmagan.",
+      "ru": "В таблице оплаты сбора за заявку нет, но и не сказано, что его нет."
+     },
+     "source": "lang-apply",
+     "said": false
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Best of the class",
+      "uz": "Guruhning eng yaxshisi",
+      "ru": "Лучшему в группе"
+     },
+     "note": {
+      "en": "100,000 won each term for the first in each class, by the weekly and final tests. It can change with the budget.",
+      "uz": "Har mavsumda haftalik va yakuniy testlar bo'yicha guruhning birinchisiga 100 000 von. Budjetga qarab o'zgarishi mumkin.",
+      "ru": "100 000 вон каждый семестр первому в группе по еженедельным и итоговым тестам. Может измениться в зависимости от бюджета."
+     },
+     "source": "lang-ko",
+     "quote": "매 학기 주간ㆍ기말 고사 성적 우수자 | 반별 1등: 100,000원 … 장학금은 예산 범위 내에서 변경 될 수 있음 [English: best results in the weekly and final tests of each term: first of each class 100,000 won; scholarships can change within the budget]"
+    },
+    {
+     "name": {
+      "en": "Head of the class",
+      "uz": "Guruh sardori",
+      "ru": "Старосте группы"
+     },
+     "note": {
+      "en": "100,000 won each term for the head of each class. It can change with the budget.",
+      "uz": "Har mavsumda har guruh sardoriga 100 000 von. Budjetga qarab o'zgarishi mumkin.",
+      "ru": "100 000 вон каждый семестр старосте каждой группы. Может измениться в зависимости от бюджета."
+     },
+     "source": "lang-ko",
+     "quote": "매 학기 반장 | 반별 1명: 100,000원 … 장학금은 예산 범위 내에서 변경 될 수 있음 [English: head of the class in each term, one in each class: 100,000 won; scholarships can change within the budget]"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "required": true,
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "Two forms, both a must: the file from the page (Form 1, with a photo) and the Google form it links to. Written in Korean or English.",
+      "uz": "Ikkita shakl, ikkalasi ham shart: sahifadagi fayl (Form 1, fotosurat bilan) va u yerda havolasi berilgan Google shakli. Koreys yoki ingliz tilida to'ldiriladi.",
+      "ru": "Две формы, обе обязательны: файл со страницы (Form 1, с фотографией) и Google-форма по ссылке. Заполняют на корейском или английском."
+     },
+     "source": "lang-apply",
+     "quote": "Application form (with a passport photo): Both Form 1 and google form … Document No. 1 and 2 must be written in Korean or English."
+    },
+    {
+     "type": "motivation",
+     "required": true,
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "A letter about yourself on one A4 page, typed, on the form of the university (Form 2).",
+      "uz": "O'zingiz haqingizda bir A4 bet xat, kompyuterda yozilgan, universitet shaklida (Form 2).",
+      "ru": "Письмо о себе на одну страницу A4, набранное на компьютере, на бланке вуза (Form 2)."
+     },
+     "source": "lang-apply",
+     "quote": "A Letter of Self-introduction (one A-4 size written by typing): Form 2 … Document No. 1 and 2 must be written in Korean or English."
+    },
+    {
+     "type": "school_diploma",
+     "required": true,
+     "apostille": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "note": {
+      "en": "Of your latest school or university, translated and notarised. The English page asks for a paper issued within the last 3 years. An apostille is enough where the country has joined the Apostille Convention, else the Korean consulate certifies.",
+      "uz": "Oxirgi o'quv joyingizdan, tarjima qilingan va notarial tasdiqlangan. Inglizcha sahifada so'nggi 3 yilda berilgan hujjat so'raladi. Apostil konvensiyasiga a'zo mamlakatlar uchun apostil yetadi, boshqalarga Koreya konsulligi tasdig'i kerak.",
+      "ru": "С последнего места учёбы, с переводом и нотариальным заверением. Английская страница просит документ, выданный за последние 3 года. Для стран Апостильской конвенции достаточно апостиля, иначе заверяет консульство Кореи."
+     },
+     "source": "lang-apply",
+     "quote": "A latest graduation certificate (issued within the past 3 years, notarized and certified by the Korean consulate_Original) … must be translated into Korean or English, notarized, and then certified by the Korean consulate. … If your home country is a member of the Apostille Convention, please submit an Apostille confirmation letter."
+    },
+    {
+     "type": "school_transcript",
+     "required": true,
+     "apostille": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "note": {
+      "en": "Of your latest school or university, translated, notarised and certified by the Korean consulate. The English page asks for a paper issued within the last 3 years. It accepts an apostille instead for the graduation certificate; whether that also goes for the marks it does not say clearly, so ask.",
+      "uz": "Oxirgi o'quv joyingizdan, tarjima qilingan, notarial va Koreya konsulligi tomonidan tasdiqlangan. Inglizcha sahifada so'nggi 3 yilda berilgan hujjat so'raladi. Diplom yoki attestat uchun o'rniga apostil qabul qilinadi; baholar uchun ham shundaymi, aniq aytilmagan, so'rang.",
+      "ru": "С последнего места учёбы, с переводом, нотариальным заверением и заверением консульства Кореи. Английская страница просит документ, выданный за последние 3 года. Для аттестата или диплома вместо этого принимают апостиль; годится ли он и для оценок, ясно не сказано: спросите."
+     },
+     "source": "lang-apply",
+     "quote": "A certificate of latest academic record (issued within the past 3 years, notarized and certified by the Korean consulate_Original) … must be translated into Korean or English, notarized, and then certified by the Korean consulate. … Notes on the submission of graduation certificate … If your home country is a member of the Apostille Convention, please submit an Apostille confirmation letter."
+    },
+    {
+     "type": "family_certificate",
+     "required": true,
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "Notarised. If your parents are divorced or one has died, add the paper that shows it.",
+      "uz": "Notarial tasdiqlangan. Ota-ona ajrashgan yoki biri vafot etgan bo'lsa, buni ko'rsatuvchi hujjat qo'shiladi.",
+      "ru": "С нотариальным заверением. Если родители в разводе или кто-то умер, добавьте подтверждение."
+     },
+     "source": "lang-apply",
+     "quote": "A Certificate of Family Registration(A Notarized Certificate of Family Relations)For applicants whose parents are divorced or dead, hand in a divorce certificate or a death certificate. … Documents not in Korean or English should be translated into Korean or English and notarized."
+    },
+    {
+     "type": "bank_statement",
+     "required": true,
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "source": "lang-apply",
+     "quote": "A document of Financial Resources_Original DocumentA bank balance proving over 8,000,000won … Documents not in Korean or English should be translated into Korean or English and notarized."
+    },
+    {
+     "type": "parents_income",
+     "required": true,
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "Work and income of the last year, on the paper of the company with its address and telephone number. A parent with a business of their own adds a copy of its licence.",
+      "uz": "So'nggi bir yildagi ish va daromad, korxona blankida, manzili va telefoni bilan. O'z biznesi bor ota yoki ona ro'yxatdan o'tganlik guvohnomasi nusxasini qo'shadi.",
+      "ru": "Работа и доход за последний год, на бланке компании с адресом и телефоном. Родитель с собственным делом прилагает копию свидетельства о регистрации."
+     },
+     "source": "lang-apply",
+     "quote": "A document of parent's employment and income statement for the past one yearDocument issued in a standard company format(Including company number and address) … In the case of self-employed business owner, hand in a copy of business license. … Documents not in Korean or English should be translated into Korean or English and notarized."
+    },
+    {
+     "type": "parents_passport",
+     "required": true,
+     "note": {
+      "en": "Copies of the identity cards of both parents and your own; copies of the passports are accepted instead.",
+      "uz": "Ota-onangizning va o'zingizning shaxsiy guvohnomalaringiz nusxasi; o'rniga pasport nusxalari ham bo'ladi.",
+      "ru": "Копии удостоверений личности родителей и вашего; вместо них принимают копии паспортов."
+     },
+     "source": "lang-apply",
+     "quote": "A copy of Identification Card: both applicant's and parents' ID(or a copy of passport)"
+    },
+    {
+     "type": "passport",
+     "required": true,
+     "source": "lang-apply",
+     "quote": "A copy of an applicant's passport"
+    },
+    {
+     "type": "photo",
+     "required": true,
+     "note": {
+      "en": "Two photos of 3.5 x 4.5 cm, taken in the last 6 months.",
+      "uz": "3,5 x 4,5 sm li ikkita surat, so'nggi 6 oyda olingan.",
+      "ru": "Две фотографии 3,5 x 4,5 см, сделанные за последние 6 месяцев."
+     },
+     "source": "lang-apply",
+     "quote": "2 copies of an applicant's passport photo (3.5cm × 4.5cm, identification photos taken in the past 6 months)"
+    }
+   ]
+  }
+ ]
+}

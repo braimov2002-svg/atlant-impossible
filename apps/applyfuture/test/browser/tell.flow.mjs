@@ -7,7 +7,7 @@ const submit = async (p, text) => {
   await p.page.locator('.wy button[type=submit]').click();
 };
 const chips = (p) => p.page.locator('.wy-chips > li .wy-fix').evaluateAll((all) => all.map((x) => x.textContent.replace(/\u00a0/g, ' ').trim()));
-const has = (t, p, ...all) => t.until(async () => (await chips(p)).join() === all.join(), `not understood as ${all}`);
+const has = (t, p, ...all) => t.until(async () => (await chips(p)).join() === all.join(), `not understood as ${all}`).catch(async (e) => { throw new Error(`${e.message}, but as ${await chips(p)}`); });
 const result = (p) => p.page.locator('.wy-result[aria-busy=false]').waitFor();
 const tab = (p, name) => p.page.locator('.wy-result').getByRole('tab', { name: new RegExp(`^${name}`) });
 const add = (p, ...files) => p.page.locator('.wy input[type=file]').setInputFiles(files);
@@ -46,7 +46,7 @@ export default {
     await p.page.locator('.wy textarea').fill('');
     await p.press('Misolni qo‘yish');
     await p.press('Yo‘limni ko‘rsatish');
-    await has(t, p, 'Bakalavr: tugatilgan', 'IELTS 5.5', 'Maqsad: Magistratura', 'Tugatish yili: 2023');
+    await has(t, p, 'Bakalavr: tugatilgan', 'IELTS 5.5, imtihon 2026\u2011yil may', 'Maqsad: Magistratura', 'Tugatish yili: 2023', 'Fuqarolik: O‘zbekiston', 'Ota-ona ham shu davlat fuqarosi');
   },
 
   'what was understood wrongly is corrected with a press, or taken away': async (t) => {

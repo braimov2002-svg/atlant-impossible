@@ -36,6 +36,7 @@ export type Fact =
   | { at: 'extra.citizenship'; value: Country }
   | { at: 'extra.levels'; value: { lang: TeachLang; level: SelfLevel } }
   | { at: 'extra.studied_in'; value: TeachLang }
+  | { at: 'extra.parents'; value: 'same' }
   | { at: 'extra.grant'; value: Exclude<Extra['grant'], ''> }
   | { at: 'extra.unsure'; value: Question };
 /** `implied`: not said in so many words, but it cannot be otherwise (who is at a university has finished school). */
@@ -733,7 +734,9 @@ export function tell(input: string, today = tashkentToday()): Told {
     // «5 мая 2003», «2003-yil 5-may», «May 5, 2003» become days.
     for (const m of r.all('month')) {
       const at = [m.i - 1, m.i - 2, m.i - 3, m.j, m.j + 1, m.j + 2].filter((i) => toks[i] && toks[i].sent === toks[m.i].sent && Number.isInteger(toks[i].num));
-      const d = at.find((i) => toks[i].num! >= 1 && toks[i].num! <= 31 && Math.abs(i - m.i) <= 2 && !(i === m.i - 2 && toks[m.i - 1].num! > 1900) && toks[i].digits && !['course', 'class'].includes(r.tagAt(i + 1) ?? ''));
+      // «IELTS 6 (may 2026)», «2025 yil mayda, TOPIK 3»: a score, and no day of that month.
+      const score = (i: number) => r.all('test').some((x) => x.j === i) && (toks[i].seg !== toks[m.i].seg || !toks.some((t, k) => k !== i && t.sent === toks[i].sent && t.num !== null && !(t.num > 1900)));
+      const d = at.find((i) => toks[i].num! >= 1 && toks[i].num! <= 31 && !score(i) && Math.abs(i - m.i) <= 2 && !(i === m.i - 2 && toks[m.i - 1].num! > 1900) && toks[i].digits && !['course', 'class'].includes(r.tagAt(i + 1) ?? ''));
       const y = at.find((i) => toks[i].num! >= 1950 && toks[i].num! <= year + 1);
       if (d === undefined || y === undefined) continue;
       const day = iso(toks[y].num!, m.t.month, toks[d].num!);
@@ -823,7 +826,8 @@ export function tell(input: string, today = tashkentToday()): Told {
       }
     }
     const unit = (i: number) => {
-      const next = r.tagAt(i + 1);
+      // «IELTS 6 (may 2026)»: what stands in brackets is no unit of it.
+      const next = r.tagAt(i + 1) === 'month' && toks[i + 1].seg !== toks[i].seg ? null : r.tagAt(i + 1);
       const before = r.tagAt(i - 1);
       return ['year', 'age', 'course', 'class', 'money', 'monthly', 'month', 'week', 'semester', 'scale'].includes(next ?? '') || before === 'money' || before === 'grade' || /^(%|raz|raza|marta|times|time|chi|ta|kishi)$/.test(toks[i + 1]?.f ?? '') || toks[i].num! > 1900;
     };
@@ -991,7 +995,11 @@ export function tell(input: string, today = tashkentToday()): Told {
       if (odd || iffy || asked || felt || fell === 'next' || r.within(e.m, 'about').length) { ask('certs', 'sure', from, { test: e.test, options: [fact!] }); continue; }
       const most = TESTS[e.test].section;
       const sections = most ? parts.filter((p) => p.score <= most && p.m.i > (prev?.m.i ?? -1) && toks[p.m.i].sent - toks[e.m.i].sent <= 1 && p.m.i < (next?.m.i ?? toks.length)) : [];
-      held.push({ fact: cert(e.test, e.score, date, sections.length ? Object.fromEntries(sections.map((p) => [p.part, p.score])) : undefined) as Extract<Fact, { at: 'certs' }>, from: sections.length ? r.piece(e.m, ...e.at, ...sections.map((p) => p.i), ...sections.map((p) => p.m)) : date ? r.piece(e.m, ...e.at, day, ...(toks[day].span ?? [])) : from });
+      // «2026-yil mayda topshirganman»: the day is not said, and most pages do not need it (judge.ts).
+      // «Maktabni bitirdim 2024-yilda IELTS 6 oldim»: that year may be of the school.
+      const when = y && !till && y.year <= year && !(y.m.i < e.m.i && r.verbs.some((x) => x.t.act === 'finish' && x.j <= y.m.i && y.m.i - x.j <= 1 && toks[x.i].sent === toks[y.m.i].sent)) ? `${y.year}${month ? `-${String(month.t.month).padStart(2, '0')}` : ''}` : '';
+      const told = (x: Fact) => { if (when && when <= today.slice(0, when.length) && x.at === 'certs') x.value.when = when; return x; };
+      held.push({ fact: told(cert(e.test, e.score, date, sections.length ? Object.fromEntries(sections.map((p) => [p.part, p.score])) : undefined)) as Extract<Fact, { at: 'certs' }>, from: sections.length ? r.piece(e.m, ...e.at, ...sections.map((p) => p.i), ...sections.map((p) => p.m)) : date ? r.piece(e.m, ...e.at, day, ...(toks[day].span ?? [])) : when ? r.piece(e.m, ...e.at, y!.m, month) : from });
     }
     // «IELTS 5.5 olgandim keyin 6.5 oldim»: the second result has no name of its own.
     for (const v of r.verbs) {
@@ -1530,6 +1538,24 @@ export function tell(input: string, today = tashkentToday()): Told {
       else if (v && ((v.t.act === 'study' && v.t.tense === 'pres' && /iyman$/.test(toks[v.j - 1].f)) || (v.t.act === 'finish' && r.case(m) === 'to') || (v.t.act === 'have' && kase === 'to'))) { if (!r.others(m.i)) which(m, fact); }
       else if (v && !kase && ['finish', 'have', 'lack', 'get'].includes(v.t.act) && !r.others(m.i)) which(m, fact);
     }
+    this_parents: {
+      const own = found.find((x) => x.at === 'extra.citizenship')?.value;
+      if (!own) break this_parents;
+      // «Ota-onam ham», «родители тоже граждане Узбекистана»: both of them, and of the same country.
+      const words: Mark[] = toks.flatMap((t, i): Mark[] => (/^(roditel|parent)/.test(t.f) || /^otaona/.test(t.f) ? [{ i, j: i + 1, rest: '', t: { tag: 'other' } }] : t.f === 'ota' && /^ona/.test(toks[i + 1]?.f ?? '') ? [{ i, j: i + 2, rest: '', t: { tag: 'other' } }] : []));
+      for (const m of words) {
+        const [a, b] = [toks[m.i].seg, m.i];
+        const same = r.all('citizen').find((c) => toks[c.i].seg === a && c.i > b && !denied(c) && (people(c) === own || r.all('country').some((x) => x.t.country === own && toks[x.i].seg === a && x.i > b && !denied(c, x))));
+        const too = toks.slice(m.j, m.j + 3).some((t) => t.seg === a && /^(ham|tozhe|toje|takzhe|takje|also|too?|shunday)$/.test(t.f))
+          && toks.filter((t, i) => t.seg === a && i >= m.j).length <= 2
+          && r.all('citizen').some((c) => c.i < b && toks[c.i].sent === toks[b].sent && a - toks[c.i].seg <= 1);
+        if (same || too) { say({ at: 'extra.parents', value: 'same' }, r.piece(m, same));
+          // Whose citizenship that was is no question then.
+          for (let k = asks.length - 1; k >= 0; k--) if (asks[k].question === 'citizenship' && asks[k].why === 'whose' && asks[k].options.every((x) => x.value === own)) asks.splice(k, 1);
+          break;
+        }
+      }
+    }
     for (const m of r.all('any')) {
       const near = [...toks.slice(Math.max(0, m.i - 4), m.i), ...toks.slice(m.j, m.j + 4)].filter((t) => t.sent === toks[m.i].sent).map((t) => t.f).join(' ') + toks.slice(m.i, m.j).map((t) => t.f).join(' ');
       if (/davlat|mamlakat|stran|kountr|anyvher/.test(near) && !found.some((x) => x.at === 'goals.countries')) say({ at: 'extra.unsure', value: 'countries' }, r.piece(m));
@@ -1600,7 +1626,7 @@ export function tell(input: string, today = tashkentToday()): Told {
     const many = new Set<Fact['at']>(['certs', 'goals.countries', 'goals.fields', 'goals.teach', 'extra.levels', 'extra.unsure']);
     const question: Partial<Record<Fact['at'], Question>> = {
       'school.grade': 'grade', 'uni.grade': 'grade', 'school.end_year': 'end_year', 'uni.end_year': 'end_year', 'goals.budget': 'budget', 'extra.savings': 'savings', 'extra.work_years': 'work', 'extra.gap_years': 'gap', 'goals.term': 'term',
-      'extra.citizenship': 'citizenship', 'extra.grant': 'grant', 'extra.studied_in': 'studied_in', 'person.birth_date': 'birth', 'goals.level': 'level',
+      'extra.citizenship': 'citizenship', 'extra.grant': 'grant', 'extra.studied_in': 'studied_in', 'extra.parents': 'parents', 'person.birth_date': 'birth', 'goals.level': 'level',
     };
     // Two different answers where there is room for one: neither is taken.
     for (const at of new Set(found.map((x) => x.at))) {
@@ -1651,7 +1677,7 @@ export function withFacts(facts: readonly Fact[], base: Profile): Profile {
       const at = certs.findIndex((c) => c.test === x.value.test);
       // The same result told again keeps the day and the number that were typed before.
       const was = at >= 0 && certs[at].score === x.value.score ? certs[at] : null;
-      const cert = was ? { ...was, ...(x.value.sections ? { sections: x.value.sections } : {}), date: x.value.date || was.date } : x.value;
+      const cert = was ? { ...was, ...(x.value.sections ? { sections: x.value.sections } : {}), date: x.value.date || was.date, ...(x.value.when ? { when: x.value.when } : {}) } : x.value;
       if (at >= 0) certs[at] = cert; else certs.push(cert);
     } else if (x.at === 'no_certs') none = true;
     else if (x.at === 'school.grade' || x.at === 'uni.grade') { put(part, 'grade', x.value.grade); put(part, 'scale', x.value.scale); }
@@ -1670,7 +1696,7 @@ export function withFacts(facts: readonly Fact[], base: Profile): Profile {
   // An answer takes back the «I don't know» that stood there.
   const answered: Partial<Record<Question, boolean>> = {
     level: !!patch.goals?.level, countries: !!patch.goals?.countries, fields: !!patch.goals?.fields, term: !!patch.goals?.term, budget: patch.goals?.budget !== undefined, savings: patch.extra?.savings !== undefined, grant: !!patch.extra?.grant,
-    work: patch.extra?.work_years !== undefined, gap: patch.extra?.gap_years !== undefined, citizenship: !!patch.extra?.citizenship, studied_in: !!patch.extra?.studied_in, levels: !!patch.extra?.levels, birth: !!patch.person?.birth_date,
+    work: patch.extra?.work_years !== undefined, gap: patch.extra?.gap_years !== undefined, citizenship: !!patch.extra?.citizenship, studied_in: !!patch.extra?.studied_in, parents: !!patch.extra?.parents, levels: !!patch.extra?.levels, birth: !!patch.person?.birth_date,
     certs: certs.length > 0 || none === true, grade: patch.school?.grade !== undefined || patch.uni?.grade !== undefined, end_year: patch.school?.end_year !== undefined || patch.uni?.end_year !== undefined, education: patch.school?.finished !== undefined || patch.uni?.finished !== undefined,
   };
   unsure = unsure.filter((q) => !answered[q]);

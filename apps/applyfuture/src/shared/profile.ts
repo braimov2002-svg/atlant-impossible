@@ -81,6 +81,8 @@ export interface Cert {
   /** The scores of its parts, as far as they are told. */
   sections?: Partial<Record<Section, number>>;
   date: string;
+  /** While its day is not told: the month or the year it was taken in, 'YYYY-MM' or 'YYYY'. */
+  when?: string;
   number: string;
 }
 export interface Goals {
@@ -235,7 +237,7 @@ const cleanCerts = (v: unknown): Cert[] =>
     .map(obj)
     .filter((c) => typeof c.test === 'string' && Object.hasOwn(TESTS, c.test) && num(c.score) !== null)
     .slice(0, CERTS_MAX)
-    .map((c) => ({ test: c.test as TestKey, score: num(c.score)!, ...cleanSections(c), date: day(c.date), number: txt(c.number, 40) }));
+    .map((c) => ({ test: c.test as TestKey, score: num(c.score)!, ...cleanSections(c), date: day(c.date), ...(!day(c.date) && typeof c.when === 'string' && /^(19|20)\d\d(-(0[1-9]|1[0-2]))?$/.test(c.when) ? { when: c.when } : {}), number: txt(c.number, 40) }));
 const cleanGoals = (r: Raw): Goals => ({
   level: oneOf(r.level, ['', ...(Object.keys(LEVELS) as Level[])] as const, ''),
   countries: Array.isArray(r.countries) ? [...new Set(r.countries)].filter(isCountry).slice(0, 60) : [],

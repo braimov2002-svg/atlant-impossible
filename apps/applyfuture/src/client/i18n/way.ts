@@ -5,17 +5,17 @@ export const way = dict({
   // --- the field
   tell: ["O'zingiz haqingizda yozing", 'Напишите о себе', 'Tell us about yourself'],
   tell_hint: [
-    "Nima o'qigansiz, qaysi sertifikatingiz bor, qayerda o'qimoqchisiz.",
-    'Что вы окончили, какие есть сертификаты, где хотите учиться.',
-    'What you have finished, which certificates you have, where you want to study.',
+    "Nima o'qigansiz, qaysi sertifikatingiz bor, qayerda o'qimoqchisiz. Ko'proq yozsangiz, kamroq so'raymiz.",
+    'Что вы окончили, какие есть сертификаты, где хотите учиться. Чем больше напишете, тем меньше спросим.',
+    'What you have finished, which certificates you have, where you want to study. The more you write, the less we ask.',
   ],
   tell_more: ["Yana nima qo'shasiz?", 'Что ещё добавите?', 'Anything to add?'],
   write_more: ['Yana yozish', 'Написать ещё', 'Write more'],
   example_label: ['Masalan:', 'Например:', 'For example:'],
   example: [
-    "IELTS 5.5, universitetni 2023 yilda tugatganman, magistraturada o'qimoqchiman",
-    'IELTS 5.5, окончил университет в 2023 году, хочу в магистратуру',
-    "IELTS 5.5, finished university in 2023, want to do a master's",
+    "O'zbekiston fuqarosiman, ota-onam ham. IELTS 5.5, 2026-yil mayda olganman. Universitetni 2023 yilda tugatganman, magistraturada o'qimoqchiman",
+    'Гражданин Узбекистана, родители тоже. IELTS 5.5, сдал в мае 2026 года. Окончил университет в 2023 году, хочу в магистратуру',
+    "I am a citizen of Uzbekistan, my parents too. IELTS 5.5, taken in May 2026. Finished university in 2023, want to do a master's",
   ],
   example_use: ["Misolni qo'yish", 'Вставить пример', 'Use this example'],
   go: ["Yo'limni ko'rsatish", 'Показать мой путь', 'Show my way'],

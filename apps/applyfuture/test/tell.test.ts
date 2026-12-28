@@ -6,7 +6,7 @@ import { fieldsOf, tell, TELL_MAX, withFacts, type Fact, type Told } from '../sr
 
 const TODAY = '2026-12-27';
 const value = (f: Fact) =>
-  f.at === 'certs' ? [f.value.test, f.value.score, f.value.date, ...Object.values(f.value.sections ?? {})].filter((x) => x !== '').join(' ')
+  f.at === 'certs' ? [f.value.test, f.value.score, f.value.date, f.value.when ?? '', ...Object.values(f.value.sections ?? {})].filter((x) => x !== '').join(' ')
   : f.at === 'no_certs' ? 'no_certs' : typeof f.value === 'object' ? `${f.at} ${Object.values(f.value).join(' ')}` : `${f.at} ${f.value}`;
 const said = (list: unknown[]) => list.filter((x) => x !== undefined).join(' ');
 const short = (t: Told) => [
@@ -29,6 +29,29 @@ const SENTENCES: Record<string, [text: string, taken: string][]> = {
     ["men 1 yil Koreyada til kursida o'qiganman topik 3 oldim endi bakalavrga kirmoqchiman", "topik 3; level bachelor"],
     ["менда айелтс бор олти ярим балл университетни икки минг йигирма учинчи йилда тугатганман ҳозир Кореяга магистратурага кетмоқчиман топик йўқ", "ielts 6.5; uni.finished true; uni.end_year 2023; countries KR; level master; - topik none"],
     ["Мен ҳозир Россияда ишлаяпман мактабни битирганман рус тилини яхши биламан Россияда бакалавр ўқимоқчиман", "school.finished true; school.kind school; countries RU; level bachelor; ? levels which_level ru"],
+  ],
+  // The example under the field (src/client/i18n/way.ts), in its three languages.
+  'the example': [
+    ["O'zbekiston fuqarosiman, ota-onam ham. IELTS 5.5, 2026-yil mayda olganman. Universitetni 2023 yilda tugatganman, magistraturada o'qimoqchiman", "citizenship UZ; parents same; ielts 5.5 2026-05; uni.finished true; uni.end_year 2023; level master"],
+    ["Гражданин Узбекистана, родители тоже. IELTS 5.5, сдал в мае 2026 года. Окончил университет в 2023 году, хочу в магистратуру", "citizenship UZ; parents same; ielts 5.5 2026-05; uni.finished true; uni.end_year 2023; level master"],
+    ["I am a citizen of Uzbekistan, my parents too. IELTS 5.5, taken in May 2026. Finished university in 2023, want to do a master's", "citizenship UZ; parents same; ielts 5.5 2026-05; uni.finished true; uni.end_year 2023; level master"],
+  ],
+  'the month of an exam, and the parents': [
+    ["O'zbekiston fuqarosiman, ota-onam ham. IELTS 6.5 2026-yil mayda topshirganman", "citizenship UZ; parents same; ielts 6.5 2026-05"],
+    ["IELTS 6.5 oldim 2026 yil may oyida", "ielts 6.5 2026-05"],
+    ["IELTS 6.5, 2025 yilda oldim", "ielts 6.5 2025"],
+    ["IELTS 6 (may 2026)", "ielts 6 2026-05"],
+    ["Сдал IELTS 6.5 в мае 2026 года, гражданин Узбекистана, родители тоже", "ielts 6.5 2026-05; citizenship UZ; parents same"],
+    ["I am a citizen of Uzbekistan, my parents are citizens of Uzbekistan too. IELTS 7 taken in May 2026", "citizenship UZ; parents same; ielts 7 2026-05"],
+    ["O'zbekiston fuqarosiman, ota-onam O'zbekiston fuqarolari", "citizenship UZ; parents same"],
+    ["IELTS 5.5 2025 yil mayda, TOPIK 3 2026 yil aprelda oldim", "ielts 5.5 2025-05; topik 3 2026-04"],
+    ["IELTS 6.5, 2023 yilda universitetni bitirganman", "ielts 6.5; uni.end_year 2023; uni.finished true"],
+    ["IELTS 6.5 bor 2027 yil sentabrda o'qimoqchiman", "ielts 6.5; term 2027-09"],
+    ["IELTS 6.5 2027-yil maygacha amal qiladi", "ielts 6.5"],
+    ["Men O'zbekiston fuqarosiman, ota-onam Rossiya fuqarosi", "citizenship UZ; ? citizenship whose"],
+    ["O'zbekiston fuqarosiman, ota-onam O'zbekiston fuqarosi emas", "citizenship UZ"],
+    ["O'zbekiston fuqarosiman, ota-onam ham pul to'laydi", "citizenship UZ"],
+    ["O'zbekiston fuqarosiman, otam ham", "citizenship UZ"],
   ],
   'whose passport, whose certificate, which number': [
     ["passport tayyor Koreyaga ketmoqchiman", "countries KR"],
@@ -144,7 +167,7 @@ const SENTENCES: Record<string, [text: string, taken: string][]> = {
     ["IELTS 6.5, w 6, s 6", "ielts 6.5"],
     ["IELTS 6, keyin 6.5", "? certs two ielts"],
     ["IELTS 6, потом 7", "? certs two ielts"],
-    ["IELTS 6 oldim, 2 yil oldin", "ielts 6"],
+    ["IELTS 6 oldim, 2 yil oldin", "ielts 6 2024"],
     ["TOPIK 3, endi 4 oldim", "? certs two topik"],
     ["TOPIK 3, endi 4 ga tayyorlanyapman", "topik 3"],
     ["диплом 2 степени олимпиада, IELTS 6", "ielts 6"],
@@ -468,8 +491,8 @@ const SENTENCES: Record<string, [text: string, taken: string][]> = {
     ["IELTS'im bor 6.5 lekin 2022 yilda olganman", "? certs expired ielts"],
     ["IELTS 6 muddati 1 oy oldin tugagan", "? certs expired ielts"],
     ["IELTS 5.5 sertifikatim 2020 yilda olingan, bakalavr tugatganman", "uni.degree bachelor; uni.finished true; ? certs expired ielts"],
-    ["IELTS 6.5 2025 yilda olganman", "ielts 6.5"],
-    ["JLPT N2 2015 yilda olganman", "jlpt 4"],
+    ["IELTS 6.5 2025 yilda olganman", "ielts 6.5 2025"],
+    ["JLPT N2 2015 yilda olganman", "jlpt 4 2015"],
     ["IELTS 6, universitetni 2020 yilda bitirganman", "ielts 6; uni.finished true; uni.end_year 2020"],
   ],
   'money that is not theirs': [

@@ -344,6 +344,13 @@ export function knows(p: Profile, lang: TeachLang): number | null {
   return null;
 }
 
+/** The first and the last day a test can have been on: 'YYYY-MM' or 'YYYY', and never after today. */
+function spanOf(when: string, today: string): [string, string] | null {
+  const first = when.length === 4 ? `${when}-01-01` : `${when}-01`;
+  if (first > today) return null;
+  const last = addDays(addMonths(first, when.length === 4 ? 12 : 1), -1);
+  return [first, last < today ? last : today];
+}
 /** `listed`: the exams the page names. */
 function certificate(r: Route, listed: (TestKey | undefined)[], i: Intake | null, p: Profile, s: At): Check {
   const test = r.test!;
@@ -359,7 +366,7 @@ function certificate(r: Route, listed: (TestKey | undefined)[], i: Intake | null
   const isOld = (c: Cert) => !!c.date && ((!!r.issued_from && c.date < r.issued_from) || (newTill(c) ?? applied) < applied);
   const close = i && closeOf(i, s.today);
   const held = p.certs.filter((c) => c.test === test && !Object.keys(certProblems(c, s.today)).length);
-  const each = held.map((cert): Check => {
+  const one = (cert: Cert): Check => {
     const x = { ...base, cert, have: cert.score };
     if (cert.score < min) return { ...x, why: 'cert_low' };
     if (!cert.date && (TESTS[test].years || r.issued_from || r.max_months)) return { ...x, state: 'ask', why: 'cert_day_untold', question: 'certs' };
@@ -378,6 +385,15 @@ function certificate(r: Route, listed: (TestKey | undefined)[], i: Intake | null
     const seal = sealOf(s.slug, r.note);
     const said = p.extra.conditions[seal];
     return { ...(said ? good : said === undefined ? { ...x, state: 'ask', why: 'cert_course' } : x), seal };
+  };
+  const each = held.map((cert): Check => {
+    const span = cert.date || !cert.when ? null : spanOf(cert.when, s.today);
+    if (!span) return one(cert);
+    // Only its month or its year is told: enough where every day of it leads to the same answer. No day is made up of it.
+    const [first, last] = span.map((date) => one({ ...cert, date }));
+    if (first.state !== last.state || first.why !== last.why) return one(cert);
+    const { day: _, ...same } = first;
+    return { ...same, cert };
   });
   const best = each.sort((a, b) => RANK[a.state] - RANK[b.state] || b.have! - a.have!)[0];
   if (best && best.state !== 'lack') return best;

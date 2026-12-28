@@ -219,6 +219,20 @@ describe('the language', () => {
     expect(lang(r, ielts(7, '2025-01-10'))).toMatchObject({ state: 'ask', why: 'cert_ends' });
     expect(lang([cert('ielts', 5.5, { to_start: true })], ielts(7, '2025-02-10'))).toMatchObject({ state: 'lack', why: 'cert_ended' });
   });
+  it('only the month or the year of an exam: enough where every day of it leads to the same answer', () => {
+    const r = [cert('ielts', 5.5)];
+    const told = (when: string) => lang(r, { certs: [{ test: 'ielts', score: 6, date: '', when }] });
+    expect(told('2026-05')).toMatchObject({ state: 'met', why: 'cert' });
+    // No day is made up of it.
+    expect(told('2026-05').day).toBeUndefined();
+    expect(told('2026-05').cert).toMatchObject({ date: '', when: '2026-05' });
+    expect(told('2026')).toMatchObject({ state: 'met', why: 'cert' });
+    expect(told('2023')).toMatchObject({ state: 'lack', why: 'cert_ended' });
+    // The day decides, or it is still to come: then it is asked for.
+    expect(told('2024')).toMatchObject({ state: 'ask', why: 'cert_day_untold', question: 'certs' });
+    expect(told('2030-01')).toMatchObject({ state: 'ask', why: 'cert_day_untold' });
+    expect(me({ certs: [{ test: 'ielts', score: 6, date: '2026-05-04', when: '2026-05' }, { test: 'topik', score: 3, date: '', when: 'May' }] }).certs.map((c) => c.when)).toEqual([undefined, undefined]);
+  });
   it('single parts have scores of their own', () => {
     const r = [cert('ielts', 6, { sections: { writing: 5.5 } })];
     expect(lang(r, ielts(6.5, '2026-10-10', { writing: 5.5 })).state).toBe('met');

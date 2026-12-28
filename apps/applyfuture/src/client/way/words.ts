@@ -16,7 +16,7 @@ export function useChipText() {
   const q = useT(answers);
   const f = useFmt();
   const usd = (n: number | null) => f.money(n ?? 0, 'USD');
-  const cert = (c: Cert) => (c.date ? t('c_taken', { x: f.result(c.test, c.score), day: f.day(c.date) }) : f.result(c.test, c.score));
+  const cert = (c: Cert) => (c.date ? t('c_taken', { x: f.result(c.test, c.score), day: f.day(c.date) }) : c.when ? t('c_taken', { x: f.result(c.test, c.score), day: c.when.length === 4 ? c.when : f.term(c.when) }) : f.result(c.test, c.score));
   const education = ({ uni, school }: Profile): string => {
     if (uni) {
       const name = uni.degree ? f.upper(f.level(uni.degree)) : t('c_uni');
@@ -77,6 +77,7 @@ export function useChipText() {
       case 'goals.term': return t('c_term', { x: f.term(x.value) });
       case 'extra.citizenship': return t('c_citizen', { x: f.country(x.value) });
       case 'extra.levels': return `${f.upper(f.teach(x.value.lang))}: ${q(`lv_${x.value.level}`)}`;
+      case 'extra.parents': return t('c_parents_same');
       case 'extra.studied_in': return t('c_studied', { x: f.inLang(x.value) });
       case 'extra.grant': return t(`c_grant_${x.value}`);
       case 'extra.unsure': return q('dunno');

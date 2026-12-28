@@ -207,7 +207,8 @@ function focused() {
 }
 
 /** Runs inside the page, after the keys have gone through it: what can be pressed, and they have not come to. Of cards one is a stop, the last whose buttons they came to. */
-const missed = () => [...([...document.querySelectorAll('dialog[open]')].at(-1) ?? document).querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex="0"]')]
+const missed = (whole) => [...([...document.querySelectorAll('dialog[open]')].at(-1) ?? document).querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex="0"]')]
+  .filter((e) => whole || (document.activeElement.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_PRECEDING)) // a page longer than the round: only as far as the keys have come
   .filter((e) => e.tabIndex >= 0 && !e.disabled && !e.dataset.stopped && !(e.matches('article') && e.querySelector('[data-stopped]')) && e.checkVisibility({ visibilityProperty: true }) && !(e.type === 'radio' && document.querySelector(`[name="${e.name}"][data-stopped]`)))
   .map((e) => `the keys do not come to it: ${e.tagName.toLowerCase()}.${e.className} "${(e.getAttribute('aria-label') || e.textContent).trim().slice(0, 40)}"`);
 
@@ -290,7 +291,8 @@ const stops = (people) => async (t) => {
     await through(t, p, (await pagesOf(t, p, who)).filter((x) => !x.includes('login?')), async () => {
       const found = [];
       // Some pages begin at their first field: the round goes on until a stop comes again.
-      for (let n = 0, out = 0, still = 0; n < 300 && out < (t.engine === 'firefox' ? 12 : 2); n++) { // Firefox goes through its own buttons too
+      let n = 0;
+      for (let out = 0, still = 0; n < 300 && out < (t.engine === 'firefox' ? 12 : 2); n++) { // Firefox goes through its own buttons too
         await p.page.keyboard.press('Tab');
         if (t.engine !== 'chromium') await p.page.waitForTimeout(30); // they scroll a moment later
         let at = await p.page.evaluate(focused);
@@ -311,7 +313,7 @@ const stops = (people) => async (t) => {
         else if (!at.ring) found.push(`no ring: ${at.words}`);
         else if (at.free < 3) found.push(`the focus is hidden: ${at.words}`);
       }
-      return [...found, ...(await p.page.evaluate(missed))];
+      return [...found, ...(await p.page.evaluate(missed, n < 300))];
     });
   }
 };

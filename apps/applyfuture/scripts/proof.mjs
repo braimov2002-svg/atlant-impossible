@@ -48,7 +48,7 @@ function daysIn(day, quote, dayFirst) {
   ];
   if (dayFirst || d > 12) list.push(`(?<!\\d|20\\d\\d[./-]\\s?)${D}\\s?[./]\\s?${M}(?!\\d)(?:\\s?[./]\\s?${YEAR})?`);
   if (!dayFirst || d > 12) list.push(`(?<!\\d|20\\d\\d[./-]\\s?)${M}\\s?(?:[./]|월)\\s?${D}(?!\\d)(?:\\s?[./]\\s?${YEAR})?`);
-  if (!dayFirst) list.push(`(?<!\\d|\\d[./]\\s?)(\\d\\d)[./]${M}[./]${D}(?!\\d)`);
+  if (!dayFirst) list.push(`(?<!\\d|\\d[./]\\s?)(\\d\\d)[./]\\s?${M}[./]\\s?${D}(?!\\d)`);
   return list.flatMap((r) => [...quote.matchAll(new RegExp(r, 'gu'))].map((x) => {
     const year = x.slice(1).findLast(Boolean);
     if (year) return year.length === 2 ? `20${year}` : year;
@@ -97,7 +97,7 @@ export function doubts(table, row, { country, names, page }) {
       const level = scoreText(row.test, n).toLowerCase();
       const [, word, step] = /^(beginner|intermediate) (\d)$/.exec(level) ?? [];
       const said = word ? `(?:${word}|${word === 'beginner' ? '초급' : '중급'})\\s?(?:level\\s?)?${step}` : escaped(level);
-      if (!new RegExp(`(?<![\\p{L}\\d])${said}(?![\\p{L}\\d])`, 'u').test(quote) && !(row.test === 'ko_course' && places(n, quote).length)) out.push(`level ${level} is not in the quote`);
+      if (!new RegExp(`(?<![\\p{L}\\d])${said}(?:과정)?(?![\\p{L}\\d])`, 'u').test(quote) && !(row.test === 'ko_course' && places(n, quote).length)) out.push(`level ${level} is not in the quote`);
     } else if (n > TESTS[row.test].min || TESTS[row.test].max <= 9 && TESTS[row.test].step === 1) {
       if (!shown(n)) out.push(`${n} is not in the quote`);
     }

@@ -125,6 +125,11 @@ export class Reader {
         if (text.replace(/\s/g, '').length < 200) throw new Refused('its words are drawn as pictures, and could not be recognised');
         return { url, kind: 'pdf', body, text, ocr };
       }
+      if (/^\x89PNG|^\xff\xd8\xff/.test(body.subarray(0, 4).toString('latin1'))) {
+        const text = await pictureText(body);
+        if (text.replace(/\s/g, '').length < 200) throw new Refused('its words are drawn as pictures, and could not be recognised');
+        return { url, kind: 'picture', body, text, ocr: true };
+      }
       if (body[0] === 0xd0 && body[1] === 0xcf || body.subarray(0, 2).toString() === 'PK') throw new Refused(`a file of a kind that is not read here (${body[0] === 0xd0 ? 'an old office or HWP file' : 'a packed or new office file'})`);
       const head = body.subarray(0, 4096).toString('latin1');
       const set = /charset=["']?([\w-]+)/i.exec(r.headers.get('content-type') ?? '')?.[1] ?? /<meta[^>]+charset=["']?([\w-]+)/i.exec(head)?.[1] ?? 'utf-8';
@@ -160,6 +165,27 @@ export class Reader {
 }
 
 const run = promisify(execFile);
+/** The letters in all pictures (*.png) of a folder, recognised in several ways: one way after the other, each with its pages in order. */
+async function recognised(dir, out) {
+  const jobs = readdirSync(dir).filter((f) => f.endsWith('.png')).sort().flatMap((f) => [['eng', '3'], ['eng', '4'], ['eng', '6'], ['eng+kor', '3'], ['eng+kor', '6'], ['kor', '6']].map((how, n) => ({ f, how, n })));
+  const read = [];
+  await Promise.all(Array.from({ length: 3 }, async () => { for (let j; (j = jobs.shift());) (read[j.n] ??= {})[j.f] = await out('tesseract', [join(dir, j.f), '-', '-l', j.how[0], '--psm', j.how[1]]); }));
+  return read.map((pages) => Object.keys(pages).sort().map((f) => pages[f]).join('\n')).join('\n\n');
+}
+/** A notice that is itself a picture. It is enlarged first: small letters are recognised badly. */
+async function pictureText(body) {
+  const dir = mkdtempSync(join(tmpdir(), 'page-'));
+  const out = async (program, args) => (await run(program, args, { maxBuffer: 2e8, timeout: 300_000, env: { ...process.env, OMP_THREAD_LIMIT: '1' } })).stdout;
+  try {
+    if (!(await run('tesseract', ['--version']).catch(() => null))) return '';
+    writeFileSync(join(dir, 'picture'), body);
+    await out('convert', [join(dir, 'picture'), '-resize', '300%', '-colorspace', 'Gray', join(dir, 'p.png')]);
+    return await recognised(dir, out);
+  } finally {
+    rmSync(dir, { recursive: true });
+  }
+}
+
 /**
  * All three ways pdftotext reads a file: as it is set, block by block, and in the order it was written. A cell of several lines often stands
  * together only in the last. `ocr`: the letters are only drawn there, and tesseract has recognised them, also in several ways.
@@ -176,10 +202,7 @@ export async function pdfText(body) {
     const words = texts[0].split('\f').slice(0, -1).map((page) => page.replace(/[^\p{L}\d]/gu, '').length);
     if (words.filter((n) => n >= 100).length * 2 >= words.length || !(await run('tesseract', ['--version']).catch(() => null))) return { text, ocr: false };
     await out('pdftoppm', ['-r', '300', '-gray', '-png', '-l', '80', file, join(dir, 'p')]);
-    const jobs = readdirSync(dir).filter((f) => f.endsWith('.png')).sort().flatMap((f) => [['eng', '3'], ['eng', '4'], ['eng', '6'], ['eng+kor', '3'], ['eng+kor', '6'], ['kor', '6']].map((how, n) => ({ f, how, n })));
-    const read = [];
-    await Promise.all(Array.from({ length: 3 }, async () => { for (let j; (j = jobs.shift());) (read[j.n] ??= {})[j.f] = await out('tesseract', [join(dir, j.f), '-', '-l', j.how[0], '--psm', j.how[1]]); }));
-    return { text: [text, ...read.map((pages) => Object.keys(pages).sort().map((f) => pages[f]).join('\n'))].join('\n\n'), ocr: true };
+    return { text: `${text}\n\n${await recognised(dir, out)}`, ocr: true };
   } finally {
     rmSync(dir, { recursive: true });
   }

@@ -12,6 +12,7 @@ const PLACES: Record<string, readonly [world: number, country: number]> = {
   chonnam: [591, 16], // Chonnam National University, ror.org/05kzjxq56
   chosun: [1351, 36], // Chosun University, ror.org/01zt9a375
   chungang: [475, 11], // Chung-Ang University, ror.org/01r024a98
+  'daegu-catholic': [2490, 62], // Daegu Catholic University, ror.org/04fxknd68
   dankook: [1123, 32], // Dankook University, ror.org/058pdbn81
   donga: [1737, 50], // Dong-a University, ror.org/03qvtpc38
   dongguk: [746, 22], // Dongguk University, ror.org/057q6n778
@@ -26,6 +27,7 @@ const PLACES: Record<string, readonly [world: number, country: number]> = {
   jeonbuk: [679, 19], // Jeonbuk National University, ror.org/05q92br09
   kaist: [232, 5], // Korea Advanced Institute of Science and Technology, ror.org/05apxxy63
   kassel: [1399, 55], // University of Kassel, ror.org/04zc7p361
+  kongju: [1850, 52], // Kongju National University, ror.org/0373nm262
   konkuk: [792, 25], // Konkuk University, ror.org/025h1m602
   kookmin: [1646, 48], // Kookmin University, ror.org/0049erg63
   korea: [193, 4], // Korea University, ror.org/047dqcg40

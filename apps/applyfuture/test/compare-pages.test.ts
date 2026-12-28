@@ -96,6 +96,8 @@ describe('a row and its own quote', () => {
     expect(cert('topik', 4, 'TOPIK Level 3')).not.toEqual([]);
     expect(cert('sejong', 4, 'King Sejong Institute Korean Intermediate Level 2')).toEqual([]);
     expect(cert('sejong', 4, 'King Sejong Institute, 4B or higher')).not.toEqual([]);
+    expect(cert('sejong', 3, '세종학당 한국어 중급 1과정 이상 이수')).toEqual([]);
+    expect(cert('sejong', 2, '세종학당 한국어 중급 2과정 이상 이수')).not.toEqual([]);
   });
 
   const day = (closes: string, quote: string, country = 'KR', page = '', more: object = {}) => say('intakes', { term: '2027-09', closes, ...more }, quote, country, page);
@@ -109,6 +111,9 @@ describe('a row and its own quote', () => {
     expect(day('2027-04-05', '5 April 2026')).not.toEqual([]);
     expect(day('2027-04-05', 'Spring 2026: until 5 April')).not.toEqual([]);
     expect(day('2027-02-01', 'October 1, 2026 – February 1, 2027')).toEqual([]);
+    // Two figures for the second year, behind four for the first.
+    expect(day('2027-03-02', '2026. 11. 16.(월) ∼ 12. 31.(목) … 27. 3. 2. ~ 5. 7.')).toEqual([]);
+    expect(day('2027-03-02', '2026. 11. 16.(월) ∼ 12. 31.(목) … 26. 3. 2. ~ 5. 7.')).not.toEqual([]);
     // The day of the week tells it too.
     expect(day('2027-04-05', '4.5.(Mon)')).toEqual([]);
     expect(day('2027-04-05', '4.5.(Sun)')).not.toEqual([]);

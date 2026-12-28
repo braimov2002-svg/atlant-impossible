@@ -127,6 +127,24 @@ export default {
     await t.until(async () => /yuzingiz/.test(await reason.inputValue()), `a blurred photo is about the face, not: "${await reason.inputValue()}"`);
   },
 
+  'the two answers stay where they are when the paper arrives: a press is never lost': async (t) => {
+    const s = await t.student({ name: named('Zilola'), profile: true });
+    const a = await t.application(s, { sent: true });
+    const m = await t.member();
+    // A slow connection: the paper comes after the buttons can be pressed.
+    let arrive;
+    const slow = new Promise((done) => (arrive = done));
+    await m.page.route(/\/api\/documents\/\d+\/file/, async (r) => (await slow, r.continue()));
+    await m.open(`${caseOf(a)}?check=${encodeURIComponent('photo:main')}`);
+    const no = m.page.getByRole('button', { name: 'Rad etish' });
+    await t.until(() => no.isEnabled(), 'the answers should not wait for the picture');
+    const top = async () => Math.round((await no.boundingBox()).y);
+    const before = await top();
+    arrive();
+    await m.page.waitForFunction(() => document.querySelector('.dk-check .view img')?.clientHeight > 100);
+    const after = await top();
+    t.check(Math.abs(after - before) <= 1, `the answers moved from ${before} to ${after}`);
+  },
   'a photographed paper grows when it is pressed, next to what it is compared with': async (t) => {
     const name = named('Lola');
     const s = await t.student({ name, profile: true });

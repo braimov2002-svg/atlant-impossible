@@ -188,6 +188,9 @@ section + section > .dk-kind { padding-top: 30px; }
 @media (max-width: 1199px) {
   /* The two answers stay under the thumb while the paper is looked through; for that they stand in one column with it. */
   .dk-verdict { display: contents; }
+  /* They lie at the bottom of the screen from the start: a paper that arrives late would push them away under the finger. */
+  .dk-check { min-height: calc(100dvh - var(--bar) - 130px); }
+  .dk-judge:not(form) { margin-top: auto; }
   .dk-judge:not(form) { position: sticky; z-index: 10; bottom: calc(var(--bar) + env(safe-area-inset-bottom)); margin-inline: calc(var(--gap) * -1); padding: 12px var(--gap); border-top: 1px solid var(--line); background: var(--paper); }
 }
 /* Half a screen or a tablet: under the paper the first lines to compare it with are seen too. A press makes it large. */

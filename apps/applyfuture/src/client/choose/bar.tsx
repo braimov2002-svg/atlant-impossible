@@ -7,7 +7,15 @@ const measured = (bar: HTMLElement | null) => {
   const root = document.documentElement;
   const seen = new ResizeObserver(() => root.style.setProperty('--ch-bar', `${Math.ceil(bar.offsetHeight)}px`));
   seen.observe(bar);
+  // Firefox takes what is only half behind the bar for something in sight, and leaves it there.
+  const clear = ({ target }: FocusEvent) => {
+    if (!(target instanceof HTMLElement) || bar.contains(target) || !target.closest('#main') || !target.matches(':focus-visible')) return;
+    const [it, edge] = [target.getBoundingClientRect(), bar.getBoundingClientRect()];
+    if (it.top < edge.bottom && it.bottom > edge.top) target.scrollIntoView({ block: 'nearest' });
+  };
+  document.addEventListener('focusin', clear);
   return () => {
+    document.removeEventListener('focusin', clear);
     seen.disconnect();
     root.style.removeProperty('--ch-bar');
   };

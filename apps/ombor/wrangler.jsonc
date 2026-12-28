@@ -10,6 +10,7 @@
     "run_worker_first": ["/api/*"]
   },
   "ai": { "binding": "AI" },
+  "r2_buckets": [{ "binding": "MUSIC", "bucket_name": "ombor-music" }],
   "d1_databases": [
     {
       "binding": "DB",

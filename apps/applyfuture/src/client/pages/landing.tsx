@@ -94,7 +94,7 @@ const nobody = emptyProfile();
 /** One real programme with what it asks for and what it costs, each with its page and day; best one where the page leaves something open. */
 function Example() {
   // It shows a page and its days, not anybody's chances.
-  const { all } = useChances(nobody);
+  const { all, error } = useChances(nobody);
   const t = useT(landing);
   const say = useSay();
   const shown = useMemo(() => {
@@ -106,6 +106,8 @@ function Example() {
     });
     return some.find((s) => s.more.min === null) ?? some[0];
   }, [all]);
+  // Its place is kept: what comes in later would push the page down under somebody's eyes and keys.
+  if (!all && !error) return <Skeleton lines={8} />;
   if (!shown) return null;
   const { x, way, price, more } = shown;
   const u = x.university;

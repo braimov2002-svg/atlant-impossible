@@ -274,8 +274,9 @@ export default {
         const pick = g.page.getByRole('checkbox', { name: `Tanlash: ${u.name}` });
         // A long list shows its first ones: the rest is behind its button.
         for (let i = 0; i < 6 && !(await pick.count()); i++) await g.page.locator('.wy-group').first().getByRole('button', { name: /yana/i }).last().click();
-        await pick.click();
+        await pick.check();
       }
+      t.check((await kept(g)).length === 2, `not both are kept: ${JSON.stringify(await kept(g))}`);
       await g.press('Davom etish');
       await g.at('/choose');
       const cert = g.page.locator('.ch-paper[data-paper=language_cert]');

@@ -7,7 +7,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { tashkentToday } from '../src/shared/dates.ts';
 import { isCountryDraft, lacksProof, PROGRAM_TABLES, readCountryDraft, readDraft, topicOf } from '../src/shared/facts.ts';
@@ -101,6 +101,15 @@ export function judge({ slug, country, names, rows }, pages, day) {
   };
 }
 
+/**
+ * A guide made of pictures may have been copied out page by page by somebody who did not know what is expected there: `at`/*.txt.
+ * It counts for the very file it was copied from: `at`/of keeps the fingerprint (sha256) of that file.
+ */
+export function copied(at, raw) {
+  if (!existsSync(join(at, 'of')) || !existsSync(raw) || readFileSync(join(at, 'of'), 'utf8').trim() !== createHash('sha256').update(readFileSync(raw)).digest('hex')) return '';
+  return readdirSync(at).filter((f) => f.endsWith('.txt')).sort().map((f) => `\n\n${readFileSync(join(at, f), 'utf8')}`).join('');
+}
+
 const root = fileURLToPath(new URL('../catalog/drafts', import.meta.url));
 const walk = (p) => (statSync(p).isDirectory() ? readdirSync(p).sort().flatMap((n) => walk(join(p, n))) : p.endsWith('.json') ? [p] : []);
 
@@ -129,7 +138,7 @@ async function main() {
 
   const pages = new Map([...wanted.keys()].map((url) => {
     const p = load(url);
-    return [url, p && (p.error ? p : { moved: p.moved, ...pageOf(p) })];
+    return [url, p && (p.error ? p : { moved: p.moved, ...pageOf(p.ocr ? { ...p, text: p.text + copied(join(out, 'read', basename(keptAt(url), '.json')), keptAt(url).replace(/json$/, 'raw')) } : p) })];
   }));
   const total = {};
   for (const f of files) {

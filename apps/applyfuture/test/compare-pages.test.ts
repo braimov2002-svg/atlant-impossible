@@ -1,9 +1,13 @@
 // scripts/compare-pages.mjs: a program says "it still stands there" only where nothing speaks against it.
+import { createHash } from 'node:crypto';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error a script without types
-import { judge as judged, listed, pageOf, rowsOf as rowsIn } from '../scripts/compare-pages.mjs';
+import { copied, judge as judged, listed, pageOf, rowsOf as rowsIn } from '../scripts/compare-pages.mjs';
 // @ts-expect-error a script without types
 import { allowed, Reader, textOf } from '../scripts/pages.mjs';
 // @ts-expect-error a script without types
@@ -172,6 +176,23 @@ describe('a file held against its pages', () => {
     expect([seen('* Tuition 3,100,000 KRW'), seen('Tuition 3,700,000 KRW'), seen('Tuition 3.100,000 KRW')]).toEqual([true, false, false]);
     f.rows[0].row.quote = '★';
     expect(seen('Tuition 3,100,000 KRW')).toBe(false);
+  });
+  it('a copy of a guide made of pictures counts only for the very file it was made from', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'copied-'));
+    try {
+      const [at, raw] = [join(dir, 'read'), join(dir, 'guide.raw')];
+      mkdirSync(at);
+      writeFileSync(raw, 'the guide of 2027');
+      writeFileSync(join(at, 'p-02.txt'), 'Fee | 80,000 KRW');
+      writeFileSync(join(at, 'p-01.txt'), 'Guide 2027');
+      expect(copied(at, raw)).toBe('');
+      writeFileSync(join(at, 'of'), createHash('sha256').update('the guide of 2027').digest('hex'));
+      expect(copied(at, raw)).toBe('\n\nGuide 2027\n\nFee | 80,000 KRW');
+      writeFileSync(raw, 'the guide of 2028');
+      expect([copied(at, raw), copied(join(dir, 'none'), raw)]).toEqual(['', '']);
+    } finally {
+      rmSync(dir, { recursive: true });
+    }
   });
   it('a name in another list of the register, or of a branch, is no recognition', () => {
     const page = pageOf({ text: '□ Certified – degrees (2)\n예시대학교, 가람대학교(분교),\n나래대학교\n□ Visa checks – degrees (1)\n다솜대학교' });

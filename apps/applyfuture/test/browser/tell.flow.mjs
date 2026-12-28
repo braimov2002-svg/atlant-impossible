@@ -60,7 +60,7 @@ export default {
     await sheet.getByRole('radio', { name: 'Magistratura', exact: true }).check();
     await sheet.getByRole('button', { name: 'Tayyor' }).click();
     await has(t, p, 'IELTS 6.0', 'Maqsad: Magistratura', 'Janubiy Koreya', 'Italiya');
-    t.check((await tab(p, 'Magistratura').getAttribute('aria-selected')) === 'true', 'the level has not followed');
+    await t.until(async () => (await tab(p, 'Magistratura').getAttribute('aria-selected')) === 'true', 'the level has not followed');
     await p.page.getByRole('button', { name: 'Italiya: olib tashlash' }).click();
     await has(t, p, 'IELTS 6.0', 'Maqsad: Magistratura', 'Janubiy Koreya');
     await result(p);

@@ -35,7 +35,13 @@
     "ru": "Национальный университет в Кванджу на юго-западе Кореи, второй кампус в портовом городе Ёсу. Для бакалавриата достаточно корейского или английского сертификата, но без TOPIK 4 сначала проходят обязательную программу корейского."
   },
   "sources": {
-    "register": {"url": "https://www.korea.kr/common/download.do?fileId=198358744&tblKey=GMN", "title": "교육국제화역량 인증대학 및 유학생 유치‧관리 실태조사 결과: list of certified universities, 12 February 2026 (PDF), p. 9", "kind": "register", "language": "ko", "seen_at": "2026-12-24"},
+    "register": {
+      "url": "https://www.korea.kr/common/download.do?fileId=198358744&tblKey=GMN",
+      "title": "교육국제화역량 인증대학 및 유학생 유치‧관리 실태조사 결과: list of certified universities, 12 February 2026 (PDF), p. 9",
+      "kind": "register",
+      "language": "ko",
+      "seen_at": "2026-12-24"
+    },
     "guide": {
       "url": "https://international.jnu.ac.kr/Data/tmpfiles/download/2027/260911-ad-en.pdf",
       "title": "2027 Admission Guidelines of Undergraduate Course for International Students, September 2026: spring and fall 2027 (PDF)",
@@ -58,7 +64,18 @@
       "seen_at": "2026-12-23"
     }
   },
-  "accreditations": [{"body": "Ministry of Education and Ministry of Justice of the Republic of Korea (IEQAS)", "source": "register", "quote": "인증대학 – 학위과정(181교) … 전남대학교", "note": {"en": "Certified by the two ministries to admit and look after international students in degree programmes. It is checked every year and can be withdrawn.", "uz": "Ikki vazirlik xorijiy talabalarni diplom dasturlariga qabul qilish va ular bilan ishlash uchun sertifikat bergan. U har yili tekshiriladi va bekor qilinishi mumkin.", "ru": "Сертифицирован двумя министерствами для приёма и сопровождения иностранных студентов на программах с дипломом. Проверяется ежегодно и может быть отозван."}}],
+  "accreditations": [
+    {
+      "body": "Ministry of Education and Ministry of Justice of the Republic of Korea (IEQAS)",
+      "source": "register",
+      "quote": "인증대학 – 학위과정(181교) … 전남대학교",
+      "note": {
+        "en": "Certified by the two ministries to admit and look after international students in degree programmes. It is checked every year and can be withdrawn.",
+        "uz": "Ikki vazirlik xorijiy talabalarni diplom dasturlariga qabul qilish va ular bilan ishlash uchun sertifikat bergan. U har yili tekshiriladi va bekor qilinishi mumkin.",
+        "ru": "Сертифицирован двумя министерствами для приёма и сопровождения иностранных студентов на программах с дипломом. Проверяется ежегодно и может быть отозван."
+      }
+    }
+  ],
   "programs": [
     {
       "code": "bachelor",
@@ -721,7 +738,7 @@
         "ru": "Здесь сведения из правил на март 2027 года. Выбрать можно только одну кафедру. Только на английском: Agricultural Chemistry и English Language (Ёсу); на остальных на корейском или на двух языках. Civil and Environmental Engineering в Ёсу берёт только с дипломом по экологической инженерии."
       },
       "source": "graduate",
-      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Department of Agricultural Chemistry | English 100% … Department of Horticulture | Korean 100% … Department of Materials Science and Engineering | Korean/English … Language Proficiency(Must satisfy at least one of 3 conditions)",
+      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Department of Agricultural Chemistry 농화학과 | English 100% … Department of Horticulture 원예학과 | Korean 100% … Department of Materials Science and Engineering 신소재공학과 | Korean/English … Language Proficiency(Must satisfy at least one of 3 conditions)",
       "intakes": [
         {
           "term": "2027-09",
@@ -1070,7 +1087,7 @@
             "ru": "Сначала достаточно оригинала или нотариального перевода; после зачисления сдают диплом с апостилем (на март 2027 года до 26 февраля)."
           },
           "source": "graduate",
-          "quote": "Official(Expected) Graduation certificate of Undergraduate program | O | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
+          "quote": "Official(Expected) Graduation certificate of Undergraduate program Please Refer to p.17 | O | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
         },
         {
           "type": "uni_transcript",
@@ -1122,7 +1139,7 @@
             "ru": "Form 8; подписывают и Form 2, она разрешает вузу навести справки там, где вы учились."
           },
           "source": "graduate",
-          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | O | O"
+          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | ○ | ○"
         },
         {
           "type": "other",
@@ -1289,7 +1306,7 @@
         "ru": "Здесь сведения из правил на март 2027 года. Выбрать можно только одну кафедру. Только на английском: Agricultural Chemistry и English Language (Ёсу); на остальных на корейском или на двух языках. Civil and Environmental Engineering в Ёсу берёт только с дипломом по экологической инженерии."
       },
       "source": "graduate",
-      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Department of Agricultural Chemistry | English 100% … Department of Horticulture | Korean 100% … Department of Materials Science and Engineering | Korean/English … Language Proficiency(Must satisfy at least one of 3 conditions)",
+      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Department of Agricultural Chemistry 농화학과 | English 100% … Department of Horticulture 원예학과 | Korean 100% … Department of Materials Science and Engineering 신소재공학과 | Korean/English … Language Proficiency(Must satisfy at least one of 3 conditions)",
       "intakes": [
         {
           "term": "2027-09",
@@ -1654,7 +1671,7 @@
             "ru": "Дипломы и бакалавриата, и магистратуры. Сначала достаточно оригинала или нотариального перевода; после зачисления сдают диплом с апостилем (на март 2027 года до 26 февраля)."
           },
           "source": "graduate",
-          "quote": "Official(Expected) Graduation certificate of Undergraduate program | O | O … Official(Expected) Graduation certificate of graduate program | X | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
+          "quote": "Official(Expected) Graduation certificate of Undergraduate program Please Refer to p.17 | O | O … Official(Expected) Graduation certificate of graduate program Please Refer to p.17 | X | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
         },
         {
           "type": "uni_transcript",
@@ -1706,7 +1723,7 @@
             "ru": "Form 8; подписывают и Form 2, она разрешает вузу навести справки там, где вы учились."
           },
           "source": "graduate",
-          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | O | O"
+          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | ○ | ○"
         },
         {
           "type": "other",
@@ -1870,7 +1887,7 @@
         "ru": "Здесь сведения из правил на март 2027 года. Выбрать можно только одну кафедру. Только на английском: Polymer Engineering, Wood Science and Engineering, NGO. Некоторые кафедры вместо подтверждения берут сертификат: NGO и Fine Arts TOPIK 3; Anthropology и Japanese TOPIK 4; Economics TOPIK 4, IELTS 5.5, TOEFL iBT 80 или TOEIC 700."
       },
       "source": "graduate",
-      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Department of Polymer Engineering | English 100% … Pharmacy | Korean/English … Electrical Engineering | Korean 100% … Artificial Intelligence | [FORM-1] … Graduate School of NGO | TOPIK Level 3 or [FORM-1]",
+      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Department of Polymer Engineering 고분자공학과 | English 100% … Pharmacy 약학과 | Korean/English … Electrical Engineering 전기공학과 | Korean 100% … Artificial Intelligence 인공지능학과 | [FORM-1] … Graduate School of NGO NGO협동과정 | TOPIK Level 3 or [FORM-1]",
       "intakes": [
         {
           "term": "2027-09",
@@ -1943,7 +1960,7 @@
             "ru": "Профессор этого вуза согласен вами руководить и подтверждает это. Он заполняет Form 1 и сам отправляет её в международный отдел, поэтому пишите на кафедру задолго до начала приёма. NGO, Fine Arts, Anthropology, Japanese и Economics вместо этого берут языковой сертификат."
           },
           "source": "graduate",
-          "quote": "Artificial Intelligence | [FORM-1] … Department of Physics | [FORM-1] … [FORM-1] Confirmation of Academic Capability must be completed by a prospective advisor(professor) at CNU and submitted directly by the professor to the Office of International Affairs(OIA)."
+          "quote": "Artificial Intelligence 인공지능학과 | [FORM-1] … Department of Physics 물리학과 | [FORM-1] … [FORM-1] Confirmation of Academic Capability must be completed by a prospective advisor(professor) at CNU and submitted directly by the professor to the Office of International Affairs(OIA)."
         },
         {
           "kind": "other",
@@ -1954,7 +1971,7 @@
             "ru": "Вы не выбираете Medical Science или у вас диплом по медицине и вы говорите по-корейски."
           },
           "source": "graduate",
-          "quote": "Medical Science | Must satisfy both of the following conditions; 1. [FORM-1] Confirmation of Academic Capability 2. Korean : Those who hold a medical license Non-Korean : Those who hold a Medical Science diploma (Capable of speaking in Korean)"
+          "quote": "Medical Science 의학과 | Must satisfy both of the following conditions; 1. [FORM-1] Confirmation of Academic Capability 2. Korean : Those who hold a medical license Non-Korean : Those who hold a Medical Science diploma (Capable of speaking in Korean)"
         }
       ],
       "language_routes": [
@@ -2137,7 +2154,7 @@
             "ru": "Сначала достаточно оригинала или нотариального перевода; после зачисления сдают диплом с апостилем (на март 2027 года до 26 февраля)."
           },
           "source": "graduate",
-          "quote": "Official(Expected) Graduation certificate of Undergraduate program | O | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
+          "quote": "Official(Expected) Graduation certificate of Undergraduate program Please Refer to p.17 | O | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
         },
         {
           "type": "uni_transcript",
@@ -2189,7 +2206,7 @@
             "ru": "Form 8; подписывают и Form 2, она разрешает вузу навести справки там, где вы учились."
           },
           "source": "graduate",
-          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | O | O"
+          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | ○ | ○"
         },
         {
           "type": "other",
@@ -2340,7 +2357,7 @@
         "ru": "Здесь сведения из правил на март 2027 года. Выбрать можно только одну кафедру. Только на английском: Polymer Engineering, Wood Science and Engineering, NGO. Некоторые кафедры вместо подтверждения берут сертификат: NGO и Fine Arts TOPIK 3; Anthropology и Japanese TOPIK 4; Economics TOPIK 4, IELTS 5.5, TOEFL iBT 80 или TOEIC 700."
       },
       "source": "graduate",
-      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Department of Polymer Engineering | English 100% … Pharmacy | Korean/English … Electrical Engineering | Korean 100% … Artificial Intelligence | [FORM-1] … Graduate School of NGO | TOPIK Level 3 or [FORM-1]",
+      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Department of Polymer Engineering 고분자공학과 | English 100% … Pharmacy 약학과 | Korean/English … Electrical Engineering 전기공학과 | Korean 100% … Artificial Intelligence 인공지능학과 | [FORM-1] … Graduate School of NGO NGO협동과정 | TOPIK Level 3 or [FORM-1]",
       "intakes": [
         {
           "term": "2027-09",
@@ -2413,7 +2430,7 @@
             "ru": "Профессор этого вуза согласен вами руководить и подтверждает это. Он заполняет Form 1 и сам отправляет её в международный отдел, поэтому пишите на кафедру задолго до начала приёма. NGO, Fine Arts, Anthropology, Japanese и Economics вместо этого берут языковой сертификат."
           },
           "source": "graduate",
-          "quote": "Artificial Intelligence | [FORM-1] … Department of Physics | [FORM-1] … [FORM-1] Confirmation of Academic Capability must be completed by a prospective advisor(professor) at CNU and submitted directly by the professor to the Office of International Affairs(OIA)."
+          "quote": "Artificial Intelligence 인공지능학과 | [FORM-1] … Department of Physics 물리학과 | [FORM-1] … [FORM-1] Confirmation of Academic Capability must be completed by a prospective advisor(professor) at CNU and submitted directly by the professor to the Office of International Affairs(OIA)."
         },
         {
           "kind": "other",
@@ -2424,7 +2441,7 @@
             "ru": "Вы не выбираете Medical Science или у вас диплом по медицине и вы говорите по-корейски."
           },
           "source": "graduate",
-          "quote": "Medical Science | Must satisfy both of the following conditions; 1. [FORM-1] Confirmation of Academic Capability 2. Korean : Those who hold a medical license Non-Korean : Those who hold a Medical Science diploma (Capable of speaking in Korean)"
+          "quote": "Medical Science 의학과 | Must satisfy both of the following conditions; 1. [FORM-1] Confirmation of Academic Capability 2. Korean : Those who hold a medical license Non-Korean : Those who hold a Medical Science diploma (Capable of speaking in Korean)"
         }
       ],
       "language_routes": [
@@ -2623,7 +2640,7 @@
             "ru": "Дипломы и бакалавриата, и магистратуры. Сначала достаточно оригинала или нотариального перевода; после зачисления сдают диплом с апостилем (на март 2027 года до 26 февраля)."
           },
           "source": "graduate",
-          "quote": "Official(Expected) Graduation certificate of Undergraduate program | O | O … Official(Expected) Graduation certificate of graduate program | X | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
+          "quote": "Official(Expected) Graduation certificate of Undergraduate program Please Refer to p.17 | O | O … Official(Expected) Graduation certificate of graduate program Please Refer to p.17 | X | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
         },
         {
           "type": "uni_transcript",
@@ -2675,7 +2692,7 @@
             "ru": "Form 8; подписывают и Form 2, она разрешает вузу навести справки там, где вы учились."
           },
           "source": "graduate",
-          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | O | O"
+          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | ○ | ○"
         },
         {
           "type": "other",
@@ -2817,7 +2834,7 @@
         "ru": "Здесь сведения из правил на март 2027 года. Выбрать можно только одну кафедру. Education и Global Diaspora Studies на корейском и английском, остальные только на корейском. Английского сертификата недостаточно."
       },
       "source": "graduate",
-      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Department of History | Korean 100% … Education | Korean/English … Department of History | TOPIK Level 3 or higher&[FORM-1]",
+      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Department of History 사학과 | Korean 100% … Education 교육학과 | Korean/English … Department of History 사학과 | TOPIK Level 3 or higher&[FORM-1]",
       "intakes": [
         {
           "term": "2027-09",
@@ -2890,7 +2907,7 @@
             "ru": "Профессор этого вуза согласен вами руководить и подтверждает это. Он заполняет Form 1 и сам отправляет её в международный отдел, поэтому пишите на кафедру задолго до начала приёма."
           },
           "source": "graduate",
-          "quote": "Education | TOPIK Level 3&[FORM-1] … [FORM-1] Confirmation of Academic Capability must be completed by a prospective advisor(professor) at CNU and submitted directly by the professor to the Office of International Affairs(OIA)."
+          "quote": "Education 교육학과 | TOPIK Level 3&[FORM-1] … [FORM-1] Confirmation of Academic Capability must be completed by a prospective advisor(professor) at CNU and submitted directly by the professor to the Office of International Affairs(OIA)."
         }
       ],
       "language_routes": [
@@ -2905,7 +2922,7 @@
             "ru": "Не старше двух лет на последний день подачи. Для French плюсом будет DELF B1 или курсы французского."
           },
           "source": "graduate",
-          "quote": "Education | TOPIK Level 3&[FORM-1] … Department of History | TOPIK Level 3 or higher&[FORM-1]"
+          "quote": "Education 교육학과 | TOPIK Level 3&[FORM-1] … Department of History 사학과 | TOPIK Level 3 or higher&[FORM-1]"
         }
       ],
       "tuition_fees": [
@@ -3075,7 +3092,7 @@
             "ru": "Сначала достаточно оригинала или нотариального перевода; после зачисления сдают диплом с апостилем (на март 2027 года до 26 февраля)."
           },
           "source": "graduate",
-          "quote": "Official(Expected) Graduation certificate of Undergraduate program | O | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
+          "quote": "Official(Expected) Graduation certificate of Undergraduate program Please Refer to p.17 | O | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
         },
         {
           "type": "uni_transcript",
@@ -3139,7 +3156,7 @@
             "ru": "Form 8; подписывают и Form 2, она разрешает вузу навести справки там, где вы учились."
           },
           "source": "graduate",
-          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | O | O"
+          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | ○ | ○"
         },
         {
           "type": "other",
@@ -3254,7 +3271,7 @@
         "ru": "Здесь сведения из правил на март 2027 года. Выбрать можно только одну кафедру. Education и Global Diaspora Studies на корейском и английском, остальные только на корейском. Английского сертификата недостаточно."
       },
       "source": "graduate",
-      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Department of History | Korean 100% … Education | Korean/English … Department of History | TOPIK Level 3 or higher&[FORM-1]",
+      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Department of History 사학과 | Korean 100% … Education 교육학과 | Korean/English … Department of History 사학과 | TOPIK Level 3 or higher&[FORM-1]",
       "intakes": [
         {
           "term": "2027-09",
@@ -3327,7 +3344,7 @@
             "ru": "Профессор этого вуза согласен вами руководить и подтверждает это. Он заполняет Form 1 и сам отправляет её в международный отдел, поэтому пишите на кафедру задолго до начала приёма."
           },
           "source": "graduate",
-          "quote": "Education | TOPIK Level 3&[FORM-1] … [FORM-1] Confirmation of Academic Capability must be completed by a prospective advisor(professor) at CNU and submitted directly by the professor to the Office of International Affairs(OIA)."
+          "quote": "Education 교육학과 | TOPIK Level 3&[FORM-1] … [FORM-1] Confirmation of Academic Capability must be completed by a prospective advisor(professor) at CNU and submitted directly by the professor to the Office of International Affairs(OIA)."
         }
       ],
       "language_routes": [
@@ -3342,7 +3359,7 @@
             "ru": "Не старше двух лет на последний день подачи. Для French плюсом будет DELF B1 или курсы французского."
           },
           "source": "graduate",
-          "quote": "Education | TOPIK Level 3&[FORM-1] … Department of History | TOPIK Level 3 or higher&[FORM-1]"
+          "quote": "Education 교육학과 | TOPIK Level 3&[FORM-1] … Department of History 사학과 | TOPIK Level 3 or higher&[FORM-1]"
         }
       ],
       "tuition_fees": [
@@ -3528,7 +3545,7 @@
             "ru": "Дипломы и бакалавриата, и магистратуры. Сначала достаточно оригинала или нотариального перевода; после зачисления сдают диплом с апостилем (на март 2027 года до 26 февраля)."
           },
           "source": "graduate",
-          "quote": "Official(Expected) Graduation certificate of Undergraduate program | O | O … Official(Expected) Graduation certificate of graduate program | X | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
+          "quote": "Official(Expected) Graduation certificate of Undergraduate program Please Refer to p.17 | O | O … Official(Expected) Graduation certificate of graduate program Please Refer to p.17 | X | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
         },
         {
           "type": "uni_transcript",
@@ -3592,7 +3609,7 @@
             "ru": "Form 8; подписывают и Form 2, она разрешает вузу навести справки там, где вы учились."
           },
           "source": "graduate",
-          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | O | O"
+          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | ○ | ○"
         },
         {
           "type": "other",
@@ -3728,7 +3745,7 @@
         "ru": "Здесь сведения из правил на март 2027 года. Выбрать можно только одну кафедру. Industrial Engineering просит ещё и подтверждение профессора (Form 1). Английского сертификата недостаточно. Perfume and Cosmetics на корейском и английском, остальные только на корейском."
       },
       "source": "graduate",
-      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Political Science | Korean 100% … LAW | Korean 100% … Political Science | TOPIK Level 4 … LAW | TOPIK Level 4 … Industrial Engineering | TOPIK Level 4&[FORM-1]",
+      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Political Science 정치학과 | Korean 100% … LAW 법학과 | Korean 100% … Political Science 정치학과 | TOPIK Level 4 … LAW 법학과 | TOPIK Level 4 … Industrial Engineering 산업공학과 | TOPIK Level 4&[FORM-1]",
       "intakes": [
         {
           "term": "2027-09",
@@ -3805,7 +3822,7 @@
             "ru": "Не старше двух лет на последний день подачи."
           },
           "source": "graduate",
-          "quote": "Political Science | TOPIK Level 4 … LAW | TOPIK Level 4"
+          "quote": "Political Science 정치학과 | TOPIK Level 4 … LAW 법학과 | TOPIK Level 4"
         }
       ],
       "tuition_fees": [
@@ -3975,7 +3992,7 @@
             "ru": "Сначала достаточно оригинала или нотариального перевода; после зачисления сдают диплом с апостилем (на март 2027 года до 26 февраля)."
           },
           "source": "graduate",
-          "quote": "Official(Expected) Graduation certificate of Undergraduate program | O | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
+          "quote": "Official(Expected) Graduation certificate of Undergraduate program Please Refer to p.17 | O | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
         },
         {
           "type": "uni_transcript",
@@ -4027,7 +4044,7 @@
             "ru": "Form 8; подписывают и Form 2, она разрешает вузу навести справки там, где вы учились."
           },
           "source": "graduate",
-          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | O | O"
+          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | ○ | ○"
         },
         {
           "type": "other",
@@ -4161,7 +4178,7 @@
         "ru": "Здесь сведения из правил на март 2027 года. Выбрать можно только одну кафедру. Industrial Engineering просит ещё и подтверждение профессора (Form 1). Английского сертификата недостаточно. Perfume and Cosmetics и Cultural Studies на корейском и английском, остальные только на корейском."
       },
       "source": "graduate",
-      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Political Science | Korean 100% … LAW | Korean 100% … Political Science | TOPIK Level 4 … LAW | TOPIK Level 4 … Industrial Engineering | TOPIK Level 4&[FORM-1]",
+      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Political Science 정치학과 | Korean 100% … LAW 법학과 | Korean 100% … Political Science 정치학과 | TOPIK Level 4 … LAW 법학과 | TOPIK Level 4 … Industrial Engineering 산업공학과 | TOPIK Level 4&[FORM-1]",
       "intakes": [
         {
           "term": "2027-09",
@@ -4238,7 +4255,7 @@
             "ru": "Не старше двух лет на последний день подачи."
           },
           "source": "graduate",
-          "quote": "Political Science | TOPIK Level 4 … LAW | TOPIK Level 4"
+          "quote": "Political Science 정치학과 | TOPIK Level 4 … LAW 법학과 | TOPIK Level 4"
         }
       ],
       "tuition_fees": [
@@ -4424,7 +4441,7 @@
             "ru": "Дипломы и бакалавриата, и магистратуры. Сначала достаточно оригинала или нотариального перевода; после зачисления сдают диплом с апостилем (на март 2027 года до 26 февраля)."
           },
           "source": "graduate",
-          "quote": "Official(Expected) Graduation certificate of Undergraduate program | O | O … Official(Expected) Graduation certificate of graduate program | X | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
+          "quote": "Official(Expected) Graduation certificate of Undergraduate program Please Refer to p.17 | O | O … Official(Expected) Graduation certificate of graduate program Please Refer to p.17 | X | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
         },
         {
           "type": "uni_transcript",
@@ -4476,7 +4493,7 @@
             "ru": "Form 8; подписывают и Form 2, она разрешает вузу навести справки там, где вы учились."
           },
           "source": "graduate",
-          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | O | O"
+          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | ○ | ○"
         },
         {
           "type": "other",
@@ -4603,7 +4620,7 @@
         "ru": "Здесь сведения из правил на март 2027 года. Выбрать можно только одну кафедру. English Education просит ещё английский сертификат (IELTS 5.5 или равный), Sociology подтверждение профессора (Form 1). English Education на корейском и английском, остальные только на корейском."
       },
       "source": "graduate",
-      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Department of Accounting | Korean 100% … Department of Accounting | TOPIK Level 5 … Department of Sociology | TOPIK Level 5 or higher&[FORM-1] … English Education | TOPIK Level 5&ENG",
+      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Department of Accounting 회계학과 | Korean 100% … Department of Accounting 회계학과 | TOPIK Level 5 … Department of Sociology 사회학과 | TOPIK Level 5 or higher&[FORM-1] … English Education 영어교육학과 | TOPIK Level 5&ENG",
       "intakes": [
         {
           "term": "2027-09",
@@ -4680,7 +4697,7 @@
             "ru": "Не старше двух лет на последний день подачи."
           },
           "source": "graduate",
-          "quote": "Department of Accounting | TOPIK Level 5 … Dept. of Media and Communication | TOPIK Level 5"
+          "quote": "Department of Accounting 회계학과 | TOPIK Level 5 … Dept. of Media and Communication 미디어커뮤니케이션학과 | TOPIK Level 5"
         }
       ],
       "tuition_fees": [
@@ -4849,7 +4866,7 @@
             "ru": "Сначала достаточно оригинала или нотариального перевода; после зачисления сдают диплом с апостилем (на март 2027 года до 26 февраля)."
           },
           "source": "graduate",
-          "quote": "Official(Expected) Graduation certificate of Undergraduate program | O | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
+          "quote": "Official(Expected) Graduation certificate of Undergraduate program Please Refer to p.17 | O | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
         },
         {
           "type": "uni_transcript",
@@ -4901,7 +4918,7 @@
             "ru": "Form 8; подписывают и Form 2, она разрешает вузу навести справки там, где вы учились."
           },
           "source": "graduate",
-          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | O | O"
+          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | ○ | ○"
         },
         {
           "type": "other",
@@ -5015,7 +5032,7 @@
         "ru": "Здесь сведения из правил на март 2027 года. Выбрать можно только одну кафедру. English Education просит ещё английский сертификат (IELTS 5.5 или равный), Sociology подтверждение профессора (Form 1). English Education на корейском и английском, остальные только на корейском."
       },
       "source": "graduate",
-      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Department of Accounting | Korean 100% … Department of Accounting | TOPIK Level 5 … Department of Sociology | TOPIK Level 5 or higher&[FORM-1] … English Education | TOPIK Level 5&ENG",
+      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Department of Accounting 회계학과 | Korean 100% … Department of Accounting 회계학과 | TOPIK Level 5 … Department of Sociology 사회학과 | TOPIK Level 5 or higher&[FORM-1] … English Education 영어교육학과 | TOPIK Level 5&ENG",
       "intakes": [
         {
           "term": "2027-09",
@@ -5092,7 +5109,7 @@
             "ru": "Не старше двух лет на последний день подачи."
           },
           "source": "graduate",
-          "quote": "Department of Accounting | TOPIK Level 5 … Dept. of Media and Communication | TOPIK Level 5"
+          "quote": "Department of Accounting 회계학과 | TOPIK Level 5 … Dept. of Media and Communication 미디어커뮤니케이션학과 | TOPIK Level 5"
         }
       ],
       "tuition_fees": [
@@ -5277,7 +5294,7 @@
             "ru": "Дипломы и бакалавриата, и магистратуры. Сначала достаточно оригинала или нотариального перевода; после зачисления сдают диплом с апостилем (на март 2027 года до 26 февраля)."
           },
           "source": "graduate",
-          "quote": "Official(Expected) Graduation certificate of Undergraduate program | O | O … Official(Expected) Graduation certificate of graduate program | X | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
+          "quote": "Official(Expected) Graduation certificate of Undergraduate program Please Refer to p.17 | O | O … Official(Expected) Graduation certificate of graduate program Please Refer to p.17 | X | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
         },
         {
           "type": "uni_transcript",
@@ -5329,7 +5346,7 @@
             "ru": "Form 8; подписывают и Form 2, она разрешает вузу навести справки там, где вы учились."
           },
           "source": "graduate",
-          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | O | O"
+          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | ○ | ○"
         },
         {
           "type": "other",
@@ -5445,7 +5462,7 @@
         "ru": "Здесь сведения из правил на март 2027 года. Выбрать можно только одну кафедру. Все занятия на корейском, хотя для поступления хватит и английского сертификата."
       },
       "source": "graduate",
-      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Department of Business Administration | Korean 100% … Department of Business Administration | Must satisfy at least one of the following conditions; 1. TOPIK Level 5 or higher 2. TOEFL iBT 80, IELTS 6.0, CEFR B2, TEPS 600(NEW TEPS 326), TOEIC 800 or higher",
+      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Department of Business Administration 경영학과 | Korean 100% … Department of Business Administration 경영학과 | Must satisfy at least one of the following conditions; 1. TOPIK Level 5 or higher 2. TOEFL iBT 80, IELTS 6.0, CEFR B2, TEPS 600(NEW TEPS 326), TOEIC 800 or higher",
       "intakes": [
         {
           "term": "2027-09",
@@ -5756,7 +5773,7 @@
             "ru": "Сначала достаточно оригинала или нотариального перевода; после зачисления сдают диплом с апостилем (на март 2027 года до 26 февраля)."
           },
           "source": "graduate",
-          "quote": "Official(Expected) Graduation certificate of Undergraduate program | O | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
+          "quote": "Official(Expected) Graduation certificate of Undergraduate program Please Refer to p.17 | O | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
         },
         {
           "type": "uni_transcript",
@@ -5808,7 +5825,7 @@
             "ru": "Form 8; подписывают и Form 2, она разрешает вузу навести справки там, где вы учились."
           },
           "source": "graduate",
-          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | O | O"
+          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | ○ | ○"
         },
         {
           "type": "other",
@@ -5911,7 +5928,7 @@
         "ru": "Здесь сведения из правил на март 2027 года. Выбрать можно только одну кафедру. Все занятия на корейском, хотя для поступления хватит и английского сертификата."
       },
       "source": "graduate",
-      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Department of Business Administration | Korean 100% … Department of Business Administration | Must satisfy at least one of the following conditions; 1. TOPIK Level 5 or higher 2. TOEFL iBT 80, IELTS 6.0, CEFR B2, TEPS 600(NEW TEPS 326), TOEIC 800 or higher",
+      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Department of Business Administration 경영학과 | Korean 100% … Department of Business Administration 경영학과 | Must satisfy at least one of the following conditions; 1. TOPIK Level 5 or higher 2. TOEFL iBT 80, IELTS 6.0, CEFR B2, TEPS 600(NEW TEPS 326), TOEIC 800 or higher",
       "intakes": [
         {
           "term": "2027-09",
@@ -6238,7 +6255,7 @@
             "ru": "Дипломы и бакалавриата, и магистратуры. Сначала достаточно оригинала или нотариального перевода; после зачисления сдают диплом с апостилем (на март 2027 года до 26 февраля)."
           },
           "source": "graduate",
-          "quote": "Official(Expected) Graduation certificate of Undergraduate program | O | O … Official(Expected) Graduation certificate of graduate program | X | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
+          "quote": "Official(Expected) Graduation certificate of Undergraduate program Please Refer to p.17 | O | O … Official(Expected) Graduation certificate of graduate program Please Refer to p.17 | X | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
         },
         {
           "type": "uni_transcript",
@@ -6290,7 +6307,7 @@
             "ru": "Form 8; подписывают и Form 2, она разрешает вузу навести справки там, где вы учились."
           },
           "source": "graduate",
-          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | O | O"
+          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | ○ | ○"
         },
         {
           "type": "other",
@@ -6408,7 +6425,7 @@
         "ru": "Здесь сведения из правил на март 2027 года. Выбрать можно только одну кафедру. Преподают на корейском и английском. Корейского сертификата недостаточно."
       },
       "source": "graduate",
-      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Dept. of English Language and Literature | Korean/English … Dept. of English Language and Literature | IELTS 6.5, TOEIC 870, TOEFL(iBT) 90, TEPS 450(NEW TEPS 240)",
+      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Dept. of English Language and Literature 영어영문학과 | Korean/English … Dept. of English Language and Literature 영어영문학과 | IELTS 6.5, TOEIC 870, TOEFL(iBT) 90, TEPS 450(NEW TEPS 240)",
       "intakes": [
         {
           "term": "2027-09",
@@ -6485,7 +6502,7 @@
             "ru": "Не старше двух лет на последний день подачи."
           },
           "source": "graduate",
-          "quote": "Dept. of English Language and Literature | IELTS 6.5, TOEIC 870, TOEFL(iBT) 90, TEPS 450(NEW TEPS 240)"
+          "quote": "Dept. of English Language and Literature 영어영문학과 | IELTS 6.5, TOEIC 870, TOEFL(iBT) 90, TEPS 450(NEW TEPS 240)"
         },
         {
           "kind": "certificate",
@@ -6498,7 +6515,7 @@
             "ru": "По старой шкале 0-120; балл по новой шкале для этой кафедры не назван, спросите."
           },
           "source": "graduate",
-          "quote": "Dept. of English Language and Literature | IELTS 6.5, TOEIC 870, TOEFL(iBT) 90, TEPS 450(NEW TEPS 240)"
+          "quote": "Dept. of English Language and Literature 영어영문학과 | IELTS 6.5, TOEIC 870, TOEFL(iBT) 90, TEPS 450(NEW TEPS 240)"
         },
         {
           "kind": "certificate",
@@ -6511,7 +6528,7 @@
             "ru": "Не старше двух лет на последний день подачи."
           },
           "source": "graduate",
-          "quote": "Dept. of English Language and Literature | IELTS 6.5, TOEIC 870, TOEFL(iBT) 90, TEPS 450(NEW TEPS 240)"
+          "quote": "Dept. of English Language and Literature 영어영문학과 | IELTS 6.5, TOEIC 870, TOEFL(iBT) 90, TEPS 450(NEW TEPS 240)"
         },
         {
           "kind": "certificate",
@@ -6524,7 +6541,7 @@
             "ru": "Это балл New TEPS."
           },
           "source": "graduate",
-          "quote": "Dept. of English Language and Literature | IELTS 6.5, TOEIC 870, TOEFL(iBT) 90, TEPS 450(NEW TEPS 240)"
+          "quote": "Dept. of English Language and Literature 영어영문학과 | IELTS 6.5, TOEIC 870, TOEFL(iBT) 90, TEPS 450(NEW TEPS 240)"
         }
       ],
       "tuition_fees": [
@@ -6693,7 +6710,7 @@
             "ru": "Сначала достаточно оригинала или нотариального перевода; после зачисления сдают диплом с апостилем (на март 2027 года до 26 февраля)."
           },
           "source": "graduate",
-          "quote": "Official(Expected) Graduation certificate of Undergraduate program | O | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
+          "quote": "Official(Expected) Graduation certificate of Undergraduate program Please Refer to p.17 | O | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
         },
         {
           "type": "uni_transcript",
@@ -6745,7 +6762,7 @@
             "ru": "Form 8; подписывают и Form 2, она разрешает вузу навести справки там, где вы учились."
           },
           "source": "graduate",
-          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | O | O"
+          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | ○ | ○"
         },
         {
           "type": "other",
@@ -6850,7 +6867,7 @@
         "ru": "Здесь сведения из правил на март 2027 года. Выбрать можно только одну кафедру. Преподают на корейском и английском. Корейского сертификата недостаточно."
       },
       "source": "graduate",
-      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Dept. of English Language and Literature | Korean/English … Dept. of English Language and Literature | IELTS 6.5, TOEIC 870, TOEFL(iBT) 90, TEPS 450(NEW TEPS 240)",
+      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Dept. of English Language and Literature 영어영문학과 | Korean/English … Dept. of English Language and Literature 영어영문학과 | IELTS 6.5, TOEIC 870, TOEFL(iBT) 90, TEPS 450(NEW TEPS 240)",
       "intakes": [
         {
           "term": "2027-09",
@@ -6927,7 +6944,7 @@
             "ru": "Не старше двух лет на последний день подачи."
           },
           "source": "graduate",
-          "quote": "Dept. of English Language and Literature | IELTS 6.5, TOEIC 870, TOEFL(iBT) 90, TEPS 450(NEW TEPS 240)"
+          "quote": "Dept. of English Language and Literature 영어영문학과 | IELTS 6.5, TOEIC 870, TOEFL(iBT) 90, TEPS 450(NEW TEPS 240)"
         },
         {
           "kind": "certificate",
@@ -6940,7 +6957,7 @@
             "ru": "По старой шкале 0-120; балл по новой шкале для этой кафедры не назван, спросите."
           },
           "source": "graduate",
-          "quote": "Dept. of English Language and Literature | IELTS 6.5, TOEIC 870, TOEFL(iBT) 90, TEPS 450(NEW TEPS 240)"
+          "quote": "Dept. of English Language and Literature 영어영문학과 | IELTS 6.5, TOEIC 870, TOEFL(iBT) 90, TEPS 450(NEW TEPS 240)"
         },
         {
           "kind": "certificate",
@@ -6953,7 +6970,7 @@
             "ru": "Не старше двух лет на последний день подачи."
           },
           "source": "graduate",
-          "quote": "Dept. of English Language and Literature | IELTS 6.5, TOEIC 870, TOEFL(iBT) 90, TEPS 450(NEW TEPS 240)"
+          "quote": "Dept. of English Language and Literature 영어영문학과 | IELTS 6.5, TOEIC 870, TOEFL(iBT) 90, TEPS 450(NEW TEPS 240)"
         },
         {
           "kind": "certificate",
@@ -6966,7 +6983,7 @@
             "ru": "Это балл New TEPS."
           },
           "source": "graduate",
-          "quote": "Dept. of English Language and Literature | IELTS 6.5, TOEIC 870, TOEFL(iBT) 90, TEPS 450(NEW TEPS 240)"
+          "quote": "Dept. of English Language and Literature 영어영문학과 | IELTS 6.5, TOEIC 870, TOEFL(iBT) 90, TEPS 450(NEW TEPS 240)"
         }
       ],
       "tuition_fees": [
@@ -7151,7 +7168,7 @@
             "ru": "Дипломы и бакалавриата, и магистратуры. Сначала достаточно оригинала или нотариального перевода; после зачисления сдают диплом с апостилем (на март 2027 года до 26 февраля)."
           },
           "source": "graduate",
-          "quote": "Official(Expected) Graduation certificate of Undergraduate program | O | O … Official(Expected) Graduation certificate of graduate program | X | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
+          "quote": "Official(Expected) Graduation certificate of Undergraduate program Please Refer to p.17 | O | O … Official(Expected) Graduation certificate of graduate program Please Refer to p.17 | X | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
         },
         {
           "type": "uni_transcript",
@@ -7203,7 +7220,7 @@
             "ru": "Form 8; подписывают и Form 2, она разрешает вузу навести справки там, где вы учились."
           },
           "source": "graduate",
-          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | O | O"
+          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | ○ | ○"
         },
         {
           "type": "other",
@@ -7326,7 +7343,7 @@
         "ru": "Здесь сведения из правил на март 2027 года. Выбрать можно только одну кафедру. Нужны и языковой сертификат, и подтверждение профессора. Nursing только на корейском, остальные на корейском и английском."
       },
       "source": "graduate",
-      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Department of Electronics and Computer Engineering | Korean/English … Nursing | Korean 100% … Department of Electronics and Computer Engineering | Must satisfy all of the following conditions; 1. TOPIK Level 3 or higher OR TOEFL iBT 71, IELTS 5.5, CEFR B2, TEPS 600(NEW TEPS 326), TOEIC 700 or higher 2. [FORM-1] Confirmation of Academic Capability",
+      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Department of Electronics and Computer Engineering 전자컴퓨터공학과 - Major of Electronic Engineering 전자공학전공 - Major of Computer Engineering 컴퓨터정보통신전공 - Major of Computer Science 컴퓨터과학전공 | Korean/English … Nursing 간호학과 | Korean 100% … Department of Electronics and Computer Engineering 전자컴퓨터공학과 - Major of Electronic Engineering 전자공학전공 - Major of Computer Engineering 컴퓨터정보통신전공 - Major of Computer Science 컴퓨터과학전공 | Must satisfy all of the following conditions; 1. TOPIK Level 3 or higher OR TOEFL iBT 71, IELTS 5.5, CEFR B2, TEPS 600(NEW TEPS 326), TOEIC 700 or higher 2. [FORM-1] Confirmation of Academic Capability",
       "intakes": [
         {
           "term": "2027-09",
@@ -7410,7 +7427,7 @@
             "ru": "Вы не выбираете Nursing или у вас есть лицензия медсестры или медбрата."
           },
           "source": "graduate",
-          "quote": "Nursing | Must satisfy all of the following conditions; … 3. Holder of a nursing license"
+          "quote": "Nursing 간호학과 | Must satisfy all of the following conditions; … 3. Holder of a nursing license"
         }
       ],
       "language_routes": [
@@ -7660,7 +7677,7 @@
             "ru": "Сначала достаточно оригинала или нотариального перевода; после зачисления сдают диплом с апостилем (на март 2027 года до 26 февраля)."
           },
           "source": "graduate",
-          "quote": "Official(Expected) Graduation certificate of Undergraduate program | O | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
+          "quote": "Official(Expected) Graduation certificate of Undergraduate program Please Refer to p.17 | O | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
         },
         {
           "type": "uni_transcript",
@@ -7724,7 +7741,7 @@
             "ru": "Form 8; подписывают и Form 2, она разрешает вузу навести справки там, где вы учились."
           },
           "source": "graduate",
-          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | O | O"
+          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | ○ | ○"
         },
         {
           "type": "other",
@@ -7834,7 +7851,7 @@
         "ru": "Здесь сведения из правил на март 2027 года. Выбрать можно только одну кафедру. Нужны и языковой сертификат, и подтверждение профессора. Nursing только на корейском, остальные на корейском и английском."
       },
       "source": "graduate",
-      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Department of Electronics and Computer Engineering | Korean/English … Nursing | Korean 100% … Department of Electronics and Computer Engineering | Must satisfy all of the following conditions; 1. TOPIK Level 3 or higher OR TOEFL iBT 71, IELTS 5.5, CEFR B2, TEPS 600(NEW TEPS 326), TOEIC 700 or higher 2. [FORM-1] Confirmation of Academic Capability",
+      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Department of Electronics and Computer Engineering 전자컴퓨터공학과 - Major of Electronic Engineering 전자공학전공 - Major of Computer Engineering 컴퓨터정보통신전공 - Major of Computer Science 컴퓨터과학전공 | Korean/English … Nursing 간호학과 | Korean 100% … Department of Electronics and Computer Engineering 전자컴퓨터공학과 - Major of Electronic Engineering 전자공학전공 - Major of Computer Engineering 컴퓨터정보통신전공 - Major of Computer Science 컴퓨터과학전공 | Must satisfy all of the following conditions; 1. TOPIK Level 3 or higher OR TOEFL iBT 71, IELTS 5.5, CEFR B2, TEPS 600(NEW TEPS 326), TOEIC 700 or higher 2. [FORM-1] Confirmation of Academic Capability",
       "intakes": [
         {
           "term": "2027-09",
@@ -7918,7 +7935,7 @@
             "ru": "Вы не выбираете Nursing или у вас есть лицензия медсестры или медбрата."
           },
           "source": "graduate",
-          "quote": "Nursing | Must satisfy all of the following conditions; … 3. Holder of a nursing license"
+          "quote": "Nursing 간호학과 | Must satisfy all of the following conditions; … 3. Holder of a nursing license"
         }
       ],
       "language_routes": [
@@ -8184,7 +8201,7 @@
             "ru": "Дипломы и бакалавриата, и магистратуры. Сначала достаточно оригинала или нотариального перевода; после зачисления сдают диплом с апостилем (на март 2027 года до 26 февраля)."
           },
           "source": "graduate",
-          "quote": "Official(Expected) Graduation certificate of Undergraduate program | O | O … Official(Expected) Graduation certificate of graduate program | X | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
+          "quote": "Official(Expected) Graduation certificate of Undergraduate program Please Refer to p.17 | O | O … Official(Expected) Graduation certificate of graduate program Please Refer to p.17 | X | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
         },
         {
           "type": "uni_transcript",
@@ -8248,7 +8265,7 @@
             "ru": "Form 8; подписывают и Form 2, она разрешает вузу навести справки там, где вы учились."
           },
           "source": "graduate",
-          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | O | O"
+          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | ○ | ○"
         },
         {
           "type": "other",
@@ -8368,7 +8385,7 @@
         "ru": "Здесь сведения из правил на март 2027 года. Выбрать можно только одну кафедру. Преподают на корейском и английском. Корейского сертификата недостаточно."
       },
       "source": "graduate",
-      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Department of Mechanical Engineering | Korean/English … Department of Mechanical Engineering | ENG&[FORM-1] … Department of Aqualife Medicine | ENG&[FORM-1]",
+      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Department of Mechanical Engineering 기계공학과 | Korean/English … Department of Mechanical Engineering 기계공학과 | ENG&[FORM-1] … Department of Aqualife Medicine 수산생명의학과 | ENG&[FORM-1]",
       "intakes": [
         {
           "term": "2027-09",
@@ -8441,7 +8458,7 @@
             "ru": "Профессор этого вуза согласен вами руководить и подтверждает это. Он заполняет Form 1 и сам отправляет её в международный отдел, поэтому пишите на кафедру задолго до начала приёма."
           },
           "source": "graduate",
-          "quote": "Department of Mechanical Engineering | ENG&[FORM-1] … [FORM-1] Confirmation of Academic Capability must be completed by a prospective advisor(professor) at CNU and submitted directly by the professor to the Office of International Affairs(OIA)."
+          "quote": "Department of Mechanical Engineering 기계공학과 | ENG&[FORM-1] … [FORM-1] Confirmation of Academic Capability must be completed by a prospective advisor(professor) at CNU and submitted directly by the professor to the Office of International Affairs(OIA)."
         }
       ],
       "language_routes": [
@@ -8456,7 +8473,7 @@
             "ru": "Не старше двух лет на последний день подачи."
           },
           "source": "graduate",
-          "quote": "Department of Mechanical Engineering | ENG&[FORM-1] … English(ENG) TOEFL iBT 59 (a score of 3.5 for tests taken on or after January 21, 2026) OR IELTS 5.5 OR CEFR B2 OR NEW TEPS 202 OR TOEIC 700"
+          "quote": "Department of Mechanical Engineering 기계공학과 | ENG&[FORM-1] … English(ENG) TOEFL iBT 59 (a score of 3.5 for tests taken on or after January 21, 2026) OR IELTS 5.5 OR CEFR B2 OR NEW TEPS 202 OR TOEIC 700"
         },
         {
           "kind": "certificate",
@@ -8469,7 +8486,7 @@
             "ru": "Эта шкала для тестов до 21 января 2026 года; TOEFL ITP не засчитывают."
           },
           "source": "graduate",
-          "quote": "Department of Mechanical Engineering | ENG&[FORM-1] … English(ENG) TOEFL iBT 59 (a score of 3.5 for tests taken on or after January 21, 2026) OR IELTS 5.5 OR CEFR B2 OR NEW TEPS 202 OR TOEIC 700"
+          "quote": "Department of Mechanical Engineering 기계공학과 | ENG&[FORM-1] … English(ENG) TOEFL iBT 59 (a score of 3.5 for tests taken on or after January 21, 2026) OR IELTS 5.5 OR CEFR B2 OR NEW TEPS 202 OR TOEIC 700"
         },
         {
           "kind": "certificate",
@@ -8482,7 +8499,7 @@
             "ru": "Эта шкала для тестов с 21 января 2026 года."
           },
           "source": "graduate",
-          "quote": "Department of Mechanical Engineering | ENG&[FORM-1] … English(ENG) TOEFL iBT 59 (a score of 3.5 for tests taken on or after January 21, 2026) OR IELTS 5.5 OR CEFR B2 OR NEW TEPS 202 OR TOEIC 700"
+          "quote": "Department of Mechanical Engineering 기계공학과 | ENG&[FORM-1] … English(ENG) TOEFL iBT 59 (a score of 3.5 for tests taken on or after January 21, 2026) OR IELTS 5.5 OR CEFR B2 OR NEW TEPS 202 OR TOEIC 700"
         },
         {
           "kind": "certificate",
@@ -8495,7 +8512,7 @@
             "ru": "Не старше двух лет на последний день подачи."
           },
           "source": "graduate",
-          "quote": "Department of Mechanical Engineering | ENG&[FORM-1] … English(ENG) TOEFL iBT 59 (a score of 3.5 for tests taken on or after January 21, 2026) OR IELTS 5.5 OR CEFR B2 OR NEW TEPS 202 OR TOEIC 700"
+          "quote": "Department of Mechanical Engineering 기계공학과 | ENG&[FORM-1] … English(ENG) TOEFL iBT 59 (a score of 3.5 for tests taken on or after January 21, 2026) OR IELTS 5.5 OR CEFR B2 OR NEW TEPS 202 OR TOEIC 700"
         },
         {
           "kind": "certificate",
@@ -8508,7 +8525,7 @@
             "ru": "Это балл New TEPS."
           },
           "source": "graduate",
-          "quote": "Department of Mechanical Engineering | ENG&[FORM-1] … English(ENG) TOEFL iBT 59 (a score of 3.5 for tests taken on or after January 21, 2026) OR IELTS 5.5 OR CEFR B2 OR NEW TEPS 202 OR TOEIC 700"
+          "quote": "Department of Mechanical Engineering 기계공학과 | ENG&[FORM-1] … English(ENG) TOEFL iBT 59 (a score of 3.5 for tests taken on or after January 21, 2026) OR IELTS 5.5 OR CEFR B2 OR NEW TEPS 202 OR TOEIC 700"
         },
         {
           "kind": "certificate",
@@ -8521,7 +8538,7 @@
             "ru": "Уровень B2; спросите, какие экзамены его подтверждают."
           },
           "source": "graduate",
-          "quote": "Department of Mechanical Engineering | ENG&[FORM-1] … English(ENG) TOEFL iBT 59 (a score of 3.5 for tests taken on or after January 21, 2026) OR IELTS 5.5 OR CEFR B2 OR NEW TEPS 202 OR TOEIC 700"
+          "quote": "Department of Mechanical Engineering 기계공학과 | ENG&[FORM-1] … English(ENG) TOEFL iBT 59 (a score of 3.5 for tests taken on or after January 21, 2026) OR IELTS 5.5 OR CEFR B2 OR NEW TEPS 202 OR TOEIC 700"
         }
       ],
       "tuition_fees": [
@@ -8691,7 +8708,7 @@
             "ru": "Сначала достаточно оригинала или нотариального перевода; после зачисления сдают диплом с апостилем (на март 2027 года до 26 февраля)."
           },
           "source": "graduate",
-          "quote": "Official(Expected) Graduation certificate of Undergraduate program | O | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
+          "quote": "Official(Expected) Graduation certificate of Undergraduate program Please Refer to p.17 | O | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
         },
         {
           "type": "uni_transcript",
@@ -8755,7 +8772,7 @@
             "ru": "Form 8; подписывают и Form 2, она разрешает вузу навести справки там, где вы учились."
           },
           "source": "graduate",
-          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | O | O"
+          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | ○ | ○"
         },
         {
           "type": "other",
@@ -8862,7 +8879,7 @@
         "ru": "Здесь сведения из правил на март 2027 года. Выбрать можно только одну кафедру. Преподают на корейском и английском. Корейского сертификата недостаточно."
       },
       "source": "graduate",
-      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Department of Mechanical Engineering | Korean/English … Department of Mechanical Engineering | ENG&[FORM-1] … Department of Aqualife Medicine | ENG&[FORM-1]",
+      "quote": "2027 Spring Semester Graduate Admission Guide for International Students and Overseas Koreans … Department of Mechanical Engineering 기계공학과 | Korean/English … Department of Mechanical Engineering 기계공학과 | ENG&[FORM-1] … Department of Aqualife Medicine 수산생명의학과 | ENG&[FORM-1]",
       "intakes": [
         {
           "term": "2027-09",
@@ -8935,7 +8952,7 @@
             "ru": "Профессор этого вуза согласен вами руководить и подтверждает это. Он заполняет Form 1 и сам отправляет её в международный отдел, поэтому пишите на кафедру задолго до начала приёма."
           },
           "source": "graduate",
-          "quote": "Department of Mechanical Engineering | ENG&[FORM-1] … [FORM-1] Confirmation of Academic Capability must be completed by a prospective advisor(professor) at CNU and submitted directly by the professor to the Office of International Affairs(OIA)."
+          "quote": "Department of Mechanical Engineering 기계공학과 | ENG&[FORM-1] … [FORM-1] Confirmation of Academic Capability must be completed by a prospective advisor(professor) at CNU and submitted directly by the professor to the Office of International Affairs(OIA)."
         }
       ],
       "language_routes": [
@@ -8950,7 +8967,7 @@
             "ru": "Не старше двух лет на последний день подачи."
           },
           "source": "graduate",
-          "quote": "Department of Mechanical Engineering | ENG&[FORM-1] … English(ENG) TOEFL iBT 59 (a score of 3.5 for tests taken on or after January 21, 2026) OR IELTS 5.5 OR CEFR B2 OR NEW TEPS 202 OR TOEIC 700"
+          "quote": "Department of Mechanical Engineering 기계공학과 | ENG&[FORM-1] … English(ENG) TOEFL iBT 59 (a score of 3.5 for tests taken on or after January 21, 2026) OR IELTS 5.5 OR CEFR B2 OR NEW TEPS 202 OR TOEIC 700"
         },
         {
           "kind": "certificate",
@@ -8963,7 +8980,7 @@
             "ru": "Эта шкала для тестов до 21 января 2026 года; TOEFL ITP не засчитывают."
           },
           "source": "graduate",
-          "quote": "Department of Mechanical Engineering | ENG&[FORM-1] … English(ENG) TOEFL iBT 59 (a score of 3.5 for tests taken on or after January 21, 2026) OR IELTS 5.5 OR CEFR B2 OR NEW TEPS 202 OR TOEIC 700"
+          "quote": "Department of Mechanical Engineering 기계공학과 | ENG&[FORM-1] … English(ENG) TOEFL iBT 59 (a score of 3.5 for tests taken on or after January 21, 2026) OR IELTS 5.5 OR CEFR B2 OR NEW TEPS 202 OR TOEIC 700"
         },
         {
           "kind": "certificate",
@@ -8976,7 +8993,7 @@
             "ru": "Эта шкала для тестов с 21 января 2026 года."
           },
           "source": "graduate",
-          "quote": "Department of Mechanical Engineering | ENG&[FORM-1] … English(ENG) TOEFL iBT 59 (a score of 3.5 for tests taken on or after January 21, 2026) OR IELTS 5.5 OR CEFR B2 OR NEW TEPS 202 OR TOEIC 700"
+          "quote": "Department of Mechanical Engineering 기계공학과 | ENG&[FORM-1] … English(ENG) TOEFL iBT 59 (a score of 3.5 for tests taken on or after January 21, 2026) OR IELTS 5.5 OR CEFR B2 OR NEW TEPS 202 OR TOEIC 700"
         },
         {
           "kind": "certificate",
@@ -8989,7 +9006,7 @@
             "ru": "Не старше двух лет на последний день подачи."
           },
           "source": "graduate",
-          "quote": "Department of Mechanical Engineering | ENG&[FORM-1] … English(ENG) TOEFL iBT 59 (a score of 3.5 for tests taken on or after January 21, 2026) OR IELTS 5.5 OR CEFR B2 OR NEW TEPS 202 OR TOEIC 700"
+          "quote": "Department of Mechanical Engineering 기계공학과 | ENG&[FORM-1] … English(ENG) TOEFL iBT 59 (a score of 3.5 for tests taken on or after January 21, 2026) OR IELTS 5.5 OR CEFR B2 OR NEW TEPS 202 OR TOEIC 700"
         },
         {
           "kind": "certificate",
@@ -9002,7 +9019,7 @@
             "ru": "Это балл New TEPS."
           },
           "source": "graduate",
-          "quote": "Department of Mechanical Engineering | ENG&[FORM-1] … English(ENG) TOEFL iBT 59 (a score of 3.5 for tests taken on or after January 21, 2026) OR IELTS 5.5 OR CEFR B2 OR NEW TEPS 202 OR TOEIC 700"
+          "quote": "Department of Mechanical Engineering 기계공학과 | ENG&[FORM-1] … English(ENG) TOEFL iBT 59 (a score of 3.5 for tests taken on or after January 21, 2026) OR IELTS 5.5 OR CEFR B2 OR NEW TEPS 202 OR TOEIC 700"
         },
         {
           "kind": "certificate",
@@ -9015,7 +9032,7 @@
             "ru": "Уровень B2; спросите, какие экзамены его подтверждают."
           },
           "source": "graduate",
-          "quote": "Department of Mechanical Engineering | ENG&[FORM-1] … English(ENG) TOEFL iBT 59 (a score of 3.5 for tests taken on or after January 21, 2026) OR IELTS 5.5 OR CEFR B2 OR NEW TEPS 202 OR TOEIC 700"
+          "quote": "Department of Mechanical Engineering 기계공학과 | ENG&[FORM-1] … English(ENG) TOEFL iBT 59 (a score of 3.5 for tests taken on or after January 21, 2026) OR IELTS 5.5 OR CEFR B2 OR NEW TEPS 202 OR TOEIC 700"
         }
       ],
       "tuition_fees": [
@@ -9201,7 +9218,7 @@
             "ru": "Дипломы и бакалавриата, и магистратуры. Сначала достаточно оригинала или нотариального перевода; после зачисления сдают диплом с апостилем (на март 2027 года до 26 февраля)."
           },
           "source": "graduate",
-          "quote": "Official(Expected) Graduation certificate of Undergraduate program | O | O … Official(Expected) Graduation certificate of graduate program | X | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
+          "quote": "Official(Expected) Graduation certificate of Undergraduate program Please Refer to p.17 | O | O … Official(Expected) Graduation certificate of graduate program Please Refer to p.17 | X | O … Original Notarized Translation of the Degree Certificate … Required document : Apostilled Graduation certificate(Degree certificate)"
         },
         {
           "type": "uni_transcript",
@@ -9265,7 +9282,7 @@
             "ru": "Form 8; подписывают и Form 2, она разрешает вузу навести справки там, где вы учились."
           },
           "source": "graduate",
-          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | O | O"
+          "quote": "[FORM-8] Consent Form for Personal Information Collection and Use | ○ | ○"
         },
         {
           "type": "other",

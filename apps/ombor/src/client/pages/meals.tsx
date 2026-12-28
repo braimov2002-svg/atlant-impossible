@@ -5,7 +5,7 @@ import { latinName } from '../filename';
 import { ErrorLine, Field, Loaded, PageHead, useAction, useApp, useLoad } from '../ui';
 
 type MealRow = { day: string; lunch: number; dinner: number };
-type MealList = { rows: MealRow[]; total: { lunch: number; dinner: number; all: number } };
+type MealList = { rows: MealRow[]; closed: boolean; total: { lunch: number; dinner: number; all: number } };
 type ObjectTotal = { object_id: number; name: string; lunch: number; dinner: number; days: number };
 type ObjectList = { rows: ObjectTotal[]; total: { lunch: number; dinner: number; all: number } };
 type ObjectOption = { id: number; name: string; active: number };
@@ -101,9 +101,11 @@ export function MealsPage() {
                   objectName={active.find((o) => o.id === selected)?.name ?? ''}
                   month={month}
                   canWrite={canWrite}
+                  role={user.role}
                 />
               )}
               <ObjectReport month={month} />
+              <CorrectionsLog month={month} />
             </>
           );
         }}
@@ -112,16 +114,31 @@ export function MealsPage() {
   );
 }
 
-function MealsObject({ objectId, objectName, month, canWrite }: { objectId: number; objectName: string; month: string; canWrite: boolean }) {
+function MealsObject({ objectId, objectName, month, canWrite, role }: {
+  objectId: number; objectName: string; month: string; canWrite: boolean; role: string;
+}) {
   const act = useAction();
+  const [fix, setFix] = useState(false);
   const q = useLoad(() => api<MealList>('GET', `/meals?month=${month}&object_id=${objectId}`), [month, objectId]);
+  const setClosed = (close: boolean) => {
+    if (close && !window.confirm('Ойни ёпасизми? Ёпилгандан кейин рақамлар фақат сабаб билан тузатилади.')) return;
+    void act.run(() => api('POST', close ? '/meals/close' : '/meals/open', { month })).then(() => q.reload());
+  };
   return (
     <Loaded q={q}>
       {(data) => {
-        const byDay = new Map(data.rows.map((r) => [r.day, r]));
+        const closed = data.closed;
         const days = Array.from({ length: monthDays(month) }, (_, i) => `${month}-${pad(i + 1)}`);
-        const save = (day: string, lunch: number, dinner: number) =>
-          act.run(() => api('PUT', `/meals/${day}`, { object_id: objectId, lunch, dinner })).then(() => q.reload());
+        const byDay = new Map(data.rows.map((r) => [r.day, r]));
+        const save = (day: string, lunch: number, dinner: number) => {
+          let body: Record<string, unknown> = { object_id: objectId, lunch, dinner };
+          if (closed) {
+            const reason = window.prompt('Тузатиш сабабини ёзинг:', '');
+            if (!reason || !reason.trim()) return;
+            body = { ...body, correction: true, reason: reason.trim() };
+          }
+          void act.run(() => api('PUT', `/meals/${day}`, body)).then(() => q.reload());
+        };
         const exportExcel = async () => {
           const all = await api<{ rows: MealRow[] }>('GET', `/meals/all?object_id=${objectId}`);
           const sheets = buildMealSheets(all.rows);
@@ -131,8 +148,17 @@ function MealsObject({ objectId, objectName, month, canWrite }: { objectId: numb
             fileName: latinName(`Ovqat hisobi ${objectName} ${month}`, 'xlsx'),
           });
         };
+        const editable = canWrite && (!closed || fix);
         return (
           <div className="card">
+            <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', marginBottom: 8 }}>
+              <b>{closed ? `${month} ойи ёпилган` : `${month} ойи очиқ`}</b>
+              {canWrite && !closed && <button className="btn" disabled={act.busy} onClick={() => setClosed(true)}>Ойни ёпиш</button>}
+              {canWrite && closed && <button className="btn" onClick={() => setFix(!fix)}>{fix ? 'Корректировкани ёпиш' : 'Корректировка'}</button>}
+              {(role === 'boss' || role === 'admin') && closed && (
+                <button className="btn" disabled={act.busy} onClick={() => setClosed(false)}>Ойни очиш</button>
+              )}
+            </div>
             <table className="table">
               <thead>
                 <tr><th>Сана</th><th>Тушлик</th><th>Кечки овқат</th><th>Кун жами</th></tr>
@@ -142,11 +168,11 @@ function MealsObject({ objectId, objectName, month, canWrite }: { objectId: numb
                   const r = byDay.get(d);
                   return (
                     <DayRow
-                      key={`${objectId}-${d}-${r?.lunch ?? 0}-${r?.dinner ?? 0}`}
+                      key={`${objectId}-${d}-${r?.lunch ?? 0}-${r?.dinner ?? 0}-${fix}`}
                       day={d}
                       lunch={r?.lunch ?? 0}
                       dinner={r?.dinner ?? 0}
-                      canWrite={canWrite}
+                      editable={editable}
                       busy={act.busy}
                       onSave={save}
                     />
@@ -164,6 +190,40 @@ function MealsObject({ objectId, objectName, month, canWrite }: { objectId: numb
           </div>
         );
       }}
+    </Loaded>
+  );
+}
+
+/** Тузатишлар журнали: ёпилган ойда қилинган ҳар бир ўзгариш, сабаби ва кимлиги билан. */
+function CorrectionsLog({ month }: { month: string }) {
+  const q = useLoad(() => api<{ rows: Record<string, unknown>[] }>('GET', `/meals/corrections?month=${month}`), [month]);
+  return (
+    <Loaded q={q}>
+      {(data) => (
+        <div className="card">
+          <h3>Тузатишлар журнали ({month})</h3>
+          {data.rows.length === 0 ? <p>Тузатишлар йўқ.</p> : (
+            <table className="table">
+              <thead>
+                <tr><th>Сана</th><th>Объект</th><th>Эски</th><th>Янги</th><th>Сабаб</th><th>Ким</th><th>Қачон</th></tr>
+              </thead>
+              <tbody>
+                {data.rows.map((r, i) => (
+                  <tr key={i}>
+                    <td>{String(r.day)}</td>
+                    <td>{String(r.object_name)}</td>
+                    <td>{String(r.old_lunch)} / {String(r.old_dinner)}</td>
+                    <td>{String(r.new_lunch)} / {String(r.new_dinner)}</td>
+                    <td>{String(r.reason)}</td>
+                    <td>{String(r.by_user)}</td>
+                    <td>{String(r.at)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+      )}
     </Loaded>
   );
 }
@@ -213,8 +273,8 @@ function ObjectReport({ month }: { month: string }) {
   );
 }
 
-function DayRow({ day, lunch, dinner, canWrite, busy, onSave }: {
-  day: string; lunch: number; dinner: number; canWrite: boolean; busy: boolean;
+function DayRow({ day, lunch, dinner, editable, busy, onSave }: {
+  day: string; lunch: number; dinner: number; editable: boolean; busy: boolean;
   onSave: (day: string, lunch: number, dinner: number) => void;
 }) {
   const [l, setL] = useState(String(lunch || ''));
@@ -224,11 +284,11 @@ function DayRow({ day, lunch, dinner, canWrite, busy, onSave }: {
   return (
     <tr>
       <td>{day.slice(8)}</td>
-      <td>{canWrite ? <input inputMode="numeric" value={l} onChange={(e) => setL(e.target.value.replace(/\D/g, ''))} style={{ width: 90 }} /> : lunch}</td>
-      <td>{canWrite ? <input inputMode="numeric" value={d} onChange={(e) => setD(e.target.value.replace(/\D/g, ''))} style={{ width: 90 }} /> : dinner}</td>
+      <td>{editable ? <input inputMode="numeric" value={l} onChange={(e) => setL(e.target.value.replace(/\D/g, ''))} style={{ width: 90 }} /> : lunch}</td>
+      <td>{editable ? <input inputMode="numeric" value={d} onChange={(e) => setD(e.target.value.replace(/\D/g, ''))} style={{ width: 90 }} /> : dinner}</td>
       <td>
         {Number(l || 0) + Number(d || 0)}
-        {canWrite && dirty && (
+        {editable && dirty && (
           <button className="btn" style={{ marginLeft: 8 }} disabled={busy} onClick={() => onSave(day, Number(l || 0), Number(d || 0))}>Сақлаш</button>
         )}
       </td>

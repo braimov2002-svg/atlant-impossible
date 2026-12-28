@@ -34,6 +34,7 @@ import { UsersPage } from './pages/users';
 import { ActivityPage } from './pages/activity';
 import { JournalPage, JournalReportsPage, JournalsPage } from './pages/journals';
 import { RentalsPage } from './pages/rentals';
+import { MusicPlayer } from './music';
 import { Ctx, Icon, Logo, useRoute, type Badges } from './ui';
 
 type NavItem = { path: string; icon: string; label: Key; short?: Key; badge?: keyof Badges };
@@ -246,6 +247,7 @@ export function App() {
           {page(route, user)}
         </main>
       </div>
+      <MusicPlayer />
     </Ctx.Provider>
   );
 }

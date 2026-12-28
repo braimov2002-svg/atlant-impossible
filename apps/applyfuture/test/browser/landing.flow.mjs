@@ -29,6 +29,22 @@ const tell = async (p, text) => {
   if (await more.count()) await more.click();
   await field.fill(text);
   await p.page.locator('.wy button[type=submit]').click();
+  await rest(p);
+};
+/** After telling the page moves by itself to what is new. Nobody presses on what still moves, and in Safari such a press comes to nothing. */
+const rest = async (p) => {
+  await p.page.evaluate(() => new Promise((done) => {
+    let y = scrollY;
+    let still = 0;
+    let left = 60;
+    const look = () => {
+      still = scrollY === y ? still + 1 : 0;
+      y = scrollY;
+      if (still >= 5 || !left--) done(null);
+      else setTimeout(look, 50);
+    };
+    look();
+  }));
 };
 const chips = (p) => p.page.locator('.wy-chips > li .wy-fix').evaluateAll((all) => all.map((x) => x.textContent.replace(/\u00a0/g, ' ').trim()));
 /** How many universities stand in which group of the level that is open, once the last answer is counted. */

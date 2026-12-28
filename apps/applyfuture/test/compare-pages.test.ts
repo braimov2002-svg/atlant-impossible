@@ -5,10 +5,13 @@ import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { deflateRawSync } from 'node:zlib';
 import { strToU8, zipSync } from 'fflate';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error a script without types
 import { copied, judge as judged, listed, pageOf, rowsOf as rowsIn } from '../scripts/compare-pages.mjs';
+// @ts-expect-error a script without types
+import { hwpText } from '../scripts/hwp.mjs';
 // @ts-expect-error a script without types
 import { allowed, pdfsIn, Reader, textOf } from '../scripts/pages.mjs';
 // @ts-expect-error a script without types
@@ -67,6 +70,43 @@ describe('a packed file', () => {
     expect(pdfsIn(packed).map(String).sort()).toEqual(['%PDF-1.7 one', '%PDF-1.7 two']);
     expect(pdfsIn(packed.subarray(0, 40))).toEqual([]);
     expect(pdfsIn(Buffer.from('%PDF-1.7'))).toEqual([]);
+  });
+});
+
+describe('an HWP file', () => {
+  /** The smallest compound file that holds a head and one section, both short enough for the small streams. */
+  const hwp = (text: string, flags = 1) => {
+    const units = [...text].flatMap((c) => (c === '\t' ? [9, 0, 0, 0, 0, 0, 0, 9] : [c.charCodeAt(0)]));
+    const body = Buffer.from(new Uint16Array([...units, 13]).buffer);
+    const record = (tag: number, data: Buffer) => { const h = Buffer.alloc(4); h.writeUInt32LE((tag | (data.length << 20)) >>> 0); return Buffer.concat([h, data]); };
+    const section = deflateRawSync(Buffer.concat([record(66, Buffer.alloc(22, 65)), record(67, body)]));
+    const head = Buffer.alloc(256);
+    head.write('HWP Document File', 'latin1');
+    head.writeUInt32LE(flags, 36);
+    const small = Buffer.concat([head, section, Buffer.alloc(64)]).subarray(0, 512);
+    const u32 = (list: number[]) => { const b = Buffer.alloc(512, 0xff); list.forEach((x, i) => b.writeUInt32LE(x >>> 0, i * 4)); return b; };
+    const END = 0xfffffffe;
+    const entry = (name: string, kind: number, child: number, right: number, start: number, length: number) => {
+      const e = Buffer.alloc(128);
+      e.write(name, 'utf16le');
+      e.writeUInt16LE(name.length * 2 + 2, 64);
+      e[66] = kind;
+      [[68, 0xffffffff], [72, right], [76, child], [116, start], [120, length]].forEach(([at, x]) => e.writeUInt32LE(x >>> 0, at));
+      return e;
+    };
+    const first = Buffer.alloc(512, 0xff);
+    Buffer.from('d0cf11e0a1b11ae1', 'hex').copy(first);
+    first.writeUInt16LE(9, 30); first.writeUInt16LE(6, 32);
+    [[48, 1], [56, 4096], [60, 2], [68, END], [76, 0]].forEach(([at, x]) => first.writeUInt32LE(x, at));
+    const dir = Buffer.concat([entry('Root Entry', 5, 1, -1, 3, 512), entry('FileHeader', 2, -1, 2, 0, 256), entry('BodyText', 1, 3, -1, 0, 0), entry('Section0', 2, -1, -1, 4, section.length)]);
+    return Buffer.concat([first, u32([0xfffffffd, END, END, END]), dir, u32([1, 2, 3, END, 5, 6, 7, END]), small]);
+  };
+  it('gives its words, and a tab is no word', () => expect(hwpText(hwp('원서접수\t2027. 1. 6.'))).toBe('원서접수 2027. 1. 6.'));
+  it('stays unread when it is locked, cut off or something else', () => {
+    expect(hwpText(hwp('원서접수', 3))).toBeNull();
+    expect(hwpText(hwp('원서접수').subarray(0, 1000))).toBeNull();
+    expect(hwpText(Buffer.from('%PDF-1.7'))).toBeNull();
+    expect(hwpText(Buffer.concat([Buffer.from('d0cf11e0a1b11ae1', 'hex'), Buffer.alloc(2000)]))).toBeNull();
   });
 });
 

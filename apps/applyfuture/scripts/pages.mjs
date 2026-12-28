@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { unzipSync } from 'fflate';
+import { hwpText } from './hwp.mjs';
 
 const AGENT = 'Mozilla/5.0 (compatible; page-check/1.0)';
 const PAUSE = 2500;
@@ -151,7 +152,9 @@ export class Reader {
         if (text.replace(/\s/g, '').length < 200) throw new Refused('its words are drawn as pictures, and could not be recognised');
         return { url, kind: 'pdf', body, text, ocr: all.some((x) => x.ocr) };
       }
-      if (body[0] === 0xd0 && body[1] === 0xcf || body.subarray(0, 2).toString() === 'PK') throw new Refused(`a file of a kind that is not read here (${body[0] === 0xd0 ? 'an old office or HWP file' : 'a packed or new office file'})`);
+      const hwp = hwpText(body);
+      if (hwp && hwp.replace(/\s/g, '').length >= 200) return { url, kind: 'hwp', body, text: hwp };
+      if (body[0] === 0xd0 && body[1] === 0xcf || body.subarray(0, 2).toString() === 'PK') throw new Refused(`a file of a kind that is not read here (${body[0] === 0xd0 ? 'an old office file, or an HWP file that is locked' : 'a packed or new office file'})`);
       const head = body.subarray(0, 4096).toString('latin1');
       const set = /charset=["']?([\w-]+)/i.exec(r.headers.get('content-type') ?? '')?.[1] ?? /<meta[^>]+charset=["']?([\w-]+)/i.exec(head)?.[1] ?? 'utf-8';
       let html;

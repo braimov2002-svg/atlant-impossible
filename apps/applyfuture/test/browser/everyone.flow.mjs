@@ -229,6 +229,8 @@ async function look(t, p) {
   await p.page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
   const found = await p.page.evaluate(stumbles, { touch: t.phone });
   await p.page.emulateMedia({ colorScheme: 'dark' });
+  // A colour on its way from one theme to the other is not one that anybody reads.
+  await p.page.evaluate(() => Promise.race([Promise.allSettled(document.getAnimations().filter((x) => x instanceof CSSTransition).map((x) => x.finished)), new Promise((done) => setTimeout(done, 1000))]).then(() => null));
   found.push(...(await p.page.evaluate(stumbles, { touch: t.phone })).map((x) => `${x} (dark)`));
   await p.page.emulateMedia({ colorScheme: 'light' });
   return [...new Set(found.map((x) => (found.includes(x.replace(' (dark)', '')) ? x.replace(' (dark)', '') : x)))];

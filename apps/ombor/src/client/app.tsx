@@ -34,6 +34,7 @@ import { UsersPage } from './pages/users';
 import { ActivityPage } from './pages/activity';
 import { JournalPage, JournalReportsPage, JournalsPage } from './pages/journals';
 import { RentalsPage } from './pages/rentals';
+import { MealsPage } from './pages/meals';
 import { MusicPlayer } from './music';
 import { Ctx, Icon, Logo, useRoute, type Badges } from './ui';
 
@@ -104,6 +105,7 @@ function page(route: string, user: User): ReactNode {
   if (seg[0] === 'activity' && user.role === 'admin') return <ActivityPage />;
   if (seg[0] === 'journals') return id ? <JournalPage id={id} /> : <JournalsPage />;
   if (seg[0] === 'rentals') return <RentalsPage />;
+  if (seg[0] === 'meals') return <MealsPage />;
   if (seg[0] === 'journal-reports') return <JournalReportsPage />;
   if (seg[0] === 'import' && user.role === 'admin') return <ImportPage />;
   return <HomePage />;

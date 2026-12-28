@@ -22,6 +22,7 @@ import users from './routes/users';
 import journals from './routes/journals';
 import rentals from './routes/rentals';
 import music from './routes/music';
+import meals from './routes/meals';
 import dieselExport from './routes/diesel-export';
 
 const app = new Hono<Env>().basePath('/api');
@@ -65,6 +66,7 @@ app.route('/concrete', concrete);
 app.route('/journals', journals);
 app.route('/rentals', rentals);
 app.route('/music', music);
+app.route('/meals', meals);
 app.route('/theme', theme);
 app.route('/dashboard', dashboard);
 app.route('/import', imports);

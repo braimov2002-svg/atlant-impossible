@@ -32,6 +32,7 @@ export function MenuPage() {
     ['/journals', 'file', 'journals'],
     ['/journal-reports', 'list', 'journal_reports'],
     ['/rentals', 'file', 'rentals'],
+    ['/meals', 'list', 'meals'],
   ];
   // ПТО sees the reports only; the other roles see the whole list.
   const links = user.role === 'pto' ? allLinks.filter(([path]) => ['/reports-hub', '/journal-reports', '/theme'].includes(path)) : allLinks;

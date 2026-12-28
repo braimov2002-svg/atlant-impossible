@@ -236,6 +236,7 @@ export function App() {
               <span className="short">{t(n.short ?? n.label)}</span>
             </a>
           ))}
+          <MusicPlayer />
         </nav>
         <main className="main" key={route}>
           {stale && (
@@ -247,7 +248,6 @@ export function App() {
           {page(route, user)}
         </main>
       </div>
-      <MusicPlayer />
     </Ctx.Provider>
   );
 }

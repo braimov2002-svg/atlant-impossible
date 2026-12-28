@@ -58,10 +58,10 @@ export function MusicPlayer() {
 
   if (!info && !canSet) return null;
   return (
-    <div style={{ position: 'fixed', right: 12, bottom: 12, zIndex: 50, textAlign: 'right' }}>
+    <div className="nav-music">
       {src && <audio ref={audio} src={src} preload="auto" />}
       {open && canSet && (
-        <div className="card form" style={{ width: 280, marginBottom: 8, textAlign: 'left' }}>
+        <div className="card form" style={{ position: 'absolute', left: 80, bottom: 0, width: 280, zIndex: 60, textAlign: 'left' }}>
           <b>Мусиқа созламалари</b>
           <label className="btn" style={{ cursor: 'pointer', display: 'block', margin: '8px 0' }}>
             Аудио файл юклаш (mp3/ogg, 2 МБ гача)
@@ -78,12 +78,18 @@ export function MusicPlayer() {
         </div>
       )}
       {src && (
-        <button className="btn primary" onClick={() => void toggle()} style={{ borderRadius: 999 }}>
-          {playing ? '🔇 Ўчириш' : '🔈 Мусиқа'}
+        <button className="nav-music-btn" onClick={() => void toggle()} title={playing ? 'Ўчириш' : 'Мусиқа'}>
+          <span className="nav-icon"><span style={{ fontSize: 20, lineHeight: '22px' }}>{playing ? '🔇' : '🔈'}</span></span>
+          <span className="full">{playing ? 'Мусиқани ўчириш' : 'Мусиқа'}</span>
+          <span className="short">{playing ? 'Ўчир' : 'Мусиқа'}</span>
         </button>
       )}
       {canSet && (
-        <button className="btn" onClick={() => setOpen(!open)} style={{ marginLeft: 6, borderRadius: 999 }} title="Созламалар">⚙</button>
+        <button className="nav-music-btn" onClick={() => setOpen(!open)} title="Мусиқа созламалари">
+          <span className="nav-icon"><span style={{ fontSize: 20, lineHeight: '22px' }}>⚙</span></span>
+          <span className="full">Мусиқа созламаси</span>
+          <span className="short">Созлама</span>
+        </button>
       )}
     </div>
   );

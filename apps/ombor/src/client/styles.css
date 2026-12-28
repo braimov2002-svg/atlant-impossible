@@ -52,10 +52,14 @@ small { font-size: 12px; }
 .who small.off::before { background: #888; }
 .main { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 18px 14px calc(92px + env(safe-area-inset-bottom)); }
 .nav {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--dark);
-  display: flex; padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  position: fixed; top: 0; bottom: 0; left: 0; width: 76px; z-index: 19; background: var(--dark);
+  display: flex; flex-direction: column; gap: 2px; padding: 8px 4px; overflow-y: auto; border-right: 1px solid #2a2a2a;
 }
-.nav a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; color: #cfcfc9; font-size: 11px; font-weight: 600; padding: 4px 2px; min-width: 0; }
+.shell { padding-left: 76px; }
+.nav a { flex: none; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 2px; color: #cfcfc9; font-size: 10px; font-weight: 600; padding: 8px 2px; min-width: 0; border-radius: 10px; }
+.nav-music { position: relative; width: 100%; }
+.nav-music-btn { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 2px; color: #cfcfc9; font: inherit; font-size: 10px; font-weight: 600; padding: 8px 2px; background: none; border: 0; border-radius: 10px; cursor: pointer; }
+.nav-music-btn:hover { background: #1f1f1f; }
 .nav a.active { color: var(--accent); }
 .nav-icon { position: relative; display: flex; }
 .badge {
@@ -69,13 +73,15 @@ small { font-size: 12px; }
     top: 0; right: auto; width: 232px; flex-direction: column; gap: 4px; padding: 76px 12px 16px; z-index: 19;
     border-right: 1px solid #2a2a2a;
   }
-  .nav a { flex: none; flex-direction: row; gap: 12px; font-size: 14px; padding: 11px 12px; border-radius: 10px; }
+  .nav a, .nav-music-btn { flex: none; flex-direction: row; gap: 12px; font-size: 14px; padding: 11px 12px; border-radius: 10px; }
+  .nav-music-btn { align-items: center; justify-content: flex-start; }
   .nav a.active { background: #262626; }
   .nav a:hover { background: #1f1f1f; }
   .badge { position: static; margin-left: 6px; }
   .nav-icon { align-items: center; }
   .nav .short { display: none; }
   .nav .full { display: inline; }
+  .nav-music .full { display: inline; }
   .banner { max-width: 720px; }
   .top { z-index: 21; margin-left: -232px; }
   .main { max-width: 1040px; padding: 28px 32px 48px; }

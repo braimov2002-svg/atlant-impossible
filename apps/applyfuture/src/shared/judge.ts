@@ -9,7 +9,7 @@
 // keeps a programme out of a and b. No chances are guessed, and gender, nationality and faith play
 // no part: citizenship only decides which official requirements apply.
 import {
-  accredited, gradeNeeded, isStale, needOf, programFor,
+  accredited, gradeNeeded, isMarked, isStale, needOf, programFor,
   type Fact, type Intake, type Program, type Proof, type Requirement, type Route, type RouteKind, type University,
 } from './catalog.ts';
 import { addDays, addMonths, daysBetween } from './dates.ts';
@@ -75,6 +75,12 @@ export interface Check {
   note?: Text3;
   route?: RouteKind | 'any';
   place?: 'online' | 'onsite';
+  /** Of `ahead`: the page says only that it is possible. */
+  maybe?: true;
+  /** Of money: it is shown after admission only, so nobody is kept from applying. */
+  later?: true;
+  /** Of a condition in words: so many years at a university come first. */
+  transfer?: true;
   /** Of `ahead`: what is still ahead. */
   form?: 'interview' | 'own_exam';
   test?: TestKey;
@@ -190,6 +196,8 @@ const untold = (key: CheckKey, proof: Proof, question: Question): Check => ({ ke
 
 function windowOf(i: Intake | null, today: string): Check {
   const base = { key: 'window' as const, proof: i?.proof ?? null };
+  // Entered, but not compared yet: they may be taking applications already, so nobody is told that the days are not out.
+  if (i && isSilent(i) && doubtOf(i.proof, today) === 'unchecked') return { ...base, state: 'ask', why: 'doubt', doubt: 'unchecked' };
   if (!i || isSilent(i)) return { ...base, state: 'ask', why: 'no_dates' };
   const close = closeOf(i, today);
   const say = (state: State, why: Why, day?: string | null): Check => ({ ...base, state, why, ...(day ? { day } : {}) });
@@ -255,7 +263,13 @@ function education(program: Program, i: Intake | null, p: Profile, s: Setting): 
     if (need === 'bachelor' && hasBachelor(p)) return good();
     const right = p.uni && (p.uni.degree === need || p.uni.degree === 'master');
     if (p.uni && !p.uni.degree) return { ...base, state: 'ask', why: 'untold', question: 'education' };
-    if (!right) return out('never', 'degree_first');
+    // Where the page does not name the degree, it may take a bachelor's into a doctorate; straight from school nobody gets there.
+    if (!right) {
+      if (row?.value || !p.uni) return out('never', 'degree_first');
+      // Whichever it takes, it is a finished one: who studies on until after the start is not there yet.
+      const end = p.uni.finished ? null : finishing(p.uni.end_year);
+      return end && (end.why === 'finish_first' || end.why === 'untold') ? end : { ...base, state: 'ask', why: 'doubt', doubt: unsure };
+    }
     if (p.uni!.finished) return good();
     return finishing(p.uni!.end_year);
   }
@@ -291,8 +305,7 @@ function grade(row: Extract<Requirement, { kind: 'grade' }>, program: Program, p
   if (!e || e.grade === null) return { ...untold('grade', row.proof, 'grade'), ...need };
   const have = { ...need, have: e.grade, own: e.scale };
   // Whoever has finished cannot raise it any more.
-  const low: State = e.finished ? 'never' : 'lack';
-  if (on[e.scale] !== undefined) return e.grade >= on[e.scale]! ? out('met', 'fine', have) : out(low, 'below', have);
+  if (on[e.scale] !== undefined) return e.grade >= on[e.scale]! ? out('met', 'fine', have) : out(e.finished ? 'never' : 'lack', 'below', have);
   // Between two scales everybody converts a little differently: by the marks themselves, or by simply dividing.
   const exact = gradePercent(e.grade, e.scale);
   if (exact === null) return { ...untold('grade', row.proof, 'grade'), ...need };
@@ -300,7 +313,8 @@ function grade(row: Extract<Requirement, { kind: 'grade' }>, program: Program, p
   const least = Math.max(...(Object.entries(on) as [Scale, number][]).map(([k, v]) => Math.max(gradePercent(v, k) ?? 0, (v / SCALES[k].max) * 100)));
   const easiest = Math.min(...(Object.entries(on) as [Scale, number][]).map(([k, v]) => Math.min(gradePercent(v, k) ?? 100, (v / SCALES[k].max) * 100)));
   if (Math.min(exact, plain) >= least) return out('met', 'fine', have);
-  return Math.max(exact, plain) >= easiest ? out('ask', 'near', have) : out(low, 'below', have);
+  // The page names no limit on their own scale: how low it is, only the institution can say.
+  return e.finished || Math.max(exact, plain) >= easiest ? out('ask', 'near', have) : out('lack', 'below', have);
 }
 
 /** A number against its limits. */
@@ -322,12 +336,12 @@ function yearsAtSchool(p: Profile): number | null {
 
 // --- the language ------------------------------------------------------------
 
-/** 0–6, or null while nothing is told. A level somebody gives themselves tells whether a way is worth trying; it never stands for a score. */
+/** 0–6, or null while nothing is told of this language: another one says nothing about it. A level somebody gives themselves tells whether a way is worth trying; it never stands for a score. */
 export function knows(p: Profile, lang: TeachLang): number | null {
   const own = p.extra.levels[lang];
   const proven = Math.max(0, ...p.certs.filter((c) => TESTS[c.test].lang === lang).map((c) => Math.max(1, cefrOf(c.test, c.score))));
   if (proven || own !== undefined) return Math.max(proven, own ?? 0);
-  return Object.keys(p.extra.levels).length || p.certs.length ? 0 : null;
+  return null;
 }
 
 /** `listed`: the exams the page names. */
@@ -413,8 +427,22 @@ function wayOf(r: Route, i: Intake | null, program: Program, p: Profile, s: At):
       }
       case 'moi': {
         const { studied_in } = p.extra;
-        if (!studied_in) return { ...base, why: 'untold', question: 'studied_in', lang: langs[0] };
-        return langs.includes(studied_in) ? { ...base, state: 'met', why: 'moi', lang: studied_in } : { ...base, state: 'lack', why: 'moi_no', lang: langs[0] };
+        const no: Check = { ...base, state: 'lack', why: 'moi_no', lang: langs[0] };
+        // Nobody has studied in a language they do not know.
+        if (!studied_in) return langs.every((l) => knows(p, l) === 0) ? no : { ...base, why: 'untold', question: 'studied_in', lang: langs[0] };
+        const same = langs.includes(studied_in);
+        // «Graduates of a Korean department»: into a master's or a doctorate a degree in the language itself counts too, whatever language it was
+        // taught in. Whoever has one is no beginner (B1 at least), and only the note tells whether theirs is meant. English is no such case.
+        const major = !same && !!r.only && !!r.note && r.lang !== undefined && r.lang !== 'en' && isUpper(program.level);
+        const level = major ? knows(p, r.lang!) : 0;
+        if (level === null) return { ...base, why: 'untold', question: 'levels', lang: r.lang };
+        if (!same && level < 3) return no;
+        const yes: Check = { ...base, state: 'met', why: same ? 'moi' : 'agreed', lang: same ? studied_in : r.lang };
+        if (!r.only || !r.note) return yes;
+        // «Only school», «for at least six years»: whether theirs are the studies that count, they have to read.
+        const seal = sealOf(s.slug, r.note);
+        const said = p.extra.conditions[seal];
+        return { ...(said ? yes : said === undefined ? { ...yes, state: 'ask', why: 'note' } : no), seal };
       }
       case 'own_exam': return inOne((lang) => {
         const level = knows(p, lang);
@@ -442,8 +470,8 @@ function farness(c: Check, p: Profile): number {
   return 3 + 2 * Math.max(0, level - known) + (known ? 0 : 3) + (c.test && TESTS[c.test].course ? 10 : 0);
 }
 const WAYS: (RouteKind | 'any')[] = ['none', 'certificate', 'moi', 'interview', 'own_exam', 'conditional', 'any'];
-/** Of what is open: first what the person can answer and so settle, then what was enough last time. */
-const openness = (c: Check) => (c.question && !c.doubt ? 0 : c.why === 'last' ? 1 : c.question ? 2 : 3);
+/** Of what is open: first a result they hold and only its kind is to be read, then what the person can answer and so settle, then what was enough last time. */
+const openness = (c: Check) => (c.why === 'cert_course' ? -1 : c.question && !c.doubt ? 0 : c.why === 'last' ? 1 : c.question ? 2 : 3);
 
 /** The best of several ways, of which one is enough, and all of them. */
 function bestOf(list: Check[], p: Profile): Check {
@@ -461,8 +489,14 @@ function language(program: Program, i: Intake | null, p: Profile, s: At): Check 
 
 // --- all of it ----------------------------------------------------------------
 
+/** By how much a sum may miss the one asked for while only the rate decides. */
+const RATE_MOVES = 0.05;
+
 function rest(program: Program, country: Country, i: Intake | null, p: Profile, s: At): Check[] {
   const start = i ? (i.start ?? `${i.term}-01`) : s.today;
+  /** The bank's paper goes in after admission. */
+  const bank = program.docs.filter((d) => d.type === 'bank_statement' && d.required);
+  const later = bank.length > 0 && bank.every((d) => d.later);
   /** Requirements of which one is enough. */
   const groups = new Map<string, Check[]>();
   const alone = program.needs.flatMap((row): Check[] => {
@@ -472,11 +506,12 @@ function rest(program: Program, country: Country, i: Intake | null, p: Profile, 
         case 'education': case 'contest': case 'women': return null;
         // Still ahead of them, and nobody can pass it beforehand.
         case 'interview': {
-          if (row.soft) return null;
-          if (!row.value) return vague('ahead');
+          if (!row.value) return row.soft ? null : vague('ahead');
           const { place } = row.value;
           const form = row.value.form === 'exam' ? 'own_exam' : 'interview';
           const it: Check = { key: 'ahead', state: 'way', why: form, form, proof: row.proof, ...(place ? { place } : {}) };
+          // One that is only possible is ahead all the same; but nobody has to answer for it or to ask.
+          if (row.soft) return { ...it, maybe: true, ...(row.note ? { note: row.note } : {}) };
           return settle(onSpot(it, { place, note: row.note }, program.code, p, s), row, s.today);
         }
         case 'grade': return grade(row, program, p, s);
@@ -494,7 +529,12 @@ function rest(program: Program, country: Country, i: Intake | null, p: Profile, 
           const usd = inUsd(row.value.amount, row.value.currency, s.rates);
           const money = { currency: row.value.currency, need: row.value.amount };
           if (usd === null) return { ...vague('funds'), ...money };
-          return { ...amount('funds', row, 'savings', p.extra.savings, { need: Math.ceil(usd) }, s), ...money, usd };
+          const c = { ...amount('funds', row, 'savings', p.extra.savings, { need: Math.ceil(usd) }, s), ...money, usd };
+          if (c.why !== 'below') return c;
+          // Shown only once they are admitted: something to have by then, and nothing that is missing today.
+          if (later) return { ...c, state: 'ask', why: 'near', later: true };
+          // The rate moves from day to day: a sum so close to it is no refusal.
+          return row.value.currency !== 'USD' && c.have! >= usd * (1 - RATE_MOVES) ? { ...c, state: 'ask', why: 'near' } : c;
         }
         case 'age': {
           if (!row.value) return vague('age');
@@ -532,13 +572,15 @@ function rest(program: Program, country: Country, i: Intake | null, p: Profile, 
         case 'other': {
           const it = { key: 'other', proof: row.proof, seal: sealOf(s.slug, row.note) } as const;
           const said = p.extra.conditions[it.seal];
+          // Straight from school there are no years to bring along yet; a college may be one that counts.
+          if (said === undefined && row.group === 'transfer' && !p.uni && p.school.kind !== 'college' && (p.school.finished !== null || p.school.end_year !== null)) return settle({ ...it, state: 'lack', why: 'refused', transfer: true }, row, s.today);
           if (said === undefined) return { ...it, state: 'ask', why: 'note', note: row.note };
           return settle({ ...it, ...(said ? { state: 'met', why: 'agreed' } : { state: 'lack', why: 'refused' }) }, row, s.today);
         }
       }
     })();
     if (!one) return [];
-    const mine: Check = row.soft ? { ...one, soft: true } : one;
+    const mine: Check = row.soft && !one.maybe ? { ...one, soft: true } : one;
     if (!row.group) return [mine];
     const list = groups.get(row.group);
     if (list) list.push(mine);
@@ -573,6 +615,7 @@ function stepOf(c: Check): Step {
   if (c.question) return step('tell', { question: c.question });
   if (c.why === 'note' || c.why === 'cert_course' || c.why === 'onsite') return step('read');
   if (c.why === 'course_first') return step('course');
+  if (c.transfer) return step('finish');
   // Nothing to ask: they will publish the days, and we will look again.
   if (c.why === 'no_dates') return step('next_round');
   if (c.state === 'ask' || (c.state === 'never' && c.why !== 'degree_first')) return step('ask_them');
@@ -645,7 +688,12 @@ function judgeFor(base: Program, i: Intake | null, place: Place, p: Profile, set
 const GROUPS: Group[] = ['a', 'b', 'c', 'no'];
 /** The time left is too short for the papers, and they are not all that is missing. */
 const isLate = (j: Judged) => Number(j.checks.some((c) => (c.why === 'too_late' || c.why === 'post_late') && (j.steps.length > 1 || !!c.doubt)));
-export const better = (a: Judged, b: Judged) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group) || a.steps.length - b.steps.length || isLate(a) - isLate(b);
+/** Requirements they do not meet; the calendar is none, nor are papers for which the time is short. */
+const lackOf = (j: Judged) => j.checks.filter((c) => !c.soft && c.state === 'lack' && c.key !== 'window' && c.why !== 'too_late').length;
+/** A start of which no day is known yet, or that is over. */
+const isDark = (j: Judged) => Number(j.checks.some((c) => c.key === 'window' && (c.why === 'no_dates' || c.why === 'closed' || c.why === 'doubt')));
+/** For somebody who lacks nothing a start with days comes before one without: of that one less is known, and so it looks shorter. */
+export const better = (a: Judged, b: Judged) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group) || lackOf(a) - lackOf(b) || (lackOf(a) ? 0 : isDark(a) - isDark(b)) || a.steps.length - b.steps.length || isLate(a) - isLate(b);
 
 const monthNo = (term: string) => Number(term.slice(0, 4)) * 12 + Number(term.slice(5, 7));
 /** For the start that suits this person best: the one they want where there is such a one, otherwise the closest to it, or the first that is open. */
@@ -660,6 +708,17 @@ export function judge(program: Program, place: Place, p: Profile, s: Setting): J
   const list = wanted.length ? wanted : later.length ? later : [pickIntake(own, s.today, s.rules, p.goals.term, from)];
   return list.map((i) => judgeFor(program, i, place, p, s)).reduce((best, x) => (better(x, best) < 0 ? x : best));
 }
+
+/** Two programmes for different kinds of school certificate are never for one person. */
+export const apart = (a: Pick<Program, 'needs'>, b: Pick<Program, 'needs'>) => (isMarked(a, 'direct') && isMarked(b, 'indirect')) || (isMarked(a, 'indirect') && isMarked(b, 'direct'));
+/**
+ * Does the language course of the same institution stand for the certificate? Only where the page says so: finished courses count, it
+ * admits on condition of a course (of this one, or it names none), or it tests the language itself. A King Sejong Institute is not theirs.
+ * A course of a few weeks brings nobody that far, unless the page names that very one.
+ */
+export const takesOwn = (p: Pick<Program, 'routes' | 'teach' | 'needs'>, course: Pick<Program, 'code' | 'teach' | 'needs'>, relies: (r: Route) => boolean): boolean =>
+  !apart(p, course) && p.routes.some((r) => relies(r) && (r.kind === 'conditional' && r.course ? r.course === course.code : !isMarked(course, 'short') && (r.test === 'ko_course' || r.kind === 'own_exam' || r.kind === 'conditional'))
+    && (r.lang ? [r.lang] : r.test ? [TESTS[r.test].lang] : p.teach).some((l) => course.teach.includes(l as TeachLang)));
 
 /**
  * All programmes of one institution. Where only the language or the preparatory year is missing and the
@@ -677,8 +736,7 @@ export function judgeAll(u: Pick<University, 'country' | 'accreditations' | 'slu
   return all.map((j) => {
     if (j.group !== 'c' || j.program.level === 'language' || j.program.level === 'foundation') return j;
     const lang = j.checks.find((c) => c.key === 'language')!;
-    const langs = new Set<string>(j.program.routes.flatMap((r) => (r.kind === 'any' || doubtOf(r.proof, s.today) ? [] : r.lang ? [r.lang] : r.test ? [TESTS[r.test].lang] : j.program.teach)));
-    const course = lang.state === 'lack' ? now.find((x) => x.program.level === 'language' && x.program.teach.some((l) => langs.has(l))) : undefined;
+    const course = lang.state === 'lack' ? now.find((x) => x.program.level === 'language' && takesOwn(j.program, x.program, (r) => !doubtOf(r.proof, s.today))) : undefined;
     // A rule nobody can rely on any more opens no way either.
     const short = j.checks.filter((c) => !c.soft && !c.doubt && c.state === 'lack' && ((c.key === 'education' && (c.why === 'foundation' || c.why === 'lyceum')) || (c.key === 'years' && c.why === 'foundation')));
     const year = short.length ? now.find((x) => x.program.level === 'foundation') : undefined;

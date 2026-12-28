@@ -322,6 +322,7 @@
         {
           "kind": "moi",
           "language": "en",
+          "only": true,
           "note": {
             "en": "Your high school taught in English and gives you an official letter about it. Citizens of Australia, Canada, Ireland, New Zealand, South Africa, the UK and the USA need no proof either. From the guide for March 2027, whose round is closed.",
             "uz": "Maktabingizda ta'lim ingliz tilida bo'lgan va bu haqda rasmiy xat beradi. Avstraliya, Kanada, Irlandiya, Yangi Zelandiya, JAR, Buyuk Britaniya va AQSh fuqarolariga ham isbot kerak emas. 2027-yil mart qo'llanmasidan, u qabul yopilgan.",

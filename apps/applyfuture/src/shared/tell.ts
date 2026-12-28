@@ -27,7 +27,7 @@ export type Fact =
   | { at: 'uni.degree'; value: Exclude<Uni['degree'], ''> }
   | { at: 'uni.major'; value: string }
   | { at: 'person.birth_date'; value: string }
-  | { at: 'goals.level'; value: Level }
+  | { at: 'goals.level'; value: Level; transfer?: true }
   | { at: 'goals.countries'; value: Country }
   | { at: 'goals.fields'; value: Field }
   | { at: 'goals.teach'; value: TeachLang }
@@ -238,7 +238,7 @@ type Act = 'finish' | 'study' | 'get' | 'enter' | 'go' | 'work' | 'live' | 'prep
 type Tense = 'past' | 'pres' | 'want' | 'no' | 'nowant' | 'noun';
 /** Words that carry nothing but their meaning. */
 type Plain =
-  | 'uni' | 'higher' | 'diploma' | 'class' | 'course' | 'student' | 'pupil' | 'cert' | 'grant' | 'grade' | 'year' | 'monthly' | 'yearly' | 'term' | 'age' | 'born' | 'from' | 'citizen' | 'bank' | 'budget' | 'only' | 'nice' | 'other' | 'me' | 'any' | 'ago' | 'last_year' | 'this_year' | 'next_year' | 'experience' | 'steps' | 'scale' | 'visa' | 'ended' | 'about' | 'after' | 'wage' | 'well' | 'none' | 'major' | 'not' | 'week' | 'skip' | 'place' | 'fail' | 'trial' | 'debt' | 'cant';
+  | 'uni' | 'higher' | 'diploma' | 'class' | 'course' | 'student' | 'pupil' | 'cert' | 'grant' | 'grade' | 'year' | 'monthly' | 'yearly' | 'term' | 'age' | 'born' | 'from' | 'citizen' | 'bank' | 'budget' | 'only' | 'nice' | 'other' | 'me' | 'any' | 'ago' | 'last_year' | 'this_year' | 'next_year' | 'experience' | 'steps' | 'scale' | 'visa' | 'ended' | 'about' | 'after' | 'wage' | 'well' | 'none' | 'major' | 'not' | 'week' | 'skip' | 'place' | 'fail' | 'trial' | 'debt' | 'cant' | 'transfer';
 type Tag =
   | { tag: 'test'; test: TestKey | ''; lang?: TeachLang }
   | { tag: 'country'; country: Country } | { tag: 'level'; level: Level } | { tag: 'field'; field: Field } | { tag: 'lang'; lang: TeachLang }
@@ -265,7 +265,7 @@ const PLACES: Record<Country, string> = {
   KR: 'koryaga|koryega|koriya*|kareya*|карея|карею|корейга|janubiy koreya*|южная корея|южную корею|южной корее|south korea|koreya*|korea*|корея|корею|корее|кореи|seul|seulda|seulga|сеул*|seoul', KP: 'shimoliy koreya*|северная корея|north korea',
   DE: 'germaniya*|germania*|германи*|germany|olmoniya*', IT: 'italiya*|итали*|italy', CN: 'xitoy*|китай|китая|китае|китаю|china', JP: 'yaponiya*|япони*|japan', TR: 'turkiya*|турци*|turkey|turkiye*',
   PL: 'polsha*|польш*|poland', HU: 'vengriya*|венгри*|hungary', US: "aqsh*|сша|usa|ақш*|amerika*|америк*|america|united states", CA: 'kanada*|канад*|canada', GB: 'buyuk britaniya*|великобритани*|britaniya*|britain|angliya*|англия|англию|англии|england|uk',
-  AU: 'avstraliya*|австрали*|australia', FR: 'fransiya*|франци*|france', SG: 'singapur*|сингапур*|singapore', MY: 'malayziya*|малайзи*|malaysia', AE: 'dubay*|дубай|дубае|дубаи|dubai|оаэ|uae|baa|emirates', ES: 'ispaniya*|испани*|spain',
+  AU: 'avstraliya*|австрали*|australia', FR: 'fransiya*|франци*|france', SG: 'singapur*|сингапур*|singapore', MY: 'malayziya*|малайзи*|malaysia', AE: 'dubay*|дубай|дубае|дубаи|dubai|оаэ|uae|baa|baaga|baada|баа|баага|баада|emirates', ES: 'ispaniya*|испани*|spain',
   NL: 'niderlandiya*|gollandiya*|голланди*|нидерланд*|netherlands|holland', AT: 'avstriya*|австри*|austria', CH: 'shveytsariya*|швейцари*|switzerland', SE: 'shvetsiya*|швеци*|sweden', FI: 'finlandiya*|финлянди*|finland', IE: 'irlandiya*|ирланди*|ireland',
   CZ: 'chexiya*|чехия|чехию|чехии|czechia', NZ: 'yangi zelandiya*|новая зеландия|новую зеландию|new zealand', LV: 'latviya*|латви*|latvia', LT: 'litva*|литва|литву|литве|lithuania', EE: 'estoniya*|эстони*|estonia',
   UZ: "o'zbekiston*|uzbekiston*|узбекистан*|ўзбекистон*|uzbekistan*", KZ: "qozog'iston*|qozoqiston*|казахстан*|қозоғистон*|kazakhstan", KG: "qirg'iziston*|кыргызстан*|киргизи*|kyrgyzstan", TJ: 'tojikiston*|таджикистан*|тожикистон*|tajikistan', TM: 'turkmaniston*|туркменистан*|turkmenistan', RU: 'rossiya*|росси*|russia|rassiya*',
@@ -327,12 +327,12 @@ add({ tag: 'yearly' }, "yiliga|йилига|bir yilga|bir yilda|в год|за �
 add({ tag: 'age' }, "yosh|yoshda*|yoshim*|yoshga|yoshman|yoshli|ёш|ёшда*|ёшим*|years old|year old|yo|мне|возраст|age|aged"); add({ tag: 'born' }, "tug'il*|туғил*|родил*|рожден*|рождён*|born|гр|tugilgan*"); add({ tag: 'from' }, 'из|from'); add({ tag: 'citizen' }, "fuqaro*|фуқаро*|граждан*|citizen*|pasport*|паспорт*|passport|nationality");
 add({ tag: 'bank' }, "bank*|банк*|hisob*|ҳисоб*|счет|счете|счету|счёт|счёте|счёту|savings|saved|account|jamg'arma*|накоплени*|депозит*|depozit*|deposit"); add({ tag: 'budget' }, "budjet*|byudjet*|бюджет*|budget*|kontrakt*|контракт*|tuition|обучени*|to'lay*|тўлай*|to'lov*|платить|оплат*|pay|afford");
 add({ tag: 'only' }, "faqat|фақат|только|only|to'liq|тўлиқ|полный|full|100"); add({ tag: 'nice' }, "bo'lsa yaxshi|бўлса яхши|желательно|if possible|yaxshi bo'lardi|preferably|imkon bo'lsa|если можно|хорошо бы");
-add({ tag: 'other' }, "akam*|акам*|ukam*|укам*|opam*|опам*|singlim*|singil*|синглим*|do'stim*|дўстим*|o'g'lim*|ўғлим*|qizim*|қизим*|farzandim*|фарзандим*|otam*|onam*|отам*|онам*|ota onam*|jiyanim*|erim|turmush o'rtog'im*|xotinim*|amakim*|амаким*|tog'am*|тоғам*|xolam*|холам*|ammam*|аммам*|buvim*|бувим*|bobom*|бобом*|дядя|дяди|дядю|тетя|тётя|тети|тёти|бабушк*|дедушк*|uncle*|aunt*|grandmother*|grandfather*|cousin*|брат*|сестра|сестре|сестры|друг|друга|подруг*|сын|сына|сыну|дочь|дочери|дочка|муж|жена|мама|мамы|папа|папы|brother*|sister*|friend*|son|daughter|father|mother|husband|wife", false);
+add({ tag: 'other' }, "akam*|акам*|ukam*|укам*|opam*|опам*|singlim*|singil*|синглим*|do'stim*|дўстим*|o'g'lim*|ўғлим*|qizim*|қизим*|farzandim*|фарзандим*|otam*|onam*|отам*|онам*|ota onam*|jiyanim*|erim|turmush o'rtog'im*|xotinim*|amakim*|амаким*|tog'am*|тоғам*|xolam*|холам*|ammam*|аммам*|buvim*|бувим*|bobom*|бобом*|дядя|дяди|дядю|тетя|тётя|тети|тёти|бабушк*|дедушк*|uncle*|aunt*|grandmother*|grandfather*|cousin*|dugonam*|дугонам*|ustozim*|устозим*|tanishim*|танишим*|qarindoshim*|қариндошим*|sinfdoshim*|синфдошим*|kursdoshim*|курсдошим*|qo'shnim*|қўшним*|знакомый|знакомая|знакомого|знакомой|родственни*|брат*|сестра|сестре|сестры|друг|друга|подруг*|сын|сына|сыну|дочь|дочери|дочка|муж|жена|мама|мамы|папа|папы|brother*|sister*|friend*|son|daughter|father|mother|husband|wife", false);
 add({ tag: 'me' }, "men|мен|men o'zim|o'zim*|ўзим*|menam|манам|menda|менда|mening|менинг|я|у меня|мой|моя|i|i m|im|my|me|myself|сам|сама", false);
 add({ tag: 'any' }, "farqi yo'q|фарқи йўқ|qaysi bo'lsa ham|istalgan|исталган|любая|любую|любой|все равно|всё равно|any|anywhere|не важно|неважно|qaysi davlat bo'lsa*|har qanday|doesnt matter", false);
 add({ tag: 'ago' }, "oldin*|олдин*|avval|аввал|назад|ago|burun"); add({ tag: 'last_year' }, "o'tgan yil*|ўтган йил*|bultur*|в прошлом году|last year|прошлый год"); add({ tag: 'this_year' }, 'bu yil*|бу йил*|shu yil*|шу йил*|в этом году|this year|этот год|joriy yil*'); add({ tag: 'next_year' }, "keyingi yil*|кейинги йил*|kelasi yil*|келаси йил*|kelgusi yil*|в следующем году|на следующий год|next year");
-add({ tag: 'experience' }, "tajriba*|тажриба*|staj*|стаж*|опыт*|experience"); add({ tag: 'wage' }, "maosh*|маош*|oylik*|ойлик*|зарплат*|salary|wage*"); add({ tag: 'visa' }, 'viza*|виза|визу|visa'); add({ tag: 'ended' }, "muddati o'tgan*|muddati o'tdi|muddati tugagan*|muddati tugadi|муддати тугаган*|eskirgan*|муддати ўтган*|просроч*|истек*|истёк*|expired|срок вышел|vaqti o'tgan*");
-add({ tag: 'about' }, "taxminan|тахминан|chamasi|примерно|около|about|around|approximately|maqsad*|мақсад*|цель|goal|target|mo'ljal*|kutyapman|кутяпман|ожидаю|expect*|natijasi chiqmagan|yetadimi|yetadi|етадими|етади|yetarli*|етарли*|enough|хватит|хватает|достаточно|so'raydi|so'rashadi|сўрайди|talab*|талаб*|требу*|require*|minimum|минимум|минимальн*|bo'ladi|бўлади|agar|агар|если|if|teng|тенг|like|equal*|equivalent|similar|almost|nearly|deyarli|деярли|почти|less than|below|меньше|ниже|dan kam|дан кам|dan past|дан паст|dan yuqori|дан юқори|dan baland|more than|above|больше|выше|yetmaydi|етмайди|darajasida|даражасида|darajasiga|darajada|даражада|на уровне|at the level", false); add({ tag: 'after' }, 'после|after');
+add({ tag: 'experience' }, "tajriba*|тажриба*|staj*|стаж*|опыт*|experience"); add({ tag: 'wage' }, "maosh*|маош*|oylik*|ойлик*|зарплат*|salary|wage*"); add({ tag: 'visa' }, 'viza*|виза|визу|visa'); add({ tag: 'ended' }, "muddati o'tgan*|muddati o'tdi|muddati tugagan*|muddati tugadi|муддати тугаган*|eskirgan*|eskirib*|eskirdi*|устарел*|муддати ўтган*|просроч*|истек*|истёк*|expired|срок вышел|vaqti o'tgan*");
+add({ tag: 'about' }, "taxminan|тахминан|chamasi|примерно|около|about|around|approximately|maqsad*|мақсад*|цель|goal|target|mo'ljal*|kutyapman|кутяпман|kutilyap*|kutilmoqda|chiqadi|чиқади|umid*|умид*|надеюсь|жду|ожидаю|expect*|natijasi chiqmagan|yetadimi|yetadi|етадими|етади|yetarli*|етарли*|enough|хватит|хватает|достаточно|so'raydi|so'rashadi|сўрайди|talab*|талаб*|требу*|require*|minimum|минимум|минимальн*|bo'ladi|бўлади|agar|агар|если|if|teng|тенг|like|equal*|equivalent|similar|almost|nearly|deyarli|деярли|почти|less than|below|меньше|ниже|dan kam|дан кам|dan past|дан паст|dan yuqori|дан юқори|dan baland|more than|above|больше|выше|yetmaydi|етмайди|darajasida|даражасида|darajasiga|darajada|даражада|на уровне|at the level", false); add({ tag: 'after' }, 'после|after');
 // Taken, and not reached.
 add({ tag: 'fail' }, "yetmadi*|етмади*|yetmagan*|етмаган*|yetmayap*|етмаяп*|yetolma*|етолма*|yeta olma*|ета олма*|yetisholma*|yetishma*|ололма*|ololma*|ola olma*|ола олма*|ololmi*|topshirolma*|topshira olma*|топширолма*|топшира олма*|yiqil*|йиқил*|o'tolma*|ўтолма*|o'ta olma*|ўта олма*|o'tmadi*|ўтмади*|o'tmagan*|ўтмаган*|chiqmadi*|чиқмади*|chiqmagan*|чиқмаган*|bo'lmadi*|бўлмади*|не дотянул*|не дотягива*|не добрал*|не набрал*|недобрал*|не хватило|не получилось|не вышло|не прошел|не прошёл|не прошла|завалил*|провалил*|не смог*|не сумел*|не вытянул*|failed|fail|failing|flunked|couldnt|could not|wasnt able|unable to|missed|short of|fell short", false);
 add({ tag: 'trial' }, "sinov imtihon*|синов имтиҳон*|sinov test*|синов тест*|sinovda*|sinov|синов|probnik*|пробник*|пробный|пробного|пробном|пробное|пробные|probniy|probnoy|probnom|mock*|practice*|practise|trial|sample test|onlayn test*|онлайн тест*|online test*|repetitsiya*|репетици*|тренировоч*|demo test*|simulyat*|симуляц*", false);
@@ -340,6 +340,7 @@ add({ tag: 'debt' }, "qarz*|қарз*|долг|долга|долги|долго�
 add({ tag: 'cant' }, "to'lay olma*|тўлай олма*|to'lolma*|тўлолма*|to'lashga qurbim yetma*|qurbim yetma*|yetmay*|етмай*|не могу|не можем|не смогу|не сможем|не потяну*|не в состоянии|не хватает|не хватит|cant|can not|cannot|couldnt|unable|not able", false);
 add({ tag: 'well' }, "yaxshi|яхши|zo'r|зўр|erkin|эркин|хорошо|свободно|well|fluent*|good|o'rtacha bilaman|ozgina|озгина|немного|a little|ozroq|bemalol|плохо|yomon"); add({ tag: 'none' }, "hech qanday*|hech qanaqa*|ҳеч қандай*|никак*|umuman", false);
 add({ tag: 'major' }, "fakultet*|факультет*|faculty|yo'nalish*|йўналиш*|направлени*|mutaxassislik*|мутахассислик*|специальност*|major*|sohasi*|соҳаси*|bo'yicha|бўйича"); add({ tag: 'not' }, "emas*|эмас*|кроме|except|tashqari|ташқари", false);
+add({ tag: 'transfer' }, "perevod|perevodga|perevest*|перевод|переводом|перевест*|перевожусь|переведусь|transfer*|трансфер*|ko'chir*|кўчир*", false);
 add({ tag: 'place' }, 'toshkent*|ташкент*|тошкент*|tashkent|samarqand*|самарканд*|buxoro*|farg\'ona*|andijon*|namangan*|xorazm*|qashqadaryo*|surxondaryo*|navoiy*|jizzax*|sirdaryo*|nukus*');
 
 const MONEY: Partial<Record<Currency, string>> = { USD: '$|dollar*|доллар*|долар*|dolor*|usd|baks|баксов|bucks', EUR: '€|evro|yevro|евро|euro|euros|eur', KRW: '₩|krw|вон|won|vona', UZS: "so'm*|сўм*|сум|сумов|uzs", RUB: 'rubl*|рубл*|rub', GBP: '£|gbp' };
@@ -364,7 +365,7 @@ verb('have', 'past', 'bor|бор|bor edi|mavjud*|мавжуд*|egaman|эгама
 verb('want', 'want', "xohlay*|хоҳлай*|хохлай*|xoxlay*|hohlay*|hoxlay*|istay*|истай*|istardim|xohlardim|niyat*|ният*|reja*|режа*|orzu*|орзу*|qiziqaman|қизиқаман|moqchiman|bo'ladimi|бўладими|mumkinmi|мумкинми|yoqadi|ёқади|tanladim|танладим", true); verb('want', 'nowant', 'xohlamay*|хоҳламай*|istamay*|истамай*', true); verb('drop', 'past', 'tashlab|ташлаб|haydal*', true);
 
 const STEMS: [Act, RegExp][] = [
-  ['finish', /^(?:tugat|tugal|tuget|tugad|tuga|bitir|bitr|bitkaz|tamomla)/], ['study', /^(?:oki|uki|okı|tahsil)/], ['get', /^(?:olib|ol|topshir|yig|chikar|kotar)/], ['enter', /^kir/], ['go', /^(?:bor|ket|chik)/],
+  ['finish', /^(?:tugat|tugal|tuget|tugad|tuga|bitir|bitr|bitkaz|tamomla)/], ['study', /^(?:oki|uki|okı|tahsil)/], ['get', /^(?:olib|ol|topshir|yig|chikar|kotar)/], ['enter', /^(?:kir|boshla)/], ['go', /^(?:bor|ket|chik)/],
   ['work', /^ishla/], ['live', /^yasha/], ['prepare', /^t[ao]yorlan/], ['know', /^(?:bil|gapir|tushun)/], ['pay', /^tola/],
 ];
 const NOUN = /^(?:i?sh|v)(?:i|im|ni|imni|ga|da|dan|im|ing|imga)*$/;
@@ -436,12 +437,18 @@ function readMarks(toks: Tok[]): Mark[] {
     // «IT» in capitals, or before a word for a field of study: otherwise it is the English pronoun.
     if (/^it$/i.test(t.raw) && (t.raw === 'IT' || /^(soha|boyicha|yonalish|fakultet|mutahas|spetsial)/.test(toks[i + 1]?.f ?? ''))) out.push({ i, j: i + 1, rest: '', t: { tag: 'field', field: 'it' } });
   }
+  // «BA» and «BBA» are degrees; read apart from «BAA», the Emirates.
+  for (const [i, t] of toks.entries()) if (t.raw === 'BA' || t.raw === 'BBA') out.push({ i, j: i + 1, rest: '', t: { tag: 'level', level: 'bachelor' } });
   for (const [i, t] of toks.entries()) if (t.raw === 'US') out.push({ i, j: i + 1, rest: '', t: { tag: 'country', country: 'US' } });
   return out.sort((a, b) => a.i - b.i);
 }
 /** Short names of exams are words as well: «sat», «act», «topic». */
 function real(m: Mark, toks: Tok[]) {
+  // «Yoki» begins like «yo'q» and is «or».
+  if (m.t.tag === 'verb' && m.t.act === 'lack' && toks[m.i].f === 'yoki') return false;
   const [raw, next] = [toks[m.i].raw, toks[m.j]?.num ?? null];
+  // Doubled letters are one to us: «BA», «BBA» and «BAA» look the same.
+  if (m.t.tag === 'country' && m.t.country === 'AE' && /^ba/.test(toks[m.i].f)) return /^(baa|баа)/i.test(raw);
   if (m.t.tag === 'test' && /^(sat|act|gre|det|pte|dele|celi|topic)$/i.test(raw)) return next !== null || (raw === raw.toUpperCase() && raw.length > 2);
   if (m.t.tag === 'verb' && m.t.act === 'have' && /^с$/i.test(raw)) return false;
   // «oy» is a month, «oyna» a window; «gr» after a year only.
@@ -474,6 +481,8 @@ function joinVerbs(marks: Mark[], toks: Tok[]): VerbMark[] {
       }
     } else {
       const after = toks[v.j];
+      // «Kerakmas»: the same in one word.
+      if (v.t.act === 'need' && /^(kerak|kerek|zarur|shart)mas/.test(toks[v.i].f)) { out.push({ ...v, t: { ...v.t, tense: 'no' } }); continue; }
       if (after && /^(emas|bolmagan|bolmadi)/.test(after.f) && after.seg === toks[v.i].seg) { out.push({ ...v, j: v.j + 1, t: { ...v.t, tense: v.t.act === 'want' ? 'nowant' : 'no', act: v.t.act === 'need' ? 'need' : v.t.act } }); continue; }
       if (v.t.tense === 'past' && near(v, next, 0) && next?.t.act === 'lack') { out.push({ ...v, j: next.j, t: { ...v.t, tense: 'no' } }); k++; continue; }
       if (v.t.tense === 'noun') {
@@ -491,6 +500,15 @@ function joinVerbs(marks: Mark[], toks: Tok[]): VerbMark[] {
 // --- what is said of it ------------------------------------------------------
 
 const KIND: Partial<Record<Tag['tag'], 'edu' | 'exam' | 'country' | 'field' | 'lang' | 'grant'>> = { uni: 'edu', higher: 'edu', level: 'edu', school: 'edu', class: 'edu', diploma: 'edu', test: 'exam', cert: 'exam', country: 'country', field: 'field', lang: 'lang', grant: 'grant' };
+/** The people of the countries around us, as they stand before «citizen» and «passport». */
+const PEOPLE: [Country, RegExp][] = [['UZ', /^(ozbek|uzbek)(sk\w*)?$/], ['KZ', /^(kozok|kazah|kazak)(sk\w*)?$/], ['KG', /^(kirgiz)(sk\w*)?$/], ['TJ', /^(tojik|tadjik|tajik)(sk\w*)?$/], ['TM', /^(turkman|turkmen)(sk\w*)?$/]];
+/** Behind a friend: only the source of the news. */
+const SAYS = /^(ayt|dedi|deydi|deyapti|govorit|govoril|skazal|raskaz|sovet|said|says|told|tells)/;
+/** Words for them, where nobody is named again. */
+const THEIRS = /^(unda|uning|unga|uni|uniki|u|on|ona|nego|nee|neyo|ee|eyo|ego|he|she|his|her)$/;
+/** What a relative does that says nothing of studies. */
+const QUIET = /^(jiv(et|yot|ut)|rabotae?t|rabotayut|govor|skazal|umer|live|lives|living|vork|vorks|vorking|said|says|ishlaydi|yashaydi)/;
+const STUDIES: Act[] = ['study', 'get', 'finish', 'enter', 'prepare', 'know', 'drop'];
 const ORDER_OF: Record<'bachelor' | 'master', number> = { bachelor: 1, master: 2 };
 
 class Reader {
@@ -511,7 +529,7 @@ class Reader {
   ends() {
     for (const [i, t] of this.toks.entries()) {
       if (/^(yarok?siz|nedeystvit|invalid)/.test(t.f)) this.marks.push({ i, j: i + 1, rest: '', t: { tag: 'ended' } });
-      if (!/^(mudati|mudat|srok|vakti)/.test(t.f)) continue;
+      if (!/^(mudati|mudat|srok|srog|vakti)/.test(t.f)) continue;
       const near = this.toks.slice(i + 1, i + 8).filter((x) => x.sent === t.sent);
       const k = near.findIndex((x, n) => /^(tugagan|tugadi|tugab|otgan|otdi|otib|bitgan|bitdi|chikgan|zakonchil|konchil|vishel|proshel|istek)/.test(x.f) && this.tagAt(i + 1 + n) !== 'last_year' && !/^(ne|not)$/.test(this.toks[i + n].f));
       if (k < 0) continue;
@@ -571,6 +589,8 @@ class Reader {
     // «Tugatganman universitetni»: turned round, as people talk.
     if (left?.t.post && left.t.act !== 'have' && left.t.act !== 'lack' && m.i - left.j <= 1 && !right && !['work', 'live', 'know', 'prepare'].includes(left.t.act)) {
       const from = this.clause(left.i)[0];
+      // «Kollejni tugatganman 2024-yilda»: the year is added when the sentence was over.
+      if (['year', 'ago', 'last_year', 'this_year'].includes(m.t.tag) && m.i === left.j && !(this.seg(m.j) === seg && ['test', 'cert'].includes(this.tagAt(m.j) ?? ''))) return left;
       if (!this.marks.some((x) => x.i >= from && x.j <= left.i && KIND[x.t.tag])) return left;
     }
     return null;
@@ -585,7 +605,9 @@ class Reader {
       for (let k = at + step; goals[k] && Math.abs(this.seg(goals[k].i) - this.seg(m.i)) <= (m.t.tag === 'field' ? 2 : 3); k += step) {
         const v = this.of(goals[k]);
         if (!v) continue;
-        if (v.t.tense === 'want' || (v.t.tense === 'nowant' && KIND[goals[k].t.tag] === KIND[m.t.tag])) return v;
+        // «Не хочу в Германию, только Корея»: a refusal goes no further than «only».
+        const only = this.all('only').some((x) => x.i > Math.min(m.i, goals[k].i) && x.i < Math.max(m.i, goals[k].i));
+        if (v.t.tense === 'want' || (v.t.tense === 'nowant' && !only && KIND[goals[k].t.tag] === KIND[m.t.tag])) return v;
         break;
       }
     }
@@ -602,13 +624,52 @@ class Reader {
     if (before?.cyr && before.f === 'v') return 'to';
     return next && /^uchun/.test(next.f) ? 'to' : '';
   }
+  /** «Magistrga», «magistratura uchun»: what it is for, never what is there already. */
+  aim(m: Mark) { return /(ga|ka)$/.test(m.rest) || /^uchun/.test(this.toks[m.j]?.f ?? ''); }
+  /** The brother or friend something may be told of. Not «with a friend», «ustoziman» (I am a teacher) or «живу у родственников». */
+  people(i: number): Mark[] {
+    return this.all('other').filter((x) => {
+      const [own, ahead, next] = [this.toks[x.i], this.toks[x.i - 1]?.f ?? '', this.toks[x.j]?.f ?? ''];
+      if (x.i >= i || (own.sent !== this.toks[i].sent && !/^(oglim|kizim|farzand|sin|sina|sinu|doch|docheri|dochka|son|daughter)$/.test(own.f))) return false;
+      if (/^bilan/.test(next) || /^(with|s)$/.test(ahead) || /iman$/.test(own.f)) return false;
+      if (own.cyr && ahead === 'u' && this.verbs.some((v) => (v.t.act === 'live' || v.t.act === 'work') && v.j <= x.i && x.i - v.j <= 2)) return false;
+      // «Do'stim aytdi …», «sinfdoshim aytishicha»: they only brought the news, unless it goes on about them.
+      return !(SAYS.test(next) && !this.goesOn(x, i));
+    });
+  }
+  /** Does what follows still speak of them: «unda», «у него», or a verb of studies in the third person? */
+  goesOn(who: Mark, i: number) {
+    const here = this.toks.flatMap((t, k) => (k > who.i && t.sent === this.toks[who.i].sent && t.seg <= this.seg(i) ? [k] : []));
+    return here.some((k) => THEIRS.test(this.toks[k].f) && !(this.toks[k].f === 'u' && this.toks[k].cyr) && !(this.toks[k].f.startsWith('on') && !this.toks[k].cyr))
+      || this.verbs.some((v) => v.j - 1 > who.i && here.includes(v.j - 1) && STUDIES.includes(v.t.act) && v.t.tense !== 'want' && !this.first(v)
+        // A Russian past tells nobody's name: «друг сказал, что сдал» is his, «мама работает врачом, закончил школу» is the writer.
+        && (v.t.post || this.seg(v.i) === this.seg(who.i) || (v.t.act === 'get' && this.seg(v.i) === this.seg(who.i) + 1)));
+  }
+  /** Said of themselves: «oldim», «bormoqchiman», «хочу», «учусь». */
+  first(v: VerbMark) { const t = this.toks[v.j - 1]; return v.t.post ? /(man|dim|gam|gim)$/.test(t.f) : t.cyr && /(u|yu|us|yus)$/.test(this.toks[v.i].f === 'ne' ? t.f : this.toks[v.i].f); }
   /** Is it told of a brother or a friend? From that word on, until its verb or «I». */
   others(i: number): Mark | null {
-    const who = this.all('other').filter((x) => !/^bilan/.test(this.toks[x.j]?.f ?? '') && !/^(with|s)$/.test(this.toks[x.i - 1]?.f ?? '') && x.i < i && (this.toks[x.i].sent === this.toks[i].sent || /^(oglim|kizim|farzand|sin|sina|sinu|doch|docheri|dochka|son|daughter)$/.test(this.toks[x.i].f))).at(-1);
+    const who = this.people(i).at(-1);
     if (!who) return null;
+    const me = this.all('me').filter((x) => x.i > who.i);
     // Parents write for a child, and then all of it is about the child.
-    if (/^(oglim|kizim|farzand|sin|sina|sinu|doch|docheri|dochka|son|daughter)/.test(this.toks[who.i].f)) return this.all('me').some((x) => x.i > who.i && x.i <= i) ? null : who;
-    const cut = this.all('me').some((x) => x.i > who.i && x.i <= i) || this.verbs.some((v) => v.j > who.j && v.j <= i && v.t.post && v.t.tense !== 'noun') || (this.seg(i) !== this.seg(who.i) && this.verbs.some((v) => v.i > who.i && this.seg(v.i) === this.seg(i) && v.t.post && /(man|dim|gam)$/.test(this.toks[v.j - 1].f)));
+    if (/^(oglim|kizim|farzand|sin|sina|sinu|doch|docheri|dochka|son|daughter)/.test(this.toks[who.i].f)) return me.some((x) => x.i <= i) ? null : who;
+    // «Attestatim», «IELTSim»: mine.
+    if (/^(atestat|diplom|sertifikat|ielts|topik)i?m(da|ni|ga|ning)?$/.test(this.toks[i].f)) return null;
+    const own = (v: VerbMark) => v.t.post && this.first(v);
+    const apart = this.seg(i) !== this.seg(who.i);
+    // «Akam Koreyada o'qiydi, unda TOPIK 5 bor»: after studies and exams, or with a word for them, it goes on until somebody
+    // speaks of themselves. «Otam haydovchi bo'lib ishlaydi, IELTS 6 bor»: what a father works as ends with its verb.
+    const ended = this.verbs.filter((v) => v.j > who.j && v.j <= i && v.t.post && v.t.tense !== 'noun');
+    const goes = this.goesOn(who, i);
+    const end = this.clause(i)[1];
+    const closed = ended.length > 0 && (!goes || this.verbs.some((v) => v.j > who.j && v.j <= end && this.toks[v.i].sent === this.toks[i].sent && own(v))
+      // «TOPIK 3 bor menda».
+      || me.some((x) => x.i > i && x.i <= end && this.seg(x.i) === this.seg(i) && (x.i < end || this.seg(x.j) !== this.seg(i))));
+    // Russian and English say it before: «родственники живут в Корее, хочу туда», «мама работает врачом, закончил школу».
+    const quiet = apart && !goes && this.toks.some((t, k) => t.seg === this.seg(who.i) && (QUIET.test(t.f) || (k === who.i - 1 && t.f === 'est')));
+    const said = this.verbs.some((v) => !v.t.post && v.i > who.i && this.seg(v.i) > this.seg(who.i) && (v.i < i || this.seg(v.i) === this.seg(i)) && this.first(v));
+    const cut = closed || quiet || said || me.some((x) => x.i <= i) || (apart && this.verbs.some((v) => v.i > who.i && this.seg(v.i) === this.seg(i) && own(v)));
     return cut ? null : who;
   }
   num(i: number) { return this.used.has(i) ? null : (this.toks[i]?.num ?? null); }
@@ -639,8 +700,10 @@ export function tell(input: string, today = tashkentToday()): Told {
   const say = (fact: Fact, from: Piece, implied = false) => {
     if (!found.some((x) => x.at === fact.at && JSON.stringify(x.value) === JSON.stringify(fact.value))) found.push({ ...fact, from, ...(implied ? { implied: true as const } : {}) });
   };
+  /** The exam on the button of «is it yours?»: each certificate is asked about by itself. */
+  const examOf = (x: Partial<Ask>) => x.options?.map((o) => (o.at === 'certs' ? o.value.test : '')).join() ?? '';
   const ask = (question: Question, why: AskWhy, from: Piece, more: Partial<Ask> = {}) => {
-    if (!asks.some((x) => x.question === question && x.why === why && x.test === more.test && x.lang === more.lang)) asks.push({ question, why, from, options: [], ...more });
+    if (!asks.some((x) => x.question === question && x.why === why && x.test === more.test && x.lang === more.lang && !(why === 'whose' && examOf(x) !== examOf(more)))) asks.push({ question, why, from, options: [], ...more });
   };
   /** Told of somebody else: nothing of it is an answer. */
   const ofOther = (m: Mark, question: Question, options: Fact[] = []) => {
@@ -670,7 +733,7 @@ export function tell(input: string, today = tashkentToday()): Told {
     // «5 мая 2003», «2003-yil 5-may», «May 5, 2003» become days.
     for (const m of r.all('month')) {
       const at = [m.i - 1, m.i - 2, m.i - 3, m.j, m.j + 1, m.j + 2].filter((i) => toks[i] && toks[i].sent === toks[m.i].sent && Number.isInteger(toks[i].num));
-      const d = at.find((i) => toks[i].num! >= 1 && toks[i].num! <= 31 && Math.abs(i - m.i) <= 2 && toks[i].digits && !['course', 'class'].includes(r.tagAt(i + 1) ?? ''));
+      const d = at.find((i) => toks[i].num! >= 1 && toks[i].num! <= 31 && Math.abs(i - m.i) <= 2 && !(i === m.i - 2 && toks[m.i - 1].num! > 1900) && toks[i].digits && !['course', 'class'].includes(r.tagAt(i + 1) ?? ''));
       const y = at.find((i) => toks[i].num! >= 1950 && toks[i].num! <= year + 1);
       if (d === undefined || y === undefined) continue;
       const day = iso(toks[y].num!, m.t.month, toks[d].num!);
@@ -782,7 +845,10 @@ export function tell(input: string, today = tashkentToday()): Told {
       }
       // Another verb, or a subject of its own, ends what is said of this exam.
       const end = Math.min(r.verbs.find((v) => v.i >= m.j && v.i < to && !(v.t.act === 'have' || v.t.act === 'get'))?.i ?? to, r.all('fail').find((x) => x.i >= m.j)?.i ?? to);
-      const right = range(m.j, Math.min(end, to)).filter(free);
+      const numbers = range(m.j, Math.min(end, to)).filter(free);
+      // «Do'stim IELTS 7 olgan menda 5»: behind «I» another person begins.
+      const self = r.all('me').find((x) => numbers.some((i) => i < x.i) && x.i >= m.j);
+      const right = numbers.filter((i) => !self || i < self.i);
       const good = (i: number) => m.t.test !== '' && (!certProblems({ test: m.t.test, score: toks[i].num!, date: '' }, today).score || (m.t.test === 'toefl' && toks[i].num! <= 6));
       const left = range(from, m.i).filter((i) => free(i) && good(i) && (m.i - i === 1 || (m.i - i === 2 && /^(ball?|bal|balov|balli?k?|iz|in|na|on|daraja|from|po)$/.test(toks[i + 1].f)))).at(-1);
       let pick: number | undefined = right[0];
@@ -790,6 +856,8 @@ export function tell(input: string, today = tashkentToday()): Told {
         const theirs = next && pick !== undefined && next.i - pick === 1 && !range(next.j, next.j + 3).some((i) => free(i));
         if (pick === undefined || theirs || !good(pick)) pick = left;
       }
+      // «SAT 1350 dan 1600»: the scale stands behind the result, and it is no result.
+      if (pick !== undefined && /^(dan|iz)$/.test(toks[pick - 1]?.f ?? '') && r.num(pick - 2) !== null && pick - 2 >= m.j && toks[pick - 2].num! < toks[pick].num! && good(pick - 2)) { r.used.add(pick); pick -= 2; }
       let more = pick !== undefined && pick !== left ? right.filter((i) => i !== pick) : [];
       if (m.t.test === 'topik' || m.t.test === 'kiip' || m.t.test === 'hsk') {
         // «TOPIK 2 4-daraja»: the paper, and then the level.
@@ -826,6 +894,12 @@ export function tell(input: string, today = tashkentToday()): Told {
       if (r.within(y.m, 'born', 'uni', 'higher', 'level', 'school', 'class', 'course', 'diploma', 'country', 'season').length) return false;
       return apart === 0 ? (r.clause(e.m.i)[1] > y.m.i && r.clause(e.m.i)[0] <= y.m.i) || y.m.i - r.clause(e.m.i)[1] <= 2 && y.m.i > e.m.i : apart > 0 && apart <= 2 && (v?.t.act === 'get' || y.m.i - (e.at.at(-1) ?? e.m.i) <= 3);
     });
+    /** «Nemis tilim B1, Goethe sertifikatim bor»: the level said beside a certificate of that language is most likely its own. */
+    const levelNear = (e: Exam): Fact[] => {
+      if (!e.test.startsWith('cefr_')) return [];
+      const at = toks.findIndex((t, i) => t.sent === toks[e.m.i].sent && cefrAt(r, i) !== null && r.all('lang').filter((x) => r.seg(x.i) === t.seg).every((x) => x.t.lang === TESTS[e.test as TestKey].lang) && !list.some((x) => x !== e && x.at.includes(i)));
+      return at < 0 ? [] : [cert(e.test as TestKey, cefrAt(r, at)!)];
+    };
     /** Exams that gave no certificate here: a second result in the same sentence belongs to them. */
     const tried: Exam[] = [];
     const held: { fact: Extract<Fact, { at: 'certs' }>; from: Piece }[] = [];
@@ -834,12 +908,17 @@ export function tell(input: string, today = tashkentToday()): Told {
       const near = next && toks[next.m.i].sent === toks[e.m.i].sent ? next : undefined;
       let v = r.of(e.m);
       let shared = false;
+      const prev = list[k - 1];
       // The verb may stand behind another exam: «IELTS va TOPIK yo'q» is of both, «IELTS 6 TOPIK yo'q» is not.
       if (v && v.t.post && near && v.i > near.m.i) { if (e.score !== null && near.score === null) v = null; else shared = e.score !== null; }
+      // A result is there: «yo'q» and «нет» behind it are of the exam without one, «IELTS 6 SAT yo'q», «IELTS нет TOPIK 3».
+      const lacks = e.score !== null && v?.t.act === 'lack' ? v : null;
+      if (lacks && (lacks.i >= e.m.j || (!lacks.t.post && prev?.score === null && lacks.i >= prev.m.j))) v = null;
+      // «TOPIK 3 yo'q», with nothing else it could be of: which of the two holds?
+      const odd = !v && !!lacks && lacks.i === Math.max(e.m.j - 1, ...e.at) + 1 && !(near?.score === null && near.m.i - lacks.j <= 1 && !lacks.t.post);
       if (!v && near && e.score === null) v = r.of(near.m);
       if (!v && near && e.score !== null && near.score !== null) { const w = r.of(near.m); if (w && (w.t.tense === 'want') && r.seg(near.m.i) - r.seg(e.m.i) === 1 && w.t.post) { v = w; shared = true; } }
       if (!v && e.score === null) v = r.verbs.find((w) => w.t.act === 'prepare' && w.i >= e.m.j && w.i - e.m.j <= 3 && toks[w.i].sent === toks[e.m.i].sent) ?? null;
-      const prev = list[k - 1];
       if (!v && e.score === null && prev && toks[prev.m.i].sent === toks[e.m.i].sent) { const w = r.of(prev.m); if (w?.t.act === 'lack' && !w.t.post) v = w; }
       // Going, studying and applying somewhere is no word about the exam.
       const between = v && v.i >= e.m.j ? r.marks.some((x) => x.i >= e.m.j && x.j <= v!.i && ['country', 'level', 'uni', 'field', 'grant', 'visa', 'school'].includes(x.t.tag)) : false;
@@ -857,7 +936,7 @@ export function tell(input: string, today = tashkentToday()): Told {
       const own = e.test ? [e.test].map((t) => (t === 'toefl6' ? 'toefl' : t))[0] as TestKey : null;
       const fits = e.test && e.score !== null && !certProblems({ test: e.test, score: e.score, date: '' }, today).score;
       const fact = fits ? cert(e.test as TestKey, e.score!) : null;
-      if (ofOther(e.m, 'certs', fact ? [fact] : [])) continue;
+      if (ofOther(e.m, 'certs', fact ? [fact] : [])) { if (e.test) tried.push(e); continue; }
       if (none || siz) {
         if (own) without.push({ test: own, why: 'none', from });
         ask('certs', 'other_certs', from, { options: [{ at: 'no_certs', value: true }] });
@@ -884,7 +963,7 @@ export function tell(input: string, today = tashkentToday()): Told {
       if (!e.test) { ask('certs', 'which_test', from, { options: e.score ? [cert('cefr_en', e.score)] : [] }); continue; }
       if (e.score === null && v?.t.act === 'know') continue;
       if (fell === 'here') { ask('certs', 'score', from, { test: e.test }); tried.push(e); continue; }
-      if (e.score === null) { ask('certs', 'score', from, { test: e.test }); continue; }
+      if (e.score === null) { ask('certs', 'score', from, { test: e.test, options: levelNear(e) }); continue; }
       if (e.two) {
         const halves = e.two[1] === 5 && Number.isInteger(e.two[0]) ? [e.two[0] + 0.5] : [];
         ask('certs', 'two', from, { test: e.test, options: [...new Set([...halves, ...e.two])].filter((n) => !certProblems({ test: e.test as TestKey, score: n, date: '' }, today).score).map((n) => cert(e.test as TestKey, n)) });
@@ -904,8 +983,12 @@ export function tell(input: string, today = tashkentToday()): Told {
       const end = Math.max(e.m.j - 1, ...e.at) + 1;
       const iffy = toks.slice(end, end + 2).some((t) => /^b[ou]lsa/.test(t.f) && t.seg === toks[e.m.i].seg && !/^yahshi/.test(toks[toks.indexOf(t) + 1]?.f ?? ''));
       const asked = !!toks[e.m.i].asked && r.seg(e.m.i) === toks.filter((t) => t.sent === toks[e.m.i].sent).at(-1)!.seg && !(verb && ['have', 'get'].includes(verb.t.act)) && !mine;
-      const felt = v?.t.act === 'know' && v.i > e.m.i && r.seg(v.i) === r.seg(e.m.i) || /^(uroven|level|daraja)/.test(toks[e.m.i - 1]?.f ?? '') || (/^(is|at)$/.test(toks[e.m.i - 1]?.f ?? '') && /^(level|english)$/.test(toks[e.m.i - 2]?.f ?? ''));
-      if (iffy || asked || felt || fell === 'next' || r.within(e.m, 'about').length) { ask('certs', 'sure', from, { test: e.test, options: [fact!] }); continue; }
+      // «IELTS 6 lik bilimim bor, sertifikat yo'q».
+      const paperless = r.all('cert').some((x) => r.seg(x.i) === r.seg(e.m.i) && x.i > e.m.i && !(near && near.m.i < x.i) && !r.within(x, 'lang').length && r.of(x)?.t.act === 'lack');
+      const known = toks.findIndex((t, k) => k >= end && k < end + 3 && /^(bilim|znani)/.test(t.f) && t.seg === toks[end - 1].seg);
+      // «TOPIK 3 bor, bilimim kuchli»: they have it, whatever they add.
+      const felt = paperless || (known >= 0 && !r.verbs.some((x) => x.i >= end && x.j <= known && (x.t.act === 'have' || x.t.act === 'get'))) || v?.t.act === 'know' && v.i > e.m.i && r.seg(v.i) === r.seg(e.m.i) || /^(uroven|level|daraja)/.test(toks[e.m.i - 1]?.f ?? '') || (/^(is|at)$/.test(toks[e.m.i - 1]?.f ?? '') && /^(level|english)$/.test(toks[e.m.i - 2]?.f ?? ''));
+      if (odd || iffy || asked || felt || fell === 'next' || r.within(e.m, 'about').length) { ask('certs', 'sure', from, { test: e.test, options: [fact!] }); continue; }
       const most = TESTS[e.test].section;
       const sections = most ? parts.filter((p) => p.score <= most && p.m.i > (prev?.m.i ?? -1) && toks[p.m.i].sent - toks[e.m.i].sent <= 1 && p.m.i < (next?.m.i ?? toks.length)) : [];
       held.push({ fact: cert(e.test, e.score, date, sections.length ? Object.fromEntries(sections.map((p) => [p.part, p.score])) : undefined) as Extract<Fact, { at: 'certs' }>, from: sections.length ? r.piece(e.m, ...e.at, ...sections.map((p) => p.i), ...sections.map((p) => p.m)) : date ? r.piece(e.m, ...e.at, day, ...(toks[day].span ?? [])) : from });
@@ -927,16 +1010,32 @@ export function tell(input: string, today = tashkentToday()): Told {
     // «IELTS 6.5 kerak ekan, menda 5»: a number of their own, beside an exam that is only wished for.
     for (const e of tried) {
       if (!e.test || held.some((h) => h.fact.value.test === e.test)) continue;
-      const i = toks.findIndex((t, k) => k > e.m.i && t.sent === toks[e.m.i].sent && t.seg > toks[e.m.i].seg && free(k) && !certProblems({ test: e.test as TestKey, score: t.num!, date: '' }, today).score);
+      const i = toks.findIndex((t, k) => k > e.m.i && t.sent === toks[e.m.i].sent && (t.seg > toks[e.m.i].seg || r.tagAt(k - 1) === 'me') && free(k) && !certProblems({ test: e.test as TestKey, score: t.num!, date: '' }, today).score);
       if (i < 0) continue;
-      const part = [...toks.keys()].filter((k) => toks[k].seg === toks[i].seg);
-      const mine = r.marks.filter((x) => r.seg(x.i) === toks[i].seg);
-      const theirs = mine.find((x) => x.t.tag === 'me') ?? r.verbs.find((v) => r.seg(v.i) === toks[i].seg && v.t.act === 'have') ?? null;
+      // Without a comma it begins with «I».
+      const start = toks[i].seg > toks[e.m.i].seg ? 0 : r.all('me').filter((x) => x.i < i).at(-1)!.i;
+      const part = [...toks.keys()].filter((k) => k >= start && toks[k].seg === toks[i].seg);
+      const mine = r.marks.filter((x) => x.i >= start && r.seg(x.i) === toks[i].seg);
+      const theirs = mine.find((x) => x.t.tag === 'me') ?? r.verbs.find((v) => v.i >= start && r.seg(v.i) === toks[i].seg && v.t.act === 'have') ?? null;
       const now = part.find((k) => /^(hozir|hozircha|seychas|poka|nov|kurently|mine|menda|mendagi)$/.test(toks[k].f));
-      if ((!theirs && now === undefined) || mine.some((x) => !['me', 'verb', 'about', 'only', 'cert', 'year'].includes(x.t.tag)) || r.verbs.some((v) => r.seg(v.i) === toks[i].seg && v.t.tense !== 'past')) continue;
+      if ((!theirs && now === undefined) || mine.some((x) => !['me', 'verb', 'about', 'only', 'cert', 'year'].includes(x.t.tag)) || r.verbs.some((v) => v.i >= start && r.seg(v.i) === toks[i].seg && v.t.tense !== 'past')) continue;
       r.used.add(i);
       ask('certs', 'sure', r.piece(theirs, now, i), { test: e.test, options: [cert(e.test, toks[i].num!)] });
       for (let k = asks.length - 1; k >= 0; k--) if (asks[k].why === 'score' && asks[k].test === e.test) asks.splice(k, 1);
+    }
+    // «IELTS 6 edi hozir 7», «5.5 va 6»: a second one right behind, with nothing else to belong to. «TOPIK 4, 3 nafar
+    // farzandim bor», «HSK 4, 5 ga tayyorlanyapman» and «IELTS 6.5, w 6» are none.
+    const follows = (k: number) => {
+      const [before, next] = [toks[k - 1], toks[k + 1]];
+      if (/^[a-z]$/.test(before.f) && before.seg === toks[k].seg && !AND.has((before.cyr ? 'c' : 'l') + before.f)) return false;
+      return !next || next.seg !== toks[k].seg || (AND.has((before.cyr ? 'c' : 'l') + before.f) && /^(bal|bali|balim|balov|balla|edi)$/.test(next.f));
+    };
+    for (const h of [...held]) {
+      const e = list.find((x) => x.test === h.fact.value.test && x.score === h.fact.value.score);
+      if (!e) continue;
+      const last = Math.max(...e.at);
+      const i = toks.findIndex((t, k) => k > last && k - last <= 3 && t.sent === toks[last].sent && t.seg > toks[last].seg && free(k) && t.num !== e.score && follows(k) && !certProblems({ test: e.test as TestKey, score: t.num!, date: '' }, today).score && !r.marks.some((x) => x.i > last && x.i <= k + 1 && x.t.tag !== 'me'));
+      if (i >= 0) { r.used.add(i); held.push({ fact: cert(e.test as TestKey, toks[i].num!) as Extract<Fact, { at: 'certs' }>, from: r.piece(i) }); }
     }
     // Two results of one exam: the person says which one counts.
     for (const test of new Set(held.map((h) => h.fact.value.test))) {
@@ -954,6 +1053,8 @@ export function tell(input: string, today = tashkentToday()): Told {
       const level = at === undefined ? null : cefrAt(r, at);
       const from = r.piece(m, at, v);
       if (r.others(m.i)) { ofOther(m, 'certs'); continue; }
+      // «Sertifikat kerak emas»: not asked for, and no word whether they have one.
+      if (v?.t.act === 'need' && v.t.tense === 'no') continue;
       if (v && (v.t.act === 'lack' || v.t.tense === 'no')) {
         if (!found.some((x) => x.at === 'certs') && !lang) say({ at: 'no_certs', value: true }, r.piece(r.within(m, 'none')[0], m, v));
         else if (lang) ask('certs', 'other_certs', from, { lang, options: [{ at: 'no_certs', value: true }] });
@@ -996,6 +1097,8 @@ export function tell(input: string, today = tashkentToday()): Told {
       const other = has('monthly') || has('term');
       if (bank && !yearly && !budget) {
         if (v && (v.t.tense === 'no' || v.t.tense === 'want' && v.t.act === 'need')) ask('savings', 'which_money', from, { amount, currency });
+        // It was there, or it would be: «bor edi», «qo'ysam bo'ladimi».
+        else if (v && [toks[v.j - 1].f, toks[v.j]?.f].includes('edi') || toks[m.i].asked || r.verbs.some((x) => x.t.act === 'want' && x.i > m.i && r.seg(x.i) === r.seg(m.i))) ask('savings', 'which_money', from, { amount, currency });
         else if (r.within(m, 'about').length) ask('savings', 'sure', from, { amount, currency, options: currency === 'USD' ? [{ at: 'extra.savings', value: amount }] : [] });
         else if (currency === 'USD') say({ at: 'extra.savings', value: amount }, r.piece(m, i, bank)); else ask('savings', 'currency', r.piece(m, i, bank), { amount, currency });
       } else if (yearly && !other && !bank) {
@@ -1065,8 +1168,12 @@ export function tell(input: string, today = tashkentToday()): Told {
         if (!degree || r.case(m) === 'from' || r.tagAt(m.i - 1) === 'after') continue;
         // «Magistrman»: is one, or is becoming one.
         if (/^i?man$/.test(m.rest)) { degrees.add(m.i); if (!skip(m)) unsure(m, m, 'finished', [{ at: 'uni.degree', value: degree }]); continue; }
+        if (r.aim(m) && s !== 'on' && s !== 'open') continue;
         const pupil = r.within(m, 'student')[0];
-        const paper = r.within(m, 'diploma')[0];
+        // «Magistr diplomim bor» has one; in «diplomim 4.9 magistratura» the diploma may be of anything.
+        const papers = r.within(m, 'diploma');
+        const paper = papers.find((x) => x.i === m.j || x.j === m.i);
+        if (papers.length && !paper && (!s || v!.t.act === 'have')) continue;
         const put = (finished: boolean) => { degrees.add(m.i); if (!skip(m, [{ at: 'uni.degree', value: degree }])) uni.push({ degree, finished, from: pupil && !finished ? r.piece(m, pupil) : from, m, v }); };
         if (s === 'over' && !(m.t.level === 'phd' && v!.t.act !== 'finish' && !paper)) put(true);
         else if (m.t.level === 'phd' && s === 'on') put(true);
@@ -1079,11 +1186,14 @@ export function tell(input: string, today = tashkentToday()): Told {
         const n = r.num(i);
         if (n === null || !Number.isInteger(n) || n < 1 || n > 6 || r.within(m, 'level').some((x) => (x.t as { level: Level }).level === 'language')) continue;
         if (r.within(m, 'school').length && !r.within(m, 'uni', 'level').length) continue;
-        if (s === 'open' || s === 'no') continue;
+        // «1 kursdan boshlamoqchiman»: that is still to come.
+        if (s === 'open' || s === 'no' || (s === 'wish' && r.case(m) === 'from')) continue;
         r.used.add(i);
-        for (const x of r.within(m, 'level')) if (r.of(x)?.t.tense !== 'want') degrees.add(x.i);
-        const level = r.within(m, 'level').map((x) => degreeOf((x.t as { level: Level }).level)).find(Boolean);
-        if (!skip(m)) uni.push({ degree: level ?? (n >= 3 ? 'bachelor' : ''), finished: false, from: r.piece(i, m), m, v });
+        // «4 kurs talabasiman, magistrga …»: the one they want is not the one they study for.
+        const theirs = r.within(m, 'level').filter((x) => !r.aim(x) && r.of(x)?.t.tense !== 'want');
+        for (const x of theirs) degrees.add(x.i);
+        const level = theirs.map((x) => degreeOf((x.t as { level: Level }).level)).find(Boolean);
+        if (!skip(m, [{ at: 'uni.finished', value: false }])) uni.push({ degree: level ?? (n >= 3 ? 'bachelor' : ''), finished: false, from: r.piece(i, m), m, v });
       } else if (m.t.tag === 'student') {
         if (r.within(m, 'level', 'course').length || r.beside(m, 'school').length || s === 'over' || s === 'open' || s === 'wish' || s === 'no') continue;
         if (/^student/.test(toks[m.i].f) && !toks[m.i].cyr && !r.within(m, 'uni').length) { if (!skip(m)) unsure(m, null, 'which_degree'); continue; }
@@ -1093,6 +1203,8 @@ export function tell(input: string, today = tashkentToday()): Told {
         if (r.within(m, 'uni', 'higher', 'level', 'school', 'major').length || r.case(m) === 'from') continue;
         if (s === 'over' && !skip(m)) unsure(m, v, 'which_degree', [{ at: 'school.finished', value: true }, { at: 'uni.finished', value: true }]);
       } else {
+        // Nobody finishes «to» a university, and «universitet qoshidagi litsey» is a lyceum.
+        if (m.t.tag === 'uni' && ((/(ga|ka)$/.test(m.rest) && s !== 'on') || /^(koshi|huzuri)/.test(toks[m.j]?.f ?? ''))) continue;
         if (m.t.tag === 'uni' && (r.case(m) === 'to' && s !== 'over' && s !== 'on' || r.within(m, 'student').length && !s)) continue;
         const half = /^(tugalanmagan|chala|nezakonchen\w*|neokonchen\w*|nepoln\w*|inkomplete)$/.test(toks[m.i - 1]?.f ?? '');
         if (half) { if (!skip(m)) unsure(m, m); continue; }
@@ -1229,7 +1341,16 @@ export function tell(input: string, today = tashkentToday()): Told {
   // --- averages ---
 
   function grades() {
-    for (const m of r.all('grade')) {
+    // «Attestatim 4.7», «диплом 3.8»: the average without the word for it.
+    // «Диплом бакалавра 4.2» too.
+    const behind = (x: Mark) => (r.tagAt(x.j) === 'level' ? x.j + 1 : x.j);
+    // «Диплом 2 степени», «diplom 2 ta», «аттестат 3 четверки» are none; a whole number only with its scale or by itself.
+    const average = (k: number) => {
+      const next = toks[k + 1]?.seg === toks[k].seg ? toks[k + 1].f : '';
+      return !/^(ta|stepen|daraj|chetver|pyater|troy|troe|yil)/.test(next) && (!next || !Number.isInteger(toks[k].num) || toks[k].num! > 20 || next === '/' || r.tagAt(k + 1) === 'scale');
+    };
+    const bare = r.all('school', 'diploma').filter((x) => (x.t.tag === 'diploma' || /^atestat/.test(toks[x.i].f)) && r.num(behind(x)) !== null && r.seg(behind(x)) === r.seg(x.i) && toks[behind(x)].num! >= 2 && average(behind(x)) && !r.within(x, 'grade').length);
+    for (const m of [...r.all('grade'), ...bare]) {
       if (r.within(m, 'grant', 'test').some((x) => x.j <= m.i && m.i - x.j <= 2)) continue;
       const [a, b] = r.clause(m.i);
       const inside = [...Array(b - a).keys()].map((k) => k + a);
@@ -1264,7 +1385,7 @@ export function tell(input: string, today = tashkentToday()): Told {
       const from = r.piece(m, i, to);
       if (ofOther(m, 'grade')) continue;
       if (scale && (grade < SCALES[scale].min || grade > SCALES[scale].max)) { ask('grade', 'scale', from, { grade }); continue; }
-      const edu = [...r.within(m, 'uni', 'higher', 'school', 'level', 'diploma'), ...r.beside(m, 'uni', 'higher', 'school', 'level', 'diploma')].filter((x) => r.of(x)?.t.tense !== 'want' && r.case(x) !== 'to')[0];
+      const edu = m.t.tag === 'school' ? m : [...r.within(m, 'uni', 'higher', 'school', 'level', 'diploma'), ...r.beside(m, 'uni', 'higher', 'school', 'level', 'diploma')].filter((x) => r.of(x)?.t.tense !== 'want' && r.case(x) !== 'to')[0];
       const at = edu ? (edu.t.tag === 'school' ? 'school' : 'uni') : side.uni !== side.school ? (side.uni ? 'uni' : 'school') : null;
       const fact = (where: 'school' | 'uni', s: Scale): Fact => ({ at: `${where}.grade`, value: { grade, scale: s } });
       if (!at) ask('grade', 'which_school', from, { grade, options: scale ? [fact('school', scale), fact('uni', scale)] : [] });
@@ -1276,8 +1397,11 @@ export function tell(input: string, today = tashkentToday()): Told {
   // --- what they want ---
 
   function goals() {
-    const wants = (v: VerbMark | null) => !!v && v.t.tense === 'want' && v.t.act !== 'finish';
-    const refuses = (m: Mark, v: VerbMark | null) => v?.t.tense === 'nowant' || (v?.t.act === 'want' && v.t.tense === 'no') || r.tagAt(m.j) === 'not' && !/^(tashkari)/.test(toks[m.j].f) || (r.tagAt(m.i - 1) === 'not' && r.seg(m.i - 1) === r.seg(m.i)) || /^tashkari/.test(toks[m.j]?.f ?? '') || (/^(ne|not)$/.test(toks[m.i - 1]?.f ?? '') || (/^(v|to|in)$/.test(toks[m.i - 1]?.f ?? '') && /^(ne|not)$/.test(toks[m.i - 2]?.f ?? '')));
+    const wants = (v: VerbMark | null) => !!v && ((v.t.tense === 'want' && v.t.act !== 'finish') || (v.t.act === 'prepare' && v.t.tense === 'pres'));
+    /** «Koreyaga IELTS kerak emas»: the exam is not needed there, and Korea is still wanted. */
+    const elsewhere = (m: Mark, v: VerbMark | null) => m.t.tag === 'country' && v?.t.act === 'need' && v.t.tense === 'no'
+      && (r.marks.some((x) => x.i >= m.j && x.j <= v.i && ['test', 'cert', 'lang', 'visa', 'money', 'grant', 'bank', 'budget', 'diploma', 'grade', 'school'].includes(x.t.tag)) || toks.slice(m.j, v.i).some((t) => /^(pul|deneg|dengi|hujat|dokument)/.test(t.f)));
+    const refuses = (m: Mark, v: VerbMark | null) => v?.t.tense === 'nowant' || ((v?.t.act === 'want' || v?.t.act === 'need') && v.t.tense === 'no' && !elsewhere(m, v)) || r.tagAt(m.j) === 'not' && !/^(tashkari)/.test(toks[m.j].f) || (r.tagAt(m.i - 1) === 'not' && /^(krome|eksept)/.test(toks[m.i - 1].f) && r.seg(m.i - 1) === r.seg(m.i)) || /^tashkari/.test(toks[m.j]?.f ?? '') || (/^(ne|not)$/.test(toks[m.i - 1]?.f ?? '') || (/^(v|to|in)$/.test(toks[m.i - 1]?.f ?? '') && /^(ne|not)$/.test(toks[m.i - 2]?.f ?? '')));
     /** Is it the wish itself, said without a verb: «Magistr, Koreya, IT»? */
     const bare = (m: Mark, v: VerbMark | null) => !v || ((v.t.act === 'have' || v.t.act === 'lack') && KIND[m.t.tag] !== 'edu' && r.beside(m, 'test', 'cert').length > 0);
 
@@ -1291,8 +1415,20 @@ export function tell(input: string, today = tashkentToday()): Told {
       if (degrees.has(m.i)) continue;
       const fact: Fact = { at: 'goals.level', value: m.t.level };
       if (wants(v) || (!v && r.case(real) === 'to')) { if (!ofOther(real, 'level', [fact])) levelsWanted.push({ level: m.t.level, from: r.piece(real) }); }
-      else if (!v && m.t.level !== 'college' && !r.others(m.i)) unclear.push({ m: real, level: m.t.level });
+      else if ((!v || (v.t.act === 'have' && r.within(real, 'diploma').length)) && m.t.level !== 'college' && !r.others(m.i)) unclear.push({ m: real, level: m.t.level });
     }
+    // «Koreyaga perevod qilmoqchiman», «хочу перевестись»: the bachelor's goes on there. A word for it beside no wish, or with papers to translate, is none.
+    /** «Perevod qilmoqchi emasman», «не хочу переводом», «not transfer»: the opposite. */
+    const stays = (m: Mark) => {
+      const v = r.of(m);
+      const part = (k: number) => (toks[k]?.seg === toks[m.i].seg ? toks[k].f : '');
+      return v?.t.tense === 'nowant' || v?.t.tense === 'no' || [1, 2].some((n) => /^(ne|not|dont|no|bez|vithout)$/.test(part(m.i - n)) && (n === 1 || /^(to|v|na|po|a)$/.test(part(m.i - 1))))
+        || [0, 1, 2, 3].some((n) => /^emas/.test(part(m.j + n)) || /ma(yman|sman|ganman|dim)$/.test(part(m.j + n)));
+    };
+    const move = r.all('transfer').find((m) => !r.others(m.i) && !stays(m) && !r.within(m, 'diploma', 'cert', 'school', 'bank').length && !/(pul|deneg|dengi|mablag|money|hujat|dokument)/.test(toks.filter((t) => t.seg === toks[m.i].seg).map((t) => t.f).join(' '))
+      && (r.beside(m, 'country', 'uni').length > 0 || r.all('student', 'course', 'uni').length > 0)
+      && (/(mokchi|perevojus|perevedus)/.test(toks[m.i].f) || toks.some((t) => t.seg === toks[m.i].seg && /(mokchi|^hochu|^hotel|^vant|^like|^hohla|^planir|^plan|^nameren|^(kil|ot).*(sam|sak)$)/.test(t.f))));
+    if (move && !found.some((x) => x.at === 'uni.degree' && x.value !== 'bachelor') && !levelsWanted.some((x) => x.level !== 'bachelor')) { say({ at: 'goals.level', value: 'bachelor', transfer: true }, r.piece(move)); levelsWanted.length = unclear.length = 0; }
     const level = new Set(levelsWanted.map((x) => x.level));
     if (level.size === 1) say({ at: 'goals.level', value: levelsWanted[0].level }, levelsWanted[0].from);
     else if (level.size > 1) ask('level', 'two', r.piece(...levelsWanted.map((x) => toks.findIndex((t) => t.start === x.from.start))), { options: [...level].map((value) => ({ at: 'goals.level' as const, value })) });
@@ -1309,10 +1445,60 @@ export function tell(input: string, today = tashkentToday()): Told {
       const [a, b] = [Math.min(c.i, m.i), Math.max(c.j, m.j)];
       return /^(ne|not|nikogda)$/.test(toks[a - 1]?.f ?? '') || (/^(a|an|yavlyayus)$/.test(toks[a - 1]?.f ?? '') && /^(ne|not)$/.test(toks[a - 2]?.f ?? '')) || /^(emas|bolmagan)/.test(toks[b]?.f ?? '') || /^(ne|not)$/.test(toks[c.i - 1]?.f ?? '');
     };
+    /** «Uzbek citizen», «узбекский паспорт», «o'zbek pasportim»: a country said by its people. */
+    const people = (c: Mark) => [toks[c.i - 1], toks[c.j]].map((t) => (t && t.seg === toks[c.i].seg ? PEOPLE.find(([, word]) => word.test(t.f))?.[0] : undefined)).find(Boolean);
+    const isPassport = (c: Mark) => /^pasport/.test(toks[c.i].f);
+    /** «Koreya fuqarosiga uylanganman», «замуж за гражданина Кореи», «Koreya fuqarosi bo'lgan ammam»: that is somebody else. */
+    const ofSpouse = (c: Mark) => {
+      const f = toks[c.j - 1].f;
+      if (isPassport(c) || /man$/.test(f) || /(lig|lik|stv|ship)/.test(f)) return false;
+      const part = (k: number) => (toks[k]?.seg === toks[c.i].seg ? toks[k].f : '');
+      const near = [part(c.i - 1), part(c.i - 2)];
+      if (/^bilan/.test(part(c.j)) || /^(za|s|so|vith)$/.test(near[0]) || (near[0] === 'na' && /^jenat/.test(near[1])) || (/^(a|an)$/.test(near[0]) && /^(to|vith|mary|marying)$/.test(near[1])) || /^(mary|marying)$/.test(near[0])) return true;
+      if (/^(turmush|uylan|nikoh|oila)/.test(part(c.j)) && /ga$/.test(f)) return true;
+      const k = /^(bolgan|bulgan)$/.test(part(c.j)) ? c.j + 1 : c.j;
+      return r.tagAt(k) === 'other' && !!part(k);
+    };
+    /**
+     * Whose passport it is: «O'zbekiston pasporti», «паспорт Узбекистана». «Passport tayyor Koreyaga ketmoqchiman» names where
+     * they want to go, and «Koreya pasporti kuchli ekan» only talks about one.
+     */
+    const issues = (m: Mark, c: Mark) => {
+      const v = r.of(m);
+      if (r.case(m) === 'to' && !(toks[m.i - 1]?.f === 'v' && !isPassport(c))) return false;
+      if (!isPassport(c)) return true;
+      const between = toks.slice(Math.min(m.j, c.j), Math.max(m.i, c.i));
+      if (r.case(m) === 'in' || between.length > 1 || /^(kuchli|zor|yahshi|ekan|kerak|silniy|strong)/.test(toks[Math.max(m.j, c.j)]?.f ?? '')) return false;
+      return !(m.i < c.i && !/i|m/.test(c.rest) && toks[c.j - 1].f === 'pasport' && wants(v) && new Set(r.all('country').map((x) => x.t.country)).size === 1);
+    };
+    for (const c of r.all('citizen')) {
+      const country = people(c);
+      if (!country || denied(c) || ofSpouse(c) || r.of(c)?.t.act === 'lack') continue;
+      const fact: Fact = { at: 'extra.citizenship', value: country };
+      if (!ofOther(c, 'citizenship', [fact])) say(fact, r.piece(c));
+    }
+    /** «Хочу стать гражданином Германии», «Koreya fuqaroligini olmoqchiman»: what they want to be, they are not. */
+    const becoming = (c: Mark, m: Mark) => {
+      const ahead = [toks[Math.min(c.i, m.i) - 1], toks[Math.min(c.i, m.i) - 2]].filter((t) => t?.sent === toks[c.i].sent).map((t) => t.f);
+      const own = /(ligi|lik|stvo|ship)/.test(toks[c.i].f);
+      return ahead.some((f) => /^(stat|stanu|stanovit|poluchit|priobresti|bekome|be|get|obtain)$/.test(f) || (own && /^(hochu|vant)$/.test(f)))
+        || (!/man$/.test(toks[c.j - 1].f) && /^(bol|bul|ol)(mok|ish|sam|aman|gim)/.test(toks[Math.max(c.j, m.j)]?.f ?? ''));
+    };
+    /** Countries only named beside other things: one question for all of them. */
+    const which = (m: Mark, fact: Fact) => {
+      const was = asks.find((x) => x.question === 'countries' && x.why === 'sure');
+      if (!was) ask('countries', 'sure', r.piece(m), { options: [fact] });
+      else if (!was.options.some((x) => x.value === fact.value)) was.options.push(fact);
+    };
     for (const m of r.all('country')) {
       const { country } = m.t;
-      const citizen = r.within(m, 'citizen')[0];
-      const v = r.wish(m);
+      const beside = r.within(m, 'citizen').filter((c) => !people(c)).find((c) => { const near = (x: Mark) => Math.min(Math.abs(x.i - c.j), Math.abs(c.i - x.j)) + ((x.i < c.i) === /^fukaro/.test(toks[c.i].f) ? 0 : 0.5); return !r.within(m, 'country').some((x) => near(x) < near(m)); });
+      if (beside && Math.abs(beside.i - m.i) <= 3 && ofSpouse(beside)) continue;
+      const citizen = beside && issues(m, beside) ? beside : undefined;
+      let v = r.wish(m);
+      // «Koreyaga pasport chiqardim ketmoqchiman»: the passport is made, and the wish is behind it.
+      if (beside && !citizen && v?.t.act === 'get' && v.t.tense === 'past') v = r.verbs.find((x) => x.i > m.i && toks[x.i].sent === toks[m.i].sent && wants(x)) ?? v;
+      if (elsewhere(m, v)) v = null;
       // «Не гражданин Казахстана, а Узбекистана»: not the first, and the second only most likely.
       if (citizen && Math.abs(citizen.i - m.i) <= 3 && denied(citizen, m)) continue;
       const other = !citizen && r.all('citizen').find((x) => x.i < m.i && toks[x.i].sent === toks[m.i].sent && r.seg(m.i) - r.seg(x.i) >= 1 && r.seg(m.i) - r.seg(x.i) <= 2 && denied(x));
@@ -1322,19 +1508,27 @@ export function tell(input: string, today = tashkentToday()): Told {
       if (citizen && Math.abs(citizen.i - m.i) <= 3) {
         const fact: Fact = { at: 'extra.citizenship', value: country };
         if (ofOther(m, 'citizenship', [fact])) continue;
-        if (!v || v.t.act === 'have' || v.t.act === 'live' || v.t.act === 'lack') { if (v?.t.act !== 'lack' && !refuses(m, null)) say(fact, r.piece(m, citizen)); continue; }
-        if (v.t.tense === 'want') continue;
+        if (v?.t.act !== 'lack' && !refuses(m, null) && !becoming(citizen, m)) say(fact, r.piece(m, citizen));
+        continue;
       }
+      // «O'zbekistonlikman».
+      // «Italiyalik do'stim», «koreyalik o'qituvchi» are other people.
+      const [next, ahead] = [toks[m.j]?.seg === toks[m.i].seg ? toks[m.j] : undefined, r.tagAt(m.i - 1)];
+      if (m.rest === 'lik' && next && ahead !== 'me' && !/man$/.test(next.f)) continue;
+      if (/^lik(man)?$/.test(m.rest) && !r.others(m.i)) { ask('citizenship', 'sure', r.piece(m), { options: [{ at: 'extra.citizenship', value: country }] }); continue; }
       // Sent back or come back from there: no word about a passport.
       if (kase === 'from' && toks.some((t) => t.seg === toks[m.i].seg && /^(deport|kayt|haydal|chikaril|vernul|vozvra|return|vidvor|vislal|back|expel)/.test(t.f))) continue;
       if (kase === 'from') { if (!r.others(m.i) && !(v && ['finish', 'get', 'study'].includes(v.t.act) && !/danman$/.test(toks[m.j - 1].f))) ask('citizenship', 'sure', r.piece(m), { options: [{ at: 'extra.citizenship', value: country }] }); continue; }
       if (country === 'UZ' || refuses(m, v)) continue;
       const fact: Fact = { at: 'goals.countries', value: country };
       // A country alone in a longer sentence is only talked about: «Koreyada ob-havo qanday».
-      const talk = bare(m, v) && kase !== 'to' && toks.filter((t) => t.sent === toks[m.i].sent).length > 3 && !r.marks.some((x) => x.t.tag !== 'country' && KIND[x.t.tag] && toks[x.i].sent === toks[m.i].sent);
-      if (talk) { if (r.marks.some((x) => x.t.tag !== 'country' && KIND[x.t.tag])) ask('countries', 'sure', r.piece(m), { options: [fact] }); continue; }
-      if (wants(v) || bare(m, v) || (v?.t.act === 'need')) { if (!ofOther(m, 'countries', [fact])) say(fact, r.piece(m)); }
-      else if (v && ((v.t.act === 'study' && v.t.tense === 'pres' && /iyman$/.test(toks[v.j - 1].f)) || (v.t.act === 'finish' && r.case(m) === 'to') || (v.t.act === 'have' && kase === 'to'))) { if (!r.others(m.i)) ask('countries', 'sure', r.piece(m), { options: [fact] }); }
+      const talk = bare(m, v) && kase !== 'to' && toks.filter((t) => t.sent === toks[m.i].sent).length > 3 && !r.marks.some((x) => x !== m && KIND[x.t.tag] && toks[x.i].sent === toks[m.i].sent);
+      if (talk) { if (r.marks.some((x) => x.t.tag !== 'country' && KIND[x.t.tag])) which(m, fact); continue; }
+      // «Sinfdoshim aytishicha Italiyada kontrakt arzon»: talked about, and perhaps the wish.
+      if (!wants(r.of(m)) && r.beside(m, 'other').some((x) => x.i < m.i && SAYS.test(toks[x.j]?.f ?? ''))) { which(m, fact); continue; }
+      if (wants(v) || bare(m, v) || (v?.t.act === 'need' && v.t.tense !== 'no')) { if (!ofOther(m, 'countries', [fact])) say(fact, r.piece(m)); }
+      else if (v && ((v.t.act === 'study' && v.t.tense === 'pres' && /iyman$/.test(toks[v.j - 1].f)) || (v.t.act === 'finish' && r.case(m) === 'to') || (v.t.act === 'have' && kase === 'to'))) { if (!r.others(m.i)) which(m, fact); }
+      else if (v && !kase && ['finish', 'have', 'lack', 'get'].includes(v.t.act) && !r.others(m.i)) which(m, fact);
     }
     for (const m of r.all('any')) {
       const near = [...toks.slice(Math.max(0, m.i - 4), m.i), ...toks.slice(m.j, m.j + 4)].filter((t) => t.sent === toks[m.i].sent).map((t) => t.f).join(' ') + toks.slice(m.i, m.j).map((t) => t.f).join(' ');
@@ -1426,10 +1620,13 @@ export function tell(input: string, today = tashkentToday()): Told {
     const known = new Set(found.map((x) => question[x.at]).filter(Boolean));
     const has = (at: Fact['at']) => found.some((x) => x.at === at);
     const open = asks.filter((a) => {
+      // «IELTS ustoziman, IELTS 8 bor»: the score is told.
+      if (a.why === 'score' && found.some((x) => x.at === 'certs' && x.value.test === a.test)) return false;
       if (a.why === 'two' || a.why === 'whose') return true;
       if (a.question === 'level' || a.question === 'citizenship' || a.question === 'grant' || a.question === 'term' || a.question === 'birth') return !known.has(a.question);
       if (a.question === 'savings' && a.options.length === 2) return !(known.has('savings') && known.has('budget'));
-      if (a.question === 'countries') return !a.options.every((o) => found.some((x) => x.at === o.at && x.value === o.value));
+      if (a.question === 'countries') a.options = a.options.filter((o) => !found.some((x) => x.at === o.at && x.value === o.value));
+      if (a.question === 'countries') return a.options.length > 0;
       if (a.question === 'fields') return !found.some((x) => x.at === 'goals.fields' && a.options.some((o) => o.value === x.value));
       if (a.question === 'education' && a.why === 'which_degree') return !(has('uni.degree') && !found.find((x) => x.at === 'uni.degree')!.implied);
       if (a.question === 'levels') return !found.some((x) => x.at === 'extra.levels' && x.value.lang === a.lang) && !found.some((x) => x.at === 'certs' && TESTS[x.value.test].lang === a.lang);
@@ -1461,7 +1658,10 @@ export function withFacts(facts: readonly Fact[], base: Profile): Profile {
     else if (x.at === 'goals.countries' || x.at === 'goals.fields' || x.at === 'goals.teach') { lists[key].push(x.value); put(part, key, lists[key]); }
     else if (x.at === 'extra.levels') { levels[x.value.lang] = x.value.level; put(part, key, levels); }
     else if (x.at === 'extra.unsure') { if (!unsure.includes(x.value)) unsure.push(x.value); put(part, key, unsure); }
-    else put(part, key, x.value);
+    else {
+      put(part, key, x.value);
+      if (x.at === 'goals.level') put(part, 'transfer', x.transfer === true);
+    }
   }
   // The same as `tell` concludes, for an answer given by a press: a finished university is a bachelor's at the least,
   // and school lies behind whoever has been at one.

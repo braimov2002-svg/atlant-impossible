@@ -1212,6 +1212,7 @@
         {
           "kind": "moi",
           "language": "en",
+          "only": true,
           "note": {
             "en": "If your bachelor's already asked for English at this level. They decide in each case.",
             "uz": "Agar bakalavriatingiz shu darajadagi ingliz tilini talab qilgan bo'lsa. Har bir holatda o'zlari hal qiladi.",
@@ -1545,6 +1546,7 @@
         {
           "kind": "moi",
           "language": "en",
+          "only": true,
           "note": {
             "en": "If your bachelor's already asked for English at this level. They decide in each case.",
             "uz": "Agar bakalavriatingiz shu darajadagi ingliz tilini talab qilgan bo'lsa. Har bir holatda o'zlari hal qiladi.",
@@ -1878,6 +1880,7 @@
         {
           "kind": "moi",
           "language": "en",
+          "only": true,
           "note": {
             "en": "If your bachelor's already asked for English at this level. They decide in each case.",
             "uz": "Agar bakalavriatingiz shu darajadagi ingliz tilini talab qilgan bo'lsa. Har bir holatda o'zlari hal qiladi.",
@@ -2419,6 +2422,7 @@
         {
           "kind": "moi",
           "language": "en",
+          "only": true,
           "note": {
             "en": "If your bachelor's already asked for English at this level. They decide in each case.",
             "uz": "Agar bakalavriatingiz shu darajadagi ingliz tilini talab qilgan bo'lsa. Har bir holatda o'zlari hal qiladi.",

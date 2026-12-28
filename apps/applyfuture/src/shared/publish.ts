@@ -206,7 +206,7 @@ export function briefOf(u: University): University {
     });
   const terms = (t: Partial<Terms> & Pick<Program, 'unlisted'>): Partial<Terms> =>
     Object.fromEntries(Object.entries({
-      intakes: t.intakes && bare(t.intakes), needs: t.needs && bare(t.needs, (x) => x.kind === 'other' || x.kind === 'work' || (x.kind === 'interview' && !x.soft && x.value?.place === 'onsite')),
+      intakes: t.intakes && bare(t.intakes), needs: t.needs && bare(t.needs, (x) => x.kind === 'other' || x.kind === 'work' || (x.kind === 'interview' && (!!x.soft || x.value?.place === 'onsite'))),
       routes: t.routes && bare(t.routes, (x) => (!!x.test && !!TESTS[x.test].course) || !!x.only || x.place === 'onsite' || x.kind === 'none'),
       fees: t.fees && bare(t.fees), grants: t.grants && bare(t.grants), docs: t.docs && bare(t.docs), unlisted: t.unlisted && bare(t.unlisted),
     }).filter(([, v]) => v));

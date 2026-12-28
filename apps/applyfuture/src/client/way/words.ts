@@ -7,7 +7,7 @@ import type { CatalogUniversity } from '../../shared/types';
 import { useFmt, useT } from '../context';
 import { answers, asked } from '../i18n/answers';
 import { way } from '../i18n/way';
-import { small, useSay } from '../say';
+import { isUnseen, looksLow, small, useSay } from '../say';
 import type { Chip } from './facts';
 
 /** The name of one piece of what somebody told. */
@@ -147,7 +147,21 @@ export function useStandText() {
     return c ? t(c.why === 'cert_day_untold' ? 'r_day' : 'r_parts', { x: say.f.test(c.cert!.test) }) : small(name(x));
   });
   /** What the page does not say of this start. */
-  const unsaid = (r: UniversityWay['best'], u: CatalogUniversity) => list(r.unsaid.map((c) => small(say.need({ ...c, need: undefined, most: undefined, route: undefined }, r.found, u.country))));
+  const silent = (all: Check[], r: UniversityWay['best'], u: CatalogUniversity) => list(all.map((c) => small(say.need({ ...c, need: undefined, most: undefined, route: undefined }, r.found, u.country))));
+  const join = (all: (string | undefined | 0)[]) => all.filter(Boolean).join('. ') || undefined;
+  /**
+   * What only the institution can settle, each thing for what it is: days that nobody has compared yet, what the page does not
+   * say, and what it does say but nobody can work out for this person, such as an average on another scale.
+   */
+  const unsettled = (r: UniversityWay['best'], u: CatalogUniversity) => {
+    const [days, near, rest] = [r.unsaid.filter(isUnseen), r.unsaid.filter((c) => c.why === 'near'), r.unsaid.filter((c) => !isUnseen(c) && c.why !== 'near')];
+    const ask = near.filter((c) => !looksLow(c) && !c.later);
+    return {
+      near: join([...near.filter(looksLow).map(() => t('r_low')), ask.length && t('r_ask', { list: list(ask.map(say.question)) }), ...near.filter((c) => c.later).map((c) => t('r_later', { x: say.money(c) }))]),
+      rest: [rest.length ? t('r_unsaid', { list: silent(rest, r, u) }) : '', days.length ? say.f.upper(say.brief(days[0])) : ''].filter(Boolean),
+      n: days.length + rest.length,
+    };
+  };
   return ({ best: r, university: u }: UniversityWay): Stand => {
     const loose = r.asks.length + r.reads.length + r.unsaid.length;
     const note = r.remark ? t('r_note', { x: say.f.text(r.remark) }) : undefined;
@@ -160,10 +174,15 @@ export function useStandText() {
       case 'answers': return { text: r.asks.length ? t('r_answers', { list: list(open(r)) }) : t('r_reads'), also: r.asks.length ? r.reads.length : 0, note, instead };
       case 'waiting': {
         const [wait] = r.waits;
-        const asks = r.asks.length ? t('r_answers', { list: list(open(r)) }) : undefined;
-        if (!wait) return { text: t('r_unsaid', { list: unsaid(r, u) }), also: r.reads.length, asks, note, instead };
+        const asks = r.asks.length ? t('r_answers', { list: list(open(r)) }) : r.reads.length ? t('r_reads') : undefined;
+        const reads = r.asks.length ? r.reads.length : 0;
+        const { near, rest, n } = unsettled(r, u);
+        if (!wait) {
+          const [text = '', ...more] = [near, ...rest].filter(Boolean);
+          return { text, also: reads, asks: join([...more, asks]), note, instead };
+        }
         const act = say.act(wait, u);
-        return { text: wait.day ? act.text.replace(/\.$/, '') : act.title, also: r.reads.length + r.unsaid.length, asks, note, instead };
+        return { text: wait.day ? act.text.replace(/\.$/, '') : act.title, also: reads + n, asks: join([near, asks]), note, instead };
       }
       case 'step': case 'more': return { text: r.lacks.slice(0, 3).map((s, i) => (i ? small(todo(s, u, r.exam)) : todo(s, u, r.exam))).join('; '), also: loose + r.waits.length + Math.max(0, r.lacks.length - 3), note: r.lacks.some((s) => s.checks[0]?.key === 'language') ? undefined : note };
       case 'no': return { text: list(r.never.map((c, i) => (i ? small(say.need(c, r.found, u.country)) : say.need(c, r.found, u.country)))), also: 0 };

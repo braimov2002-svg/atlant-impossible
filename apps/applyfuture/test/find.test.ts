@@ -67,7 +67,8 @@ describe('nobody comes back with nothing', () => {
     const { groups } = results(all, wish);
     expect([groups.a.length, groups.b.length]).toEqual([0, 0]);
     const list = relax(all, wish);
-    expect(list[0]).toMatchObject({ key: 'price', a: 2, b: 1 });
+    // The third asks for Korean, of which nothing was said: a question, not something missing.
+    expect(list[0]).toMatchObject({ key: 'price', a: 2, b: 0, c: 1 });
     // The numbers are those one gets when the filter is really taken off.
     for (const r of list) {
       const off = results(all, { ...wish, [r.key]: NO_FILTER[r.key] }).groups;

@@ -1262,6 +1262,7 @@
         },
         {
           "kind": "other",
+          "group": "transfer",
           "term": "2027-03",
           "note": {
             "en": "You have finished 2 years (4 semesters) at a university with 65 credits, or graduate from a college of 2 or 3 years. Where the credits are counted in another way, half of those needed for the diploma are enough.",

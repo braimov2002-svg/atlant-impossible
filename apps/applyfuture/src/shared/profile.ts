@@ -92,6 +92,8 @@ export interface Goals {
   budget: number | null;
   /** Wanted start, 'YYYY-MM'. */
   term: string;
+  /** The bachelor's begun at home is to go on there: only with the level bachelor. */
+  transfer?: true;
 }
 /** 0 – not at all, 1 – A1 … 6 – C2. */
 export type SelfLevel = 0 | 1 | 2 | 3 | 4 | 5 | 6;
@@ -241,6 +243,7 @@ const cleanGoals = (r: Raw): Goals => ({
   teach: some<TeachLang>(r.teach, TEACH_LANGS),
   budget: num(r.budget) !== null && num(r.budget)! >= 0 ? num(r.budget) : null,
   term: /^20\d\d-(0[1-9]|1[0-2])$/.test(txt(r.term)) ? txt(r.term) : '',
+  ...(r.transfer === true && r.level === 'bachelor' ? { transfer: true as const } : {}),
 });
 
 /** 0 or more, with an end to it; null for anything else. */

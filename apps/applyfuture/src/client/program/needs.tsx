@@ -23,9 +23,9 @@ export function Needs({ x, profile, blank, staff }: { x: Found; profile: Profile
   const say = useSay();
   const { f } = say;
   const u = x.university;
-  // An interview that is a must stands in the list above.
-  const told = x.program.needs.filter((n): n is Told => (TOLD as readonly string[]).includes(n.kind) && (n.kind !== 'interview' || !!n.soft));
-  const name = (n: Told) => (!n.value ? t(n.kind) : n.kind === 'women' ? t('women_yes') : n.kind === 'interview' && n.value.form === 'exam' ? t('exam_maybe') : t(`${n.kind}_${n.soft ? 'maybe' : 'yes'}`));
+  // An interview stands in the list above, one that is only possible too; here only that the page may want one and nobody knows.
+  const told = x.program.needs.filter((n): n is Told => (TOLD as readonly string[]).includes(n.kind) && (n.kind !== 'interview' || (!!n.soft && !n.value)));
+  const name = (n: Told) => (!n.value || n.kind === 'interview' ? t(n.kind) : n.kind === 'women' ? t('women_yes') : t(n.soft ? 'contest_maybe' : 'contest_yes'));
   // Whose terms are these? Nobody's yet, as long as nobody has said where they are from.
   const others = profile.extra.citizenship ? [] : (Object.keys(x.base.only ?? {}) as Country[]);
   // What this intake asks for is not all published: the page says so once, and every line which intake it is of.

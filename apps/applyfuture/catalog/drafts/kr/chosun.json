@@ -504,7 +504,9 @@
     "law",
     "science",
     "engineering",
-    "it"
+    "it",
+    "architecture",
+    "media"
    ],
    "majors": [
     "Korean Language and Literature",
@@ -1419,7 +1421,9 @@
     "science",
     "engineering",
     "it",
-    "health"
+    "health",
+    "architecture",
+    "media"
    ],
    "majors": [
     "Law",
@@ -1995,7 +1999,9 @@
     "science",
     "engineering",
     "it",
-    "health"
+    "health",
+    "architecture",
+    "media"
    ],
    "majors": [
     "Law",
@@ -3062,7 +3068,8 @@
    ],
    "fields": [
     "design",
-    "sport"
+    "sport",
+    "media"
    ],
    "majors": [
     "Art",

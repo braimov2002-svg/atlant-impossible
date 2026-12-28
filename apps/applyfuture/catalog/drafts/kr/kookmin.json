@@ -40,13 +40,6 @@
    "language": "ko",
    "seen_at": "2026-12-22"
   },
-  "notice-plan": {
-   "url": "https://iat.kookmin.ac.kr/admission/community/notice/673",
-   "title": "Notice of 22 December 2026: plan of the extra graduate round for spring 2027 (opens by its address, not yet in the public list)",
-   "kind": "official",
-   "language": "ko",
-   "seen_at": "2026-12-22"
-  },
   "notice-grad": {
    "url": "https://iat.kookmin.ac.kr/admission/community/notice/672",
    "title": "Notice of 21 December 2026: graduate school, second round for spring 2027 (opens by its address, not yet in the public list)",
@@ -1272,12 +1265,12 @@
      "result_on": "2027-01-27",
      "term": "2027-03",
      "note": {
-      "en": "An extra round, only in some departments: on 22 December their list was not out and the days could still change, so call +82-2-910-5838 before you send documents. It closes at 16:00 in Korea, 12:00 in Tashkent, and by then the originals must have arrived in Seoul too. Classes begin on 2 March 2027 (notice of 9 December 2026).",
-      "uz": "Qo'shimcha bosqich, faqat ayrim kafedralarda: 22-dekabrda ularning ro'yxati hali chiqmagan, sanalar ham o'zgarishi mumkin edi, shuning uchun hujjat yuborishdan oldin +82-2-910-5838 ga qo'ng'iroq qiling. Koreya vaqti bilan 16:00 da, Toshkentda 12:00 da yopiladi, hujjatlarning asli ham shu vaqtgacha Seulga yetib borgan bo'lishi kerak. Darslar 2027-yil 2-martda boshlanadi (2026-yil 9-dekabrdagi e'lon).",
-      "ru": "Дополнительный тур, только на некоторых кафедрах: на 22 декабря их список ещё не вышел, а даты могли измениться, поэтому до отправки документов позвоните +82-2-910-5838. Закрывается в 16:00 по Корее, в 12:00 по Ташкенту, к этому времени в Сеул должны прийти и оригиналы. Занятия начинаются 2 марта 2027 года (объявление от 9 декабря 2026 года)."
+      "en": "A second round, only in some departments: the list is in the guide attached to the notice of 21 December. It opens at 10:00 on 28 December and closes at 16:00 on 8 January in Korea, 12:00 in Tashkent, and by then the originals must have arrived in Seoul too. The interview or practical test is on 19 January 2027, the result is planned for 27 January. Classes begin on 2 March 2027 (notice of 9 December 2026).",
+      "uz": "Ikkinchi bosqich, faqat ayrim kafedralarda: ro'yxat 21-dekabrdagi e'longa ilova qilingan qo'llanmada. Koreya vaqti bilan 28-dekabr soat 10:00 da ochiladi, 8-yanvar soat 16:00 da, Toshkentda 12:00 da yopiladi, hujjatlarning asli ham shu vaqtgacha Seulga yetib borgan bo'lishi kerak. Suhbat yoki amaliy imtihon 2027-yil 19-yanvarda, natija 27-yanvarga rejalashtirilgan. Darslar 2027-yil 2-martda boshlanadi (2026-yil 9-dekabrdagi e'lon).",
+      "ru": "Второй тур, только на некоторых кафедрах: их список в правилах приёма, приложенных к объявлению от 21 декабря. Открывается 28 декабря в 10:00 и закрывается 8 января в 16:00 по Корее, в 12:00 по Ташкенту, к этому времени в Сеул должны прийти и оригиналы. Собеседование или практический экзамен 19 января 2027 года, результат планируют объявить 27 января. Занятия начинаются 2 марта 2027 года (объявление от 9 декабря 2026 года)."
      },
-     "source": "notice-plan",
-     "quote": "원서 접수 … 2026. 12. 28. ~ 2027. 01. 08. … 온라인 접수만 가능 (마감일 16:00까지) … 합격 발표 … 2027. 01. 27. … ※ 상기 일정은 예정 사항으로, 추후 변경될 수 있습니다. … 동일한 마감 기한 내에 모든 원본 제출 서류가 대학원에 도착하도록 [English: applications 28 December 2026 – 8 January 2027, online only, until 16:00 on the last day; results 27 January 2027; the days are planned and may change; all original papers must reach the graduate school within the same time]"
+     "source": "notice-grad",
+     "quote": "2차 모집을 요청한 학과에 한함. 모집단위는 첨부 모집요강을 참고해 주시기 바랍니다. … 온라인 원서접수 및 서류 업로드 … 2026년 12월 28일(월) 10:00 ~ 2027년 1월 8일(금) 16:00 … 지원자 원본 서류 제출 … 2026년 12월 28일(월) 10:00 ~ 2027년 1월 8일(금) 16:00까지 … 국제교류팀 도착 기준 … 합격자 발표 … 2027년 1월 27일(수) 14:00 (예정) [English: only departments that asked for a second round, see the guide attached; online application and upload, and the originals, 28 December 2026 10:00 – 8 January 2027 16:00, by the day they arrive at the international office; results planned for 27 January 2027, 14:00]"
     },
     {
      "term": "2027-09",
@@ -1323,6 +1316,17 @@
      },
      "source": "graduate",
      "quote": "평가방법 … 실기 및 작품집 평가 … 건축, 도예, 금속공예, 커뮤니케이션디자인 … 70 … 영상·콘텐츠디자인, 공간디자인, 패션, 모빌리티디자인 … 50 … 미술 … 음악 … 80 … 공연영상 … 30 [English: how applicants are judged, weight of the practical test and portfolio: architecture, ceramics, metal craft, communication design 70; video and contents design, space design, fashion, mobility design 50; fine art 50 to 70; music 80; performing arts 30 of 100]"
+    },
+    {
+     "kind": "other",
+     "term": "2027-03",
+     "note": {
+      "en": "Your department takes part in the second round for March 2027: the list is in the guide attached to the notice of 21 December 2026.",
+      "uz": "Tanlagan kafedrangiz 2027-yil mart uchun ikkinchi bosqichda qatnashadi: ro'yxat 2026-yil 21-dekabrdagi e'longa ilova qilingan qo'llanmada.",
+      "ru": "Ваша кафедра участвует во втором туре на март 2027 года: список в правилах приёма, приложенных к объявлению от 21 декабря 2026 года."
+     },
+     "source": "notice-grad",
+     "quote": "모집학과 … 2차 모집을 요청한 학과에 한함. 모집단위는 첨부 모집요강을 참고해 주시기 바랍니다. [English: departments: only those that asked for a second round; for the list see the guide attached]"
     },
     {
      "kind": "funds",
@@ -1682,12 +1686,12 @@
      "result_on": "2027-01-27",
      "term": "2027-03",
      "note": {
-      "en": "An extra round, only in some departments: on 22 December their list was not out and the days could still change, so call +82-2-910-5838 before you send documents. It closes at 16:00 in Korea, 12:00 in Tashkent, and by then the originals must have arrived in Seoul too. Classes begin on 2 March 2027 (notice of 9 December 2026).",
-      "uz": "Qo'shimcha bosqich, faqat ayrim kafedralarda: 22-dekabrda ularning ro'yxati hali chiqmagan, sanalar ham o'zgarishi mumkin edi, shuning uchun hujjat yuborishdan oldin +82-2-910-5838 ga qo'ng'iroq qiling. Koreya vaqti bilan 16:00 da, Toshkentda 12:00 da yopiladi, hujjatlarning asli ham shu vaqtgacha Seulga yetib borgan bo'lishi kerak. Darslar 2027-yil 2-martda boshlanadi (2026-yil 9-dekabrdagi e'lon).",
-      "ru": "Дополнительный тур, только на некоторых кафедрах: на 22 декабря их список ещё не вышел, а даты могли измениться, поэтому до отправки документов позвоните +82-2-910-5838. Закрывается в 16:00 по Корее, в 12:00 по Ташкенту, к этому времени в Сеул должны прийти и оригиналы. Занятия начинаются 2 марта 2027 года (объявление от 9 декабря 2026 года)."
+      "en": "A second round, only in some departments: the list is in the guide attached to the notice of 21 December. It opens at 10:00 on 28 December and closes at 16:00 on 8 January in Korea, 12:00 in Tashkent, and by then the originals must have arrived in Seoul too. The interview or practical test is on 19 January 2027, the result is planned for 27 January. Classes begin on 2 March 2027 (notice of 9 December 2026).",
+      "uz": "Ikkinchi bosqich, faqat ayrim kafedralarda: ro'yxat 21-dekabrdagi e'longa ilova qilingan qo'llanmada. Koreya vaqti bilan 28-dekabr soat 10:00 da ochiladi, 8-yanvar soat 16:00 da, Toshkentda 12:00 da yopiladi, hujjatlarning asli ham shu vaqtgacha Seulga yetib borgan bo'lishi kerak. Suhbat yoki amaliy imtihon 2027-yil 19-yanvarda, natija 27-yanvarga rejalashtirilgan. Darslar 2027-yil 2-martda boshlanadi (2026-yil 9-dekabrdagi e'lon).",
+      "ru": "Второй тур, только на некоторых кафедрах: их список в правилах приёма, приложенных к объявлению от 21 декабря. Открывается 28 декабря в 10:00 и закрывается 8 января в 16:00 по Корее, в 12:00 по Ташкенту, к этому времени в Сеул должны прийти и оригиналы. Собеседование или практический экзамен 19 января 2027 года, результат планируют объявить 27 января. Занятия начинаются 2 марта 2027 года (объявление от 9 декабря 2026 года)."
      },
-     "source": "notice-plan",
-     "quote": "원서 접수 … 2026. 12. 28. ~ 2027. 01. 08. … 온라인 접수만 가능 (마감일 16:00까지) … 합격 발표 … 2027. 01. 27. … ※ 상기 일정은 예정 사항으로, 추후 변경될 수 있습니다. … 동일한 마감 기한 내에 모든 원본 제출 서류가 대학원에 도착하도록 [English: applications 28 December 2026 – 8 January 2027, online only, until 16:00 on the last day; results 27 January 2027; the days are planned and may change; all original papers must reach the graduate school within the same time]"
+     "source": "notice-grad",
+     "quote": "2차 모집을 요청한 학과에 한함. 모집단위는 첨부 모집요강을 참고해 주시기 바랍니다. … 온라인 원서접수 및 서류 업로드 … 2026년 12월 28일(월) 10:00 ~ 2027년 1월 8일(금) 16:00 … 지원자 원본 서류 제출 … 2026년 12월 28일(월) 10:00 ~ 2027년 1월 8일(금) 16:00까지 … 국제교류팀 도착 기준 … 합격자 발표 … 2027년 1월 27일(수) 14:00 (예정) [English: only departments that asked for a second round, see the guide attached; online application and upload, and the originals, 28 December 2026 10:00 – 8 January 2027 16:00, by the day they arrive at the international office; results planned for 27 January 2027, 14:00]"
     },
     {
      "term": "2027-09",
@@ -1738,6 +1742,17 @@
      },
      "source": "graduate",
      "quote": "평가방법 … 실기 및 작품집 평가 … 건축, 도예, 금속공예, 커뮤니케이션디자인 … 70 … 영상·콘텐츠디자인, 공간디자인, 패션, 모빌리티디자인 … 50 … 미술 … 음악 … 80 … 공연영상 … 30 [English: how applicants are judged, weight of the practical test and portfolio: architecture, ceramics, metal craft, communication design 70; video and contents design, space design, fashion, mobility design 50; fine art 50 to 70; music 80; performing arts 30 of 100]"
+    },
+    {
+     "kind": "other",
+     "term": "2027-03",
+     "note": {
+      "en": "Your department takes part in the second round for March 2027: the list is in the guide attached to the notice of 21 December 2026.",
+      "uz": "Tanlagan kafedrangiz 2027-yil mart uchun ikkinchi bosqichda qatnashadi: ro'yxat 2026-yil 21-dekabrdagi e'longa ilova qilingan qo'llanmada.",
+      "ru": "Ваша кафедра участвует во втором туре на март 2027 года: список в правилах приёма, приложенных к объявлению от 21 декабря 2026 года."
+     },
+     "source": "notice-grad",
+     "quote": "모집학과 … 2차 모집을 요청한 학과에 한함. 모집단위는 첨부 모집요강을 참고해 주시기 바랍니다. [English: departments: only those that asked for a second round; for the list see the guide attached]"
     },
     {
      "kind": "funds",

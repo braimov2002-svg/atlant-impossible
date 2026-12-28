@@ -2,10 +2,10 @@
 // something is still in the way, the steps that lead there. It only sorts what judge.ts says and never says more. What is
 // missing, what the person has not told yet, what the official page does not say and what only waits for a day are
 // four different things here, and none of them is ever taken for a yes.
-import { needOf } from './catalog.ts';
+import { isMarked, needOf, type Route } from './catalog.ts';
 import { serverNow } from './dates.ts';
 import { findAll, results, wishesOf, type Found } from './find.ts';
-import type { Check, Step } from './judge.ts';
+import { apart, knows, takesOwn, type Check, type Step } from './judge.ts';
 import { LEVELS, TESTS, type DocType, type Level, type TeachLang, type Text3 } from './names.ts';
 import type { Profile, Question } from './profile.ts';
 import { placeOf } from './ranking.ts';
@@ -26,6 +26,12 @@ export type WayGroup = (typeof WAY_GROUPS)[number];
 export interface Reading {
   /** A master's or a doctorate in the field they have studied. */
   own?: true;
+  /** Every subject of it is one they want, not only some. */
+  fits?: true;
+  /** Taught only in languages they have said they do not know. */
+  deaf?: true;
+  /** It takes those who come from another university: `wanted` where that is what they are after. */
+  transfer?: 'wanted' | 'other';
   found: Found;
   group: WayGroup;
   /** Questions of the questionnaire this person has not answered yet. */
@@ -73,6 +79,8 @@ export interface Way {
   programs: number;
   /** … and of how many of them it is known only what they asked for the last time: this start may want something else. */
   last: number;
+  /** It goes through the preparatory year for those whose school certificate gives no direct entry; whether theirs does, only the official database can say. */
+  indirect?: true;
 }
 
 export interface OpenQuestion {
@@ -88,6 +96,12 @@ export interface Closed {
   check: Check;
   programs: number;
 }
+/** How many programmes cost no more a year than the person can pay, how many do, and of how many no price is known. None is left out for it. */
+export interface Budget {
+  within: number;
+  above: number;
+  unknown: number;
+}
 export interface LevelWays {
   level: Level;
   /** At least one programme is not out of the question. */
@@ -101,6 +115,8 @@ export interface LevelWays {
   questions: OpenQuestion[];
   closed: Closed[];
   ways: Way[];
+  /** Only where they have told what they can pay. */
+  budget?: Budget;
 }
 
 // --- one programme ------------------------------------------------------------
@@ -155,7 +171,9 @@ const tied = (r: Reading) => Number(r.group === 'now' && onCondition(r));
 /** Of the programmes of one institution: what stands best, in their own field first, then what closes first. */
 /** `answers` and `waiting` are one here: in both nothing is known to be missing, and then what they have studied counts more. */
 const tier = (r: Reading) => nth(r.group === 'waiting' ? 'answers' : r.group);
-const betterOf = (a: Reading, b: Reading) => tier(a) - tier(b) || Number(!!b.own) - Number(!!a.own) || nth(a.group) - nth(b.group) || tied(a) - tied(b) || openOf(a) - openOf(b) || less(a.found.days ?? 9999, b.found.days ?? 9999) || a.found.effort - b.found.effort;
+/** Those that take students of other universities first where that is wanted, else last. */
+const moving = (r: Reading) => (r.transfer === 'wanted' ? -1 : r.transfer ? 1 : 0);
+const betterOf = (a: Reading, b: Reading) => tier(a) - tier(b) || moving(a) - moving(b) || Number(!!b.own) - Number(!!a.own) || Number(!!b.fits) - Number(!!a.fits) || nth(a.group) - nth(b.group) || tied(a) - tied(b) || Number(!!a.deaf) - Number(!!b.deaf) || openOf(a) - openOf(b) || less(a.found.days ?? 9999, b.found.days ?? 9999) || a.found.effort - b.found.effort;
 
 /** One entry for each institution: by group, in it without a condition first, then by ranking where one is known, then by the closing day. */
 export function universityWays(list: Reading[]): UniversityWay[] {
@@ -174,28 +192,42 @@ export function universityWays(list: Reading[]): UniversityWay[] {
 
 /** Nothing is known to be missing. */
 const isClear = (r: Reading) => r.group !== 'no' && !r.lacks.length;
+/** All the exams it takes are missing, and only one question is open: whether they have studied in that language. Who begins with it has not. */
+const isBlind = (r: Reading) => {
+  const lang = r.found.checks.find((c) => c.key === 'language');
+  const open = (lang?.ways ?? []).filter((w) => w.state !== 'lack');
+  return lang?.state === 'ask' && open.length < lang.ways!.length && open.every((w) => w.route === 'moi' && w.why === 'untold');
+};
 const enter = (level: Level, list: Reading[]): WayStep => ({ kind: 'enter', level, at: universityWays(list) });
 
-/** First the course or the preparatory year of an institution, then its own degree: the rule is that of judgeAll, for courses with open answers too. */
+/**
+ * First the course or the preparatory year of an institution, then its own degree: the rule is that of judgeAll, for courses with open
+ * answers too. Where the page takes a preparatory year of any university of the country, those of the others lead there as well.
+ */
 function throughOwn(level: Level, list: Reading[], prepare: Reading[]): Way[] {
   const by = new Map<number, Reading[]>();
   for (const r of list) if (r.lacks.length) by.set(r.found.university.id, [...(by.get(r.found.university.id) ?? []), r]);
   return [...by].flatMap(([id, mine]) => {
     const here = prepare.filter((x) => x.found.university.id === id);
+    const near = prepare.filter((x) => x.found.university.country === mine[0].found.university.country);
     const ways = new Map<string, { steps: WayStep[]; to: Reading[] }>();
     for (const r of mine) {
-      const steps = r.lacks.map((s): WayStep | null => {
+      const all = r.lacks.map((s): WayStep | null => {
         const c = s.checks[0];
         const named = s.checks.every((x) => x.course && isFirst(x)) ? c.course : null;
-        const first = here.filter((x) => (named ? x.found.program.code === named : true));
+        const first = here.filter((x) => (named ? x.found.program.code === named : true) && !apart(x.found.program, r.found.program));
         if (!s.checks.every(isTold)) return null;
         if (c.key === 'language') {
-          const at = first.filter((x) => x.found.program.level === 'language' && x.found.program.teach.some((l) => taughtFor(r).has(l)));
+          const at = first.filter((x) => x.found.program.level === 'language' && (named || takesOwn(r.found.program, x.found.program, (route) => relied(r, route))));
           return at.length ? { kind: 'course', lang: at[0].found.program.teach.find((l) => taughtFor(r).has(l))!, at: universityWays(at) } : null;
         }
-        const at = first.filter((x) => x.found.program.level === 'foundation');
+        const own = first.filter((x) => x.found.program.level === 'foundation');
+        const at = !own.length && s.checks.every((x) => x.key === 'years') && isMarked(r.found.program, 'foundation') ? near.filter((x) => x.found.program.level === 'foundation') : own;
         return at.length && s.checks.every((x) => (x.key === 'education' || x.key === 'years') && (isFirst(x) || x.why === 'foundation' || x.why === 'lyceum')) ? { kind: 'foundation', at: universityWays(at) } : null;
       });
+      // Whoever has finished the preparatory year here needs no further proof of the language, where its page says so.
+      const settled = all.some((s) => s?.kind === 'foundation' && s.at.every((u) => u.university.id === id && [u.best, ...u.more].every((x) => isMarked(x.found.program, 'language'))));
+      const steps = settled ? all.filter((s, n) => r.lacks[n].checks[0].key !== 'language') : all;
       if (steps.some((s) => !s)) continue;
       const key = (steps as WayStep[]).map((s) => ('at' in s ? `${s.kind}:${s.at.flatMap((u) => [u.best, ...u.more]).map((x) => x.found.program.code)}` : s.kind)).join('+');
       const same = ways.get(key);
@@ -204,6 +236,11 @@ function throughOwn(level: Level, list: Reading[], prepare: Reading[]): Way[] {
     }
     return [...ways.values()].map(({ steps, to }): Way => ({ steps: [...steps, enter(level, to)], programs: to.length, last: to.filter((r) => r.lacks.some((s) => s.checks.some(isLast))).length }));
   });
+  /** A way to show the language that the page can be relied on for. */
+  function relied(r: Reading, route: Route): boolean {
+    const lang = r.found.checks.find((c) => c.key === 'language');
+    return (lang?.ways ?? []).some((w) => w.route !== 'any' && w.route === route.kind && w.proof === route.proof && isTold(w));
+  }
   /** The languages its proof may be in, as far as the page can be relied on. */
   function taughtFor(r: Reading): Set<string> {
     const lang = r.found.checks.find((c) => c.key === 'language');
@@ -214,6 +251,25 @@ function throughOwn(level: Level, list: Reading[], prepare: Reading[]): Way[] {
 /** Is the certificate `x` asks for proven by a result as good as `to`? It is still to be got, so it will be new enough everywhere. */
 const covers = (to: Check, x: Check) =>
   to.test === x.test && to.need! >= x.need! && Object.entries(x.parts ?? {}).every(([k, v]) => (to.parts?.[k as keyof typeof to.parts] ?? 0) >= v!);
+
+/**
+ * Exams nobody has taken yet, for somebody who begins: the exam that opens most first, and of each the lowest result that opens
+ * something. One of each exam in turn, and a second one of the same language after the first of every language; what opens next to nothing last.
+ */
+const FEW = 2;
+function inTurn<T extends { check: Check; way: Way }>(list: T[]): T[] {
+  const by = new Map<string, T[]>();
+  for (const x of [...list].sort((a, b) => a.check.need! - b.check.need! || a.way.programs - b.way.programs)) by.set(x.check.test!, [...(by.get(x.check.test!) ?? []), x]);
+  const most = (l: T[]) => Math.max(...l.map((x) => x.way.programs));
+  const seen = new Map<string, number>();
+  const exams = [...by].sort(([a, x], [b, y]) => most(y) - most(x) || a.localeCompare(b)).map(([test, of]) => {
+    const { lang } = TESTS[test as keyof typeof TESTS];
+    const nth = lang ? (seen.get(lang) ?? 0) : 0;
+    if (lang) seen.set(lang, nth + 1);
+    return { of, nth };
+  });
+  return exams.flatMap(({ of, nth }, n) => of.map((x, turn) => ({ x, turn, nth, n }))).sort((a, b) => a.turn - b.turn || a.nth - b.nth || a.n - b.n).map(({ x }) => x);
+}
 
 /** Where a certificate is all that is missing: what each result opens. The exam they have a result of comes first, the smallest step before the greater. */
 function throughExams(level: Level, list: Reading[], courses: Reading[]): Way[] {
@@ -233,16 +289,32 @@ function throughExams(level: Level, list: Reading[], courses: Reading[]): Way[] 
     const by = near.flatMap(({ r, by: list }) => { const x = list.filter((y) => covers(check, y)); return x.length ? [{ r, last: x.every(isLast) }] : []; });
     const to = by.map(({ r }) => r);
     const { lang } = TESTS[check.test!];
-    const at = lang ? courses.filter((x) => x.found.program.teach.includes(lang)) : [];
+    const at = lang ? courses.filter((x) => x.found.program.teach.includes(lang) && !to.some((y) => apart(x.found.program, y.found.program))) : [];
     const course: WayStep[] = lang && at.length ? [{ kind: 'course', lang, optional: true, at: universityWays(at) }] : [];
     return { check, way: { steps: [...course, { kind: 'certificate', check }, enter(level, to)], programs: to.length, last: by.filter((x) => x.last).length } satisfies Way };
   });
-  const held = (c: Check) => Number(c.have === undefined);
-  return ways
-    // A higher score that opens nothing more is no way of its own.
-    .filter((a) => !ways.some((b) => b !== a && b.way.programs === a.way.programs && b.way.last <= a.way.last && covers(a.check, b.check) && !covers(b.check, a.check)))
-    .sort((a, b) => held(a.check) - held(b.check) || (held(a.check) ? b.way.programs - a.way.programs : 0) || a.check.test!.localeCompare(b.check.test!) || a.check.need! - b.check.need! || a.way.programs - b.way.programs)
-    .map((x) => x.way);
+  // A higher score that opens nothing more is no way of its own.
+  const useful = ways.filter((a) => !ways.some((b) => b !== a && b.way.programs === a.way.programs && b.way.last <= a.way.last && covers(a.check, b.check) && !covers(b.check, a.check)));
+  const again = useful.filter((x) => x.check.have !== undefined).sort((a, b) => a.check.test!.localeCompare(b.check.test!) || a.check.need! - b.check.need! || a.way.programs - b.way.programs);
+  const fresh = useful.filter((x) => x.check.have === undefined);
+  return [...again, ...inTurn(fresh.filter((x) => x.way.programs > FEW)), ...inTurn(fresh.filter((x) => x.way.programs <= FEW))].map((x) => x.way);
+}
+
+/**
+ * The second way to studies that want direct entry, for those whose school certificate does not give it: the preparatory year of the
+ * same institution first, and the certificate that one asks for. Only into the first degree: a language course is no goal of that year. Which of the two ways is theirs is left open.
+ */
+function throughCollege(level: Level, list: Reading[], colleges: Reading[]): Way[] {
+  return colleges.filter((r) => r.group !== 'no' && r.lacks.every((s) => s.checks[0].key === 'language')).flatMap((r): Way[] => {
+    const lang = r.lacks[0]?.checks[0];
+    // The exam they have a result of, else the certificate of a level: the best known one.
+    const tests = lang ? exams(lang) : [];
+    const by = tests.find((x) => x.have !== undefined) ?? tests.find((x) => x.test!.startsWith('cefr_')) ?? tests[0];
+    // Nothing else may be missing there than what that year is for.
+    const to = list.filter((x) => x.group !== 'no' && x.found.university.id === r.found.university.id && isMarked(x.found.program, 'direct') && x.lacks.every((s) => s.checks[0].key === 'language'));
+    if (!to.length || (lang && !by)) return [];
+    return [{ steps: [...(by ? [{ kind: 'certificate' as const, check: by }] : []), { kind: 'foundation', at: universityWays([r]) }, enter(level, to)], programs: to.length, last: 0, indirect: true }];
+  });
 }
 
 /** What has to be finished before a level that builds on another one. */
@@ -295,6 +367,13 @@ function closedOf(list: Reading[]): Closed[] {
   return [...by.values()].sort((a, b) => b.programs - a.programs);
 }
 
+function budgetOf(list: Reading[], most: number): Budget {
+  const prices = list.map((r) => r.found.price);
+  const known = prices.filter((x) => x !== null);
+  const within = known.filter((x) => x.min <= most).length;
+  return { within, above: known.length - within, unknown: prices.length - known.length };
+}
+
 type Source = Pick<Catalog, 'universities' | 'countries' | 'rates' | 'rules'>;
 /**
  * Every level the catalogue has, the most fitting first. Countries, fields and languages the person wants are kept to; a
@@ -302,23 +381,31 @@ type Source = Pick<Catalog, 'universities' | 'countries' | 'rates' | 'rules'>;
  */
 export function waysFor(c: Source, profile: Profile, now = serverNow(), here?: DocType[]): LevelWays[] {
   const wish = { ...wishesOf(profile), levels: [], price: null, grant: false };
-  const wanted = (all: Found[]) => new Set(Object.values(results(all, wish).groups).flat());
+  const wanted = (all: Found[], by = wish) => new Set(Object.values(results(all, by).groups).flat());
   const found = findAll(c, profile, now, here);
-  const mine = wanted(found);
+  // What prepares for studies is taken in the language one needs, whatever language the studies are wanted in.
+  const prepares = (x: Found) => x.program.level === 'language' || x.program.level === 'foundation';
+  const mine = new Set([...wanted(found)].concat(wish.teach.length ? [...wanted(found.filter(prepares), { ...wish, teach: [] })] : []));
   const studied = profile.uni?.major ? fieldsOf(profile.uni.major) : [];
   const own = (x: Found) => (x.program.level === 'master' || x.program.level === 'phd') && x.program.fields.some((f) => studied.includes(f));
-  const all = found.filter((x) => mine.has(x)).map((x) => ({ ...readingOf(x), ...(own(x) && { own: true as const }) }));
+  const { fields, transfer } = profile.goals;
+  // Who comes from another university is meant by the programme itself, also where the page has told the years only for the start before.
+  const all = found.filter((x) => mine.has(x)).map((x): Reading => ({
+    ...readingOf(x), ...(own(x) && { own: true }), ...(x.program.fields.length && x.program.fields.every((f) => fields.includes(f)) && { fits: true }),
+    ...(x.program.teach.length && x.program.teach.every((l) => knows(profile, l) === 0) && { deaf: true }), ...(isMarked(x.base, 'transfer') && { transfer: transfer ? 'wanted' : 'other' }),
+  }));
   // A course is taken in the language one needs, whatever language the studies are wanted in.
   const near = found.filter((x) => !profile.goals.countries.length || profile.goals.countries.includes(x.university.country)).map(readingOf).filter(isClear);
-  const courses = near.filter((r) => r.found.program.level === 'language');
-  const prepare = near.filter((r) => r.found.program.level === 'language' || r.found.program.level === 'foundation');
+  const courses = near.filter((r) => r.found.program.level === 'language' && !isBlind(r));
+  const prepare = near.filter((r) => prepares(r.found) && !isBlind(r));
+  const indirect = found.filter((x) => x.program.level === 'foundation' && isMarked(x.program, 'indirect')).map(readingOf);
   const of = (level: Level) => all.filter((r) => r.found.program.level === level);
 
   // A better result of the exam they have taken already is the shortest of all.
   const direct = (level: Level, list: Reading[]) => {
     const by = throughExams(level, list, courses);
     const again = by.filter((w) => w.steps.some((s) => s.kind === 'certificate' && s.check.have !== undefined));
-    return [...again, ...throughOwn(level, list, prepare), ...by.filter((w) => !again.includes(w))];
+    return [...again, ...throughOwn(level, list, prepare), ...by.filter((w) => !again.includes(w)), ...(level !== 'bachelor' || profile.uni?.finished ? [] : throughCollege(level, list, indirect))];
   };
   /** Closed for want of a degree: the way through that degree, each step with programmes of the catalogue. */
   function throughDegree(level: Level, list: Reading[]): Way[] {
@@ -365,7 +452,7 @@ export function waysFor(c: Source, profile: Profile, now = serverNow(), here?: D
     for (const u of universities) groups[u.group].push(u);
     return [{
       level, open: list.some((r) => r.group !== 'no'), groups, universities: universities.length, programs: list.length, hidden: everywhere.size - universities.length,
-      questions: questionsOf(list), closed: closedOf(list), ways: [...direct(level, list), ...throughDegree(level, list)],
+      questions: questionsOf(list), closed: closedOf(list), ways: [...direct(level, list), ...throughDegree(level, list)], ...(profile.goals.budget !== null && { budget: budgetOf(list, profile.goals.budget) }),
     }];
   });
 }
@@ -373,5 +460,7 @@ export function waysFor(c: Source, profile: Profile, now = serverNow(), here?: D
 /** The few questions that decide most at the level shown, or at several: not those answered with «I don't know». */
 export function decisive(levels: LevelWays[], profile: Profile, most = 3): OpenQuestion[] {
   const all = levels.flatMap((l) => Object.values(l.groups).flat()).flatMap((u) => [u.best, ...u.more]);
-  return questionsOf(all).filter((q) => !profile.extra.unsure.includes(q.question)).slice(0, most);
+  // One no answer to which can take a programme away comes last, however many wait for it: with foreign parents one writes a letter, no more.
+  const idle = (q: OpenQuestion) => Number(q.question === 'parents');
+  return questionsOf(all).filter((q) => !profile.extra.unsure.includes(q.question)).sort((a, b) => idle(a) - idle(b)).slice(0, most);
 }

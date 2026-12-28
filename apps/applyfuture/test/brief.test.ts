@@ -15,6 +15,7 @@ const KR = new URL('../catalog/drafts/kr/', import.meta.url);
 const demo = demoCatalog();
 /** The drafts of Korea as they would be if every row of them were confirmed. */
 const korea = readdirSync(KR).filter((f) => f !== 'country.json').map((f, n) => ({ ...compile(recordOf(readDraft(JSON.parse(readFileSync(new URL(f, KR), 'utf8'))).draft)), id: 100 + n }));
+const sapienza = compile(recordOf(readDraft(JSON.parse(readFileSync(new URL('../it/sapienza.json', KR), 'utf8'))).draft));
 const whole: Catalog = { ...demo, universities: [...demo.universities, ...korea] };
 const short: Catalog = { ...demo, universities: whole.universities.map((u) => ({ ...briefOf(u), id: u.id })) };
 const FINISHED = { test: 'ko_course', score: 4, date: '2026-11-01' };
@@ -47,5 +48,10 @@ describe('the short form of an institution', () => {
     const size = (x: unknown) => JSON.stringify(x).length;
     expect(size(korea.map(briefOf)) / size(korea)).toBeLessThan(0.4);
     expect(bare(short)).toEqual(bare(whole));
+  });
+  it('keeps what an interview that is only possible is about: it is a condition', () => {
+    const soft = (list: typeof korea[number]['programs']) => list.flatMap((p) => p.needs).filter((n) => n.kind === 'interview' && n.soft).map((n) => n.note?.en);
+    for (const u of [...korea, sapienza]) expect(soft(briefOf(u).programs)).toEqual(soft(u.programs));
+    expect(soft(sapienza.programs).filter(Boolean).length).toBeGreaterThan(3);
   });
 });

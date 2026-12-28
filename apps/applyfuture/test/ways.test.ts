@@ -1,6 +1,7 @@
 // The whole way for one person, asked of the facts in catalog/drafts as they would be if every row of them were confirmed.
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
+import { isMarked } from '../src/shared/catalog';
 import { readDraft } from '../src/shared/facts';
 import { findAll } from '../src/shared/find';
 import { sealOf, type Check } from '../src/shared/judge';
@@ -12,7 +13,7 @@ import type { Catalog, CatalogUniversity } from '../src/shared/types';
 import { decisive, onCondition, readingOf, WAY_GROUPS, waysFor, type LevelWays, type Reading, type UniversityWay, type Way, type WayStep } from '../src/shared/ways';
 import { demoCatalog, recordOf } from './demo';
 import { NOW } from './people';
-import { sure } from './sample';
+import { cert, intake, program, sure, university } from './sample';
 
 // The whole catalogue is judged again for every result a way names: that takes seconds on a slow computer.
 vi.setConfig({ testTimeout: 60_000 });
@@ -90,18 +91,21 @@ describe('whatever somebody has told', () => {
           expect(r.group).not.toBe('no');
           expect(r.found.program.level).toBe(s.kind === 'course' ? 'language' : s.kind === 'foundation' ? 'foundation' : s.level);
           if (s.kind === 'course') expect(r.found.program.teach).toContain(s.lang);
-          if (s.kind === 'course' || s.kind === 'foundation') expect(r.lacks).toEqual([]);
+          // Before the preparatory year for those without direct entry a certificate may stand: then that is all it asks for.
+          if (w.indirect && s.kind === 'foundation') expect(r.lacks.map((x) => x.kind)).toEqual(exam(w) ? ['certificate'] : []);
+          else if (s.kind === 'course' || s.kind === 'foundation') expect(r.lacks).toEqual([]);
         }
       }
-      // A course that stands for the certificate does so only at its own institution.
+      // A course that stands for the certificate does so only at its own institution, and so does a preparatory year, unless the page takes that of any university of the country.
       const own = w.steps.find((s) => (s.kind === 'course' && !s.optional) || s.kind === 'foundation');
-      if (own && 'at' in own) expect(new Set([...own.at, ...end(w).at].map((u) => u.university.slug)).size).toBe(1);
+      const free = own?.kind === 'foundation' && flat(end(w).at).every((r) => isMarked(r.found.program, 'foundation'));
+      if (own && 'at' in own) expect(new Set([...own.at, ...end(w).at].map((u) => (free ? u.university.country : u.university.slug))).size).toBe(1);
     }
   });
 
   it.each(NAMES)('with the certificate a way names the judge finds nothing missing at its end: %s', (name) => {
     const p = cleanProfile(PEOPLE[name]);
-    const ways = waysFor(real, p, NOW).flatMap((l) => l.ways).filter((w) => exam(w) && !kinds(w).includes('degree'));
+    const ways = waysFor(real, p, NOW).flatMap((l) => l.ways).filter((w) => exam(w) && !w.indirect && !kinds(w).includes('degree'));
     /** Several levels name the same result: the judge is asked once for each. */
     const asked = new Map<string, Map<unknown, Reading>>();
     const missing = ways.flatMap((w) => {
@@ -111,7 +115,8 @@ describe('whatever somebody has told', () => {
         const better: Profile = { ...p, no_certs: false, certs: [...p.certs.filter((c) => c.test !== test), { test: test!, score: need!, ...(parts ? { sections: parts } : {}), date: '2026-12-01', number: '' }] };
         asked.set(key, new Map(findAll(real, better, NOW).map((x) => [x.base, readingOf(x)])));
       }
-      return flat(end(w).at).flatMap((r) => asked.get(key)!.get(r.found.base)!.lacks.map((l) => [key, r.found.university.slug, r.found.program.code, l.kind]));
+      // The time for the papers of the next start may still be short: that is the calendar, no requirement.
+      return flat(end(w).at).flatMap((r) => asked.get(key)!.get(r.found.base)!.lacks.filter((l) => !l.checks.every((c) => c.why === 'too_late')).map((l) => [key, r.found.university.slug, r.found.program.code, l.kind]));
     });
     expect(missing).toEqual([]);
   });
@@ -249,7 +254,9 @@ describe('order and wishes', () => {
   });
   it('without a condition comes before with one, and nobody on a condition stands among those who meet everything', () => {
     const conditions = Object.fromEntries(universities.flatMap((u) => u.programs.flatMap((x) => [...x.needs, ...x.routes]).flatMap((r) => (r.note ? [[sealOf(u.slug, r.note), true]] : []))));
-    const of = (certs: unknown[]) => waysFor(real, cleanProfile({
+    // One where nothing at all is still ahead: at those of the drafts there is an interview, or the page adds something.
+    const plain = { ...university({ programs: [program({ needs: [{ kind: 'education', value: { need: 'school' }, proof: sure() }], intakes: [intake({ open: '2026-12-01', close: '2027-03-01' })] })] }), id: 999 } as CatalogUniversity;
+    const of = (certs: unknown[]) => waysFor({ ...real, universities: [...universities, plain] }, cleanProfile({
       person: { birth_date: '2006-03-01' }, school: { kind: 'school', finished: true, end_year: 2026, grade: 4.9 }, uni: { ...bachelor, end_year: 2025, grade: 92 }, certs,
       extra: { citizenship: 'UZ', parents: 'same', levels: { en: 5, ko: 4 }, interview: ['en', 'ko'], studied_in: 'en', savings: 60000, work_years: 3, conditions },
     }), NOW);
@@ -286,5 +293,172 @@ describe('order and wishes', () => {
     const short = { ...real, universities: universities.map((u) => ({ ...briefOf(u), id: u.id })) };
     const look = (list: LevelWays[]) => list.map((l) => [l.level, WAY_GROUPS.map((g) => l.groups[g].map((u) => [u.university.slug, u.best.found.program.code, u.best.remark, u.best.exam?.need, u.best.reads.length])), l.questions, l.ways.map((w) => [kinds(w), w.programs, w.last])]);
     for (const name of NAMES) expect(look(ask(PEOPLE[name], short))).toEqual(look(ask(PEOPLE[name])));
+  });
+});
+
+describe('the ways, one by one', () => {
+  const of = (slug: string, code: string, list: LevelWays[], level: Level) => readings(at(list, level)).find((r) => r.found.university.slug === slug && r.found.program.code === code)!;
+  const ends = (w: Way) => flat(end(w).at).map((r) => `${r.found.university.slug}/${r.found.program.code}`);
+  const through = (w: Way) => w.steps.flatMap((s) => (s.kind === 'foundation' || (s.kind === 'course' && !s.optional) ? flat(s.at).map((r) => `${r.found.university.slug}/${r.found.program.code}`) : []));
+  const leaver = { school: { kind: 'school', finished: true, end_year: 2026, years: 11, grade: 5 }, certs: [{ test: 'ielts', score: 7, date: '2026-09-12' }], extra: { citizenship: 'UZ', parents: 'same' } };
+
+  it('a preparatory year is one of the ways whatever language the studies are wanted in, at another university too where the page takes it', () => {
+    const list = ask({ ...leaver, goals: { level: 'bachelor', countries: ['IT'], teach: ['en'] } });
+    const ways = at(list, 'bachelor').ways.filter((w) => kinds(w).includes('foundation'));
+    const polimi = ways.find((w) => ends(w).some((x) => x.startsWith('polimi/')))!;
+    expect(through(polimi)).toEqual(['sapienza/foundation']);
+    // The page of the Politecnico di Torino speaks of a first year at a university alone.
+    expect(ways.flatMap(ends).some((x) => x.startsWith('polito/'))).toBe(false);
+  });
+  it('whoever finishes the year of Sapienza needs no Italian certificate for its bachelor', () => {
+    const list = ask({ ...leaver, extra: { ...leaver.extra, levels: { en: 5, it: 0 } }, goals: { level: 'bachelor', countries: ['IT'] } });
+    expect(of('sapienza', 'bachelor-it', list, 'bachelor').lacks.map((x) => x.kind).sort()).toEqual(['foundation', 'learn']);
+    const way = at(list, 'bachelor').ways.find((w) => ends(w).includes('sapienza/bachelor-it'))!;
+    expect(kinds(way)).toEqual(['foundation', 'enter']);
+  });
+  it('a course stands for the certificate only where the page takes it so, and never joins those who enter in different ways', () => {
+    const course = program({ code: 'language', level: 'language', teach: ['de'], ...free });
+    const own = (over: Partial<ReturnType<typeof program>>) => at(ask({ school: { finished: true }, no_certs: true, extra: { levels: { de: 3 } } }, alone(course, program({ teach: ['de'], ...over }))), 'bachelor').ways.map((w) => kinds(w).join());
+    const only = [cert('dsh', 2)];
+    // «We only accept the following certificates»: then the course may still help to get one.
+    expect(own({ routes: only })).not.toContain('course,enter');
+    expect(own({ routes: only })).toContain('course,certificate,enter');
+    // Where a finished course of the language counts by the page, it does without one.
+    const korean = alone(program({ code: 'language', level: 'language', teach: ['ko'], ...free }), program({ teach: ['ko'], routes: [cert('topik', 3), cert('ko_course', 3)] }));
+    expect(at(ask({ school: { finished: true }, no_certs: true, extra: { levels: { ko: 0 } } }, korean), 'bachelor').ways.map((w) => kinds(w).join())).toContain('course,enter');
+    // For one kind of school certificate the course, for the other the Studienkolleg.
+    for (const w of ask({ school: { finished: true }, no_certs: true, extra: { levels: { de: 3 }, studied_in: 'uz' }, goals: { countries: ['DE'] } }).flatMap((l) => l.ways)) if (ends(w).includes('uni-leipzig/studienkolleg')) expect(w.steps.flatMap((s) => (s.kind === 'course' ? flat(s.at) : [])).map((r) => r.found.program.code)).not.toContain('fit-deutsch');
+  });
+  it('a course that asks for German is no way to begin German', () => {
+    const list = ask({ school: { finished: true }, no_certs: true, extra: { levels: { de: 0 } }, goals: { countries: ['DE'] } });
+    expect(list.flatMap((l) => l.ways).flatMap((w) => w.steps).flatMap((s) => ('at' in s && s.kind === 'course' ? flat(s.at) : [])).map((r) => r.found.program.code)).not.toContain('fit-deutsch');
+  });
+  it('for those whose certificate gives no direct entry there is the way through the Studienkolleg, and nothing says that it is theirs', () => {
+    const p = { school: { finished: true }, no_certs: true, goals: { countries: ['DE'] } };
+    const way = at(ask(p), 'bachelor').ways.find((w) => w.indirect)!;
+    expect([kinds(way), exam(way)!.test, exam(way)!.need, through(way)]).toEqual([['certificate', 'foundation', 'enter'], 'cefr_de', 4, ['uni-leipzig/studienkolleg']]);
+    expect(ends(way).length).toBeGreaterThan(0);
+    expect(at(ask({ ...p, uni: bachelor }), 'bachelor').ways.some((w) => w.indirect)).toBe(false);
+  });
+  it('a transfer is no way for somebody straight from school, and the first one for whoever wants it', () => {
+    const list = readings(at(ask({ school: { kind: 'school', finished: true }, goals: { countries: ['KR'] } }), 'bachelor')).filter((r) => r.transfer);
+    expect(list.length).toBeGreaterThan(5);
+    for (const r of list) expect([r.found.program.code, r.lacks.some((x) => x.checks.some((c) => c.transfer))]).toEqual([r.found.program.code, true]);
+    const p = { uni: { degree: 'bachelor', finished: false }, certs: [{ test: 'topik', score: 4, date: '2026-11-01' }] };
+    const best = (transfer: boolean) => WAY_GROUPS.flatMap((g) => at(ask({ ...p, goals: { level: 'bachelor', countries: ['KR'], ...(transfer && { transfer }) } }), 'bachelor').groups[g]).filter((u) => u.university.slug === 'uos').map((u) => isMarked(u.best.found.program, 'transfer'));
+    expect([best(true), best(false)]).toEqual([[true], [false]]);
+  });
+  const alone = (...programs: ReturnType<typeof program>[]) => ({ ...real, universities: [{ ...university({ programs }), id: 1 } as CatalogUniversity] });
+  const free = { routes: [{ kind: 'none' as const, proof: sure() }] };
+  it('of one institution the programme whose subjects are all wanted goes before one that only touches them', () => {
+    // The first by the letters of its code, and with one question less.
+    const c = alone(program({ code: 'a-many', fields: ['health', 'it'], ...free }), program({ code: 'b-exact', fields: ['it'], ...free, needs: [{ kind: 'education', value: { need: 'school' }, proof: sure() }, { kind: 'grade', value: { on: { 100: 60 } }, proof: sure() }] }));
+    const best = (fields: string[]) => WAY_GROUPS.flatMap((g) => at(ask({ school: { finished: true }, goals: { level: 'bachelor', fields } }, c), 'bachelor').groups[g])[0].best.found.program.code;
+    expect([best(['it']), best(['it', 'health'])]).toEqual(['b-exact', 'a-many']);
+  });
+  it('and one taught in a language they know before one in a language they do not', () => {
+    const c = alone(program({ code: 'bachelor-ko', teach: ['ko'], ...free }), program({ code: 'bachelor-en', ...free }));
+    const best = (levels: object) => WAY_GROUPS.flatMap((g) => at(ask({ school: { finished: true }, extra: { levels } }, c), 'bachelor').groups[g])[0].best.found.program.code;
+    expect([best({ en: 4, ko: 0 }), best({ en: 0, ko: 3 }), best({})]).toEqual(['bachelor-en', 'bachelor-ko', best({ ko: 3, en: 3 })]);
+  });
+  it('for somebody without an exam the ways begin with the lowest result of each, and what opens next to nothing stands last', () => {
+    const { ways } = at(ask({ school: { finished: true }, no_certs: true, goals: { countries: ['KR'] } }), 'bachelor');
+    const list = ways.filter((w) => exam(w));
+    const first = (test: string) => list.find((w) => exam(w)!.test === test)!;
+    for (const test of ['topik', 'ielts']) {
+      const needs = list.filter((w) => exam(w)!.test === test && w.programs > 2).map((w) => exam(w)!.need!);
+      expect(needs).toEqual([...needs].sort((a, b) => a - b));
+      expect(ways.indexOf(first(test))).toBeLessThan(10);
+    }
+    expect([exam(first('ielts'))!.need, exam(first('topik'))!.need! <= 3]).toEqual([5.5, true]);
+    const few = list.map((w) => w.programs <= 2);
+    expect(few).toEqual([...few].sort((a, b) => Number(a) - Number(b)));
+    // The score that opens nothing more than a lower one is no way of its own.
+    for (const a of list) expect(list.some((b) => b !== a && !exam(a)!.parts && !exam(b)!.parts && exam(b)!.test === exam(a)!.test && exam(b)!.need! < exam(a)!.need! && b.programs === a.programs && b.last <= a.last)).toBe(false);
+  });
+  it('what can take a programme away is asked before what only adds a letter', () => {
+    const p = cleanProfile({ school: { finished: true, kind: 'school' }, certs: [{ test: 'ielts', score: 6 }], extra: { citizenship: 'UZ' }, goals: { countries: ['KR'] } });
+    const list = waysFor(real, p, NOW);
+    const all = decisive(list, p, 99).map((q) => q.question);
+    expect(all).toContain('parents');
+    expect(all.at(-1)).toBe('parents');
+    expect(decisive(list, p).map((q) => q.question)).not.toContain('parents');
+  });
+  it('a budget leaves nothing out: it is counted what costs more and what no price is known of', () => {
+    const p = { uni: bachelor, goals: { level: 'master' } };
+    const [without, told] = [at(ask(p), 'master'), at(ask({ ...p, goals: { ...p.goals, budget: 3000 } }), 'master')];
+    expect(without.budget).toBeUndefined();
+    const { within, above, unknown } = told.budget!;
+    expect([within > 0, above > 0, within + above + unknown]).toEqual([true, true, readings(told).length]);
+    expect(readings(told)).toHaveLength(readings(without).length);
+  });
+});
+
+describe('what the drafts say', () => {
+  const raw = ['de', 'it', 'kr'].flatMap((code) => readdirSync(folder(code)).filter((f) => f !== 'country.json').map((f) => JSON.parse(readFileSync(new URL(f, folder(code)), 'utf8'))));
+  type Row = { kind: string; group?: string; mandatory?: boolean; only?: boolean; note?: { en: string }; language?: string; need?: string };
+  const programmes = raw.flatMap((u) => u.programs.map((p: Record<string, unknown>) => ({ at: `${u.slug}/${p.code}`, ...p }))) as { at: string; code: string; level: Level; majors?: string[]; fields: string[]; admission_requirements?: Row[]; language_routes?: Row[] }[];
+  it('a subject a major is named after is among the subjects of its programme', () => {
+    const SUBJECTS = { architecture: /architect/i, hospitality: /touris|hotel|hospitality/i, media: /\bmedia\b|journalis/i };
+    /** Named after it, and yet of another kind: ships, gardens, music. */
+    const OTHER = /naval architect|landscape architect|new media composition/i;
+    const missing = programmes.flatMap((p) => Object.entries(SUBJECTS).flatMap(([field, re]) => ((p.majors ?? []).some((m) => re.test(m) && !OTHER.test(m)) && !p.fields.includes(field) ? [`${p.at}: ${field}`] : [])));
+    expect(missing).toEqual([]);
+  });
+  it('a transfer names the years it asks for in a row we can read', () => {
+    const list = programmes.filter((p) => p.code.includes('transfer'));
+    expect(list.length).toBeGreaterThan(10);
+    expect(list.filter((p) => p.admission_requirements!.filter((r) => r.group === 'transfer').length !== 1).map((p) => p.at)).toEqual([]);
+  });
+  it('a waiver for so many years, for a whole school or for a degree of Korea is asked, not taken from the last studies', () => {
+    const open = programmes.flatMap((p) => (p.language_routes ?? []).filter((r) => r.kind === 'moi' && !r.only && /at least 6 years|only (if|for|with)|for those who have a degree|decide in each case/i.test(r.note?.en ?? '')).map((r) => `${p.at}: ${r.note!.en}`));
+    expect(open.filter((x) => !/^korea\/(master|phd):/.test(x))).toEqual([]);
+    for (const at of ['hansung/master', 'chungang/master', 'dankook/master-ko', 'kyunghee/master-ko']) expect(programmes.find((p) => p.at === at)!.language_routes!.some((r) => r.kind === 'moi' && r.language === 'ko' && r.only)).toBe(true);
+  });
+  it('what stood only in a note, and may close the door, is a condition', () => {
+    const p = cleanProfile({ school: { kind: 'school', finished: true, end_year: 2026 }, goals: { countries: ['KR'] } });
+    const list = readings(at(waysFor(real, p, NOW), 'bachelor'));
+    for (const slug of ['gachon', 'korea', 'sejong']) for (const r of list.filter((x) => x.found.university.slug === slug)) expect(r.reads.some((c) => /11 classes are enough/.test(c.note?.en ?? ''))).toBe(true);
+    const master = readings(at(ask({ uni: bachelor }), 'master'));
+    expect(master.find((r) => r.found.university.slug === 'kookmin')!.reads.some((c) => /second round/.test(c.note?.en ?? ''))).toBe(true);
+    // The guide of Kwangwoon asks doctoral applicants for the certificate of a master's.
+    const doctorate = readings(at(ask({ uni: bachelor }), 'phd')).filter((x) => x.found.university.slug === 'kwangwoon');
+    expect(doctorate.map((r) => r.never.map((c) => [c.why, c.degree]))).toEqual([[['degree_first', 'master']], [['degree_first', 'master']]]);
+  });
+  const found = (p: object, id: string) => findAll(real, cleanProfile(p), new Date('2026-12-28T06:00:00Z')).find((x) => `${x.university.slug}/${x.program.code}` === id)!;
+  const of = (p: object, id: string, key: string) => found(p, id).checks.find((c) => c.key === key)!;
+  it('nobody is told to ask about a doctorate while the bachelor runs until years after the start', () => {
+    const p = { uni: { degree: 'bachelor', finished: false, end_year: 2030 }, certs: [{ test: 'ielts', score: 7, date: '2026-06-10' }], goals: { level: 'phd', countries: ['KR'] } };
+    for (const id of ['korea/phd', 'sahmyook/phd', 'sahmyook/phd-pharmacy-convergence']) expect(of(p, id, 'education'), id).toMatchObject({ state: 'lack', why: 'finish_first', year: 2030 });
+  });
+  it('the start that closes in January is shown to whoever has no papers yet', () => {
+    const p = {
+      school: { kind: 'school', finished: true, end_year: 2026 }, certs: [{ test: 'ielts', score: 7, date: '2026-06-10' }],
+      extra: { citizenship: 'UZ', parents: 'same', savings: 30_000, ready: [] }, goals: { level: 'bachelor', countries: ['KR'] },
+    };
+    for (const id of ['sungshin/bachelor-en', 'gachon/bachelor-en']) expect([found(p, id).intake?.term, of(p, id, 'papers').why], id).toEqual(['2027-03', 'too_late']);
+  });
+  it('a course of three weeks is never the one step before the studies', () => {
+    const ways = ask({ uni: bachelor, no_certs: true, extra: { citizenship: 'UZ', parents: 'same', levels: { ko: 1, en: 0 }, studied_in: 'uz' }, goals: { countries: ['KR'] } }).flatMap((l) => l.ways);
+    const before = ways.flatMap((w) => w.steps.flatMap((s) => (s.kind === 'course' && !s.optional ? flat(s.at) : []))).map((r) => `${r.found.university.slug}/${r.found.program.code}`);
+    expect(before).toContain('ewha/language');
+    expect(before).not.toContain('ewha/language-short');
+  });
+  it('the preparatory year leads to a first degree, not to a language course', () => {
+    for (const l of ask({ school: { kind: 'school', finished: true }, no_certs: true, goals: { countries: ['DE'] } })) if (l.level !== 'bachelor') expect(l.ways.filter((w) => w.indirect), l.level).toEqual([]);
+  });
+  it('a programme for those from another university stays one when its page has told only of the start before', () => {
+    const p = { uni: { degree: 'bachelor', finished: false, end_year: 2029 }, goals: { level: 'bachelor', countries: ['KR'], term: '2027-09', transfer: true } };
+    const moves = readings(at(ask(p), 'bachelor')).filter((r) => isMarked(r.found.base, 'transfer'));
+    expect(moves.some((r) => r.found.university.slug === 'ewha' && !isMarked(r.found.program, 'transfer'))).toBe(true);
+    expect(moves.filter((r) => r.transfer !== 'wanted')).toEqual([]);
+  });
+  it('a university in English is no school in English: that is asked where only the school counts', () => {
+    const p = { uni: { ...bachelor, end_year: 2025 }, no_certs: true, extra: { studied_in: 'en' }, goals: { level: 'bachelor' } };
+    for (const id of ['uni-stuttgart/bachelor-mpes', 'polimi/bachelor-engineering-en', 'polimi/bachelor-design-en', 'yonsei/bachelor-ko', 'yonsei/bachelor-glc']) expect(of(p, id, 'language'), id).toMatchObject({ state: 'ask', why: 'note' });
+  });
+  it('«I studied in Uzbek» does not take away the exemption for graduates of a Korean department', () => {
+    const p = { uni: bachelor, no_certs: true, extra: { studied_in: 'uz', levels: { ko: 4 } }, goals: { level: 'master', countries: ['KR'] } };
+    for (const id of ['chungang/master', 'chungang/master-science', 'kyunghee/master-ko', 'kyunghee/master-open', 'uos/master-ko']) expect(of(p, id, 'language'), id).toMatchObject({ state: 'ask', why: 'note' });
   });
 });

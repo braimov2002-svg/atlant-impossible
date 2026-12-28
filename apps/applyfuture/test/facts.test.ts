@@ -40,6 +40,10 @@ describe('one fact', () => {
     const note = { en: 'Only the one taken on paper' };
     expect(problems('language_routes', { ...cert, issued_from: '2025-02-04', max_months: 24, only: true, note })).toEqual([]);
     expect(problems('language_routes', { ...cert, only: true })).toEqual(['note:required']);
+    // Studies in the language: with `only` the person is asked what the note says.
+    expect(problems('language_routes', { kind: 'moi', language: 'en', only: true, note })).toEqual([]);
+    expect(problems('language_routes', { kind: 'moi', language: 'en', only: true })).toEqual(['note:required']);
+    expect(problems('language_routes', { kind: 'own_exam', language: 'en', only: true, note })).not.toEqual([]);
     expect(problems('language_routes', { ...cert, issued_from: '2025-02-30', max_months: 0 })).toEqual(['issued_from:invalid', 'max_months:invalid']);
     expect(problems('language_routes', { kind: 'conditional', language: 'de', max_months: 24 })).toEqual(['test:required']);
     expect(problems('admission_requirements', { kind: 'exam', test: 'sat', min: 960, issued_from: '2024-01-01', group: 'aptitude' })).toEqual([]);

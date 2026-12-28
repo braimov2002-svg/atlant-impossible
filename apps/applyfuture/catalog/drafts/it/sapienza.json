@@ -997,6 +997,17 @@
           "quote": "BA Classics … MINIMUM GPA: 75/100"
         },
         {
+          "kind": "interview",
+          "mandatory": false,
+          "note": {
+            "en": "The committee may invite you to an interview.",
+            "uz": "Komissiya sizni suhbatga chaqirishi mumkin.",
+            "ru": "Комиссия может пригласить вас на собеседование."
+          },
+          "source": "admreq",
+          "quote": "If deemed necessary, the Committee may summon applicants for an interview."
+        },
+        {
           "kind": "other",
           "note": {
             "en": "Entrance test, one of two: the SAT or the CEnT-Hum of the Italian consortium CISIA. You may apply without the result, but without it you cannot enrol. Below 960 in the SAT or 12 of 30 in the CEnT-Hum you get extra courses. The SAT must have been taken on or after 1 January 2023.",
@@ -1258,6 +1269,17 @@
           },
           "source": "admreq",
           "quote": "BA Global Humanities … MINIMUM GPA: 65/100"
+        },
+        {
+          "kind": "interview",
+          "mandatory": false,
+          "note": {
+            "en": "The committee may invite you to an interview; a refusal there counts for the whole year.",
+            "uz": "Komissiya sizni suhbatga chaqirishi mumkin; u yerdagi rad javobi butun yilga amal qiladi.",
+            "ru": "Комиссия может пригласить вас на собеседование; отказ на нём действует весь год."
+          },
+          "source": "admreq",
+          "quote": "The Committee reserves the right to summon applicants for an interview whenever deemed necessary. … The negative result obtained in the interview with the Committee entails the rejection of the application for the current academic year."
         },
         {
           "kind": "other",
@@ -4904,6 +4926,19 @@
           "quote": "MSc Economics … MINIMUM GPA: 85/100 … MSc Management Engineering … MINIMUM GPA: 85/100 … MSc Health Economics … MINIMUM GPA: 85/100"
         },
         {
+          "kind": "interview",
+          "form": "exam",
+          "place": "online",
+          "mandatory": false,
+          "note": {
+            "en": "Management Engineering may invite you to an online test with technical questions.",
+            "uz": "Management Engineering sizni texnik savollarli onlayn testga chaqirishi mumkin.",
+            "ru": "На Management Engineering вас могут пригласить на онлайн-тест с техническими вопросами."
+          },
+          "source": "admreq",
+          "quote": "Please, note that selected students may be invited to carry out an online test to assess their skills and background. Such test will include technical questions related to the aforementioned background."
+        },
+        {
           "kind": "other",
           "mandatory": false,
           "note": {
@@ -5449,10 +5484,11 @@
           "kind": "certificate",
           "test": "ielts",
           "min_total": 6.5,
+          "only": true,
           "note": {
-            "en": "Only the Academic kind. The TOEIC counts too, with a lowest score for each part in the document; Cambridge is not on the list.",
-            "uz": "Faqat Academic turi. TOEIC ham bo'ladi, har bir qismi uchun eng past ball hujjatda; Cambridge ro'yxatda yo'q.",
-            "ru": "Только Academic. Подходит и TOEIC, минимум по каждой части указан в документе; Cambridge в списке нет."
+            "en": "Only IELTS Academic, not General Training.",
+            "uz": "Faqat IELTS Academic, General Training emas.",
+            "ru": "Только IELTS Academic, не General Training."
           },
           "source": "admreq",
           "quote": "MSc Business Management … IELTS Academic 6.5 or higher"
@@ -5462,9 +5498,9 @@
           "test": "toefl6",
           "min_total": 4,
           "note": {
-            "en": "On the scale of 1 to 6 that the TOEFL iBT has used since January 2026.",
-            "uz": "TOEFL iBT 2026-yil yanvardan qo'llayotgan 1 dan 6 gacha shkala bo'yicha.",
-            "ru": "По шкале от 1 до 6, которую TOEFL iBT использует с января 2026."
+            "en": "On the scale of 1 to 6 that the TOEFL iBT has used since January 2026. The TOEIC counts too, with a lowest score for each part in the document; Cambridge is not on the list.",
+            "uz": "TOEFL iBT 2026-yil yanvardan qo'llayotgan 1 dan 6 gacha shkala bo'yicha. TOEIC ham o'tadi, har bir qism uchun eng past ball hujjatda; Cambridge ro'yxatda yo'q.",
+            "ru": "По шкале от 1 до 6, которую TOEFL iBT использует с января 2026. TOEIC тоже подходит, минимум по каждой части указан в документе; Cambridge в списке нет."
           },
           "source": "admreq",
           "quote": "MSc Business Management … TOEFL iBT 4.0 or higher"
@@ -8173,6 +8209,19 @@
           "quote": "LM Ingegneria gestionale … GPA MINIMO: 85/100 [English: lowest average 85/100]"
         },
         {
+          "kind": "interview",
+          "form": "exam",
+          "place": "online",
+          "mandatory": false,
+          "note": {
+            "en": "You may be invited to an online test with technical questions.",
+            "uz": "Sizni texnik savollarli onlayn testga chaqirishlari mumkin.",
+            "ru": "Вас могут пригласить на онлайн-тест с техническими вопросами."
+          },
+          "source": "admreq",
+          "quote": "Si prega di notare che gli studenti selezionati potranno essere invitati a sostenere un test online, al fine di valutare le loro competenze. Il test include domande tecniche relative al background di cui sopra. [English: Selected students may be invited to an online test of their skills; the test includes technical questions on the background named above]"
+        },
+        {
           "kind": "other",
           "mandatory": false,
           "note": {
@@ -8601,6 +8650,18 @@
           "need": "school",
           "source": "fy",
           "quote": "holding a secondary school diploma obtained abroad after 11 years of schooling"
+        },
+        {
+          "kind": "other",
+          "group": "language",
+          "mandatory": false,
+          "note": {
+            "en": "Whoever finishes this year may apply for a bachelor's at Sapienza without the Italian language exam for people from outside the EU.",
+            "uz": "Bu yilni tugatganlar Sapienza bakalavriatiga YeI dan tashqari fuqarolar uchun italyan tili imtihonisiz ariza bera oladi.",
+            "ru": "Кто окончил этот год, может подавать на бакалавриат Sapienza без экзамена по итальянскому для граждан стран вне ЕС."
+          },
+          "source": "fy",
+          "quote": "Students who successfully complete the programme will be able to apply to Bachelors or Single-cycle degree programmes at Sapienza University without having to sit the Italian language exam for Non-EU students."
         }
       ],
       "language_routes": [

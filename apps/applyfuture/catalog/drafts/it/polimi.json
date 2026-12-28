@@ -279,6 +279,18 @@
         },
         {
           "kind": "other",
+          "group": "foundation",
+          "mandatory": false,
+          "note": {
+            "en": "The foundation year may be taken at another recognised university in Italy; it has to last at least one academic year.",
+            "uz": "Tayyorlov yilini Italiyaning boshqa tan olingan universitetida ham o'qish mumkin; u kamida bir o'quv yili davom etishi kerak.",
+            "ru": "Подготовительный год можно пройти и в другом признанном вузе Италии; он должен длиться не меньше одного учебного года."
+          },
+          "source": "badocs",
+          "quote": "Certificate attesting the passing of a Foundation Course in Italy (with a duration of at least one Academic Year) at a recognised Italian university"
+        },
+        {
+          "kind": "other",
           "group": "test",
           "note": {
             "en": "You have, or will have by 3 June 2027, a SAT worth at least 30 out of 100. The university turns the SAT into points of its own test with a tool on its site; it names no lowest SAT score. Code of the university: 7364. The test must be taken on 1 September 2026 or later; an older result counts only if you were then in the last school year but one.",
@@ -422,10 +434,11 @@
         {
           "kind": "moi",
           "language": "en",
+          "only": true,
           "note": {
-            "en": "For those whose school was in English.",
-            "uz": "Maktabni ingliz tilida bitirganlar uchun.",
-            "ru": "Для тех, кто окончил школу на английском."
+            "en": "Your school, not only your university, was entirely in English, and you can prove it.",
+            "uz": "Nafaqat universitet, maktabingiz ham to'liq ingliz tilida bo'lgan va buni hujjat bilan isbotlay olasiz.",
+            "ru": "Не только вуз, но и школа была у вас полностью на английском языке, и вы можете это подтвердить."
           },
           "source": "balang",
           "quote": "students holding a high school qualification (or equivalent) awarded in English"
@@ -676,6 +689,18 @@
         },
         {
           "kind": "other",
+          "group": "foundation",
+          "mandatory": false,
+          "note": {
+            "en": "The foundation year may be taken at another recognised university in Italy; it has to last at least one academic year.",
+            "uz": "Tayyorlov yilini Italiyaning boshqa tan olingan universitetida ham o'qish mumkin; u kamida bir o'quv yili davom etishi kerak.",
+            "ru": "Подготовительный год можно пройти и в другом признанном вузе Италии; он должен длиться не меньше одного учебного года."
+          },
+          "source": "badocs",
+          "quote": "Certificate attesting the passing of a Foundation Course in Italy (with a duration of at least one Academic Year) at a recognised Italian university"
+        },
+        {
+          "kind": "other",
           "group": "test",
           "note": {
             "en": "You have, or will have by 3 June 2027, a SAT worth at least 30 out of 100. The university turns the SAT into points of its own test with a tool on its site; it names no lowest SAT score. Code of the university: 7364. The test must be taken on 1 September 2026 or later; an older result counts only if you were then in the last school year but one.",
@@ -768,10 +793,11 @@
         {
           "kind": "moi",
           "language": "it",
+          "only": true,
           "note": {
-            "en": "For those whose school was in Italian.",
-            "uz": "Maktabni italyan tilida bitirganlar uchun.",
-            "ru": "Для тех, кто окончил школу на итальянском."
+            "en": "Your school, not only your university, was entirely in Italian, and you can prove it.",
+            "uz": "Nafaqat universitet, maktabingiz ham to'liq italyan tilida bo'lgan va buni hujjat bilan isbotlay olasiz.",
+            "ru": "Не только вуз, но и школа была у вас полностью на итальянском языке, и вы можете это подтвердить."
           },
           "source": "balang",
           "quote": "students holding a high school qualification (or equivalent) awarded in Italian"
@@ -1011,6 +1037,18 @@
           "quote": "you must hold a secondary school qualification obtained after completing at least a total number of 12 or 13 years of schooling completed … Politecnico di Milano also accepts the successful completion of a foundation course lasting at least one academic year."
         },
         {
+          "kind": "other",
+          "group": "foundation",
+          "mandatory": false,
+          "note": {
+            "en": "The foundation year may be taken at another recognised university in Italy; it has to last at least one academic year.",
+            "uz": "Tayyorlov yilini Italiyaning boshqa tan olingan universitetida ham o'qish mumkin; u kamida bir o'quv yili davom etishi kerak.",
+            "ru": "Подготовительный год можно пройти и в другом признанном вузе Италии; он должен длиться не меньше одного учебного года."
+          },
+          "source": "badocs",
+          "quote": "Certificate attesting the passing of a Foundation Course in Italy (with a duration of at least one Academic Year) at a recognised Italian university"
+        },
+        {
           "kind": "interview",
           "form": "exam",
           "place": "onsite",
@@ -1123,10 +1161,11 @@
         {
           "kind": "moi",
           "language": "en",
+          "only": true,
           "note": {
-            "en": "For those whose school was in English.",
-            "uz": "Maktabni ingliz tilida bitirganlar uchun.",
-            "ru": "Для тех, кто окончил школу на английском."
+            "en": "Your school, not only your university, was entirely in English, and you can prove it.",
+            "uz": "Nafaqat universitet, maktabingiz ham to'liq ingliz tilida bo'lgan va buni hujjat bilan isbotlay olasiz.",
+            "ru": "Не только вуз, но и школа была у вас полностью на английском языке, и вы можете это подтвердить."
           },
           "source": "balang",
           "quote": "students holding a high school qualification (or equivalent) awarded in English"
@@ -1375,6 +1414,18 @@
           "quote": "you must hold a secondary school qualification obtained after completing at least a total number of 12 or 13 years of schooling completed … Politecnico di Milano also accepts the successful completion of a foundation course lasting at least one academic year."
         },
         {
+          "kind": "other",
+          "group": "foundation",
+          "mandatory": false,
+          "note": {
+            "en": "The foundation year may be taken at another recognised university in Italy; it has to last at least one academic year.",
+            "uz": "Tayyorlov yilini Italiyaning boshqa tan olingan universitetida ham o'qish mumkin; u kamida bir o'quv yili davom etishi kerak.",
+            "ru": "Подготовительный год можно пройти и в другом признанном вузе Италии; он должен длиться не меньше одного учебного года."
+          },
+          "source": "badocs",
+          "quote": "Certificate attesting the passing of a Foundation Course in Italy (with a duration of at least one Academic Year) at a recognised Italian university"
+        },
+        {
           "kind": "interview",
           "form": "exam",
           "place": "onsite",
@@ -1436,10 +1487,11 @@
         {
           "kind": "moi",
           "language": "it",
+          "only": true,
           "note": {
-            "en": "For those whose school was in Italian.",
-            "uz": "Maktabni italyan tilida bitirganlar uchun.",
-            "ru": "Для тех, кто окончил школу на итальянском."
+            "en": "Your school, not only your university, was entirely in Italian, and you can prove it.",
+            "uz": "Nafaqat universitet, maktabingiz ham to'liq italyan tilida bo'lgan va buni hujjat bilan isbotlay olasiz.",
+            "ru": "Не только вуз, но и школа была у вас полностью на итальянском языке, и вы можете это подтвердить."
           },
           "source": "balang",
           "quote": "students holding a high school qualification (or equivalent) awarded in Italian"
@@ -1676,6 +1728,18 @@
           },
           "source": "bafor",
           "quote": "you must hold a secondary school qualification obtained after completing at least a total number of 12 or 13 years of schooling completed … Politecnico di Milano also accepts the successful completion of a foundation course lasting at least one academic year."
+        },
+        {
+          "kind": "other",
+          "group": "foundation",
+          "mandatory": false,
+          "note": {
+            "en": "The foundation year may be taken at another recognised university in Italy; it has to last at least one academic year.",
+            "uz": "Tayyorlov yilini Italiyaning boshqa tan olingan universitetida ham o'qish mumkin; u kamida bir o'quv yili davom etishi kerak.",
+            "ru": "Подготовительный год можно пройти и в другом признанном вузе Италии; он должен длиться не меньше одного учебного года."
+          },
+          "source": "badocs",
+          "quote": "Certificate attesting the passing of a Foundation Course in Italy (with a duration of at least one Academic Year) at a recognised Italian university"
         },
         {
           "kind": "interview",
@@ -1960,6 +2024,18 @@
           "quote": "you must hold a secondary school qualification obtained after completing at least a total number of 12 or 13 years of schooling completed … Politecnico di Milano also accepts the successful completion of a foundation course lasting at least one academic year."
         },
         {
+          "kind": "other",
+          "group": "foundation",
+          "mandatory": false,
+          "note": {
+            "en": "The foundation year may be taken at another recognised university in Italy; it has to last at least one academic year.",
+            "uz": "Tayyorlov yilini Italiyaning boshqa tan olingan universitetida ham o'qish mumkin; u kamida bir o'quv yili davom etishi kerak.",
+            "ru": "Подготовительный год можно пройти и в другом признанном вузе Италии; он должен длиться не меньше одного учебного года."
+          },
+          "source": "badocs",
+          "quote": "Certificate attesting the passing of a Foundation Course in Italy (with a duration of at least one Academic Year) at a recognised Italian university"
+        },
+        {
           "kind": "interview",
           "form": "exam",
           "note": {
@@ -2202,6 +2278,18 @@
           },
           "source": "bafor",
           "quote": "you must hold a secondary school qualification obtained after completing at least a total number of 12 or 13 years of schooling completed … Politecnico di Milano also accepts the successful completion of a foundation course lasting at least one academic year."
+        },
+        {
+          "kind": "other",
+          "group": "foundation",
+          "mandatory": false,
+          "note": {
+            "en": "The foundation year may be taken at another recognised university in Italy; it has to last at least one academic year.",
+            "uz": "Tayyorlov yilini Italiyaning boshqa tan olingan universitetida ham o'qish mumkin; u kamida bir o'quv yili davom etishi kerak.",
+            "ru": "Подготовительный год можно пройти и в другом признанном вузе Италии; он должен длиться не меньше одного учебного года."
+          },
+          "source": "badocs",
+          "quote": "Certificate attesting the passing of a Foundation Course in Italy (with a duration of at least one Academic Year) at a recognised Italian university"
         },
         {
           "kind": "interview",
@@ -2466,6 +2554,18 @@
           },
           "source": "bafor",
           "quote": "you must hold a secondary school qualification obtained after completing at least a total number of 12 or 13 years of schooling completed … Politecnico di Milano also accepts the successful completion of a foundation course lasting at least one academic year."
+        },
+        {
+          "kind": "other",
+          "group": "foundation",
+          "mandatory": false,
+          "note": {
+            "en": "The foundation year may be taken at another recognised university in Italy; it has to last at least one academic year.",
+            "uz": "Tayyorlov yilini Italiyaning boshqa tan olingan universitetida ham o'qish mumkin; u kamida bir o'quv yili davom etishi kerak.",
+            "ru": "Подготовительный год можно пройти и в другом признанном вузе Италии; он должен длиться не меньше одного учебного года."
+          },
+          "source": "badocs",
+          "quote": "Certificate attesting the passing of a Foundation Course in Italy (with a duration of at least one Academic Year) at a recognised Italian university"
         },
         {
           "kind": "interview",
@@ -3969,7 +4069,8 @@
       "fields": [
         "engineering",
         "it",
-        "business"
+        "business",
+        "architecture"
       ],
       "majors": [
         "Aeronautical Engineering",

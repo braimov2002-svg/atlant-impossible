@@ -1,9 +1,10 @@
 // One chosen university: which programme, and when. Each round says until which day, and how sure that day is.
 import type { Chosen, Round } from '../../shared/choose';
+import { onCondition } from '../../shared/ways';
 import { useFmt, useT } from '../context';
 import { choose } from '../i18n/choose';
 import { Link } from '../router';
-import { askFor } from '../say';
+import { askFor, isUnseen, isUnseenIntake } from '../say';
 import { programPath } from '../study/row';
 import { Btn, Flag, Icon, IconBtn, Select, Tag } from '../ui/kit';
 import { Tile } from '../ui/tile';
@@ -14,9 +15,11 @@ import { changeChoice, dropChoice } from './store';
 export function useRoundText() {
   const t = useT(choose);
   const f = useFmt();
-  return (r: Round): { text: string; left?: string; soon?: boolean } => {
+  /** `unseen`: somebody has entered this start, but nobody has compared its days yet. */
+  return (r: Round, unseen = false): { text: string; left?: string; soon?: boolean } => {
     if (r.early) return { text: t('r_early') };
     if (r.state === 'over') return { text: r.close ? t('r_over_on', { day: f.day(r.close) }) : t('r_over') };
+    if (r.state === 'silent' && unseen) return { text: t('r_unchecked') };
     if (r.state === 'silent' || r.state === 'expected') return { text: t(`r_${r.state}`) };
     const until = r.close && t(r.sure ? 'r_until' : 'r_about', { day: f.day(r.close) });
     if (r.opens) return { text: [t(r.sure ? 'r_soon' : 'r_soon_about', { day: f.day(r.opens) }), until].filter(Boolean).join('. ') };
@@ -34,7 +37,8 @@ export function Uni({ c, app }: { c: Chosen; /** The application there is alread
   const { found } = reading;
   /** The question they left open: its answer may change what stands here. */
   const ask = reading.group === 'answers' ? reading.asks[0] : undefined;
-  const says = stand({ university: u, group: reading.group, best: reading, more: [] });
+  // Days that nobody has compared yet are told with the start they belong to.
+  const says = stand({ university: u, group: reading.group, best: { ...reading, unsaid: reading.unsaid.filter((c) => !isUnseen(c)) }, more: [] });
   const name = (r: typeof reading) => f.text(r.found.program.name) + (r.group === 'no' ? ` (${t('not_fit')})` : '');
   return (
     <li className="ch-uni panel" data-uni={u.slug}>
@@ -49,24 +53,25 @@ export function Uni({ c, app }: { c: Chosen; /** The application there is alread
       {options.length > 1
         ? <Select label={t('program')} empty={false} value={found.base.code} onChange={(program) => changeChoice(u.id, { program })} options={options.map((r) => ({ value: r.found.base.code, label: name(r) }))} />
         : <p><span className="muted">{t('program')}:</span> <b>{name(reading)}</b></p>}
-      {reading.group !== 'now' && (
+      {(reading.group !== 'now' || onCondition(reading)) && (says.text || says.asks) && (
         <div className="ch-stand">
           <Icon name="info" size={18} />
           <div>
-            <p>{f.upper(says.text)}</p>
+            {says.text && <p>{f.upper(says.text)}</p>}
+            {says.asks && <p>{says.asks}</p>}
             {says.instead && <p>{says.instead}</p>}
             {ask && round && <p>{t('tell_later')}</p>}
             {ask && <Link className="link ch-tell" to={askFor(ask)}>{t('tell_it')}</Link>}
           </div>
         </div>
       )}
-      <Rounds id={u.id} rounds={rounds} round={round} why={why} />
+      <Rounds id={u.id} unseen={found.program.intakes.filter(isUnseenIntake).map((i) => i.term)} rounds={rounds} round={round} why={why} />
       {app && <p className="ch-have"><Icon name="check-circle/fill" size={20} />{t('have_app')} <Btn kind="quiet" size="s" to={`/apps/${app}`}>{t('open_app')}</Btn></p>}
     </li>
   );
 }
 
-function Rounds({ id, rounds, round, why }: { id: number } & Pick<Chosen, 'rounds' | 'round' | 'why'>) {
+function Rounds({ id, unseen, rounds, round, why }: { id: number; unseen: string[] } & Pick<Chosen, 'rounds' | 'round' | 'why'>) {
   const t = useT(choose);
   const f = useFmt();
   const say = useRoundText();
@@ -75,7 +80,7 @@ function Rounds({ id, rounds, round, why }: { id: number } & Pick<Chosen, 'round
     <fieldset className="ch-rounds">
       <legend className="field-label">{t('intake')}</legend>
       {rounds.map((r) => {
-        const { text, left, soon } = say(r);
+        const { text, left, soon } = say(r, unseen.includes(r.term));
         const on = r === round;
         const inside = (
           <span>

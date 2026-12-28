@@ -1385,6 +1385,12 @@
         {
           "kind": "moi",
           "language": "en",
+          "only": true,
+          "note": {
+            "en": "Your school, not only your university, was entirely in English, and you can prove it.",
+            "uz": "Nafaqat universitet, maktabingiz ham to'liq ingliz tilida bo'lgan va buni hujjat bilan isbotlay olasiz.",
+            "ru": "Не только вуз, но и школа была у вас полностью на английском языке, и вы можете это подтвердить."
+          },
           "source": "a-mpes",
           "quote": "A high school diploma or equivalent that was earned entirely in English; appropriate documentation must be provided"
         }

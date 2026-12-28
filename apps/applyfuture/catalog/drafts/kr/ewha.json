@@ -913,6 +913,7 @@
     {
      "kind": "moi",
      "language": "en",
+     "only": true,
      "term": "2027-03",
      "note": {
       "en": "The whole high school must have been in English; a paper from the school shows it.",
@@ -1411,6 +1412,7 @@
     },
     {
      "kind": "other",
+     "group": "transfer",
      "term": "2027-03",
      "note": {
       "en": "At least 2 years (4 semesters) at a university with half of the credits for its diploma, or an associate degree of a junior college. Those who will have this before the semester may apply too. At a British university with a three-year course it is two thirds of the credits.",
@@ -1586,6 +1588,7 @@
     {
      "kind": "moi",
      "language": "en",
+     "only": true,
      "term": "2027-03",
      "note": {
       "en": "Your whole high school or your whole university studies must have been in English; a paper from the school shows it.",
@@ -1598,11 +1601,12 @@
     {
      "kind": "moi",
      "language": "ko",
+     "only": true,
      "term": "2027-03",
      "note": {
-      "en": "The same if all of it was in Korean.",
-      "uz": "Hammasi koreys tilida bo'lgan bo'lsa ham shunday.",
-      "ru": "То же, если всё было на корейском."
+      "en": "Your whole high school or your whole university studies must have been in Korean; a paper from the school shows it.",
+      "uz": "Butun yuqori maktab yoki butun universitet o'qishi koreys tilida bo'lgan bo'lishi kerak; buni o'quv yurti hujjati ko'rsatadi.",
+      "ru": "Вся старшая школа или вся учёба в вузе должна была идти на корейском; это показывает документ учебного заведения."
      },
      "source": "guide",
      "quote": "Completion of the entire high school or university curriculum conducted in Korean or English"
@@ -2260,6 +2264,7 @@
     {
      "kind": "moi",
      "language": "en",
+     "only": true,
      "term": "2027-03",
      "note": {
       "en": "Your whole high school or your whole university studies must have been in English; a paper from the school shows it.",
@@ -2272,11 +2277,12 @@
     {
      "kind": "moi",
      "language": "ko",
+     "only": true,
      "term": "2027-03",
      "note": {
-      "en": "The same if all of it was in Korean.",
-      "uz": "Hammasi koreys tilida bo'lgan bo'lsa ham shunday.",
-      "ru": "То же, если всё было на корейском."
+      "en": "Your whole high school or your whole university studies must have been in Korean; a paper from the school shows it.",
+      "uz": "Butun yuqori maktab yoki butun universitet o'qishi koreys tilida bo'lgan bo'lishi kerak; buni o'quv yurti hujjati ko'rsatadi.",
+      "ru": "Вся старшая школа или вся учёба в вузе должна была идти на корейском; это показывает документ учебного заведения."
      },
      "source": "guide",
      "quote": "Completion of the entire high school or university curriculum conducted in Korean or English"
@@ -2929,6 +2935,7 @@
     {
      "kind": "moi",
      "language": "en",
+     "only": true,
      "term": "2027-03",
      "note": {
       "en": "Your whole high school or your whole university studies must have been in English; a paper from the school shows it.",
@@ -2941,11 +2948,12 @@
     {
      "kind": "moi",
      "language": "ko",
+     "only": true,
      "term": "2027-03",
      "note": {
-      "en": "The same if all of it was in Korean.",
-      "uz": "Hammasi koreys tilida bo'lgan bo'lsa ham shunday.",
-      "ru": "То же, если всё было на корейском."
+      "en": "Your whole high school or your whole university studies must have been in Korean; a paper from the school shows it.",
+      "uz": "Butun yuqori maktab yoki butun universitet o'qishi koreys tilida bo'lgan bo'lishi kerak; buni o'quv yurti hujjati ko'rsatadi.",
+      "ru": "Вся старшая школа или вся учёба в вузе должна была идти на корейском; это показывает документ учебного заведения."
      },
      "source": "guide",
      "quote": "Completion of the entire high school or university curriculum conducted in Korean or English"
@@ -3794,6 +3802,18 @@
      },
      "source": "lang-short-apply",
      "quote": "If you are from a Non Visa-Waiver country, please submit a copy of your visa as well. … A short-term visa of a minimum 30 days is needed. … ELC does not offer the required documents for Visa application."
+    },
+    {
+     "kind": "other",
+     "group": "short",
+     "mandatory": false,
+     "note": {
+      "en": "Fifteen days of lessons are enough for what you need: it is no semester of the Korean language course.",
+      "uz": "O'n besh kunlik dars sizga yetadi: bu koreys tili kursining bir semestri emas.",
+      "ru": "Пятнадцати дней занятий вам хватит: это не семестр курса корейского языка."
+     },
+     "source": "lang-short",
+     "quote": "Total 15 days, 2 days of Culture Classes(8 hours) included."
     }
    ],
    "language_routes": [

@@ -1831,6 +1831,7 @@
     {
      "kind": "moi",
      "language": "ko",
+     "only": true,
      "note": {
       "en": "For those who have a degree in Korean philology from abroad or any degree of a university in Korea. You then learn Korean for 300 hours or more during the first year.",
       "uz": "Chet elda koreys filologiyasi bo'yicha yoki Koreyadagi universitetning har qanday diplomi borlar uchun. Keyin birinchi yil davomida 300 soat yoki undan ko'p koreys tili o'qiysiz.",
@@ -2283,6 +2284,7 @@
     {
      "kind": "moi",
      "language": "ko",
+     "only": true,
      "note": {
       "en": "For those who have a degree in Korean philology from abroad or any degree of a university in Korea. You then learn Korean for 300 hours or more during the first year.",
       "uz": "Chet elda koreys filologiyasi bo'yicha yoki Koreyadagi universitetning har qanday diplomi borlar uchun. Keyin birinchi yil davomida 300 soat yoki undan ko'p koreys tili o'qiysiz.",
@@ -2750,6 +2752,7 @@
     {
      "kind": "moi",
      "language": "ko",
+     "only": true,
      "note": {
       "en": "For those who have a degree in Korean philology from abroad or any degree of a university in Korea. You then learn Korean for 300 hours or more during the first year.",
       "uz": "Chet elda koreys filologiyasi bo'yicha yoki Koreyadagi universitetning har qanday diplomi borlar uchun. Keyin birinchi yil davomida 300 soat yoki undan ko'p koreys tili o'qiysiz.",
@@ -3229,6 +3232,7 @@
     {
      "kind": "moi",
      "language": "ko",
+     "only": true,
      "note": {
       "en": "For those who have a degree in Korean philology from abroad or any degree of a university in Korea. You then learn Korean for 300 hours or more during the first year.",
       "uz": "Chet elda koreys filologiyasi bo'yicha yoki Koreyadagi universitetning har qanday diplomi borlar uchun. Keyin birinchi yil davomida 300 soat yoki undan ko'p koreys tili o'qiysiz.",

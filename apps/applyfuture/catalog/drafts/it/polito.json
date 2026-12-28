@@ -377,7 +377,8 @@
       "fields": [
         "engineering",
         "it",
-        "science"
+        "science",
+        "media"
       ],
       "majors": [
         "Ingegneria aerospaziale",
@@ -1216,7 +1217,8 @@
       ],
       "fields": [
         "engineering",
-        "it"
+        "it",
+        "media"
       ],
       "majors": [
         "Ingegneria aerospaziale",

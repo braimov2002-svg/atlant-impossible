@@ -87,8 +87,10 @@ describe('who ends up where', () => {
     expect(en.group).toBe('c');
     expect(step(en)).toMatchObject({ kind: 'certificate', checks: [{ why: 'cert_low', test: 'ielts', need: 5.5, have: 5 }] });
     expect(unlocks(groups.c).find((u) => u.test === 'ielts')).toMatchObject({ min: 5.5, count: 1 });
-    // The Korean track is open by way of the language course of the same university.
-    expect(groups.b.find((x) => x.program.code === 'bachelor-ko')).toMatchObject({ via: 'course' });
+    // Of their Korean they have said nothing: that is asked. Whoever knows none has the language course of the same university as the way.
+    expect(groups.c.find((x) => x.program.code === 'bachelor-ko')!.checks.find((c) => c.key === 'language')).toMatchObject({ state: 'ask', question: 'levels', lang: 'ko' });
+    const none = findAll(catalog, cleanProfile({ extra: { levels: { en: 3, ko: 0 } } }, PEOPLE[names[1]]), NOW);
+    expect(none.find((x) => x.program.code === 'bachelor-ko')).toMatchObject({ group: 'b', via: 'course' });
     expect(relax(all, wish)).toEqual(expect.arrayContaining([expect.objectContaining({ key: 'levels' })]));
   });
 
@@ -109,10 +111,12 @@ describe('who ends up where', () => {
 
   it('5: TOPIK 3 opens the Korean track without a word of English', () => {
     const { groups } = look(names[4]);
-    expect(at(groups.a)).toEqual(['demo-haedong/college-culinary', 'demo-hangang/bachelor-ko'].filter((x) => x !== 'demo-haedong/college-culinary'));
+    // The university may still call them to an interview: open to them, on that condition.
+    expect([at(groups.a), at(groups.b)]).toEqual([[], ['demo-hangang/bachelor-ko']]);
+    expect(groups.b[0].checks.find((c) => c.key === 'ahead')).toMatchObject({ state: 'way', maybe: true });
     // Any level wanted: then the two-year course, which asks for level 2, and the language course as well.
     const all = findAll(catalog, cleanProfile({ goals: { level: '', countries: ['KR'] } }, PEOPLE[names[4]]), NOW).filter((x) => x.group === 'a');
-    expect(at(all)).toEqual(['demo-haedong/college-culinary', 'demo-hangang/bachelor-ko', 'demo-hangang/language-ko']);
+    expect(at(all)).toEqual(['demo-haedong/college-culinary', 'demo-hangang/language-ko']);
   });
 
   it('6: without any language paper the language course is open, and it is said what the small budget keeps away', () => {

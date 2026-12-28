@@ -92,6 +92,16 @@ interface Values {
 }
 export type RequirementKind = keyof Values;
 export type RequirementValue<K extends RequirementKind> = Values[K];
+/**
+ * Words of `group` that mean the same in every programme, for what other parts of the catalogue have to know:
+ * transfer – it takes only those who have studied some years elsewhere already; direct, indirect – the kind of school certificate
+ * it is for, by the German word for it; foundation – a preparatory year at another university of the country counts too;
+ * language – of a preparatory year: whoever finishes it needs no further proof of the language at this institution;
+ * short – a language course of a few weeks: it stands for no semester of one.
+ */
+export const MARKS = ['transfer', 'direct', 'indirect', 'foundation', 'language', 'short'] as const;
+export type Mark = (typeof MARKS)[number];
+export const isMarked = (p: Pick<Program, 'needs'>, mark: Mark) => p.needs.some((n) => n.kind === 'other' && n.group === mark && n.proof.state === 'confirmed');
 /** `value` is null while it is not determined. `soft`: recommended, not a must. */
 /** `group`: of the requirements that share this word one is enough. */
 export type Requirement = { [K in RequirementKind]: Fact & { kind: K; value: Values[K] | null; soft?: true; group?: string } }[RequirementKind];

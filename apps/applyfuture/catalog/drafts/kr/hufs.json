@@ -2342,6 +2342,7 @@
         {
           "kind": "moi",
           "language": "ko",
+          "only": true,
           "term": "2027-03",
           "note": {
             "en": "Only for graduates of the Korean language department of a university abroad, or of a university in Korea: no certificate is asked of them.",
@@ -3189,6 +3190,7 @@
         {
           "kind": "moi",
           "language": "ko",
+          "only": true,
           "term": "2027-03",
           "note": {
             "en": "Only for graduates of the Korean language department of a university abroad, or of a university in Korea: no certificate is asked of them.",

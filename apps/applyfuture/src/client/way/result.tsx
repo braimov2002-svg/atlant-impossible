@@ -1,9 +1,9 @@
 // The whole way at one look: every level with how many universities it has for them, the universities sorted by what still
 // stands in between, and the steps that lead on. What is only unanswered never stands among what is really missing.
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
-import type { Level } from '../../shared/names';
+import type { Country, Level } from '../../shared/names';
 import { RANKING, rankOf } from '../../shared/ranking';
-import { onCondition, type LevelWays, type UniversityWay, type Way, type WayGroup, type WayStep } from '../../shared/ways';
+import { onCondition, type Budget, type LevelWays, type UniversityWay, type Way, type WayGroup, type WayStep } from '../../shared/ways';
 import { AutoNote, proofsIn } from '../auto';
 import { Pick, PickHint, usePicks } from '../choose/pick';
 import { useFmt, useT } from '../context';
@@ -68,6 +68,7 @@ export function Result({ me, levels, level, head }: { me: MyWay; levels: LevelWa
           {unread.length > 0
             ? <div className="wy-failed"><p>{t('unread', { x: unread.map(f.country).join(', ') })}</p><Btn kind="line" icon="arrow-clockwise" onClick={() => void me.reload()}>{c('retry')}</Btn></div>
             : <Choices {...{ me, level, head }} />}
+          <WithinBudget level={level} most={me.profile.goals.budget} />
           {!level.open && closed && <Banner tone="warn">{t('closed', { x: small(say.need(closed.check)) })}</Banner>}
           {picks && shown.some(([g]) => g !== 'more') && <PickHint />}
           {shown.map(([g, list]) => <Group key={`${level.level} ${g}`} g={g} list={list} />)}
@@ -77,10 +78,24 @@ export function Result({ me, levels, level, head }: { me: MyWay; levels: LevelWa
           <AutoNote proofs={proofsIn(shown.flatMap(([, list]) => list.slice(0, FIRST).map((u) => u.best.found)))} />
           {level.universities > 0 && <Estimate />}
         </div>
-        <Ways level={level} head={ways} />
+        <Ways level={level} wanted={me.profile.goals.countries} head={ways} />
       </div>
     </section>
   );
+}
+
+/** What the money they can pay means here, in one line; nothing is taken out of the list for it. */
+export function useBudgetText() {
+  const t = useT(way);
+  const f = useFmt();
+  return ({ within, above, unknown }: Budget, most: number) => {
+    const x = f.money(most, 'USD');
+    return [within ? t('budget', { x, n: within }) : t('budget_none', { x }), above && t('budget_above', { n: above }), unknown && t('budget_unknown', { n: unknown }), (above || unknown) && t('budget_all')].filter(Boolean).join(' ');
+  };
+}
+function WithinBudget({ level: { budget }, most }: { level: LevelWays; most: number | null }) {
+  const text = useBudgetText();
+  return budget && most !== null && budget.within + budget.above + budget.unknown > 0 ? <p className="wy-hint" data-budget>{text(budget, most)}</p> : null;
 }
 
 function Group({ g, list }: { g: Shown; list: UniversityWay[] }) {
@@ -134,12 +149,16 @@ function Uni({ u }: { u: UniversityWay }) {
 /** Only a few are worth reading: the nearest come first. */
 const SHOWN = 2;
 const FOLDED = 8;
-function Ways({ level, head }: { level: LevelWays; head: RefObject<HTMLHeadingElement | null> }) {
+function Ways({ level, wanted, head }: { level: LevelWays; /** The countries they have named. */ wanted: Country[]; head: RefObject<HTMLHeadingElement | null> }) {
   const t = useT(way);
   const { now, answers, waiting } = level.groups;
   const clear = [...now, ...answers, ...waiting];
-  const first = level.ways.slice(0, clear.length ? SHOWN : SHOWN + 1);
-  const rest = level.ways.slice(first.length, first.length + FOLDED);
+  const [near, far] = [level.ways.slice(0, clear.length ? SHOWN : SHOWN + 1), level.ways.slice(clear.length ? SHOWN : SHOWN + 1)];
+  // The way for the other kind of school certificate is no longer one of the same: whoever wants that country has to see it, and it is never cut off.
+  const other = far.filter((w) => w.indirect);
+  const seen = other.filter((w) => w.steps.some((s) => s.kind === 'enter' && s.at.some((u) => wanted.includes(u.university.country))));
+  const first = [...near, ...seen];
+  const rest = [...far.filter((w) => !w.indirect).slice(0, FOLDED), ...other.filter((w) => !seen.includes(w))];
   if (!clear.length && !first.length) return null;
   return (
     <section className="wy-ways">
@@ -182,7 +201,7 @@ function OneWay({ w, i }: { w: Way; i: number }) {
   const step = (s: WayStep): { title: string; text?: ReactNode } => {
     switch (s.kind) {
       case 'course': return { title: t(s.optional ? 's_course_free' : 's_course', { lang: f.teach(s.lang) }), text: <Names at={s.at} /> };
-      case 'foundation': return { title: t('s_foundation'), text: <Names at={s.at} /> };
+      case 'foundation': return { title: t(w.indirect ? 's_college' : 's_foundation'), text: <Names at={s.at} /> };
       case 'certificate': return { title: say.act({ kind: 'certificate', checks: [s.check] }).title, text: s.check.have !== undefined && s.check.test ? t('s_have', { x: f.result(s.check.test, s.check.have) }) : undefined };
       case 'degree': return { title: t('s_degree', { level: level(s.level) }), text: <Names at={s.at} /> };
       case 'enter': return { title: t('s_enter', { level: level(s.level) }), text: <Names at={s.at} /> };
@@ -191,6 +210,7 @@ function OneWay({ w, i }: { w: Way; i: number }) {
   return (
     <div className="wy-way">
       <p><b>{t('way_n', { i })}.</b> {t('way_opens', { n: w.programs })}</p>
+      {w.indirect && <p>{t('way_indirect')}</p>}
       <Steps label={t('way_n', { i })} steps={w.steps.map((s, k) => ({ ...step(s), state: k ? 'next' : 'now' }))} />
       {w.last > 0 && <p className="wy-hint small">{t('way_last', { n: w.last })}</p>}
     </div>

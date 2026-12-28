@@ -957,10 +957,11 @@
         {
           "kind": "moi",
           "language": "en",
+          "only": true,
           "note": {
-            "en": "They decide in each case.",
-            "uz": "Har bir holatda o'zlari hal qiladi.",
-            "ru": "Решают в каждом случае отдельно."
+            "en": "At least 6 years of lessons in English, and the university has confirmed that you need no test: they decide in each case.",
+            "uz": "Kamida 6 yil ingliz tilida o'qigansiz va universitet sizga test kerak emasligini tasdiqlagan: har bir holatda o'zlari hal qiladi.",
+            "ru": "Не менее 6 лет обучения на английском, и вуз подтвердил, что тест вам не нужен: решают в каждом случае отдельно."
           },
           "source": "efy-faq",
           "quote": "If English is your native language or if you had English as a language of instruction for a minimum of 6 years, the test requirements may be waived."
@@ -1290,10 +1291,11 @@
         {
           "kind": "moi",
           "language": "en",
+          "only": true,
           "note": {
-            "en": "They decide in each case.",
-            "uz": "Har bir holatda o'zlari hal qiladi.",
-            "ru": "Решают в каждом случае отдельно."
+            "en": "At least 6 years of lessons in English, and the university has confirmed that you need no test: they decide in each case.",
+            "uz": "Kamida 6 yil ingliz tilida o'qigansiz va universitet sizga test kerak emasligini tasdiqlagan: har bir holatda o'zlari hal qiladi.",
+            "ru": "Не менее 6 лет обучения на английском, и вуз подтвердил, что тест вам не нужен: решают в каждом случае отдельно."
           },
           "source": "ify-faq",
           "quote": "If English is your native language or if you had English as a language of instruction for a minimum of 6 years, the test requirements may be waived."
@@ -2239,6 +2241,7 @@
         {
           "kind": "moi",
           "language": "en",
+          "only": true,
           "note": {
             "en": "All lessons only in English for at least 6 years; native speakers need no test either.",
             "uz": "Kamida 6 yil faqat ingliz tilida o'qigan bo'lsangiz; ona tili ingliz tili bo'lganlarga ham test kerak emas.",
@@ -2686,6 +2689,7 @@
         },
         {
           "kind": "other",
+          "group": "transfer",
           "note": {
             "en": "Two or more semesters at a university are already behind you. With less you apply as a first-year student.",
             "uz": "Universitetda ikki yoki undan ko'p semestr o'qib bo'lgansiz. Kam bo'lsa, birinchi kursga topshirasiz.",
@@ -2742,6 +2746,7 @@
         {
           "kind": "moi",
           "language": "en",
+          "only": true,
           "note": {
             "en": "All lessons only in English for at least 6 years; native speakers need no test either.",
             "uz": "Kamida 6 yil faqat ingliz tilida o'qigan bo'lsangiz; ona tili ingliz tili bo'lganlarga ham test kerak emas.",
@@ -3064,6 +3069,7 @@
         {
           "kind": "moi",
           "language": "en",
+          "only": true,
           "note": {
             "en": "All lessons only in English for at least 6 years; native speakers need no test either.",
             "uz": "Kamida 6 yil faqat ingliz tilida o'qigan bo'lsangiz; ona tili ingliz tili bo'lganlarga ham test kerak emas.",

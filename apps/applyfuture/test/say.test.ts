@@ -22,6 +22,10 @@ const TERMS = [
 ].map((note) => ({ kind: 'other' as const, value: null, note, proof: sure() }));
 /** What the invented institutions do not lead to by themselves. */
 const REST: Judged[] = [
+  // what is only possible, a start nobody has compared yet, and years elsewhere that a transfer asks for
+  ...(['interview', 'exam'] as const).map((form) => one({ needs: [{ kind: 'interview', value: { form }, soft: true, proof: sure() }] }, student())),
+  one({ intakes: [intake({ open: null, close: null, result: null, start: null, sure: false, proof: { state: 'unknown', src: -1, at: '' } })] }, student()),
+  one({ needs: [{ kind: 'other', group: 'transfer', value: null, note: { uz: 'Ikki yil o‘qigan bo‘lish.', ru: 'Два года учёбы.', en: 'Two years of study.' }, proof: sure() }] }, student()),
   // the calendar
   one({ intakes: [intake({ rolling: true, open: null, close: null })] }, student()),
   one({ intakes: [intake({ open: null, close: '2027-03-01' })] }, student()),
@@ -48,7 +52,8 @@ const REST: Judged[] = [
   ...[0, 2, 5, null].flatMap((n) => [
     one({ needs: [{ kind: 'work', value: { years: 2 }, proof: sure() }] }, student({ extra: { work_years: n } })),
     one({ needs: [{ kind: 'gap', value: { max: 3 }, proof: sure() }] }, student({ extra: { gap_years: n } })),
-    one({ needs: [{ kind: 'funds', value: { amount: 20_000_000, currency: 'KRW' }, proof: sure() }] }, student({ extra: { savings: n === null ? null : n * 5000 } })),
+    // … with the bank's paper after admission, and with the application
+    ...[true, undefined].map((later) => one({ needs: [{ kind: 'funds', value: { amount: 20_000_000, currency: 'KRW' }, proof: sure() }], docs: [{ type: 'bank_statement', required: true, ...(later && { later }), proof: sure() }] }, student({ extra: { savings: n === null ? null : n * 5000 } }))),
   ]),
   ...[3, 4.4, null].flatMap((grade) => [{ '5': 4 }, { '100': 70 }, { '4.5': 3 }, {}].flatMap((on) => [true, false].map((finished) => one({ needs: [{ kind: 'grade', value: { on }, proof: sure() }] }, student({ school: { grade, finished, end_year: finished ? 2026 : 2027 } }))))),
   ...[12, 13].map((min) => one({ needs: [{ kind: 'years', value: { min }, proof: sure() }] }, student())),

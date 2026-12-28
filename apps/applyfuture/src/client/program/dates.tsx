@@ -6,9 +6,9 @@ import type { Found } from '../../shared/find';
 import { byPost, isOpen, isSilent } from '../../shared/rounds';
 import { useFmt, useT } from '../context';
 import { program as words } from '../i18n/program';
-import { useSay } from '../say';
+import { isUnseenIntake, useSay } from '../say';
 import { Origin } from '../ui/checks';
-import { Facts } from '../ui/kit';
+import { Facts, Icon } from '../ui/kit';
 import { Part } from './part';
 
 /** Those that are over are left out: nobody can do anything with them any more. */
@@ -39,7 +39,7 @@ export function Dates({ x, today }: { x: Found; today: string }) {
             <li key={n}>
               <h3 className="h3">{t('round', { term: f.term(i.term) })}</h3>
               {/* One sentence says as much as five empty lines. */}
-              {isSilent(i) ? <p className="muted">{t('round_silent')}</p> : (
+              {isSilent(i) ? <p className="muted">{isUnseenIntake(i) ? `${say.t('h_dates_unchecked')}.` : t('round_silent')}</p> : (
                 <Facts items={[
                   [t('d_open'), !(i.rolling && !i.open) && day(i.open)],
                   [t(i.soft && i.close ? 'd_soft' : 'd_close'), close(i)],
@@ -50,7 +50,9 @@ export function Dates({ x, today }: { x: Found; today: string }) {
                 ]} />
               )}
               {i.note && <p className="small pg-after">{f.text(i.note)}</p>}
-              <p className="pg-after"><Origin proof={i.proof} sources={u.sources} term={i.term} /></p>
+              <p className="pg-after">{isUnseenIntake(i)
+                ? <span className="origin"><a href={say.told(i.proof, u.sources).href ?? u.website} target="_blank" rel="noreferrer">{say.t('source')}<Icon name="arrow-up-right" size={14} /></a></span>
+                : <Origin proof={i.proof} sources={u.sources} term={i.term} />}</p>
             </li>
           ))}
         </ul>

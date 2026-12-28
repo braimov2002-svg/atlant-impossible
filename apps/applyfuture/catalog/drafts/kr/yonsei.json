@@ -243,6 +243,12 @@
      "kind": "moi",
      "language": "en",
      "term": "2027-03",
+     "only": true,
+     "note": {
+      "en": "Your school, not only your university, was entirely in English, and you can prove it.",
+      "uz": "Nafaqat universitet, maktabingiz ham to'liq ingliz tilida bo'lgan va buni hujjat bilan isbotlay olasiz.",
+      "ru": "Не только вуз, но и школа была у вас полностью на английском языке, и вы можете это подтвердить."
+     },
      "source": "guide",
      "quote": "Official documentation proving completion of high school courses … conducted in Korean or English"
     },
@@ -250,6 +256,12 @@
      "kind": "moi",
      "language": "ko",
      "term": "2027-03",
+     "only": true,
+     "note": {
+      "en": "Your school, not only your university, was entirely in Korean, and you can prove it.",
+      "uz": "Nafaqat universitet, maktabingiz ham to'liq koreys tilida bo'lgan va buni hujjat bilan isbotlay olasiz.",
+      "ru": "Не только вуз, но и школа была у вас полностью на корейском языке, и вы можете это подтвердить."
+     },
      "source": "guide",
      "quote": "Official documentation proving completion of high school courses … conducted in Korean or English"
     }
@@ -591,6 +603,12 @@
      "kind": "moi",
      "language": "en",
      "term": "2027-03",
+     "only": true,
+     "note": {
+      "en": "Your school, not only your university, was entirely in English, and you can prove it.",
+      "uz": "Nafaqat universitet, maktabingiz ham to'liq ingliz tilida bo'lgan va buni hujjat bilan isbotlay olasiz.",
+      "ru": "Не только вуз, но и школа была у вас полностью на английском языке, и вы можете это подтвердить."
+     },
      "source": "guide",
      "quote": "Official documentation proving completion of high school courses … conducted in Korean or English"
     },
@@ -598,6 +616,12 @@
      "kind": "moi",
      "language": "ko",
      "term": "2027-03",
+     "only": true,
+     "note": {
+      "en": "Your school, not only your university, was entirely in Korean, and you can prove it.",
+      "uz": "Nafaqat universitet, maktabingiz ham to'liq koreys tilida bo'lgan va buni hujjat bilan isbotlay olasiz.",
+      "ru": "Не только вуз, но и школа была у вас полностью на корейском языке, и вы можете это подтвердить."
+     },
      "source": "guide",
      "quote": "Official documentation proving completion of high school courses … conducted in Korean or English"
     }

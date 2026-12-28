@@ -549,6 +549,17 @@
      "quote": "The applicant must have completed regular primary and secondary education, equivalent to Grades 1 to 12 in the Korean education system, either in Korea or overseas, and plan to graduate before February 2027."
     },
     {
+     "kind": "other",
+     "term": "2027-03",
+     "note": {
+      "en": "You finished 12 classes or a university, or Korea University has told you that your 11 classes are enough (admission@korea.ac.kr).",
+      "uz": "12 sinfni yoki universitetni bitirgansiz yoki Koreya universiteti 11 sinfingiz yetarli ekanini aytgan (admission@korea.ac.kr).",
+      "ru": "Вы закончили 12 классов или вуз, либо Корейский университет сообщил, что ваших 11 классов достаточно (admission@korea.ac.kr)."
+     },
+     "source": "guide",
+     "quote": "The applicant must have completed regular primary and secondary education, equivalent to Grades 1 to 12 in the Korean education system, either in Korea or overseas, and plan to graduate before February 2027."
+    },
+    {
      "kind": "ordinary",
      "term": "2027-03",
      "source": "guide",
@@ -660,6 +671,7 @@
     {
      "kind": "moi",
      "language": "ko",
+     "only": true,
      "term": "2027-03",
      "note": {
       "en": "Only if all of secondary school was in Korean, by a programme the Korean Ministry of Education recognises.",
@@ -672,11 +684,12 @@
     {
      "kind": "moi",
      "language": "en",
+     "only": true,
      "term": "2027-03",
      "note": {
-      "en": "Only if all of secondary school was in that language; the school confirms it in a letter.",
-      "uz": "Faqat o'rta maktabning hammasi shu tilda o'tgan bo'lsa; buni maktab xat bilan tasdiqlaydi.",
-      "ru": "Только если вся средняя школа прошла на этом языке; школа подтверждает это письмом."
+      "en": "Only if all of secondary school was in English; the school confirms it in a letter.",
+      "uz": "Faqat o'rta maktabning hammasi ingliz tilida o'tgan bo'lsa; buni maktab xat bilan tasdiqlaydi.",
+      "ru": "Только если вся средняя школа прошла на английском; школа подтверждает это письмом."
      },
      "source": "guide",
      "quote": "Applicants who have completed the entire curriculum of secondary education in Korean or English as the … primary language of instruction** must submit an official academic transcript and a letter of confirmation … about Korean or English being the medium of instruction issued by the school."
@@ -995,6 +1008,17 @@
      "quote": "The applicant must have completed regular primary and secondary education, equivalent to Grades 1 to 12 in the Korean education system, either in Korea or overseas, and plan to graduate before February 2027."
     },
     {
+     "kind": "other",
+     "term": "2027-03",
+     "note": {
+      "en": "You finished 12 classes or a university, or Korea University has told you that your 11 classes are enough (admission@korea.ac.kr).",
+      "uz": "12 sinfni yoki universitetni bitirgansiz yoki Koreya universiteti 11 sinfingiz yetarli ekanini aytgan (admission@korea.ac.kr).",
+      "ru": "Вы закончили 12 классов или вуз, либо Корейский университет сообщил, что ваших 11 классов достаточно (admission@korea.ac.kr)."
+     },
+     "source": "guide",
+     "quote": "The applicant must have completed regular primary and secondary education, equivalent to Grades 1 to 12 in the Korean education system, either in Korea or overseas, and plan to graduate before February 2027."
+    },
+    {
      "kind": "ordinary",
      "term": "2027-03",
      "source": "guide",
@@ -1106,6 +1130,7 @@
     {
      "kind": "moi",
      "language": "ko",
+     "only": true,
      "term": "2027-03",
      "note": {
       "en": "Only if all of secondary school was in Korean, by a programme the Korean Ministry of Education recognises.",
@@ -1118,11 +1143,12 @@
     {
      "kind": "moi",
      "language": "en",
+     "only": true,
      "term": "2027-03",
      "note": {
-      "en": "Only if all of secondary school was in that language; the school confirms it in a letter.",
-      "uz": "Faqat o'rta maktabning hammasi shu tilda o'tgan bo'lsa; buni maktab xat bilan tasdiqlaydi.",
-      "ru": "Только если вся средняя школа прошла на этом языке; школа подтверждает это письмом."
+      "en": "Only if all of secondary school was in English; the school confirms it in a letter.",
+      "uz": "Faqat o'rta maktabning hammasi ingliz tilida o'tgan bo'lsa; buni maktab xat bilan tasdiqlaydi.",
+      "ru": "Только если вся средняя школа прошла на английском; школа подтверждает это письмом."
      },
      "source": "guide",
      "quote": "Applicants who have completed the entire curriculum of secondary education in Korean or English as the … primary language of instruction** must submit an official academic transcript and a letter of confirmation … about Korean or English being the medium of instruction issued by the school."
@@ -1438,6 +1464,17 @@
      "quote": "The applicant must have completed regular primary and secondary education, equivalent to Grades 1 to 12 in the Korean education system, either in Korea or overseas, and plan to graduate before February 2027."
     },
     {
+     "kind": "other",
+     "term": "2027-03",
+     "note": {
+      "en": "You finished 12 classes or a university, or Korea University has told you that your 11 classes are enough (admission@korea.ac.kr).",
+      "uz": "12 sinfni yoki universitetni bitirgansiz yoki Koreya universiteti 11 sinfingiz yetarli ekanini aytgan (admission@korea.ac.kr).",
+      "ru": "Вы закончили 12 классов или вуз, либо Корейский университет сообщил, что ваших 11 классов достаточно (admission@korea.ac.kr)."
+     },
+     "source": "guide",
+     "quote": "The applicant must have completed regular primary and secondary education, equivalent to Grades 1 to 12 in the Korean education system, either in Korea or overseas, and plan to graduate before February 2027."
+    },
+    {
      "kind": "ordinary",
      "term": "2027-03",
      "source": "guide",
@@ -1510,6 +1547,7 @@
     {
      "kind": "moi",
      "language": "en",
+     "only": true,
      "term": "2027-03",
      "note": {
       "en": "Only if all of secondary school was in English. For this major the guide asks for proof of English and does not say outright that a letter is enough: ask first.",
@@ -1818,6 +1856,17 @@
      "quote": "The applicant must have completed regular primary and secondary education, equivalent to Grades 1 to 12 in the Korean education system, either in Korea or overseas, and plan to graduate before February 2027."
     },
     {
+     "kind": "other",
+     "term": "2027-03",
+     "note": {
+      "en": "You finished 12 classes or a university, or Korea University has told you that your 11 classes are enough (admission@korea.ac.kr).",
+      "uz": "12 sinfni yoki universitetni bitirgansiz yoki Koreya universiteti 11 sinfingiz yetarli ekanini aytgan (admission@korea.ac.kr).",
+      "ru": "Вы закончили 12 классов или вуз, либо Корейский университет сообщил, что ваших 11 классов достаточно (admission@korea.ac.kr)."
+     },
+     "source": "guide",
+     "quote": "The applicant must have completed regular primary and secondary education, equivalent to Grades 1 to 12 in the Korean education system, either in Korea or overseas, and plan to graduate before February 2027."
+    },
+    {
      "kind": "ordinary",
      "term": "2027-03",
      "source": "guide",
@@ -1929,6 +1978,7 @@
     {
      "kind": "moi",
      "language": "ko",
+     "only": true,
      "term": "2027-03",
      "note": {
       "en": "Only if all of secondary school was in Korean, by a programme the Korean Ministry of Education recognises.",
@@ -1941,11 +1991,12 @@
     {
      "kind": "moi",
      "language": "en",
+     "only": true,
      "term": "2027-03",
      "note": {
-      "en": "Only if all of secondary school was in that language; the school confirms it in a letter.",
-      "uz": "Faqat o'rta maktabning hammasi shu tilda o'tgan bo'lsa; buni maktab xat bilan tasdiqlaydi.",
-      "ru": "Только если вся средняя школа прошла на этом языке; школа подтверждает это письмом."
+      "en": "Only if all of secondary school was in English; the school confirms it in a letter.",
+      "uz": "Faqat o'rta maktabning hammasi ingliz tilida o'tgan bo'lsa; buni maktab xat bilan tasdiqlaydi.",
+      "ru": "Только если вся средняя школа прошла на английском; школа подтверждает это письмом."
      },
      "source": "guide",
      "quote": "Applicants who have completed the entire curriculum of secondary education in Korean or English as the … primary language of instruction** must submit an official academic transcript and a letter of confirmation … about Korean or English being the medium of instruction issued by the school."
@@ -2359,6 +2410,7 @@
     {
      "kind": "moi",
      "language": "en",
+     "only": true,
      "note": {
       "en": "Only if all of your degree was taught in English. Whoever took a degree in Korea or in an English-speaking country, or studied Korean abroad as the main subject, needs no score either. For a scholarship you still need a certificate.",
       "uz": "Faqat butun darajangiz ingliz tilida o'qilgan bo'lsa. Koreyada yoki ingliz tilli davlatda daraja olganlarga, chet elda koreys tilini asosiy yo'nalish qilib o'qiganlarga ham ball kerak emas. Grant uchun sertifikat baribir kerak.",
@@ -2663,6 +2715,7 @@
     {
      "kind": "moi",
      "language": "en",
+     "only": true,
      "note": {
       "en": "Only if all of your degree was taught in English. Whoever took a degree in Korea or in an English-speaking country, or studied Korean abroad as the main subject, needs no score either. For a scholarship you still need a certificate.",
       "uz": "Faqat butun darajangiz ingliz tilida o'qilgan bo'lsa. Koreyada yoki ingliz tilli davlatda daraja olganlarga, chet elda koreys tilini asosiy yo'nalish qilib o'qiganlarga ham ball kerak emas. Grant uchun sertifikat baribir kerak.",

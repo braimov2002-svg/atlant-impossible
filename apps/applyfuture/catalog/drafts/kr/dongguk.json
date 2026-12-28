@@ -1725,6 +1725,7 @@
     {
      "kind": "moi",
      "language": "ko",
+     "only": true,
      "term": "2027-03",
      "note": {
       "en": "Only for graduates of the Korean language department of a university abroad or of a university in Korea (not of a programme taught in Chinese): they need no test result. Business Administration asks them for TOPIK 4 too.",
@@ -2747,6 +2748,7 @@
     {
      "kind": "moi",
      "language": "ko",
+     "only": true,
      "term": "2027-03",
      "note": {
       "en": "Only for graduates of the Korean language department of a university abroad or of a university in Korea (not of a programme taught in Chinese): they need no test result. Business Administration asks them for TOPIK 4 too.",

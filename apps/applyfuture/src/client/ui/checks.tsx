@@ -6,7 +6,7 @@ import type { Fact, Proof, Source, University } from '../../shared/catalog';
 import type { Check, Group, Judged, State } from '../../shared/judge';
 import type { Question } from '../../shared/profile';
 import { useFmt } from '../context';
-import { askFor, named, useSay } from '../say';
+import { askFor, named, useSay, type Verdict as Judgement } from '../say';
 import { Link } from '../router';
 import type { IconName } from './icons';
 import { Btn, Fold, Icon } from './kit';
@@ -20,7 +20,7 @@ export function GroupCount({ n, className }: { /** Left out while it is being co
 /** The letter of the group on its colour. The words always stand beside it. */
 export const GroupLetter = ({ group, big }: { group: Group; big?: boolean }) => <span className={`letter ${group}${big ? ' big' : ''}`} aria-hidden="true">{LETTER[group]}</span>;
 /** "A You can apply now", "B Through an interview", "C 2 steps left" */
-export function Verdict({ j, big }: { j: Pick<Judged, 'group' | 'via' | 'steps'>; big?: boolean }) {
+export function Verdict({ j, big }: { j: Judgement; big?: boolean }) {
   const say = useSay();
   return <span className={`verdict${big ? ' big' : ''}`}><GroupLetter group={j.group} big={big} />{say.verdict(j)}</span>;
 }

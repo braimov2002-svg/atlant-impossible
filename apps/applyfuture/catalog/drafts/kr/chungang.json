@@ -2373,6 +2373,7 @@
     {
      "kind": "moi",
      "language": "en",
+     "only": true,
      "term": "2027-03",
      "note": {
       "en": "Only if English is the native or an official language of the country of the school. A school in English in Uzbekistan does not count by this wording.",
@@ -2887,6 +2888,19 @@
      "term": "2027-03",
      "source": "grad",
      "quote": "Korean Intermediate 2 or higher"
+    },
+    {
+     "kind": "moi",
+     "language": "ko",
+     "only": true,
+     "term": "2027-03",
+     "note": {
+      "en": "Only with a bachelor's or master's from a university in Korea, or for graduates of the Korean language department of a university abroad: they need no certificate.",
+      "uz": "Faqat Koreyadagi universitetning bakalavr yoki magistr diplomi bilan yoki chet el universitetining koreys tili bo'limini bitirganlar uchun: ularga sertifikat kerak emas.",
+      "ru": "Только с дипломом бакалавра или магистра вуза в Корее либо для выпускников отделения корейского языка зарубежного вуза: им сертификат не нужен."
+     },
+     "source": "grad",
+     "quote": "Graduates (or expected graduates) of a Korean language department at an overseas university … Those who obtained (or are expected to obtain) a bachelor's or master's degree from a university in"
     }
    ],
    "tuition_fees": [
@@ -3381,6 +3395,19 @@
      "term": "2027-03",
      "source": "grad",
      "quote": "600, TOEIC 800, or an equivalent score on a nationally accredited or private English proficiency test"
+    },
+    {
+     "kind": "moi",
+     "language": "ko",
+     "only": true,
+     "term": "2027-03",
+     "note": {
+      "en": "Only with a bachelor's or master's from a university in Korea, or for graduates of the Korean language department of a university abroad: they need no certificate.",
+      "uz": "Faqat Koreyadagi universitetning bakalavr yoki magistr diplomi bilan yoki chet el universitetining koreys tili bo'limini bitirganlar uchun: ularga sertifikat kerak emas.",
+      "ru": "Только с дипломом бакалавра или магистра вуза в Корее либо для выпускников отделения корейского языка зарубежного вуза: им сертификат не нужен."
+     },
+     "source": "grad",
+     "quote": "Graduates (or expected graduates) of a Korean language department at an overseas university … Those who obtained (or are expected to obtain) a bachelor's or master's degree from a university in"
     }
    ],
    "tuition_fees": [
@@ -3885,6 +3912,19 @@
      "term": "2027-03",
      "source": "grad",
      "quote": "Korean Intermediate 2 or higher"
+    },
+    {
+     "kind": "moi",
+     "language": "ko",
+     "only": true,
+     "term": "2027-03",
+     "note": {
+      "en": "Only with a bachelor's or master's from a university in Korea, or for graduates of the Korean language department of a university abroad: they need no certificate.",
+      "uz": "Faqat Koreyadagi universitetning bakalavr yoki magistr diplomi bilan yoki chet el universitetining koreys tili bo'limini bitirganlar uchun: ularga sertifikat kerak emas.",
+      "ru": "Только с дипломом бакалавра или магистра вуза в Корее либо для выпускников отделения корейского языка зарубежного вуза: им сертификат не нужен."
+     },
+     "source": "grad",
+     "quote": "Graduates (or expected graduates) of a Korean language department at an overseas university … Those who obtained (or are expected to obtain) a bachelor's or master's degree from a university in"
     }
    ],
    "tuition_fees": [
@@ -4400,6 +4440,19 @@
      "term": "2027-03",
      "source": "grad",
      "quote": "600, TOEIC 800, or an equivalent score on a nationally accredited or private English proficiency test"
+    },
+    {
+     "kind": "moi",
+     "language": "ko",
+     "only": true,
+     "term": "2027-03",
+     "note": {
+      "en": "Only with a bachelor's or master's from a university in Korea, or for graduates of the Korean language department of a university abroad: they need no certificate.",
+      "uz": "Faqat Koreyadagi universitetning bakalavr yoki magistr diplomi bilan yoki chet el universitetining koreys tili bo'limini bitirganlar uchun: ularga sertifikat kerak emas.",
+      "ru": "Только с дипломом бакалавра или магистра вуза в Корее либо для выпускников отделения корейского языка зарубежного вуза: им сертификат не нужен."
+     },
+     "source": "grad",
+     "quote": "Graduates (or expected graduates) of a Korean language department at an overseas university … Those who obtained (or are expected to obtain) a bachelor's or master's degree from a university in"
     }
    ],
    "tuition_fees": [

@@ -76,6 +76,7 @@ export const choose = dict({
   r_soon: ['Qabul {day}da ochiladi', 'Приём откроется {day}', 'Opens on {day}'],
   r_soon_about: ['Qabul taxminan {day}da ochiladi', 'Приём откроется примерно {day}', 'Opens on about {day}'],
   r_silent: ["Kutilmoqda: universitet kunlarini hali aytmagan", 'Ожидается: дни университет ещё не объявил', 'Expected: the university has not announced the days yet'],
+  r_unchecked: ["Kunlari tekshirilmagan, rasmiy sahifaga qarang", 'Даты не проверены, посмотрите на официальной странице', 'The dates are not checked, look at the official page'],
   r_expected: ["Kutilmoqda: oldingi qabulga qarab taxmin qildik, universitet hali tasdiqlamagan", 'Ожидается: это наша догадка по прошлому приёму, университет ещё не подтвердил', 'Expected: our guess from the last intake, the university has not confirmed it'],
   r_over: ["Qabul tugagan", 'Приём закончен', 'Closed'],
   r_over_on: ['Qabul {day}da tugagan', 'Приём закончился {day}', 'Closed on {day}'],

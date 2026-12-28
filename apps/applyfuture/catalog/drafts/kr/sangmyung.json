@@ -2417,6 +2417,7 @@
         },
         {
           "kind": "other",
+          "group": "transfer",
           "term": "2027-03",
           "note": {
             "en": "You have finished 2 years (4 semesters) at a university with half of the credits for its diploma, or graduate from a college of 2 or 3 years.",
@@ -2962,6 +2963,7 @@
         },
         {
           "kind": "other",
+          "group": "transfer",
           "term": "2027-03",
           "note": {
             "en": "You have finished 2 years (4 semesters) at a university with half of the credits for its diploma, or graduate from a college of 2 or 3 years.",
@@ -3555,6 +3557,7 @@
         },
         {
           "kind": "other",
+          "group": "transfer",
           "term": "2027-03",
           "note": {
             "en": "You have finished 2 years (4 semesters) at a university with half of the credits for its diploma, or graduate from a college of 2 or 3 years.",
@@ -4118,6 +4121,7 @@
         },
         {
           "kind": "other",
+          "group": "transfer",
           "term": "2027-03",
           "note": {
             "en": "You have finished 2 years (4 semesters) at a university with half of the credits for its diploma, or graduate from a college of 2 or 3 years.",
@@ -4655,7 +4659,8 @@
         "design",
         "media",
         "sport",
-        "health"
+        "health",
+        "hospitality"
       ],
       "majors": [
         "Korean Language Education",
@@ -5105,7 +5110,8 @@
         "education",
         "design",
         "media",
-        "sport"
+        "sport",
+        "hospitality"
       ],
       "majors": [
         "Korean Language Education",
@@ -5542,7 +5548,8 @@
         "education",
         "design",
         "media",
-        "sport"
+        "sport",
+        "hospitality"
       ],
       "majors": [
         "Korean Language Education",

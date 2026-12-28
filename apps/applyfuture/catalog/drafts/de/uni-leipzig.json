@@ -349,6 +349,7 @@
         },
         {
           "kind": "other",
+          "group": "indirect",
           "source": "stk",
           "quote": "Please note that indirect HZBs can also be tied to certain subjects.",
           "note": {
@@ -509,6 +510,7 @@
         },
         {
           "kind": "other",
+          "group": "direct",
           "source": "stk",
           "quote": "You have a direct higher education entrance qualification (HZB).",
           "note": {
@@ -708,6 +710,7 @@
         },
         {
           "kind": "other",
+          "group": "direct",
           "source": "ba",
           "quote": "If you want to study in Germany, you will need a direct higher education entrance qualification (HZB) for studying at German universities.",
           "note": {
@@ -982,6 +985,7 @@
         },
         {
           "kind": "other",
+          "group": "direct",
           "source": "ba",
           "quote": "If you want to study in Germany, you will need a direct higher education entrance qualification (HZB) for studying at German universities.",
           "note": {
@@ -1237,6 +1241,7 @@
         },
         {
           "kind": "other",
+          "group": "direct",
           "source": "ba",
           "quote": "If you want to study in Germany, you will need a direct higher education entrance qualification (HZB) for studying at German universities.",
           "note": {
@@ -1443,6 +1448,7 @@
         },
         {
           "kind": "other",
+          "group": "direct",
           "source": "ba",
           "quote": "If you want to study in Germany, you will need a direct higher education entrance qualification (HZB) for studying at German universities.",
           "note": {

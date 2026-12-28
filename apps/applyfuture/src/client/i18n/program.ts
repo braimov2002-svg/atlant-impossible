@@ -89,9 +89,6 @@ export const program = dict({
   ],
 
   // asked for besides what the rules weigh
-  interview_yes: ["Suhbat o'tkaziladi", 'Проводится собеседование', 'There is an interview'],
-  interview_maybe: ["Suhbat bo'lishi mumkin", 'Возможно собеседование', 'There may be an interview'],
-  exam_maybe: ["Universitetning kirish imtihoni bo'lishi mumkin", 'Возможен вступительный экзамен университета', 'There may be an entrance exam of the university'],
   interview: ['Suhbat', 'Собеседование', 'Interview'],
   contest_yes: [
     "O'rinlar tanlov bilan beriladi: talablarga javob berishning o'zi yetmaydi",

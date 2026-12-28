@@ -93,7 +93,8 @@ page looked at again after a month. Rounds that are over are left out.
 | `other` | `group`: see below. `note` says what. The student answers it with yes or no ("Does this suit you?"), and as long as they have not, the programme stays out of groups A and B: so one condition in each row, worded so that a plain yes means it is met or does not concern them. What only informs and stops nobody is `"mandatory": false`. When the English words change, the student is asked again |
 
 A mandatory `interview` row puts the programme into group B: it can be applied for, on that condition. With `onsite` the student is asked first
-whether they can be there. An interview that is only possible is `"mandatory": false`; one about the language alone belongs to `language_routes`.
+whether they can be there. An interview that is only possible is `"mandatory": false`: a condition as well
+(group B), but nothing is asked about it; its `note` says who may be called and what happens there. One about the language alone belongs to `language_routes`.
 
 `group`: a short word (small Latin letters, digits, hyphens) that several `exam` and `other` rows of a programme share, where the page asks for
 **one of them**. "SAT 1240, ACT 25 or TestAS" is three rows:
@@ -107,13 +108,21 @@ whether they can be there. An interview that is only possible is `"mandatory": f
 Rows without a `group` are all asked for. A group with a `term` or a `citizenship` takes the place of the whole general group of that word: write all of its
 alternatives there again.
 
+Six words are kept for what the app has to know of an `other` row, and are used for nothing else, once in a programme at most:
+- `transfer`: the years at another university this programme is entered after. Straight from school they are missing.
+- `direct`, `indirect`: which kind of school certificate it is for in Germany, direct entry or the Studienkolleg first. A course for one kind
+  is never shown as the way to studies for the other.
+- `foundation` (`"mandatory": false`): the preparatory year may be taken at another university of the country too.
+- `language` (`"mandatory": false`), of a preparatory year: whoever finishes it needs no further proof of the language at this institution.
+- `short` (`"mandatory": false`), of a language course of a few weeks: it is never shown as the way into studies that want a finished course.
+
 ### `language_routes` – one row for every way to show the language; any one of them is enough
 | `kind` | besides |
 | --- | --- |
 | `certificate` | `test`, `min_total`, `sections` (lowest parts: `listening reading writing speaking`), `to_start: true` (must still hold when studies begin), and which certificates count: `issued_from`, `max_months`, `only` (below). One row for each exam and each minimum. The exam is a must, but no lowest score is asked: the lowest value of its scale (`0` for IELTS); the app then says "any score", and the `note` names a recommended one |
 | `own_exam` | `language`, `place`: `online` or `onsite` – the institution's own language test |
 | `interview` | `language`, `place` – the language is judged in an interview, no certificate is needed |
-| `moi` | `language` – a letter that earlier studies were in that language |
+| `moi` | `language` – a letter that earlier studies were in that language; `only` (below) where the last studies alone do not show it |
 | `conditional` | `language`, `course` (code of the language programme here), `test` and `min_total` if a lower certificate is still needed (with `issued_from`, `max_months`, `only` as above) – admitted first, a language course comes before the studies |
 | `none` | the page says that no proof is asked for |
 
@@ -123,6 +132,9 @@ Which certificates count, each only where the page says so:
   TOPIK hold anyway are known to the app.
 - `only: true`: not every certificate of this kind is accepted, and the `note`, which is a must then, names those that are ("Only the
   Goethe-Zertifikat C2"). The student reads it and says whether theirs is one.
+  With `moi` the same: so many years, the whole of school, a degree of a university in Korea, or the institution decides in each case. Of a
+  master's or a doctorate also a degree in the language itself ("graduates of a Korean department"): who knows it at B1 or better is asked the note
+  whatever language they studied in.
 
 `own_exam` and `interview` with `"place": "onsite"`: the student is asked whether they can be there; begin the `note`, if there is one, with where
 and when. `course` of a `conditional` row: the student is then held against what that course asks for. Leave it out where the course itself asks for

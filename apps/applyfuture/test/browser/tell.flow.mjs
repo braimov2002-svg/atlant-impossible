@@ -27,7 +27,8 @@ export default {
     await p.page.locator('.wy-ways').getByText('Qolgan savollarga javob bering').waitFor();
     // What an exam would open is said with the score they have.
     await tab(p, 'Bakalavr').click();
-    await p.page.locator('.wy-group[data-group=step]').getByText(/kursida o‘qing|yoki undan yuqorisini oling|o‘rganishni boshlang/).first().waitFor();
+    // Of the other languages they have not said anything: nothing is known to be missing, and the certificate is there for a no.
+    await p.page.locator('.wy-group[data-group=answers]').getByText(/^Javob to‘g‘ri kelmasa: .*yoki undan yuqorisini oling/).first().waitFor();
     await p.page.locator('.wy-ways').getByText(/IELTS [\d.]+ yoki undan yuqorisini oling/).first().waitFor();
     await p.seesNot(/«»/);
     await p.page.locator('.wy-ways').getByText('Hozir sizda: IELTS 5.0').first().waitFor();

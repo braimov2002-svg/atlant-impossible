@@ -2058,6 +2058,7 @@
         },
         {
           "kind": "other",
+          "group": "transfer",
           "note": {
             "en": "You have studied enough to enter the third year. That is: two years (four semesters) at a university and half of the credits for its degree (two thirds at a three-year British-type one), or a junior college diploma. You enter the third year.",
             "uz": "Uchinchi kursga kirish uchun yetarlicha o'qigansiz. Ya'ni: universitetda ikki yil (to'rt semestr) va diplom uchun kreditlarning yarmi (uch yillik Britaniya tizimida uchdan ikkisi) yoki 2-3 yillik kasbiy oliy kollej (junior college) diplomi. Uchinchi kursga kirasiz.",
@@ -2552,6 +2553,7 @@
         },
         {
           "kind": "other",
+          "group": "transfer",
           "note": {
             "en": "You have studied enough to enter the third year. That is: two years (four semesters) at a university and half of the credits for its degree (two thirds at a three-year British-type one), or a junior college diploma. You enter the third year.",
             "uz": "Uchinchi kursga kirish uchun yetarlicha o'qigansiz. Ya'ni: universitetda ikki yil (to'rt semestr) va diplom uchun kreditlarning yarmi (uch yillik Britaniya tizimida uchdan ikkisi) yoki 2-3 yillik kasbiy oliy kollej (junior college) diplomi. Uchinchi kursga kirasiz.",
@@ -3098,6 +3100,7 @@
         },
         {
           "kind": "other",
+          "group": "transfer",
           "note": {
             "en": "You have studied enough to enter the third year. That is: two years (four semesters) at a university and half of the credits for its degree (two thirds at a three-year British-type one), or a junior college diploma. You enter the third year.",
             "uz": "Uchinchi kursga kirish uchun yetarlicha o'qigansiz. Ya'ni: universitetda ikki yil (to'rt semestr) va diplom uchun kreditlarning yarmi (uch yillik Britaniya tizimida uchdan ikkisi) yoki 2-3 yillik kasbiy oliy kollej (junior college) diplomi. Uchinchi kursga kirasiz.",
@@ -3586,6 +3589,7 @@
         },
         {
           "kind": "other",
+          "group": "transfer",
           "note": {
             "en": "You have studied enough to enter the third year. That is: two years (four semesters) at a university and half of the credits for its degree (two thirds at a three-year British-type one), or a junior college diploma. You enter the third year.",
             "uz": "Uchinchi kursga kirish uchun yetarlicha o'qigansiz. Ya'ni: universitetda ikki yil (to'rt semestr) va diplom uchun kreditlarning yarmi (uch yillik Britaniya tizimida uchdan ikkisi) yoki 2-3 yillik kasbiy oliy kollej (junior college) diplomi. Uchinchi kursga kirasiz.",
@@ -4202,6 +4206,7 @@
         {
           "kind": "moi",
           "language": "ko",
+          "only": true,
           "note": {
             "en": "You graduated, or are about to, from a university in Korea or from a Korea-related department of a university elsewhere.",
             "uz": "Koreyadagi universitetni yoki boshqa davlat universitetining Koreyaga oid bo'limini bitirgansiz yoki bitiryapsiz.",
@@ -4620,6 +4625,7 @@
         {
           "kind": "moi",
           "language": "ko",
+          "only": true,
           "note": {
             "en": "You graduated, or are about to, from a university in Korea or from a Korea-related department of a university elsewhere.",
             "uz": "Koreyadagi universitetni yoki boshqa davlat universitetining Koreyaga oid bo'limini bitirgansiz yoki bitiryapsiz.",
@@ -5072,6 +5078,7 @@
         {
           "kind": "moi",
           "language": "ko",
+          "only": true,
           "note": {
             "en": "You graduated, or are about to, from a university in Korea or from a Korea-related department of a university elsewhere.",
             "uz": "Koreyadagi universitetni yoki boshqa davlat universitetining Koreyaga oid bo'limini bitirgansiz yoki bitiryapsiz.",
@@ -5960,6 +5967,7 @@
         {
           "kind": "moi",
           "language": "ko",
+          "only": true,
           "note": {
             "en": "You graduated, or are about to, from a university in Korea or from a Korea-related department of a university elsewhere.",
             "uz": "Koreyadagi universitetni yoki boshqa davlat universitetining Koreyaga oid bo'limini bitirgansiz yoki bitiryapsiz.",
@@ -6436,6 +6444,7 @@
         {
           "kind": "moi",
           "language": "ko",
+          "only": true,
           "note": {
             "en": "You graduated, or are about to, from a university in Korea or from a Korea-related department of a university elsewhere.",
             "uz": "Koreyadagi universitetni yoki boshqa davlat universitetining Koreyaga oid bo'limini bitirgansiz yoki bitiryapsiz.",
@@ -6869,6 +6878,7 @@
         {
           "kind": "moi",
           "language": "ko",
+          "only": true,
           "note": {
             "en": "You graduated, or are about to, from a university in Korea or from a Korea-related department of a university elsewhere.",
             "uz": "Koreyadagi universitetni yoki boshqa davlat universitetining Koreyaga oid bo'limini bitirgansiz yoki bitiryapsiz.",
@@ -7287,6 +7297,7 @@
         {
           "kind": "moi",
           "language": "ko",
+          "only": true,
           "note": {
             "en": "You graduated, or are about to, from a university in Korea or from a Korea-related department of a university elsewhere.",
             "uz": "Koreyadagi universitetni yoki boshqa davlat universitetining Koreyaga oid bo'limini bitirgansiz yoki bitiryapsiz.",
@@ -7739,6 +7750,7 @@
         {
           "kind": "moi",
           "language": "ko",
+          "only": true,
           "note": {
             "en": "You graduated, or are about to, from a university in Korea or from a Korea-related department of a university elsewhere.",
             "uz": "Koreyadagi universitetni yoki boshqa davlat universitetining Koreyaga oid bo'limini bitirgansiz yoki bitiryapsiz.",
@@ -8613,6 +8625,7 @@
         {
           "kind": "moi",
           "language": "ko",
+          "only": true,
           "note": {
             "en": "You graduated, or are about to, from a university in Korea or from a Korea-related department of a university elsewhere.",
             "uz": "Koreyadagi universitetni yoki boshqa davlat universitetining Koreyaga oid bo'limini bitirgansiz yoki bitiryapsiz.",
@@ -9079,6 +9092,7 @@
         {
           "kind": "moi",
           "language": "ko",
+          "only": true,
           "note": {
             "en": "You graduated, or are about to, from a university in Korea or from a Korea-related department of a university elsewhere.",
             "uz": "Koreyadagi universitetni yoki boshqa davlat universitetining Koreyaga oid bo'limini bitirgansiz yoki bitiryapsiz.",

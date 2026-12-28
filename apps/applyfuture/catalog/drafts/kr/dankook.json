@@ -1333,6 +1333,19 @@
      "source": "grad",
      "quote": "English Proficiency Test holder (TOEFL iBT 71(4.0), IELTS 5.5, CEFR B2, TEPS 600(NEW TEPS 326), TOEIC 750)",
      "term": "2027-03"
+    },
+    {
+     "kind": "moi",
+     "language": "ko",
+     "only": true,
+     "term": "2027-03",
+     "note": {
+      "en": "Only with a degree of a university in Korea, or of a university abroad with Korean or Korean Studies as your major or minor; it is enough that you are about to graduate.",
+      "uz": "Faqat Koreyadagi universitet diplomi bilan, yoki chet eldagi universitetni koreys tili yoki koreysshunoslik bo'yicha asosiy yoki qo'shimcha (minor) mutaxassislik bilan bitirganlar uchun; endi bitirayotgan bo'lsangiz ham yetadi.",
+      "ru": "Только с дипломом вуза в Корее или зарубежного вуза, где корейский язык или корееведение были основной или дополнительной (minor) специальностью; достаточно и того, что вы вот-вот окончите."
+     },
+     "source": "grad",
+     "quote": "Applicants who graduated from a Korean University (undergraduate or graduate) OR from a foreign university with … Korean Language OR Korean Studies major (or minor) (including tudents with expected degree)"
     }
    ],
    "tuition_fees": [
@@ -2251,6 +2264,19 @@
      "source": "grad",
      "quote": "English Proficiency Test holder (TOEFL iBT 71(4.0), IELTS 5.5, CEFR B2, TEPS 600(NEW TEPS 326), TOEIC 750)",
      "term": "2027-03"
+    },
+    {
+     "kind": "moi",
+     "language": "ko",
+     "only": true,
+     "term": "2027-03",
+     "note": {
+      "en": "Only with a degree of a university in Korea, or of a university abroad with Korean or Korean Studies as your major or minor; it is enough that you are about to graduate.",
+      "uz": "Faqat Koreyadagi universitet diplomi bilan, yoki chet eldagi universitetni koreys tili yoki koreysshunoslik bo'yicha asosiy yoki qo'shimcha (minor) mutaxassislik bilan bitirganlar uchun; endi bitirayotgan bo'lsangiz ham yetadi.",
+      "ru": "Только с дипломом вуза в Корее или зарубежного вуза, где корейский язык или корееведение были основной или дополнительной (minor) специальностью; достаточно и того, что вы вот-вот окончите."
+     },
+     "source": "grad",
+     "quote": "Applicants who graduated from a Korean University (undergraduate or graduate) OR from a foreign university with … Korean Language OR Korean Studies major (or minor) (including tudents with expected degree)"
     }
    ],
    "tuition_fees": [

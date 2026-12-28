@@ -65,7 +65,7 @@ const ROUTES: Record<RouteKind | 'any', Record<string, FieldSpec>> = {
   certificate: { test: exam, min_total: number(0, 2000, true), sections: { kind: 'parts' }, to_start: flag, ...LIMITS },
   own_exam: { language: lang, place },
   interview: { language: lang, place },
-  moi: { language: { ...lang, must: true } },
+  moi: { language: { ...lang, must: true }, only: flag },
   conditional: { language: lang, course: { kind: 'text', max: 60 }, test: one(keys(TESTS)), min_total: number(0, 2000), ...LIMITS },
   none: {},
   any: {},
@@ -282,7 +282,7 @@ function sense(table: FactTable, r: FactRow): string[] {
       if (r.kind === 'any') out.push('kind:invalid');
       if (r.kind === 'certificate' || (r.kind === 'conditional' && r.test)) test('min_total');
       if (r.kind === 'conditional' && !!r.test !== (r.min_total !== null)) out.push('min_total:required');
-      if (!r.test && (r.issued_from || r.max_months || r.only)) out.push('test:required');
+      if (!r.test && (r.issued_from || r.max_months || (r.only && r.kind !== 'moi'))) out.push('test:required');
       if (r.only && !r.note) out.push('note:required');
       break;
     case 'tuition_fees':

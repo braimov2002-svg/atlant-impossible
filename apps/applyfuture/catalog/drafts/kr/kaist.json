@@ -394,6 +394,7 @@
         {
           "kind": "moi",
           "language": "en",
+          "only": true,
           "term": "2027-09",
           "note": {
             "en": "You must have completed high school in English, and the letter comes from that school. You have to ask KAIST for this exemption. Citizens of the English-speaking countries on the list of KAIST need no test at all.",

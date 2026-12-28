@@ -61,7 +61,7 @@ export function MusicPlayer() {
     <div className="nav-music">
       {src && <audio ref={audio} src={src} preload="auto" />}
       {open && canSet && (
-        <div className="card form" style={{ position: 'absolute', left: 80, bottom: 0, width: 280, zIndex: 60, textAlign: 'left' }}>
+        <div className="card form" style={{ position: 'fixed', left: 84, bottom: 12, width: 280, zIndex: 60, textAlign: 'left' }}>
           <b>Мусиқа созламалари</b>
           <label className="btn" style={{ cursor: 'pointer', display: 'block', margin: '8px 0' }}>
             Аудио файл юклаш (mp3/ogg, 2 МБ гача)

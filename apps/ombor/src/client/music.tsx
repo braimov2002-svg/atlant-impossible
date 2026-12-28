@@ -45,7 +45,12 @@ export function MusicPlayer() {
   const saveFile = async (file: File) => {
     setError('');
     try {
-      const data = await readAsDataUrl(file);
+      const raw = await readAsDataUrl(file);
+      // Some systems give no or an unusual type for mp3/m4a; set the type from the file name.
+      const ext = file.name.split('.').pop()?.toLowerCase() ?? '';
+      const byExt: Record<string, string> = { mp3: 'audio/mpeg', ogg: 'audio/ogg', m4a: 'audio/mp4', wav: 'audio/wav', flac: 'audio/flac', aac: 'audio/aac', webm: 'audio/webm' };
+      const type = file.type.startsWith('audio/') ? file.type : (byExt[ext] ?? 'audio/mpeg');
+      const data = raw.replace(/^data:[^;]*;/, `data:${type};`);
       await api('PUT', '/music', { data, name: file.name });
       await load();
     } catch (e: any) { setError(e?.message ?? 'Хато'); }
@@ -61,7 +66,7 @@ export function MusicPlayer() {
     <div className="nav-music">
       {src && <audio ref={audio} src={src} preload="auto" />}
       {open && canSet && (
-        <div className="card form" style={{ position: 'fixed', left: 84, bottom: 12, width: 280, zIndex: 60, textAlign: 'left' }}>
+        <div className="card form" style={{ position: 'fixed', left: 84, bottom: 12, width: 340, zIndex: 60, textAlign: 'left' }}>
           <b>Мусиқа созламалари</b>
           <label className="btn" style={{ cursor: 'pointer', display: 'block', margin: '8px 0' }}>
             Аудио файл юклаш (mp3/ogg, 2 МБ гача)

@@ -5,7 +5,7 @@ import { bad, first, run, text, type Env } from '../db';
 const app = new Hono<Env>();
 const admins = only('boss');
 const MAX_AUDIO = 1_900_000; // bytes; the file lives in one D1 row
-const MIMES = ['audio/mpeg', 'audio/ogg', 'audio/mp4', 'audio/wav'];
+const MIMES = ['audio/mpeg', 'audio/mp3', 'audio/ogg', 'audio/mp4', 'audio/m4a', 'audio/x-m4a', 'audio/aac', 'audio/wav', 'audio/x-wav', 'audio/webm', 'audio/flac'];
 
 /** Whether the background music is on the system, and where it comes from. */
 app.get('/', async (c) => {

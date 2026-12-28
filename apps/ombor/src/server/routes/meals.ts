@@ -22,6 +22,14 @@ app.get('/', async (c) => {
   return c.json({ rows, total: { lunch, dinner, all: lunch + dinner } });
 });
 
+/** Every recorded day, for the period reports (daily, weekly, monthly, quarterly, yearly). */
+app.get('/all', async (c) => {
+  const rows = await all<{ day: string; lunch: number; dinner: number }>(
+    c.env.DB, 'SELECT day, lunch, dinner FROM meals ORDER BY day',
+  );
+  return c.json({ rows });
+});
+
 /** Saves the counts of one day. Zero for both removes the day. */
 app.put('/:day', writers, async (c) => {
   const day = c.req.param('day');

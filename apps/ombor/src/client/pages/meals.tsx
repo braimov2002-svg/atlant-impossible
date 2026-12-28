@@ -13,6 +13,56 @@ const monthDays = (month: string) => {
   return new Date(y, m, 0).getDate();
 };
 
+type Cell = { value: string | number; fontWeight?: 'bold' };
+type Sheet = { name: string; rows: Cell[][]; columns: { width: number }[] };
+type Agg = { key: string; lunch: number; dinner: number; days: number };
+
+const B = (v: string | number): Cell => ({ value: v, fontWeight: 'bold' });
+const pad = (n: number) => String(n).padStart(2, '0');
+
+/** Monday of the ISO week that contains the date. */
+const weekKey = (day: string) => {
+  const d = new Date(`${day}T00:00:00Z`);
+  const dow = (d.getUTCDay() + 6) % 7; // Monday = 0
+  d.setUTCDate(d.getUTCDate() - dow);
+  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+};
+const quarterKey = (day: string) => `${day.slice(0, 4)}-Q${Math.ceil(Number(day.slice(5, 7)) / 3)}`;
+
+function aggregate(rows: MealRow[], keyOf: (day: string) => string): Agg[] {
+  const map = new Map<string, Agg>();
+  for (const r of rows) {
+    const k = keyOf(r.day);
+    const a = map.get(k) ?? { key: k, lunch: 0, dinner: 0, days: 0 };
+    a.lunch += r.lunch;
+    a.dinner += r.dinner;
+    a.days += 1;
+    map.set(k, a);
+  }
+  return [...map.values()].sort((x, y) => x.key.localeCompare(y.key));
+}
+
+/** One table per period: daily, weekly, monthly, quarterly and yearly totals of the meals. */
+function buildMealSheets(rows: MealRow[]): Sheet[] {
+  const head = (first: string) => [B(first), B('Тушлик (соні)'), B('Кечки овқат (соні)'), B('Жами')];
+  const table = (name: string, firstTitle: string, aggs: Agg[], label: (a: Agg) => string, extra?: (a: Agg) => Cell): Sheet => {
+    const body = aggs.map((a) => [{ value: label(a) }, { value: a.lunch }, { value: a.dinner }, { value: a.lunch + a.dinner }, ...(extra ? [extra(a)] : [])] as Cell[]);
+    const lunch = aggs.reduce((acc, a) => acc + a.lunch, 0);
+    const dinner = aggs.reduce((acc, a) => acc + a.dinner, 0);
+    const total = [B('ЖАМИ'), B(lunch), B(dinner), B(lunch + dinner)];
+    const h = extra ? [...head(firstTitle), B('Кунлар')] : head(firstTitle);
+    return { name, rows: [h, ...body, total], columns: [{ width: 18 }, { width: 18 }, { width: 22 }, { width: 14 }, { width: 10 }] };
+  };
+  const daily = rows.map((r) => ({ key: r.day, lunch: r.lunch, dinner: r.dinner, days: 1 }));
+  return [
+    table('Кунлик', 'Сана', daily, (a) => a.key),
+    table('Ҳафталик', 'Ҳафта (душанба)', aggregate(rows, weekKey), (a) => a.key, (a) => ({ value: a.days })),
+    table('Ойлик', 'Ой', aggregate(rows, (d) => d.slice(0, 7)), (a) => a.key, (a) => ({ value: a.days })),
+    table('Чораклик', 'Чорак', aggregate(rows, quarterKey), (a) => a.key, (a) => ({ value: a.days })),
+    table('Йиллик', 'Йил', aggregate(rows, (d) => d.slice(0, 4)), (a) => a.key, (a) => ({ value: a.days })),
+  ];
+}
+
 /** Овқат ҳисоби: ҳар куни тушлик ва кечки овқатга неча киши овқатланган, ойлик жами. */
 export function MealsPage() {
   const { user } = useApp();
@@ -43,22 +93,11 @@ function MealsTable({ month, data, canWrite, reload }: { month: string; data: Me
     act.run(() => api('PUT', `/meals/${day}`, { lunch, dinner })).then(() => reload());
 
   const exportExcel = async () => {
-    const head = ['Сана', 'Тушлик (соні)', 'Кечки овқат (соні)', 'Кун жами'].map((h) => ({ value: h, fontWeight: 'bold' as const }));
-    const body = days.map((d) => {
-      const r = byDay.get(d);
-      const l = r?.lunch ?? 0;
-      const di = r?.dinner ?? 0;
-      return [{ value: d }, { value: l }, { value: di }, { value: l + di }];
-    });
-    const total = [
-      { value: 'ОЙ ЖАМИ', fontWeight: 'bold' as const },
-      { value: data.total.lunch, fontWeight: 'bold' as const },
-      { value: data.total.dinner, fontWeight: 'bold' as const },
-      { value: data.total.all, fontWeight: 'bold' as const },
-    ];
-    await writeXlsxFile([[{ value: `«ATLANT KONSTRUKSIYA» — ${month} ойлик овқат ҳисоби`, fontWeight: 'bold' as const }], [], head, ...body, total] as never, {
-      sheets: ['Овқат ҳисоби'],
-      columns: [{ width: 14 }, { width: 18 }, { width: 22 }, { width: 14 }] as never,
+    const all = await api<{ rows: MealRow[] }>('GET', '/meals/all');
+    const sheets = buildMealSheets(all.rows);
+    await writeXlsxFile(sheets.map((x) => x.rows) as never, {
+      sheets: sheets.map((x) => x.name),
+      columns: sheets.map((x) => x.columns) as never,
       fileName: latinName(`Ovqat hisobi ${month}`, 'xlsx'),
     });
   };

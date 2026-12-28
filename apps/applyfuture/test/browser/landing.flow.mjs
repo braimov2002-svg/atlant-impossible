@@ -263,6 +263,9 @@ export default {
     // From the countries that are still to come, or from the question about a university that is not there.
     if (t.phone) await p.press('Ro‘yxatdan o‘tish');
     else {
+      // The example and the countries above it have come: until then they push it down, and a press in that moment is lost.
+      await p.page.locator('.la-example').waitFor();
+      await p.page.locator('.la-lands').waitFor();
       await p.page.getByText('Universitetim ro‘yxatda bo‘lmasa-chi?').click();
       await p.press('Universitet so‘rash');
     }

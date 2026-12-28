@@ -343,7 +343,8 @@ describe('the ways, one by one', () => {
   it('a transfer is no way for somebody straight from school, and the first one for whoever wants it', () => {
     const list = readings(at(ask({ school: { kind: 'school', finished: true }, goals: { countries: ['KR'] } }), 'bachelor')).filter((r) => r.transfer);
     expect(list.length).toBeGreaterThan(5);
-    for (const r of list) expect([r.found.program.code, r.lacks.some((x) => x.checks.some((c) => c.transfer))]).toEqual([r.found.program.code, true]);
+    // Medicine at Yonsei's Mirae campus is entered after a whole degree: that is further away still.
+    for (const r of list) expect([r.found.program.code, r.lacks.some((x) => x.checks.some((c) => c.transfer)) || r.never.some((c) => c.why === 'degree_first')]).toEqual([r.found.program.code, true]);
     const p = { uni: { degree: 'bachelor', finished: false }, certs: [{ test: 'topik', score: 4, date: '2026-11-01' }] };
     const best = (transfer: boolean) => WAY_GROUPS.flatMap((g) => at(ask({ ...p, goals: { level: 'bachelor', countries: ['KR'], ...(transfer && { transfer }) } }), 'bachelor').groups[g]).filter((u) => u.university.slug === 'uos').map((u) => isMarked(u.best.found.program, 'transfer'));
     expect([best(true), best(false)]).toEqual([[true], [false]]);

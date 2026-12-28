@@ -32,25 +32,34 @@ html:has(.ch-bar) :not(dialog) > .toasts { bottom: calc(var(--bar) + env(safe-ar
 @media (max-height: 26em) { .ch-bar, .public .ch-bar { position: static; } html:has(.ch-bar) { --ch-bar: 0px !important; } }
 
 /* --- the page --- */
-.ch { container: ch / inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
-.ch-both { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: start; }
-@container ch (min-width: 860px) { .ch-both { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; } }
-.ch-unis, .ch-unis > ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-.ch-uni { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 18px; }
+/* What only stands one under the other is no grid here: Safari lays out a grid within a grid several times at every level, and
+   at eight levels the page stood still for seconds (test/browser/choose.flow.mjs measures it). */
+.ch { container: ch / inline-size; }
+.ch > * + * { margin-top: 28px; }
+.ch-both > * + * { margin-top: 40px; }
+@container ch (min-width: 860px) {
+  .ch-both { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; align-items: start; }
+  .ch-both > * + * { margin-top: 0; }
+}
+:is(.ch-unis, .ch-unis > ul, .ch-uni) > * + * { margin-top: 16px; }
+.ch-uni { padding: 18px; }
 .ch-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 14px; align-items: start; }
 .ch-head > .icon-btn { margin: -8px -10px 0 0; }
 .ch-head h3 a { position: relative; z-index: 1; display: block; width: fit-content; margin-block: -12px; padding-block: 12px; color: inherit; text-decoration: none; }
 .ch-head h3 a:hover { color: var(--link); text-decoration: underline; }
 .ch-stand, .ch-have { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 8px; line-height: 1.45; color: var(--muted); }
 .ch-stand > .icon { flex: none; margin-top: 2px; }
-.ch-stand > div { display: grid; gap: 2px; min-width: 0; }
-.ch-tell { display: inline-flex; align-items: center; justify-self: start; min-height: 48px; margin-bottom: -8px; }
+.ch-stand > div { min-width: 0; }
+:is(.ch-stand > div, .ch-round > span, .ch-paper > div, .ch-says > li > span) > * + * { margin-top: 2px; }
+.ch-tell { display: flex; align-items: center; width: fit-content; min-height: 48px; margin-bottom: -8px; }
 .ch-have { align-items: center; color: var(--ok); font-weight: 600; }
-.ch-rounds { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
+.ch-rounds { min-width: 0; }
+.ch-rounds > :not(legend) + * { margin-top: 8px; }
 .ch-rounds > legend { margin-bottom: 8px; }
 .ch-round { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; align-items: start; min-height: 48px; padding: 12px 14px; border: 1.5px solid var(--edge); border-radius: var(--r); background: var(--card); cursor: pointer; line-height: 1.4; }
 .ch-round > input { width: 22px; height: 22px; margin: 0; accent-color: var(--main); cursor: pointer; }
-.ch-round > span { display: grid; gap: 2px; }
+.ch-round > span { min-width: 0; }
+.ch-round > span > :not(.ch-soon, .ch-why), .ch-says > li > span > * { display: block; }
 .ch-round:has(:checked) { border-color: var(--main); background: var(--info-soft); }
 .ch-round:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
 .ch-round.off { padding-block: 8px; border-color: transparent; background: none; color: var(--muted); cursor: default; }
@@ -61,23 +70,23 @@ html:has(.ch-bar) :not(dialog) > .toasts { bottom: calc(var(--bar) + env(safe-ar
 :is(.ch-soon, .ch-why) > .icon { flex: none; margin-top: 2px; }
 
 /* --- the papers --- */
-.ch-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-.ch-list > section + section { margin-top: 10px; }
-.ch-list > :is(.fold, p.small) { margin-top: 4px; }
-.ch-list > .h2 + p { margin-top: -8px; }
+.ch-list > * + * { margin-top: 14px; }
+.ch-list > section + section { margin-top: 24px; }
+.ch-list > :is(.fold, p.small) { margin-top: 18px; }
+.ch-list > .h2 + p { margin-top: 6px; }
 .ch-ok { color: var(--ok); }
 .ch-way { display: flex; align-items: center; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 1.0625rem; font-weight: 700; line-height: 1.35; }
 .ch-way > .icon { flex: none; color: var(--link); }
 .ch-paper { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 4px 12px; align-items: start; padding: 12px 0; line-height: 1.4; }
 .ch-paper + .ch-paper { border-top: 1px solid var(--line); }
-.ch-paper > div { display: grid; gap: 2px; min-width: 0; }
+.ch-paper > div { min-width: 0; }
 .ch-paper > .doc-state { max-width: 9.5rem; }
 .ch-paper > .icon { color: var(--muted); }
 .ch-paper h4 { font-size: 1.0625rem; font-weight: 650; }
 .ch-paper .fold { margin-top: 2px; }
-.ch-says { display: grid; gap: 12px; padding: 4px 0 8px; }
+.ch-says { padding: 4px 0 8px; }
+.ch-says > li + li { margin-top: 12px; }
 .ch-says > li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; }
-.ch-says > li > span { display: grid; gap: 2px; }
 .ch-lost { display: grid; gap: 4px; margin-bottom: 6px; }
 
 /* --- sending --- */

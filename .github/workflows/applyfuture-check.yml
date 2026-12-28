@@ -11,6 +11,10 @@ on:
     branches: [main, 'claude/**']
     paths: ['apps/applyfuture/**', '.github/workflows/applyfuture-check.yml']
   workflow_dispatch:
+    inputs:
+      only:
+        description: 'Only these walks, e.g. choose,everyone (nothing: all of it)'
+        default: ''
 
 permissions:
   contents: read
@@ -37,6 +41,7 @@ jobs:
           - { where: 'on desktop size, as Firefox', browser: firefox, how: --size desktop }
     env:
       BROWSER: ${{ matrix.browser || 'chromium' }}
+      ONLY: ${{ inputs.only }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -49,7 +54,7 @@ jobs:
         run: |
           node apps/applyfuture/scripts/demo.mjs --port 8790 --web 5174 --dir "$RUNNER_TEMP/demo" --fresh --many > demo.log 2>&1 &
           timeout 240 bash -c 'until grep -q READY demo.log; do sleep 2; done' || { cat demo.log; exit 1; }
-      - run: node apps/applyfuture/test/browser/run.mjs --web 5174 --browser "$BROWSER" ${{ matrix.how }} --jobs 3 --shots failed
+      - run: node apps/applyfuture/test/browser/run.mjs --web 5174 --browser "$BROWSER" ${{ matrix.how }} --jobs 3 --shots failed ${ONLY:+--only "$ONLY"}
       - name: Where it went wrong, for whoever can only read this log
         if: failure()
         run: |
@@ -66,6 +71,7 @@ jobs:
 
   looks:
     name: How Safari draws the pages
+    if: ${{ !inputs.only }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -87,6 +93,7 @@ jobs:
 
   program:
     name: The Windows program, installed and used
+    if: ${{ !inputs.only }}
     runs-on: windows-2025
     timeout-minutes: 35
     env:
@@ -127,6 +134,7 @@ jobs:
 
   windows:
     name: Started on a Windows computer
+    if: ${{ !inputs.only }}
     runs-on: windows-2025
     timeout-minutes: 25
     steps:

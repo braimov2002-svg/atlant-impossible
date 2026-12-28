@@ -259,6 +259,10 @@ function tools(size, trouble) {
       /** Who is signed in here, to be the same person elsewhere: as(await other.session()). */
       session: async () => around?.safe.key ?? (await ctx.cookies()),
       as: async (session) => (around ? void (around.safe.key = session) : ctx.addCookies(session)),
+      /** The session ends by itself: the browser, or the phone, has nothing any more that says who is here. */
+      ends: async () => (around ? void delete around.safe.key : ctx.clearCookies()),
+      /** A paper as the server gives it to this person. */
+      paper: async (id) => (await ctx.request.get(`${around?.site ?? web}/api/documents/${id}/file`, { headers: { origin: web, ...(around?.safe.key && { authorization: `Bearer ${around.safe.key}` }) } })).body(),
       type: (label, value) => page.getByLabel(label).filter({ visible: true }).first().fill(value),
       /** Waits until these words can be seen. */
       sees: (text) => page.getByText(text).filter({ visible: true }).first().waitFor(),

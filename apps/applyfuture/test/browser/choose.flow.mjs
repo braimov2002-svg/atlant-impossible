@@ -428,7 +428,7 @@ export default {
     await g.page.locator('.ch-held.bring [data-held=language_cert]').waitFor();
     const { user } = await g.api('GET', '/auth/state');
     // The session ends by itself: a visitor at this device sees nothing of it.
-    await g.ctx.clearCookies();
+    await g.ends();
     await g.open('/');
     await g.page.locator('.wy textarea').waitFor();
     t.check(!(await g.page.locator('.ch-held').count()), 'a visitor sees somebody else’s paper');
@@ -439,8 +439,8 @@ export default {
     await g.page.locator('.ch-held.bring').getByText(/sirli\.pdf/).waitFor();
     // Somebody else signs in here.
     const other = await t.student();
-    await g.ctx.clearCookies();
-    await g.ctx.addCookies(await other.session());
+    await g.ends();
+    await g.as(await other.session());
     await g.open('/docs');
     await t.until(async () => (await device(g)).files === 0, 'the paper is still there for another person');
     t.check(!(await g.page.locator('.ch-held').count()), 'another person is offered the paper');
@@ -454,7 +454,7 @@ export default {
     await box.getByRole('checkbox', { name: /^Bu hujjatni saqlab qo‘yish/ }).check();
     await box.getByRole('button', { name: 'Qo‘shish va saqlash' }).click();
     await g.page.locator('.ch-held [data-held]').waitFor();
-    await g.ctx.addCookies(await s.session());
+    await g.as(await s.session());
     await g.open('/docs');
     const bring = g.page.locator('.ch-held.bring');
     await bring.getByRole('heading', { name: 'Shu qurilmada 1 ta hujjat bor. Ular siznikimi?' }).waitFor();
@@ -482,7 +482,7 @@ export default {
     await box.waitFor({ state: 'detached', timeout: 30_000 });
     const { documents } = await s.api('GET', '/documents');
     t.check(documents.length === 1 && documents[0].type === 'uni_diploma' && documents[0].mime === 'application/pdf', `not one PDF: ${JSON.stringify(documents)}`);
-    const file = Buffer.from(await (await s.ctx.request.get(`${t.web}/api/documents/${documents[0].id}/file`)).body()).toString('latin1');
+    const file = (await s.paper(documents[0].id)).toString('latin1');
     t.check(/\/Count 2\b/.test(file), 'a page of it is lost');
     await input.setInputFiles(['a.pdf', 'b.pdf'].map((name) => ({ name, mimeType: 'application/pdf', buffer: pdf('BAKALAVR DIPLOMI', 'Toshkent davlat universiteti', name) })));
     for (const i of [0, 1]) await keeps.nth(i).getByRole('checkbox').check({ timeout: 60_000 });
@@ -517,6 +517,36 @@ export default {
     t.check(posts === 2, `sent ${posts} times instead of twice`);
   },
 
+  'the page is laid out at once, in Safari too': async (t) => {
+    const g = await t.guest();
+    await tells(g);
+    const places = t.openPlaces((await t.catalog(g)).universities).slice(0, 3);
+    await chosen(g, places.map((x) => ({ id: x.university_id, program: x.program_code })));
+    // Grids within grids are laid out several times over at every level there: at eight levels each change took seconds.
+    const took = await g.page.evaluate(() => {
+      const box = document.querySelector('.ch');
+      const lay = () => {
+        const all = [340, 350, 360].map((w) => {
+          box.style.width = `${w}px`;
+          const from = performance.now();
+          void box.offsetHeight;
+          return performance.now() - from;
+        });
+        box.style.width = '';
+        return Math.round(Math.min(...all));
+      };
+      const out = { all: lay() };
+      for (const part of ['.ch-unis', '.ch-list', '.ch-bar']) {
+        const e = box.querySelector(part);
+        e.style.display = 'none';
+        out[`without ${part}`] = lay();
+        e.style.display = '';
+      }
+      return out;
+    });
+    t.check(took.all < 150, `it takes too long: ${JSON.stringify(took)} ms`);
+  },
+
   'the focus never hides behind the bar, the list is one press away, and one more university is found in the results': async (t) => {
     const g = await t.guest();
     await tells(g);
@@ -526,13 +556,16 @@ export default {
       const seen = [];
       for (let i = 0; i < 70; i++) {
         await g.page.keyboard.press('Tab');
-        const x = await g.page.evaluate(() => {
+        const look = () => g.page.evaluate(() => {
           const e = document.activeElement;
           const bar = document.querySelector('.ch-bar');
           if (!bar || e === document.body || bar.contains(e) || !e.closest('#main')) return '';
           const [a, b] = [e.getBoundingClientRect(), bar.getBoundingClientRect()];
           return a.bottom > b.top + 1 && a.top < b.bottom ? `${e.tagName} ${e.textContent.slice(0, 40)}` : '';
         });
+        // Firefox moves the page to it in its own time.
+        let x = await look();
+        for (let k = 0; x && k < 10; k++) x = await g.page.waitForTimeout(100).then(look);
         if (x) seen.push(x);
       }
       return seen;

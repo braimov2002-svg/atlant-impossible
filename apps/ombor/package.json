@@ -11,6 +11,7 @@
     "deploy:embedded": "vite build && node scripts/embed.mjs && wrangler d1 migrations apply ombor --remote --config .embedded/wrangler.json && wrangler deploy --config .embedded/wrangler.json"
   },
   "dependencies": {
+    "exceljs": "^4.4.0",
     "fflate": "^0.8.2",
     "hono": "^4.6.0",
     "jspdf": "^3.0.4",

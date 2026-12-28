@@ -24,8 +24,8 @@ app.get('/', async (c) => {
   const obj = objectId(c.req.query('object_id'));
   if (!isMonth(month)) bad('invalid:month');
   if (obj === null) bad('invalid:object');
-  const rows = await all<{ day: string; lunch: number; dinner: number }>(
-    c.env.DB, 'SELECT day, lunch, dinner FROM meals WHERE object_id = ? AND substr(day, 1, 7) = ? ORDER BY day', obj, month,
+  const rows = await all<{ day: string; lunch: number; dinner: number; supplier: string }>(
+    c.env.DB, 'SELECT day, lunch, dinner, supplier FROM meals WHERE object_id = ? AND substr(day, 1, 7) = ? ORDER BY day', obj, month,
   );
   const lunch = rows.reduce((acc, r) => acc + r.lunch, 0);
   const dinner = rows.reduce((acc, r) => acc + r.dinner, 0);
@@ -55,11 +55,13 @@ app.get('/all', async (c) => {
   const obj = c.req.query('object_id');
   const id = obj === undefined || obj === '' ? null : objectId(obj);
   if (obj && id === null) bad('invalid:object');
-  const rows = await all<{ day: string; lunch: number; dinner: number }>(
+  const rows = await all<{ day: string; lunch: number; dinner: number; supplier: string | null }>(
     c.env.DB,
     id === null
-      ? 'SELECT day, SUM(lunch) AS lunch, SUM(dinner) AS dinner FROM meals GROUP BY day ORDER BY day'
-      : 'SELECT day, lunch, dinner FROM meals WHERE object_id = ? ORDER BY day',
+      ? `SELECT day, SUM(lunch) AS lunch, SUM(dinner) AS dinner,
+                GROUP_CONCAT(DISTINCT CASE WHEN supplier <> '' THEN supplier END) AS supplier
+           FROM meals GROUP BY day ORDER BY day`
+      : 'SELECT day, lunch, dinner, supplier FROM meals WHERE object_id = ? ORDER BY day',
     ...(id === null ? [] : [id]),
   );
   return c.json({ rows });
@@ -125,6 +127,7 @@ app.put('/:day', writers, async (c) => {
   const correction = b.correction === true;
   if (closed && !correction) bad('month_closed', 409);
   const reason = text(b.reason, 300).trim();
+  const supplier = text(b.supplier, 200).trim();
   if (closed && correction && !reason) bad('reason_required');
   const old = await all<{ lunch: number; dinner: number }>(
     c.env.DB, 'SELECT lunch, dinner FROM meals WHERE day = ? AND object_id = ?', day, obj,
@@ -142,11 +145,36 @@ app.put('/:day', writers, async (c) => {
   } else {
     await run(
       c.env.DB,
-      `INSERT INTO meals (day, object_id, lunch, dinner, updated_at) VALUES (?, ?, ?, ?, datetime('now'))
-       ON CONFLICT(day, object_id) DO UPDATE SET lunch = excluded.lunch, dinner = excluded.dinner, updated_at = excluded.updated_at`,
-      day, obj, lunch, dinner,
+      `INSERT INTO meals (day, object_id, lunch, dinner, supplier, updated_at) VALUES (?, ?, ?, ?, ?, datetime('now'))
+       ON CONFLICT(day, object_id) DO UPDATE SET lunch = excluded.lunch, dinner = excluded.dinner,
+         supplier = excluded.supplier, updated_at = excluded.updated_at`,
+      day, obj, lunch, dinner, supplier,
     );
   }
+  return c.json({ ok: true });
+});
+
+/** Removes one day's entry of an object. In a closed month it needs a correction with a reason, and it is logged. */
+app.delete('/:day', writers, async (c) => {
+  const day = c.req.param('day');
+  if (!isDay(day)) bad('invalid:day');
+  const obj = objectId(c.req.query('object_id')) ?? bad('invalid:object');
+  const month = day.slice(0, 7);
+  const closed = await isClosed(c.env.DB, month);
+  const reason = text(c.req.query('reason'), 300).trim();
+  if (closed && !reason) bad('reason_required');
+  const old = await all<{ lunch: number; dinner: number }>(
+    c.env.DB, 'SELECT lunch, dinner FROM meals WHERE day = ? AND object_id = ?', day, obj,
+  );
+  if (!old.length) bad('not_found', 404);
+  if (closed) {
+    await run(
+      c.env.DB,
+      'INSERT INTO meal_corrections (day, object_id, old_lunch, old_dinner, new_lunch, new_dinner, reason, by_user) VALUES (?, ?, ?, ?, 0, 0, ?, ?)',
+      day, obj, old[0].lunch, old[0].dinner, reason, c.get('user').name,
+    );
+  }
+  await run(c.env.DB, 'DELETE FROM meals WHERE day = ? AND object_id = ?', day, obj);
   return c.json({ ok: true });
 });
 

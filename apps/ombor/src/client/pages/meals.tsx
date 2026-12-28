@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import writeXlsxFile from 'write-excel-file';
+import ExcelJS from 'exceljs';
 import { api } from '../api';
 import { latinName } from '../filename';
 import { ErrorLine, Field, Loaded, PageHead, useAction, useApp, useLoad } from '../ui';
 
-type MealRow = { day: string; lunch: number; dinner: number };
+type MealRow = { day: string; lunch: number; dinner: number; supplier?: string | null };
 type MealList = { rows: MealRow[]; closed: boolean; total: { lunch: number; dinner: number; all: number } };
 type ObjectTotal = { object_id: number; name: string; lunch: number; dinner: number; days: number };
 type ObjectList = { rows: ObjectTotal[]; total: { lunch: number; dinner: number; all: number } };
@@ -58,14 +58,53 @@ function buildMealSheets(rows: MealRow[]): Sheet[] {
     const total: Cell[] = [B('ЖАМИ'), B(lunch), B(dinner), B(lunch + dinner)];
     return { name, rows: [head, ...body, total], columns: [{ width: 18 }, { width: 18 }, { width: 22 }, { width: 14 }, { width: 10 }] };
   };
-  const daily = rows.map((r) => ({ key: r.day, lunch: r.lunch, dinner: r.dinner, days: 1 }));
+  const daily: Sheet = {
+    name: 'Кунлик',
+    rows: [
+      [B('Сана'), B('Тушлик (сони)'), B('Кечки овқат (сони)'), B('Жами'), B('Поставщик')],
+      ...rows.map((r) => [{ value: r.day }, { value: r.lunch }, { value: r.dinner }, { value: r.lunch + r.dinner }, { value: r.supplier ?? '' }] as Cell[]),
+      [B('ЖАМИ'), B(rows.reduce((a, r) => a + r.lunch, 0)), B(rows.reduce((a, r) => a + r.dinner, 0)), B(rows.reduce((a, r) => a + r.lunch + r.dinner, 0)), B('')],
+    ],
+    columns: [{ width: 14 }, { width: 18 }, { width: 22 }, { width: 14 }, { width: 28 }],
+  };
   return [
-    table('Кунлик', 'Сана', daily, (a) => a.key, false),
+    daily,
     table('Ҳафталик', 'Ҳафта (душанба)', aggregate(rows, weekKey), (a) => a.key, true),
     table('Ойлик', 'Ой', aggregate(rows, (d) => d.slice(0, 7)), (a) => a.key, true),
     table('Чораклик', 'Чорак', aggregate(rows, quarterKey), (a) => a.key, true),
     table('Йиллик', 'Йил', aggregate(rows, (d) => d.slice(0, 4)), (a) => a.key, true),
   ];
+}
+
+/** Excel file with a bold, shaded header, borders, a frozen header row and an auto filter (the total row stays out of the filter). */
+async function downloadXlsx(sheets: Sheet[], fileName: string) {
+  const wb = new ExcelJS.Workbook();
+  const thin = { style: 'thin' as const };
+  for (const sh of sheets) {
+    const ws = wb.addWorksheet(sh.name);
+    sh.rows.forEach((row, i) => {
+      const r = ws.addRow(row.map((c) => c.value));
+      const head = i === 0;
+      const total = i === sh.rows.length - 1;
+      r.eachCell((cell) => {
+        cell.border = { top: thin, left: thin, bottom: thin, right: thin };
+        if (head || total) cell.font = { bold: true };
+        if (head) cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE8E8E8' } };
+      });
+    });
+    ws.columns = sh.columns.map((c) => ({ width: c.width }));
+    ws.views = [{ state: 'frozen', ySplit: 1 }];
+    if (sh.rows.length > 2) {
+      ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: sh.rows.length - 1, column: sh.columns.length } };
+    }
+  }
+  const buf = await wb.xlsx.writeBuffer();
+  const url = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = fileName;
+  a.click();
+  URL.revokeObjectURL(url);
 }
 
 /** Овқат ҳисоби: ҳар объект бўйича ҳар куни тушлик ва кечки овқатга неча киши, ойлик жами. */
@@ -130,8 +169,8 @@ function MealsObject({ objectId, objectName, month, canWrite, role }: {
         const closed = data.closed;
         const days = Array.from({ length: monthDays(month) }, (_, i) => `${month}-${pad(i + 1)}`);
         const byDay = new Map(data.rows.map((r) => [r.day, r]));
-        const save = (day: string, lunch: number, dinner: number) => {
-          let body: Record<string, unknown> = { object_id: objectId, lunch, dinner };
+        const save = (day: string, lunch: number, dinner: number, supplier: string) => {
+          let body: Record<string, unknown> = { object_id: objectId, lunch, dinner, supplier };
           if (closed) {
             const reason = window.prompt('Тузатиш сабабини ёзинг:', '');
             if (!reason || !reason.trim()) return;
@@ -139,14 +178,18 @@ function MealsObject({ objectId, objectName, month, canWrite, role }: {
           }
           void act.run(() => api('PUT', `/meals/${day}`, body)).then(() => q.reload());
         };
+        const remove = (day: string) => {
+          let reason = '';
+          if (closed) {
+            const r = window.prompt('Ўчириш сабабини ёзинг:', '');
+            if (!r || !r.trim()) return;
+            reason = r.trim();
+          } else if (!window.confirm(`${day} даги маълумотни ўчирасизми?`)) return;
+          void act.run(() => api('DELETE', `/meals/${day}?object_id=${objectId}&reason=${encodeURIComponent(reason)}`)).then(() => q.reload());
+        };
         const exportExcel = async () => {
           const all = await api<{ rows: MealRow[] }>('GET', `/meals/all?object_id=${objectId}`);
-          const sheets = buildMealSheets(all.rows);
-          await writeXlsxFile(sheets.map((x) => x.rows) as never, {
-            sheets: sheets.map((x) => x.name),
-            columns: sheets.map((x) => x.columns) as never,
-            fileName: latinName(`Ovqat hisobi ${objectName} ${month}`, 'xlsx'),
-          });
+          await downloadXlsx(buildMealSheets(all.rows), latinName(`Ovqat hisobi ${objectName} ${month}`, 'xlsx'));
         };
         const editable = canWrite && (!closed || fix);
         return (
@@ -161,20 +204,22 @@ function MealsObject({ objectId, objectName, month, canWrite, role }: {
             </div>
             <table className="table">
               <thead>
-                <tr><th>Сана</th><th>Тушлик</th><th>Кечки овқат</th><th>Кун жами</th></tr>
+                <tr><th>Сана</th><th>Тушлик</th><th>Кечки овқат</th><th>Кун жами</th><th>Поставщик</th><th /></tr>
               </thead>
               <tbody>
                 {days.map((d) => {
                   const r = byDay.get(d);
                   return (
                     <DayRow
-                      key={`${objectId}-${d}-${r?.lunch ?? 0}-${r?.dinner ?? 0}-${fix}`}
+                      key={`${objectId}-${d}-${r?.lunch ?? 0}-${r?.dinner ?? 0}-${r?.supplier ?? ''}-${fix}`}
                       day={d}
                       lunch={r?.lunch ?? 0}
                       dinner={r?.dinner ?? 0}
+                      supplier={r?.supplier ?? ''}
                       editable={editable}
                       busy={act.busy}
                       onSave={save}
+                      onDelete={r ? remove : undefined}
                     />
                   );
                 })}
@@ -238,11 +283,10 @@ function ObjectReport({ month }: { month: string }) {
       ...data.rows.map((r) => [{ value: r.name }, { value: r.lunch }, { value: r.dinner }, { value: r.lunch + r.dinner }, { value: r.days }]),
       [B('ЖАМИ'), B(data.total.lunch), B(data.total.dinner), B(data.total.all), B('')],
     ];
-    await writeXlsxFile(rows as never, {
-      sheets: ['Объектлар'],
-      columns: [{ width: 30 }, { width: 18 }, { width: 22 }, { width: 14 }, { width: 10 }] as never,
-      fileName: latinName(`Ovqat hisobi objektlar ${month}`, 'xlsx'),
-    });
+    await downloadXlsx(
+      [{ name: 'Объектлар', rows, columns: [{ width: 30 }, { width: 18 }, { width: 22 }, { width: 14 }, { width: 10 }] }],
+      latinName(`Ovqat hisobi objektlar ${month}`, 'xlsx'),
+    );
   };
   return (
     <Loaded q={q}>
@@ -273,23 +317,29 @@ function ObjectReport({ month }: { month: string }) {
   );
 }
 
-function DayRow({ day, lunch, dinner, editable, busy, onSave }: {
-  day: string; lunch: number; dinner: number; editable: boolean; busy: boolean;
-  onSave: (day: string, lunch: number, dinner: number) => void;
+function DayRow({ day, lunch, dinner, supplier, editable, busy, onSave, onDelete }: {
+  day: string; lunch: number; dinner: number; supplier: string; editable: boolean; busy: boolean;
+  onSave: (day: string, lunch: number, dinner: number, supplier: string) => void;
+  onDelete?: (day: string) => void;
 }) {
   const [l, setL] = useState(String(lunch || ''));
   const [d, setD] = useState(String(dinner || ''));
-  useEffect(() => { setL(String(lunch || '')); setD(String(dinner || '')); }, [lunch, dinner]);
-  const dirty = Number(l || 0) !== lunch || Number(d || 0) !== dinner;
+  const [sup, setSup] = useState(supplier);
+  useEffect(() => { setL(String(lunch || '')); setD(String(dinner || '')); setSup(supplier); }, [lunch, dinner, supplier]);
+  const dirty = Number(l || 0) !== lunch || Number(d || 0) !== dinner || sup.trim() !== supplier;
   return (
     <tr>
       <td>{day.slice(8)}</td>
       <td>{editable ? <input inputMode="numeric" value={l} onChange={(e) => setL(e.target.value.replace(/\D/g, ''))} style={{ width: 90 }} /> : lunch}</td>
       <td>{editable ? <input inputMode="numeric" value={d} onChange={(e) => setD(e.target.value.replace(/\D/g, ''))} style={{ width: 90 }} /> : dinner}</td>
+      <td>{Number(l || 0) + Number(d || 0)}</td>
+      <td>{editable ? <input value={sup} onChange={(e) => setSup(e.target.value)} style={{ width: 160 }} /> : supplier}</td>
       <td>
-        {Number(l || 0) + Number(d || 0)}
         {editable && dirty && (
-          <button className="btn" style={{ marginLeft: 8 }} disabled={busy} onClick={() => onSave(day, Number(l || 0), Number(d || 0))}>Сақлаш</button>
+          <button className="btn" disabled={busy} onClick={() => onSave(day, Number(l || 0), Number(d || 0), sup.trim())}>Сақлаш</button>
+        )}
+        {editable && onDelete && (
+          <button className="btn" style={{ marginLeft: 6 }} disabled={busy} onClick={() => onDelete(day)}>Ўчириш</button>
         )}
       </td>
     </tr>

@@ -9,6 +9,7 @@ export const RANKING = { year: 2026, of: 3049, url: 'https://open.leidenranking.
 
 const PLACES: Record<string, readonly [world: number, country: number]> = {
   catholic: [590, 15], // Catholic University of Korea, ror.org/01fpnj063
+  changwon: [2153, 56], // Changwon National University, ror.org/04ts4qa58
   chonnam: [591, 16], // Chonnam National University, ror.org/05kzjxq56
   chosun: [1351, 36], // Chosun University, ror.org/01zt9a375
   chungang: [475, 11], // Chung-Ang University, ror.org/01r024a98
@@ -24,6 +25,7 @@ const PLACES: Record<string, readonly [world: number, country: number]> = {
   hufs: [2329, 60], // Hankuk University of Foreign Studies, ror.org/051q2m369
   incheon: [1374, 37], // Incheon National University, ror.org/02xf7p935
   inha: [739, 21], // Inha University, ror.org/01easw929
+  inje: [1397, 39], // Inje University, ror.org/04xqwq985
   jeonbuk: [679, 19], // Jeonbuk National University, ror.org/05q92br09
   kaist: [232, 5], // Korea Advanced Institute of Science and Technology, ror.org/05apxxy63
   kassel: [1399, 55], // University of Kassel, ror.org/04zc7p361
@@ -44,12 +46,15 @@ const PLACES: Record<string, readonly [world: number, country: number]> = {
   sejong: [512, 13], // Sejong University, ror.org/00aft1q37
   seoultech: [1242, 34], // Seoul National University of Science and Technology, ror.org/00chfja07
   skku: [176, 3], // Sungkyunkwan University, ror.org/04q78tk20
+  sogang: [1518, 45], // Sogang University, ror.org/056tn4839
+  soonchunhyang: [1144, 33], // Soonchunhyang University, ror.org/03qjsrb10
   soongsil: [1493, 44], // Soongsil University, ror.org/017xnm587
   'uni-bremen': [912, 41], // University of Bremen, ror.org/04ers2y35
   'uni-hamburg': [199, 4], // Universität Hamburg, ror.org/00g30e956
   'uni-leipzig': [450, 22], // Leipzig University, ror.org/03s7gtk40
   'uni-stuttgart': [711, 33], // University of Stuttgart, ror.org/04vnq7t77
   unist: [603, 18], // Ulsan National Institute of Science and Technology, ror.org/017cjz748
+  'university-of-ulsan': [599, 17], // University of Ulsan, ror.org/02c2f8975
   uos: [1473, 42], // University of Seoul, ror.org/05en5nh73
   yonsei: [104, 2], // Yonsei University, ror.org/01wjejq96
 };

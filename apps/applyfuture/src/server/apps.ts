@@ -3,7 +3,7 @@
 // document does to it.
 import { applicationFee, programFor, type Program, type University } from '../shared/catalog';
 import { answers, blockers, matchNeeds, mergeItems, needsOf, placeOf, progress, standNeeds, type DocLike, type Item, type Need } from '../shared/checklist';
-import { addDays, addWorkDays, daysBetween, tashkentToday } from '../shared/dates';
+import { addDays, addWorkDays, daysBetween, tashkentToday, todayIn } from '../shared/dates';
 import type { DocType } from '../shared/names';
 import { ownParams } from '../shared/notify';
 import { changedFields, cleanProfile, missingFor, type Profile } from '../shared/profile';
@@ -65,7 +65,7 @@ const UNSENT = `a.sent_at IS NULL AND a.status IN ('draft', 'fix')`;
 const LISTED = `${['id', 'user_id', 'university_id', 'program_code', 'term', 'major', 'status', 'staff_id', 'uni', 'needs', 'close_on', 'close_sure', 'send_by', 'check_due', 'send_due',
   'expected_on', 'interview_at', 'offer_until', 'created_at', 'submitted_at', 'sent_at', 'updated_at'].map((name) => `a.${name}`).join()},
   CASE WHEN ${UNSENT} THEN a.program ELSE json_object('level', a.program -> '$.level', 'name', a.program -> '$.name', 'method', a.program -> '$.method', 'interview', a.program -> '$.interview') END AS program`;
-type Row = ApplicationDb & { student: string; keeper: string | null; live: string | null; live_uni: string | null; website: string | null; listed: number; waits: number | null };
+type Row = ApplicationDb & { student: string; keeper: string | null; live: string | null; live_uni: string | null; website: string | null; listed: number; waits: number | null; zone: string | null };
 interface Loaded {
   app: Row;
   row: AppRow;
@@ -75,6 +75,8 @@ interface Loaded {
   needs: Need[];
   items: Item[];
   rules: Rules;
+  /** What day it is at the university: a round ends there with its day, in Seoul four hours before Tashkent. */
+  there: string;
 }
 
 /** Looking through the whole list again for each row would cost a hundred rows ten thousand looks. */
@@ -104,13 +106,14 @@ async function load(env: Bindings, me: Pick<User, 'id' | 'role'>, where: string,
   const apps = await all<Row>(
     db,
     // A draft follows the catalog; what was sent keeps its own copy of the programme.
-    `SELECT ${columns}, u.name AS student, s.name AS keeper, n.website, n.active AS listed,
+    `SELECT ${columns}, u.name AS student, s.name AS keeper, n.website, n.active AS listed, k.time_zone AS zone,
             CASE WHEN a.status = 'draft' AND n.active = 0 THEN ${hasProgram('n', 'a')} END AS waits,
             CASE WHEN ${UNSENT} AND n.active = 1 THEN (SELECT p.value FROM json_each(n.data, '$.programs') p WHERE json_extract(p.value, '$.code') = a.program_code) END AS live,
             CASE WHEN a.status = 'draft' AND n.active = 1 THEN json_object('slug', n.slug, 'name', n.name, 'name_local', n.name_local, 'country', n.country, 'city', n.city, 'submit', n.submit) END AS live_uni
        FROM applications a
        JOIN users u ON u.id = a.user_id
        JOIN institutions n ON n.id = a.university_id
+       LEFT JOIN countries k ON k.code = n.country
        LEFT JOIN users s ON s.id = a.staff_id
       WHERE ${where} ${tail}`,
     ...params,
@@ -155,13 +158,16 @@ async function load(env: Bindings, me: Pick<User, 'id' | 'role'>, where: string,
       ? matchNeeds(needs, mine.get(app.user_id) ?? [], today, around)
       // With us or the university: each paper stays at the line it was handed in for.
       : standNeeds(needs, stood.get(app.id) ?? [], today, around);
+    const there = todayIn(app.zone ?? 'Asia/Tashkent');
     // Back with the student while its round closed: the next round for the same start, if there is one.
     const missed = unsent && !!app.close_on && app.close_on < today;
-    const dates = draft || missed ? datesOf(starts, app.term, settings.rules, today) : app;
+    let dates: Pick<ReturnType<typeof datesOf>, 'close_on' | 'send_by' | 'expected_on'> & { close_sure: boolean | number } = draft || missed ? datesOf(starts, app.term, settings.rules, today) : app;
+    // Our own days are counted in Tashkent; the door itself closes by the clock of the university.
+    if (unsent && dates.close_on && dates.close_on < there) dates = datesOf(starts, app.term, settings.rules, there);
     const shut =
       draft && !live ? (app.waits ? 'hidden' as const : 'gone' as const)
       // Without any start in the catalog our staff find out when the university takes applications.
-      : unsent && starts.intakes?.length && (dates.close_on ? dates.close_on < today : !starts.intakes.some((i) => i.term === app.term && isOpen(i, today))) ? 'closed' as const
+      : unsent && starts.intakes?.length && (dates.close_on ? dates.close_on < there : !starts.intakes.some((i) => i.term === app.term && isOpen(i, today))) ? 'closed' as const
       : draft && app.term && app.term < readyFrom(program, study!) ? 'early' as const
       : null;
     const due =
@@ -205,7 +211,7 @@ async function load(env: Bindings, me: Pick<User, 'id' | 'role'>, where: string,
       ...(shut ? { shut } : {}),
       ...(me.role === 'student' ? {} : { student: { id: app.user_id, name: app.student }, due: due && { ...due, late: due.on < today } }),
     };
-    return { app, row, program, starts, needs, items, rules: settings.rules };
+    return { app, row, program, starts, needs, items, rules: settings.rules, there };
   });
 }
 
@@ -232,7 +238,7 @@ export async function neededBy(env: Bindings, me: Pick<User, 'id' | 'role'>): Pr
 export const snapshotOf = (id: number) => `snapshot:${id}`;
 
 /** One application in full, and what the server itself needs to send it. The caller has checked who is asking. */
-export async function appDetail(env: Bindings, me: User, id: number): Promise<{ detail: AppDetail; app: ApplicationDb; needs: Need[]; starts: Program; profile: Awaited<ReturnType<typeof readProfile>>['profile'] | null }> {
+export async function appDetail(env: Bindings, me: User, id: number): Promise<{ detail: AppDetail; app: ApplicationDb; needs: Need[]; starts: Program; there: string; profile: Awaited<ReturnType<typeof readProfile>>['profile'] | null }> {
   const db = env.DB;
   const [x] = await load(env, me, 'a.id = ?', [id], '', 'a.*');
   if (!x) return bad('not_found', 404);
@@ -276,7 +282,7 @@ export async function appDetail(env: Bindings, me: User, id: number): Promise<{ 
     // One that came back before the university had it may still be moved to another start the student will be ready for.
     intakes:
       working && !app.sent_at && row.shut !== 'gone' && row.shut !== 'hidden'
-        ? openIntakes(x.starts, today, x.rules).filter((i) => i.term !== app.term && i.term >= readyFrom(program, person!.profile)).map((i) => ({ term: i.term, close: i.close ?? null, sure: isSure(i, today) }))
+        ? openIntakes(x.starts, x.there, x.rules).filter((i) => i.term !== app.term && i.term >= readyFrom(program, person!.profile)).map((i) => ({ term: i.term, close: i.close ?? null, sure: isSure(i, x.there) }))
         : [],
     student_note: app.student_note,
     number: app.app_number,
@@ -297,7 +303,7 @@ export async function appDetail(env: Bindings, me: User, id: number): Promise<{ 
     letters: mine ? letters.map((l) => ({ ...l, suggested: null })) : letters,
     inbox: inbox && env.INBOX_DOMAIN ? `${inbox}@${env.INBOX_DOMAIN}` : null,
   };
-  return { detail, app, needs: x.needs, starts: x.starts, profile: person?.profile ?? null };
+  return { detail, app, needs: x.needs, starts: x.starts, there: x.there, profile: person?.profile ?? null };
 }
 
 /**

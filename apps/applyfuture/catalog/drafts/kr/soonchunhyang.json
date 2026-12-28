@@ -1,0 +1,1492 @@
+{
+ "slug": "soonchunhyang",
+ "name": "Soonchunhyang University",
+ "name_local": "순천향대학교",
+ "country": "KR",
+ "city": "Asan",
+ "kind": "private",
+ "type": "university",
+ "website": "https://gradu.sch.ac.kr/",
+ "aliases": [
+  "soonchunhyang",
+  "sunchonhyang",
+  "sunchunhyang",
+  "sch university",
+  "soonchunhyang university",
+  "sunchonxyang",
+  "sunchonxyang universiteti",
+  "сунчонхян",
+  "сунчхонхян",
+  "университет сунчонхян",
+  "сунчонхян университети",
+  "순천향대",
+  "순천향대학교"
+ ],
+ "submit": "portal",
+ "about": {
+  "en": "A private university in Asan, south of Seoul, with a medical faculty and hospitals in four cities. Only its graduate school is described here.",
+  "uz": "Seuldan janubdagi Asan shahridagi xususiy universitet, tibbiyot fakulteti va to'rt shaharda shifoxonalari bor. Bu yerda faqat magistratura va doktorantura tasvirlangan.",
+  "ru": "Частный университет в Асане к югу от Сеула, с медицинским факультетом и больницами в четырёх городах. Здесь описаны только магистратура и докторантура."
+ },
+ "sources": {
+  "register": {
+   "url": "https://www.korea.kr/common/download.do?fileId=198358744&tblKey=GMN",
+   "title": "교육국제화역량 인증대학 및 유학생 유치‧관리 실태조사 결과: list of certified universities, 12 February 2026 (PDF), p. 9",
+   "kind": "register",
+   "language": "ko",
+   "seen_at": "2026-12-24"
+  },
+  "intl": {
+   "url": "https://gradu.sch.ac.kr/pages/sub/sub03_02",
+   "title": "외국인전형: admission of international students to the graduate school (page without a year)",
+   "kind": "official",
+   "language": "ko",
+   "seen_at": "2026-12-28"
+  },
+  "notice-2027": {
+   "url": "https://gradu.sch.ac.kr/boards/view/sub03_04/49/40/",
+   "title": "Spring 2027 admission for international students: notice of the graduate school of 26 October 2026 with the days of applications",
+   "kind": "official",
+   "language": "ko",
+   "seen_at": "2026-12-28"
+  },
+  "degrees": {
+   "url": "https://gradu.sch.ac.kr/pages/sub/sub04_05",
+   "title": "학위명: departments and degrees of the graduate school",
+   "kind": "official",
+   "language": "ko",
+   "seen_at": "2026-12-28"
+  },
+  "fees": {
+   "url": "https://gradu.sch.ac.kr/boards/lists/sub03_06/1/",
+   "title": "등록금: tuition notices of the graduate school (attachments only)",
+   "kind": "official",
+   "language": "ko",
+   "seen_at": "2026-12-28"
+  }
+ },
+ "accreditations": [
+  {
+   "body": "Ministry of Education and Ministry of Justice of the Republic of Korea (IEQAS)",
+   "source": "register",
+   "quote": "인증대학 – 학위과정(181교) … 순천향대학교",
+   "note": {
+    "en": "Certified by the two ministries to admit and look after international students in degree programmes. It is checked every year and can be withdrawn.",
+    "uz": "Ikki vazirlik xorijiy talabalarni diplom dasturlariga qabul qilish va ular bilan ishlash uchun sertifikat bergan. U har yili tekshiriladi va bekor qilinishi mumkin.",
+    "ru": "Сертифицирован двумя министерствами для приёма и сопровождения иностранных студентов на программах с дипломом. Проверяется ежегодно и может быть отозван."
+   }
+  },
+  {
+   "body": "Ministry of Education and Ministry of Justice of the Republic of Korea (IEQAS), Korean language course",
+   "source": "register",
+   "quote": "인증대학 - 어학연수과정(123교) … 순천향대학교",
+   "note": {
+    "en": "Certified by the two ministries for its Korean language course as well. It is checked every year and can be withdrawn.",
+    "uz": "Ikki vazirlik koreys tili kursi uchun ham sertifikat bergan. U har yili tekshiriladi va bekor qilinishi mumkin.",
+    "ru": "Два министерства сертифицировали и курс корейского языка. Сертификат проверяется ежегодно и может быть отозван."
+   }
+  }
+ ],
+ "programs": [
+  {
+   "code": "master-ko",
+   "level": "master",
+   "name": {
+    "en": "Master's in Korean",
+    "uz": "Koreys tilidagi magistratura",
+    "ru": "Магистратура на корейском"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "education",
+    "business",
+    "languages",
+    "humanities",
+    "social",
+    "law",
+    "science",
+    "health",
+    "engineering",
+    "it",
+    "sport",
+    "media",
+    "architecture", "hospitality"],
+   "majors": [
+    "Education",
+    "International Commerce",
+    "English Language and Literature",
+    "Tourism Management",
+    "Economics, Finance and Insurance",
+    "Public Administration",
+    "Business Administration",
+    "Health Administration and Management",
+    "Mathematics",
+    "Physics",
+    "Chemistry",
+    "Biology",
+    "Food and Nutrition",
+    "Environmental Health",
+    "Biotechnology",
+    "Occupational Therapy",
+    "Nursing",
+    "Convergent Medical Science",
+    "Life Science",
+    "ICT Environmental Health Systems",
+    "Medical and Life Sciences",
+    "Medical Science",
+    "Biomedical Laboratory Science",
+    "Computer Science",
+    "Electrical and Communication Systems",
+    "Electronic Engineering",
+    "Information and Communication",
+    "Electrical and Robot Engineering",
+    "Information Security",
+    "Chemical and Environmental Engineering",
+    "Materials Engineering",
+    "Medical IT",
+    "Electronic Materials and Devices",
+    "Software Convergence",
+    "ICT Rehabilitation Engineering",
+    "Future Convergence Technology",
+    "ICT Convergence",
+    "Sport Science",
+    "Medicine",
+    "Performing Arts and Visual Media",
+    "Social Welfare",
+    "Law",
+    "Police Administration",
+    "Korean Language and Culture",
+    "Theatre and Film",
+    "Dance",
+    "Biomedical Engineering",
+    "Mechanical Engineering",
+    "Architecture",
+    "Smart Security Convergence",
+    "Convergence Culture",
+    "Special and Gifted Smart Learning",
+    "Youth Education",
+    "Medicinal Biotechnology"
+   ],
+   "method": "post",
+   "apply_url": "https://gradu.sch.ac.kr/pages/sub/sub03_02",
+   "note": {
+    "en": "The original papers go to the Global Support Team (gradu.gs@sch.ac.kr) by post or by hand and have to arrive within the days of the round. The conditions are from a page without a year. The subjects are those of its list of degrees; which of them take foreigners now, the page does not say. The guide for spring 2027 is a file the site does not give out: it may ask for more.",
+    "uz": "Hujjatlarning asli Global Support Team bo'limiga (gradu.gs@sch.ac.kr) pochta orqali yoki qo'lda topshiriladi va qabul kunlari ichida yetib borishi kerak. Shartlar yili ko'rsatilmagan sahifadan. Yo'nalishlar uning ilmiy darajalar ro'yxatidan; hozir qaysilari xorijiylarni qabul qilishi yozilmagan. 2027-yil bahori yo'riqnomasi sayt bermaydigan fayl: unda boshqa talablar ham bo'lishi mumkin.",
+    "ru": "Оригиналы документов отправляют почтой или приносят в отдел Global Support Team (gradu.gs@sch.ac.kr), и они должны поступить в дни приёма. Условия взяты со страницы без года. Специальности – из её списка степеней; какие из них сейчас принимают иностранцев, не сказано. Правила на весну 2027 года – файл, который сайт не выдаёт: в них могут быть и другие требования."
+   },
+   "source": "intl",
+   "quote": "한국어능력시험(TOPIK, TOPIK IBT) 3급 이상인 자 … 한국어능력시험 3급 지원/ 입학자는 재학기간 내 4급 이상의 성적표 원본을 추가 제출해야 졸업가능 [English: TOPIK level 3 or higher; those admitted with level 3 can graduate only with level 4 or higher]",
+   "intakes": [
+    {
+     "term": "2027-03",
+     "said": false,
+     "note": {
+      "en": "Applications for March 2027 were taken from 9 to 27 November 2026; that round is over. No further round is announced. A year earlier there was a second one in January: ask the office at once.",
+      "uz": "2027-yil marti uchun ariza 2026-yil 9–27-noyabrda olingan, bu bosqich tugagan. Yana bir bosqich e'lon qilinmagan. Bir yil oldin yanvarda ikkinchi bosqich bo'lgan: darhol idoradan so'rang.",
+      "ru": "Заявки на март 2027 года принимали с 9 по 27 ноября 2026 года, этот этап окончен. Новый не объявлен. Годом раньше в январе был второй этап: сразу спросите в отделе."
+     },
+     "source": "notice-2027"
+    },
+    {
+     "term": "2027-09",
+     "said": false,
+     "note": {
+      "en": "The page gives no days, only that they are the same as those of the ordinary admission.",
+      "uz": "Sahifada kunlar yo'q, faqat ular umumiy qabul bilan bir xil deyilgan.",
+      "ru": "Дней на странице нет, сказано лишь, что они те же, что у обычного приёма."
+     },
+     "source": "intl"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "bachelor",
+     "expected": true,
+     "note": {
+      "en": "The page names both degrees in one line: the bachelor's is for a master's, the master's for a doctorate.",
+      "uz": "Sahifada ikkala diplom bir qatorda: bakalavr magistratura uchun, magistr doktorantura uchun.",
+      "ru": "На странице оба диплома названы в одной строке: бакалавр – для магистратуры, магистр – для докторантуры."
+     },
+     "source": "intl",
+     "quote": "학사학위 및 석사학위 취득한자 또는 취득 예정자 [English: who has or is about to get a bachelor's and a master's degree]"
+    },
+    {
+     "kind": "foreign",
+     "parents": true,
+     "note": {
+      "en": "Neither you nor your parents may hold Korean citizenship.",
+      "uz": "Sizda ham, ota-onangizda ham Koreya fuqaroligi bo'lmasligi kerak.",
+      "ru": "Ни у вас, ни у родителей не должно быть гражданства Кореи."
+     },
+     "source": "intl",
+     "quote": "본인과 부모 모두 대한민국 국적을 소지하고 있지 않은 순수외국인 [English: foreigners of whom neither they nor their parents have Korean citizenship]"
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "A professor of the department you apply to here recommends you.",
+      "uz": "Siz topshirayotgan kafedraning shu yerdagi professori sizni tavsiya qiladi.",
+      "ru": "Вас рекомендует профессор той кафедры, куда вы поступаете."
+     },
+     "source": "intl",
+     "quote": "지원학과 교수 추천서(attachment4) [English: recommendation of a professor of the department you apply to]"
+    },
+    {
+     "kind": "funds",
+     "amount": 16000000,
+     "currency": "KRW",
+     "note": {
+      "en": "In your account or that of the person who vouches for you.",
+      "uz": "O'zingiz yoki sizga kafil bo'lgan odam hisobida.",
+      "ru": "На вашем счёте или счёте вашего поручителя."
+     },
+     "source": "intl",
+     "quote": "재정증명서 - 본인 또는 재정보증인 은행잔고증명서(16,000,000원 이상) 1부 [English: proof of means: bank balance certificate of you or your guarantor, KRW 16,000,000 or more]"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "topik",
+     "min_total": 3,
+     "note": {
+      "en": "With TOPIK 3 you hand in TOPIK 4 during your studies, otherwise there is no degree.",
+      "uz": "TOPIK 3 bilan kirsangiz, o'qish davomida TOPIK 4 topshirasiz, aks holda diplom berilmaydi.",
+      "ru": "С TOPIK 3 нужно во время учёбы сдать TOPIK 4, иначе диплома не будет."
+     },
+     "source": "intl",
+     "quote": "한국어능력시험(TOPIK, TOPIK IBT) 3급 이상인 자 … 한국어능력시험 3급 지원/ 입학자는 재학기간 내 4급 이상의 성적표 원본을 추가 제출해야 졸업가능 [English: TOPIK level 3 or higher; those admitted with level 3 can graduate only with level 4 or higher]"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "said": false,
+     "note": {
+      "en": "The prices stand only in files that the site does not give out.",
+      "uz": "Narxlar faqat sayt bermaydigan fayllarda.",
+      "ru": "Цены указаны только в файлах, которые сайт не выдаёт."
+     },
+     "source": "fees"
+    },
+    {
+     "kind": "application",
+     "said": false,
+     "note": {
+      "en": "The page for foreigners names no fee.",
+      "uz": "Xorijiylar sahifasida to'lov yozilmagan.",
+      "ru": "На странице для иностранцев сбор не указан."
+     },
+     "source": "intl"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Research scholarship",
+      "uz": "Tadqiqot stipendiyasi",
+      "ru": "Исследовательская стипендия"
+     },
+     "said": false,
+     "note": {
+      "en": "A scholarship for research students recommended by a professor is mentioned, without its sum.",
+      "uz": "Professor tavsiya qilgan tadqiqotchi talabalar uchun stipendiya aytilgan, miqdori yozilmagan.",
+      "ru": "Упомянута стипендия для студентов-исследователей по рекомендации профессора, сумма не указана."
+     },
+     "source": "intl"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "note": {
+      "en": "On the form of the graduate school.",
+      "uz": "Magistratura maktabi shaklida.",
+      "ru": "На бланке магистратуры."
+     },
+     "source": "intl",
+     "quote": "입학원서(attachment1)"
+    },
+    {
+     "type": "motivation",
+     "note": {
+      "en": "On the form of the graduate school. Personal statement and study plan.",
+      "uz": "Magistratura maktabi shaklida. O'zingiz haqingizda va o'quv reja.",
+      "ru": "На бланке магистратуры. Рассказ о себе и план учёбы."
+     },
+     "source": "intl",
+     "quote": "자기소개서&학업계획서(attachment2)"
+    },
+    {
+     "type": "recommendation",
+     "note": {
+      "en": "Two: one of a professor who taught you, one of a professor of the department here.",
+      "uz": "Ikkita: biri sizga dars bergan professordan, biri shu yerdagi kafedra professoridan.",
+      "ru": "Две: от профессора, у которого вы учились, и от профессора здешней кафедры."
+     },
+     "source": "intl",
+     "quote": "출신대학(원) 교수 추천서(attachment3) … 지원학과 교수 추천서(attachment4) [English: recommendation of a professor of your former university; recommendation of a professor of the department you apply to]"
+    },
+    {
+     "type": "consent_form",
+     "note": {
+      "en": "Two consents: for your data and for the check of your studies.",
+      "uz": "Ikki rozilik: ma'lumotlaringiz va o'qishingizni tekshirish uchun.",
+      "ru": "Два согласия: на обработку данных и на проверку вашей учёбы."
+     },
+     "source": "intl",
+     "quote": "개인정보이용동의서(attachment5) … 학력조회 동의서(attachment6) [English: consent to the use of your data; consent to the check of your education]"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "Written pledge on the form of the graduate school.",
+      "uz": "Magistratura maktabi shaklidagi yozma va'da.",
+      "ru": "Письменное обязательство на бланке магистратуры."
+     },
+     "source": "intl",
+     "quote": "서약서(attachment7) [English: written pledge]"
+    },
+    {
+     "type": "sponsor_letter",
+     "note": {
+      "en": "On the form of the graduate school.",
+      "uz": "Magistratura maktabi shaklida.",
+      "ru": "На бланке магистратуры."
+     },
+     "source": "intl",
+     "quote": "유학경비 부담 서약서(attachment8) [English: pledge to bear the cost of the studies]"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "Confirmation of your ability to study, on the form of the graduate school. The page does not say who signs it.",
+      "uz": "O'qishga qodirligingiz tasdig'i, magistratura maktabi shaklida. Kim imzolashi yozilmagan.",
+      "ru": "Подтверждение способности к учёбе на бланке магистратуры. Кто его подписывает, не сказано."
+     },
+     "source": "intl",
+     "quote": "외국인학생 수학능력확인서(attachment11) [English: confirmation that the foreign student is able to study]"
+    },
+    {
+     "type": "medical",
+     "note": {
+      "en": "A form on your health that you fill in yourself.",
+      "uz": "Sog'lig'ingiz haqida o'zingiz to'ldiradigan shakl.",
+      "ru": "Анкета о здоровье, которую вы заполняете сами."
+     },
+     "source": "intl",
+     "quote": "건강검진 자가진단표(attachment12) [English: self-check of your health]"
+    },
+    {
+     "type": "passport",
+     "source": "intl",
+     "quote": "본인 및 부모 여권 사본 각 1부 [English: copy of the passports of you and your parents]"
+    },
+    {
+     "type": "parents_passport",
+     "source": "intl",
+     "quote": "본인 및 부모 여권 사본 각 1부 [English: copy of the passports of you and your parents]"
+    },
+    {
+     "type": "family_certificate",
+     "translate": [
+      "ko"
+     ],
+     "note": {
+      "en": "A paper that shows who your parents are; its kind is not named. Notarised together with the Korean translation.",
+      "uz": "Ota-onangizni tasdiqlovchi hujjat; turi yozilmagan. Koreyscha tarjimasi bilan birga notariusda tasdiqlanadi.",
+      "ru": "Документ о том, кто ваши родители; какой, не сказано. Заверяется у нотариуса вместе с корейским переводом."
+     },
+     "source": "intl",
+     "quote": "가족관계 입증서류 [English: proof of the family relation]"
+    },
+    {
+     "type": "uni_diploma",
+     "translate": [
+      "ko"
+     ],
+     "note": {
+      "en": "The original and its Korean translation are notarised together. Who studied abroad also hands in a proof of the degree; its kind is not named.",
+      "uz": "Asl nusxa va koreyscha tarjimasi birga notariusda tasdiqlanadi. Chet elda o'qiganlar diplom haqiqiyligini tasdiqlovchi hujjat ham beradi; turi yozilmagan.",
+      "ru": "Оригинал и его корейский перевод заверяются у нотариуса вместе. Учившиеся за рубежом сдают ещё подтверждение диплома; какое, не сказано."
+     },
+     "source": "intl",
+     "quote": "학력증명서 … 원본과 한국어 번역본을 같이 공증 받아야함 [English: original and Korean translation notarised together]"
+    },
+    {
+     "type": "bank_statement",
+     "translate": [
+      "ko"
+     ],
+     "source": "intl",
+     "quote": "본인 또는 재정보증인 은행잔고증명서(16,000,000원 이상) 1부 [English: bank balance certificate of you or your guarantor, KRW 16,000,000 or more]"
+    },
+    {
+     "type": "parents_income",
+     "required": false,
+     "translate": [
+      "ko"
+     ],
+     "note": {
+      "en": "Only if your parents vouch for you: income and employment.",
+      "uz": "Faqat ota-onangiz kafil bo'lsa: daromad va ish joyi haqida.",
+      "ru": "Только если за вас ручаются родители: доход и место работы."
+     },
+     "source": "intl",
+     "quote": "부모 수입 및 재직 증명서 1부(부모가 보증인인 경우) [English: proof of income and employment of the parents, if they are the guarantors]"
+    },
+    {
+     "type": "language_cert",
+     "source": "intl",
+     "quote": "공인어학성적표 [English: official language certificate]"
+    }
+   ]
+  },
+  {
+   "code": "master-en",
+   "level": "master",
+   "name": {
+    "en": "Master's, English track",
+    "uz": "Magistratura, ingliz tilidagi yo'nalish",
+    "ru": "Магистратура, направление на английском"
+   },
+   "teach": [
+    "en"
+   ],
+   "fields": [
+    "education",
+    "business",
+    "languages",
+    "humanities",
+    "social",
+    "law",
+    "science",
+    "health",
+    "engineering",
+    "it",
+    "sport",
+    "media",
+    "architecture"
+   ],
+   "method": "post",
+   "apply_url": "https://gradu.sch.ac.kr/pages/sub/sub03_02",
+   "note": {
+    "en": "The original papers go to the Global Support Team (gradu.gs@sch.ac.kr) by post or by hand and have to arrive within the days of the round. The conditions are from a page without a year. Which subjects are taught in English is not on the page: ask before you prepare the papers. The guide for spring 2027 is a file the site does not give out: it may ask for more.",
+    "uz": "Hujjatlarning asli Global Support Team bo'limiga (gradu.gs@sch.ac.kr) pochta orqali yoki qo'lda topshiriladi va qabul kunlari ichida yetib borishi kerak. Shartlar yili ko'rsatilmagan sahifadan. Qaysi fanlar ingliz tilida o'qitilishi sahifada yo'q: hujjat tayyorlashdan oldin so'rang. 2027-yil bahori yo'riqnomasi sayt bermaydigan fayl: unda boshqa talablar ham bo'lishi mumkin.",
+    "ru": "Оригиналы документов отправляют почтой или приносят в отдел Global Support Team (gradu.gs@sch.ac.kr), и они должны поступить в дни приёма. Условия взяты со страницы без года. Какие специальности ведут на английском, на странице не сказано: спросите, прежде чем готовить документы. Правила на весну 2027 года – файл, который сайт не выдаёт: в них могут быть и другие требования."
+   },
+   "source": "intl",
+   "quote": "TOEFL IBT 59, IELTS 5.5, CEFR B2, NEW TEPS 202 이상 성적표 소지자(영어트랙 지원자에 한함) [English: only for applicants to the English track]",
+   "intakes": [
+    {
+     "term": "2027-03",
+     "said": false,
+     "note": {
+      "en": "Applications for March 2027 were taken from 9 to 27 November 2026; that round is over. No further round is announced. A year earlier there was a second one in January: ask the office at once.",
+      "uz": "2027-yil marti uchun ariza 2026-yil 9–27-noyabrda olingan, bu bosqich tugagan. Yana bir bosqich e'lon qilinmagan. Bir yil oldin yanvarda ikkinchi bosqich bo'lgan: darhol idoradan so'rang.",
+      "ru": "Заявки на март 2027 года принимали с 9 по 27 ноября 2026 года, этот этап окончен. Новый не объявлен. Годом раньше в январе был второй этап: сразу спросите в отделе."
+     },
+     "source": "notice-2027"
+    },
+    {
+     "term": "2027-09",
+     "said": false,
+     "note": {
+      "en": "The page gives no days, only that they are the same as those of the ordinary admission.",
+      "uz": "Sahifada kunlar yo'q, faqat ular umumiy qabul bilan bir xil deyilgan.",
+      "ru": "Дней на странице нет, сказано лишь, что они те же, что у обычного приёма."
+     },
+     "source": "intl"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "bachelor",
+     "expected": true,
+     "note": {
+      "en": "The page names both degrees in one line: the bachelor's is for a master's, the master's for a doctorate.",
+      "uz": "Sahifada ikkala diplom bir qatorda: bakalavr magistratura uchun, magistr doktorantura uchun.",
+      "ru": "На странице оба диплома названы в одной строке: бакалавр – для магистратуры, магистр – для докторантуры."
+     },
+     "source": "intl",
+     "quote": "학사학위 및 석사학위 취득한자 또는 취득 예정자 [English: who has or is about to get a bachelor's and a master's degree]"
+    },
+    {
+     "kind": "foreign",
+     "parents": true,
+     "note": {
+      "en": "Neither you nor your parents may hold Korean citizenship.",
+      "uz": "Sizda ham, ota-onangizda ham Koreya fuqaroligi bo'lmasligi kerak.",
+      "ru": "Ни у вас, ни у родителей не должно быть гражданства Кореи."
+     },
+     "source": "intl",
+     "quote": "본인과 부모 모두 대한민국 국적을 소지하고 있지 않은 순수외국인 [English: foreigners of whom neither they nor their parents have Korean citizenship]"
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "A professor of the department you apply to here recommends you.",
+      "uz": "Siz topshirayotgan kafedraning shu yerdagi professori sizni tavsiya qiladi.",
+      "ru": "Вас рекомендует профессор той кафедры, куда вы поступаете."
+     },
+     "source": "intl",
+     "quote": "지원학과 교수 추천서(attachment4) [English: recommendation of a professor of the department you apply to]"
+    },
+    {
+     "kind": "funds",
+     "amount": 16000000,
+     "currency": "KRW",
+     "note": {
+      "en": "In your account or that of the person who vouches for you.",
+      "uz": "O'zingiz yoki sizga kafil bo'lgan odam hisobida.",
+      "ru": "На вашем счёте или счёте вашего поручителя."
+     },
+     "source": "intl",
+     "quote": "재정증명서 - 본인 또는 재정보증인 은행잔고증명서(16,000,000원 이상) 1부 [English: proof of means: bank balance certificate of you or your guarantor, KRW 16,000,000 or more]"
+    },
+    {
+     "kind": "other",
+     "source": "intl",
+     "said": false,
+     "note": {
+      "en": "The subjects taught in English. The page does not name them: ask the office whether yours is one before you prepare the papers.",
+      "uz": "Ingliz tilida o'qitiladigan mutaxassisliklar. Sahifada ular yozilmagan: hujjat tayyorlashdan oldin sizniki bormi, idoradan so'rang.",
+      "ru": "Специальности на английском. На странице они не названы: прежде чем готовить документы, спросите в отделе, есть ли среди них ваша."
+     }
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "toefl",
+     "min_total": 59,
+     "note": {
+      "en": "Only for the English track. The new TOEFL scale from 1 to 6 is not named.",
+      "uz": "Faqat ingliz tilidagi yo'nalish uchun. 1 dan 6 gacha yangi TOEFL shkalasi aytilmagan.",
+      "ru": "Только для направления на английском. Новая шкала TOEFL от 1 до 6 не названа."
+     },
+     "source": "intl",
+     "quote": "TOEFL IBT 59, IELTS 5.5, CEFR B2, NEW TEPS 202 이상 성적표 소지자(영어트랙 지원자에 한함) [English: only for applicants to the English track]"
+    },
+    {
+     "kind": "certificate",
+     "test": "ielts",
+     "min_total": 5.5,
+     "note": {
+      "en": "Only for the English track.",
+      "uz": "Faqat ingliz tilidagi yo'nalish uchun.",
+      "ru": "Только для направления на английском."
+     },
+     "source": "intl",
+     "quote": "TOEFL IBT 59, IELTS 5.5, CEFR B2, NEW TEPS 202 이상 성적표 소지자(영어트랙 지원자에 한함) [English: only for applicants to the English track]"
+    },
+    {
+     "kind": "certificate",
+     "test": "cefr_en",
+     "min_total": 4,
+     "note": {
+      "en": "Only for the English track.",
+      "uz": "Faqat ingliz tilidagi yo'nalish uchun.",
+      "ru": "Только для направления на английском."
+     },
+     "source": "intl",
+     "quote": "TOEFL IBT 59, IELTS 5.5, CEFR B2, NEW TEPS 202 이상 성적표 소지자(영어트랙 지원자에 한함) [English: only for applicants to the English track]"
+    },
+    {
+     "kind": "certificate",
+     "test": "teps",
+     "min_total": 202,
+     "note": {
+      "en": "Only for the English track.",
+      "uz": "Faqat ingliz tilidagi yo'nalish uchun.",
+      "ru": "Только для направления на английском."
+     },
+     "source": "intl",
+     "quote": "TOEFL IBT 59, IELTS 5.5, CEFR B2, NEW TEPS 202 이상 성적표 소지자(영어트랙 지원자에 한함) [English: only for applicants to the English track]"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "said": false,
+     "note": {
+      "en": "The prices stand only in files that the site does not give out.",
+      "uz": "Narxlar faqat sayt bermaydigan fayllarda.",
+      "ru": "Цены указаны только в файлах, которые сайт не выдаёт."
+     },
+     "source": "fees"
+    },
+    {
+     "kind": "application",
+     "said": false,
+     "note": {
+      "en": "The page for foreigners names no fee.",
+      "uz": "Xorijiylar sahifasida to'lov yozilmagan.",
+      "ru": "На странице для иностранцев сбор не указан."
+     },
+     "source": "intl"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Research scholarship",
+      "uz": "Tadqiqot stipendiyasi",
+      "ru": "Исследовательская стипендия"
+     },
+     "said": false,
+     "note": {
+      "en": "A scholarship for research students recommended by a professor is mentioned, without its sum.",
+      "uz": "Professor tavsiya qilgan tadqiqotchi talabalar uchun stipendiya aytilgan, miqdori yozilmagan.",
+      "ru": "Упомянута стипендия для студентов-исследователей по рекомендации профессора, сумма не указана."
+     },
+     "source": "intl"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "note": {
+      "en": "On the form of the graduate school.",
+      "uz": "Magistratura maktabi shaklida.",
+      "ru": "На бланке магистратуры."
+     },
+     "source": "intl",
+     "quote": "입학원서(attachment1)"
+    },
+    {
+     "type": "motivation",
+     "note": {
+      "en": "On the form of the graduate school. Personal statement and study plan.",
+      "uz": "Magistratura maktabi shaklida. O'zingiz haqingizda va o'quv reja.",
+      "ru": "На бланке магистратуры. Рассказ о себе и план учёбы."
+     },
+     "source": "intl",
+     "quote": "자기소개서&학업계획서(attachment2)"
+    },
+    {
+     "type": "recommendation",
+     "note": {
+      "en": "Two: one of a professor who taught you, one of a professor of the department here.",
+      "uz": "Ikkita: biri sizga dars bergan professordan, biri shu yerdagi kafedra professoridan.",
+      "ru": "Две: от профессора, у которого вы учились, и от профессора здешней кафедры."
+     },
+     "source": "intl",
+     "quote": "출신대학(원) 교수 추천서(attachment3) … 지원학과 교수 추천서(attachment4) [English: recommendation of a professor of your former university; recommendation of a professor of the department you apply to]"
+    },
+    {
+     "type": "consent_form",
+     "note": {
+      "en": "Two consents: for your data and for the check of your studies.",
+      "uz": "Ikki rozilik: ma'lumotlaringiz va o'qishingizni tekshirish uchun.",
+      "ru": "Два согласия: на обработку данных и на проверку вашей учёбы."
+     },
+     "source": "intl",
+     "quote": "개인정보이용동의서(attachment5) … 학력조회 동의서(attachment6) [English: consent to the use of your data; consent to the check of your education]"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "Written pledge on the form of the graduate school.",
+      "uz": "Magistratura maktabi shaklidagi yozma va'da.",
+      "ru": "Письменное обязательство на бланке магистратуры."
+     },
+     "source": "intl",
+     "quote": "서약서(attachment7) [English: written pledge]"
+    },
+    {
+     "type": "sponsor_letter",
+     "note": {
+      "en": "On the form of the graduate school.",
+      "uz": "Magistratura maktabi shaklida.",
+      "ru": "На бланке магистратуры."
+     },
+     "source": "intl",
+     "quote": "유학경비 부담 서약서(attachment8) [English: pledge to bear the cost of the studies]"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "Confirmation of your ability to study, on the form of the graduate school. The page does not say who signs it.",
+      "uz": "O'qishga qodirligingiz tasdig'i, magistratura maktabi shaklida. Kim imzolashi yozilmagan.",
+      "ru": "Подтверждение способности к учёбе на бланке магистратуры. Кто его подписывает, не сказано."
+     },
+     "source": "intl",
+     "quote": "외국인학생 수학능력확인서(attachment11) [English: confirmation that the foreign student is able to study]"
+    },
+    {
+     "type": "medical",
+     "note": {
+      "en": "A form on your health that you fill in yourself.",
+      "uz": "Sog'lig'ingiz haqida o'zingiz to'ldiradigan shakl.",
+      "ru": "Анкета о здоровье, которую вы заполняете сами."
+     },
+     "source": "intl",
+     "quote": "건강검진 자가진단표(attachment12) [English: self-check of your health]"
+    },
+    {
+     "type": "passport",
+     "source": "intl",
+     "quote": "본인 및 부모 여권 사본 각 1부 [English: copy of the passports of you and your parents]"
+    },
+    {
+     "type": "parents_passport",
+     "source": "intl",
+     "quote": "본인 및 부모 여권 사본 각 1부 [English: copy of the passports of you and your parents]"
+    },
+    {
+     "type": "family_certificate",
+     "translate": [
+      "ko"
+     ],
+     "note": {
+      "en": "A paper that shows who your parents are; its kind is not named. Notarised together with the Korean translation.",
+      "uz": "Ota-onangizni tasdiqlovchi hujjat; turi yozilmagan. Koreyscha tarjimasi bilan birga notariusda tasdiqlanadi.",
+      "ru": "Документ о том, кто ваши родители; какой, не сказано. Заверяется у нотариуса вместе с корейским переводом."
+     },
+     "source": "intl",
+     "quote": "가족관계 입증서류 [English: proof of the family relation]"
+    },
+    {
+     "type": "uni_diploma",
+     "translate": [
+      "ko"
+     ],
+     "note": {
+      "en": "The original and its Korean translation are notarised together. Who studied abroad also hands in a proof of the degree; its kind is not named.",
+      "uz": "Asl nusxa va koreyscha tarjimasi birga notariusda tasdiqlanadi. Chet elda o'qiganlar diplom haqiqiyligini tasdiqlovchi hujjat ham beradi; turi yozilmagan.",
+      "ru": "Оригинал и его корейский перевод заверяются у нотариуса вместе. Учившиеся за рубежом сдают ещё подтверждение диплома; какое, не сказано."
+     },
+     "source": "intl",
+     "quote": "학력증명서 … 원본과 한국어 번역본을 같이 공증 받아야함 [English: original and Korean translation notarised together]"
+    },
+    {
+     "type": "bank_statement",
+     "translate": [
+      "ko"
+     ],
+     "source": "intl",
+     "quote": "본인 또는 재정보증인 은행잔고증명서(16,000,000원 이상) 1부 [English: bank balance certificate of you or your guarantor, KRW 16,000,000 or more]"
+    },
+    {
+     "type": "parents_income",
+     "required": false,
+     "translate": [
+      "ko"
+     ],
+     "note": {
+      "en": "Only if your parents vouch for you: income and employment.",
+      "uz": "Faqat ota-onangiz kafil bo'lsa: daromad va ish joyi haqida.",
+      "ru": "Только если за вас ручаются родители: доход и место работы."
+     },
+     "source": "intl",
+     "quote": "부모 수입 및 재직 증명서 1부(부모가 보증인인 경우) [English: proof of income and employment of the parents, if they are the guarantors]"
+    },
+    {
+     "type": "language_cert",
+     "source": "intl",
+     "quote": "공인어학성적표 [English: official language certificate]"
+    }
+   ]
+  },
+  {
+   "code": "phd-ko",
+   "level": "phd",
+   "name": {
+    "en": "Doctorate in Korean",
+    "uz": "Koreys tilidagi doktorantura",
+    "ru": "Докторантура на корейском"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "education",
+    "business",
+    "languages",
+    "humanities",
+    "social",
+    "law",
+    "science",
+    "health",
+    "engineering",
+    "it",
+    "sport",
+    "media", "hospitality"],
+   "majors": [
+    "Education",
+    "International Commerce",
+    "English Language and Literature",
+    "Tourism Management",
+    "Economics, Finance and Insurance",
+    "Public Administration",
+    "Business Administration",
+    "Health Administration and Management",
+    "Mathematics",
+    "Physics",
+    "Chemistry",
+    "Biology",
+    "Food and Nutrition",
+    "Environmental Health",
+    "Biotechnology",
+    "Occupational Therapy",
+    "Nursing",
+    "Convergent Medical Science",
+    "Life Science",
+    "ICT Environmental Health Systems",
+    "Medical and Life Sciences",
+    "Medical Science",
+    "Biomedical Laboratory Science",
+    "Computer Science",
+    "Electrical and Communication Systems",
+    "Electronic Engineering",
+    "Information and Communication",
+    "Electrical and Robot Engineering",
+    "Information Security",
+    "Chemical and Environmental Engineering",
+    "Materials Engineering",
+    "Medical IT",
+    "Electronic Materials and Devices",
+    "Software Convergence",
+    "ICT Rehabilitation Engineering",
+    "Future Convergence Technology",
+    "ICT Convergence",
+    "Sport Science",
+    "Medicine",
+    "Performing Arts and Visual Media",
+    "Police Studies",
+    "Global Korean Wave Studies",
+    "Forensic Science",
+    "Special and Gifted Smart Learning",
+    "Youth Education",
+    "Medicinal Biotechnology"
+   ],
+   "method": "post",
+   "apply_url": "https://gradu.sch.ac.kr/pages/sub/sub03_02",
+   "note": {
+    "en": "The original papers go to the Global Support Team (gradu.gs@sch.ac.kr) by post or by hand and have to arrive within the days of the round. The conditions are from a page without a year. The subjects are those of its list of degrees; which of them take foreigners now, the page does not say. The guide for spring 2027 is a file the site does not give out: it may ask for more.",
+    "uz": "Hujjatlarning asli Global Support Team bo'limiga (gradu.gs@sch.ac.kr) pochta orqali yoki qo'lda topshiriladi va qabul kunlari ichida yetib borishi kerak. Shartlar yili ko'rsatilmagan sahifadan. Yo'nalishlar uning ilmiy darajalar ro'yxatidan; hozir qaysilari xorijiylarni qabul qilishi yozilmagan. 2027-yil bahori yo'riqnomasi sayt bermaydigan fayl: unda boshqa talablar ham bo'lishi mumkin.",
+    "ru": "Оригиналы документов отправляют почтой или приносят в отдел Global Support Team (gradu.gs@sch.ac.kr), и они должны поступить в дни приёма. Условия взяты со страницы без года. Специальности – из её списка степеней; какие из них сейчас принимают иностранцев, не сказано. Правила на весну 2027 года – файл, который сайт не выдаёт: в них могут быть и другие требования."
+   },
+   "source": "intl",
+   "quote": "한국어능력시험(TOPIK, TOPIK IBT) 3급 이상인 자 … 한국어능력시험 3급 지원/ 입학자는 재학기간 내 4급 이상의 성적표 원본을 추가 제출해야 졸업가능 [English: TOPIK level 3 or higher; those admitted with level 3 can graduate only with level 4 or higher]",
+   "intakes": [
+    {
+     "term": "2027-03",
+     "said": false,
+     "note": {
+      "en": "Applications for March 2027 were taken from 9 to 27 November 2026; that round is over. No further round is announced. A year earlier there was a second one in January: ask the office at once.",
+      "uz": "2027-yil marti uchun ariza 2026-yil 9–27-noyabrda olingan, bu bosqich tugagan. Yana bir bosqich e'lon qilinmagan. Bir yil oldin yanvarda ikkinchi bosqich bo'lgan: darhol idoradan so'rang.",
+      "ru": "Заявки на март 2027 года принимали с 9 по 27 ноября 2026 года, этот этап окончен. Новый не объявлен. Годом раньше в январе был второй этап: сразу спросите в отделе."
+     },
+     "source": "notice-2027"
+    },
+    {
+     "term": "2027-09",
+     "said": false,
+     "note": {
+      "en": "The page gives no days, only that they are the same as those of the ordinary admission.",
+      "uz": "Sahifada kunlar yo'q, faqat ular umumiy qabul bilan bir xil deyilgan.",
+      "ru": "Дней на странице нет, сказано лишь, что они те же, что у обычного приёма."
+     },
+     "source": "intl"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "master",
+     "expected": true,
+     "note": {
+      "en": "The page names both degrees in one line: the bachelor's is for a master's, the master's for a doctorate.",
+      "uz": "Sahifada ikkala diplom bir qatorda: bakalavr magistratura uchun, magistr doktorantura uchun.",
+      "ru": "На странице оба диплома названы в одной строке: бакалавр – для магистратуры, магистр – для докторантуры."
+     },
+     "source": "intl",
+     "quote": "학사학위 및 석사학위 취득한자 또는 취득 예정자 [English: who has or is about to get a bachelor's and a master's degree]"
+    },
+    {
+     "kind": "foreign",
+     "parents": true,
+     "note": {
+      "en": "Neither you nor your parents may hold Korean citizenship.",
+      "uz": "Sizda ham, ota-onangizda ham Koreya fuqaroligi bo'lmasligi kerak.",
+      "ru": "Ни у вас, ни у родителей не должно быть гражданства Кореи."
+     },
+     "source": "intl",
+     "quote": "본인과 부모 모두 대한민국 국적을 소지하고 있지 않은 순수외국인 [English: foreigners of whom neither they nor their parents have Korean citizenship]"
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "A professor of the department you apply to here recommends you.",
+      "uz": "Siz topshirayotgan kafedraning shu yerdagi professori sizni tavsiya qiladi.",
+      "ru": "Вас рекомендует профессор той кафедры, куда вы поступаете."
+     },
+     "source": "intl",
+     "quote": "지원학과 교수 추천서(attachment4) [English: recommendation of a professor of the department you apply to]"
+    },
+    {
+     "kind": "funds",
+     "amount": 16000000,
+     "currency": "KRW",
+     "note": {
+      "en": "In your account or that of the person who vouches for you.",
+      "uz": "O'zingiz yoki sizga kafil bo'lgan odam hisobida.",
+      "ru": "На вашем счёте или счёте вашего поручителя."
+     },
+     "source": "intl",
+     "quote": "재정증명서 - 본인 또는 재정보증인 은행잔고증명서(16,000,000원 이상) 1부 [English: proof of means: bank balance certificate of you or your guarantor, KRW 16,000,000 or more]"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "topik",
+     "min_total": 3,
+     "note": {
+      "en": "With TOPIK 3 you hand in TOPIK 4 during your studies, otherwise there is no degree.",
+      "uz": "TOPIK 3 bilan kirsangiz, o'qish davomida TOPIK 4 topshirasiz, aks holda diplom berilmaydi.",
+      "ru": "С TOPIK 3 нужно во время учёбы сдать TOPIK 4, иначе диплома не будет."
+     },
+     "source": "intl",
+     "quote": "한국어능력시험(TOPIK, TOPIK IBT) 3급 이상인 자 … 한국어능력시험 3급 지원/ 입학자는 재학기간 내 4급 이상의 성적표 원본을 추가 제출해야 졸업가능 [English: TOPIK level 3 or higher; those admitted with level 3 can graduate only with level 4 or higher]"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "said": false,
+     "note": {
+      "en": "The prices stand only in files that the site does not give out.",
+      "uz": "Narxlar faqat sayt bermaydigan fayllarda.",
+      "ru": "Цены указаны только в файлах, которые сайт не выдаёт."
+     },
+     "source": "fees"
+    },
+    {
+     "kind": "application",
+     "said": false,
+     "note": {
+      "en": "The page for foreigners names no fee.",
+      "uz": "Xorijiylar sahifasida to'lov yozilmagan.",
+      "ru": "На странице для иностранцев сбор не указан."
+     },
+     "source": "intl"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Research scholarship",
+      "uz": "Tadqiqot stipendiyasi",
+      "ru": "Исследовательская стипендия"
+     },
+     "said": false,
+     "note": {
+      "en": "A scholarship for research students recommended by a professor is mentioned, without its sum.",
+      "uz": "Professor tavsiya qilgan tadqiqotchi talabalar uchun stipendiya aytilgan, miqdori yozilmagan.",
+      "ru": "Упомянута стипендия для студентов-исследователей по рекомендации профессора, сумма не указана."
+     },
+     "source": "intl"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "note": {
+      "en": "On the form of the graduate school.",
+      "uz": "Magistratura maktabi shaklida.",
+      "ru": "На бланке магистратуры."
+     },
+     "source": "intl",
+     "quote": "입학원서(attachment1)"
+    },
+    {
+     "type": "motivation",
+     "note": {
+      "en": "On the form of the graduate school. Personal statement and study plan.",
+      "uz": "Magistratura maktabi shaklida. O'zingiz haqingizda va o'quv reja.",
+      "ru": "На бланке магистратуры. Рассказ о себе и план учёбы."
+     },
+     "source": "intl",
+     "quote": "자기소개서&학업계획서(attachment2)"
+    },
+    {
+     "type": "recommendation",
+     "note": {
+      "en": "Two: one of a professor who taught you, one of a professor of the department here.",
+      "uz": "Ikkita: biri sizga dars bergan professordan, biri shu yerdagi kafedra professoridan.",
+      "ru": "Две: от профессора, у которого вы учились, и от профессора здешней кафедры."
+     },
+     "source": "intl",
+     "quote": "출신대학(원) 교수 추천서(attachment3) … 지원학과 교수 추천서(attachment4) [English: recommendation of a professor of your former university; recommendation of a professor of the department you apply to]"
+    },
+    {
+     "type": "consent_form",
+     "note": {
+      "en": "Two consents: for your data and for the check of your studies.",
+      "uz": "Ikki rozilik: ma'lumotlaringiz va o'qishingizni tekshirish uchun.",
+      "ru": "Два согласия: на обработку данных и на проверку вашей учёбы."
+     },
+     "source": "intl",
+     "quote": "개인정보이용동의서(attachment5) … 학력조회 동의서(attachment6) [English: consent to the use of your data; consent to the check of your education]"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "Written pledge on the form of the graduate school.",
+      "uz": "Magistratura maktabi shaklidagi yozma va'da.",
+      "ru": "Письменное обязательство на бланке магистратуры."
+     },
+     "source": "intl",
+     "quote": "서약서(attachment7) [English: written pledge]"
+    },
+    {
+     "type": "sponsor_letter",
+     "note": {
+      "en": "On the form of the graduate school.",
+      "uz": "Magistratura maktabi shaklida.",
+      "ru": "На бланке магистратуры."
+     },
+     "source": "intl",
+     "quote": "유학경비 부담 서약서(attachment8) [English: pledge to bear the cost of the studies]"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "Confirmation of your ability to study, on the form of the graduate school. The page does not say who signs it.",
+      "uz": "O'qishga qodirligingiz tasdig'i, magistratura maktabi shaklida. Kim imzolashi yozilmagan.",
+      "ru": "Подтверждение способности к учёбе на бланке магистратуры. Кто его подписывает, не сказано."
+     },
+     "source": "intl",
+     "quote": "외국인학생 수학능력확인서(attachment11) [English: confirmation that the foreign student is able to study]"
+    },
+    {
+     "type": "medical",
+     "note": {
+      "en": "A form on your health that you fill in yourself.",
+      "uz": "Sog'lig'ingiz haqida o'zingiz to'ldiradigan shakl.",
+      "ru": "Анкета о здоровье, которую вы заполняете сами."
+     },
+     "source": "intl",
+     "quote": "건강검진 자가진단표(attachment12) [English: self-check of your health]"
+    },
+    {
+     "type": "passport",
+     "source": "intl",
+     "quote": "본인 및 부모 여권 사본 각 1부 [English: copy of the passports of you and your parents]"
+    },
+    {
+     "type": "parents_passport",
+     "source": "intl",
+     "quote": "본인 및 부모 여권 사본 각 1부 [English: copy of the passports of you and your parents]"
+    },
+    {
+     "type": "family_certificate",
+     "translate": [
+      "ko"
+     ],
+     "note": {
+      "en": "A paper that shows who your parents are; its kind is not named. Notarised together with the Korean translation.",
+      "uz": "Ota-onangizni tasdiqlovchi hujjat; turi yozilmagan. Koreyscha tarjimasi bilan birga notariusda tasdiqlanadi.",
+      "ru": "Документ о том, кто ваши родители; какой, не сказано. Заверяется у нотариуса вместе с корейским переводом."
+     },
+     "source": "intl",
+     "quote": "가족관계 입증서류 [English: proof of the family relation]"
+    },
+    {
+     "type": "uni_diploma",
+     "translate": [
+      "ko"
+     ],
+     "note": {
+      "en": "The original and its Korean translation are notarised together. Who studied abroad also hands in a proof of the degree; its kind is not named. Of the bachelor's and of the master's.",
+      "uz": "Asl nusxa va koreyscha tarjimasi birga notariusda tasdiqlanadi. Chet elda o'qiganlar diplom haqiqiyligini tasdiqlovchi hujjat ham beradi; turi yozilmagan. Bakalavr va magistrniki.",
+      "ru": "Оригинал и его корейский перевод заверяются у нотариуса вместе. Учившиеся за рубежом сдают ещё подтверждение диплома; какое, не сказано. Бакалавра и магистра."
+     },
+     "source": "intl",
+     "quote": "학력증명서 … 원본과 한국어 번역본을 같이 공증 받아야함 [English: original and Korean translation notarised together]"
+    },
+    {
+     "type": "bank_statement",
+     "translate": [
+      "ko"
+     ],
+     "source": "intl",
+     "quote": "본인 또는 재정보증인 은행잔고증명서(16,000,000원 이상) 1부 [English: bank balance certificate of you or your guarantor, KRW 16,000,000 or more]"
+    },
+    {
+     "type": "parents_income",
+     "required": false,
+     "translate": [
+      "ko"
+     ],
+     "note": {
+      "en": "Only if your parents vouch for you: income and employment.",
+      "uz": "Faqat ota-onangiz kafil bo'lsa: daromad va ish joyi haqida.",
+      "ru": "Только если за вас ручаются родители: доход и место работы."
+     },
+     "source": "intl",
+     "quote": "부모 수입 및 재직 증명서 1부(부모가 보증인인 경우) [English: proof of income and employment of the parents, if they are the guarantors]"
+    },
+    {
+     "type": "language_cert",
+     "source": "intl",
+     "quote": "공인어학성적표 [English: official language certificate]"
+    }
+   ]
+  },
+  {
+   "code": "phd-en",
+   "level": "phd",
+   "name": {
+    "en": "Doctorate, English track",
+    "uz": "Doktorantura, ingliz tilidagi yo'nalish",
+    "ru": "Докторантура, направление на английском"
+   },
+   "teach": [
+    "en"
+   ],
+   "fields": [
+    "education",
+    "business",
+    "languages",
+    "humanities",
+    "social",
+    "law",
+    "science",
+    "health",
+    "engineering",
+    "it",
+    "sport",
+    "media"
+   ],
+   "method": "post",
+   "apply_url": "https://gradu.sch.ac.kr/pages/sub/sub03_02",
+   "note": {
+    "en": "The original papers go to the Global Support Team (gradu.gs@sch.ac.kr) by post or by hand and have to arrive within the days of the round. The conditions are from a page without a year. Which subjects are taught in English is not on the page: ask before you prepare the papers. The guide for spring 2027 is a file the site does not give out: it may ask for more.",
+    "uz": "Hujjatlarning asli Global Support Team bo'limiga (gradu.gs@sch.ac.kr) pochta orqali yoki qo'lda topshiriladi va qabul kunlari ichida yetib borishi kerak. Shartlar yili ko'rsatilmagan sahifadan. Qaysi fanlar ingliz tilida o'qitilishi sahifada yo'q: hujjat tayyorlashdan oldin so'rang. 2027-yil bahori yo'riqnomasi sayt bermaydigan fayl: unda boshqa talablar ham bo'lishi mumkin.",
+    "ru": "Оригиналы документов отправляют почтой или приносят в отдел Global Support Team (gradu.gs@sch.ac.kr), и они должны поступить в дни приёма. Условия взяты со страницы без года. Какие специальности ведут на английском, на странице не сказано: спросите, прежде чем готовить документы. Правила на весну 2027 года – файл, который сайт не выдаёт: в них могут быть и другие требования."
+   },
+   "source": "intl",
+   "quote": "TOEFL IBT 59, IELTS 5.5, CEFR B2, NEW TEPS 202 이상 성적표 소지자(영어트랙 지원자에 한함) [English: only for applicants to the English track]",
+   "intakes": [
+    {
+     "term": "2027-03",
+     "said": false,
+     "note": {
+      "en": "Applications for March 2027 were taken from 9 to 27 November 2026; that round is over. No further round is announced. A year earlier there was a second one in January: ask the office at once.",
+      "uz": "2027-yil marti uchun ariza 2026-yil 9–27-noyabrda olingan, bu bosqich tugagan. Yana bir bosqich e'lon qilinmagan. Bir yil oldin yanvarda ikkinchi bosqich bo'lgan: darhol idoradan so'rang.",
+      "ru": "Заявки на март 2027 года принимали с 9 по 27 ноября 2026 года, этот этап окончен. Новый не объявлен. Годом раньше в январе был второй этап: сразу спросите в отделе."
+     },
+     "source": "notice-2027"
+    },
+    {
+     "term": "2027-09",
+     "said": false,
+     "note": {
+      "en": "The page gives no days, only that they are the same as those of the ordinary admission.",
+      "uz": "Sahifada kunlar yo'q, faqat ular umumiy qabul bilan bir xil deyilgan.",
+      "ru": "Дней на странице нет, сказано лишь, что они те же, что у обычного приёма."
+     },
+     "source": "intl"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "master",
+     "expected": true,
+     "note": {
+      "en": "The page names both degrees in one line: the bachelor's is for a master's, the master's for a doctorate.",
+      "uz": "Sahifada ikkala diplom bir qatorda: bakalavr magistratura uchun, magistr doktorantura uchun.",
+      "ru": "На странице оба диплома названы в одной строке: бакалавр – для магистратуры, магистр – для докторантуры."
+     },
+     "source": "intl",
+     "quote": "학사학위 및 석사학위 취득한자 또는 취득 예정자 [English: who has or is about to get a bachelor's and a master's degree]"
+    },
+    {
+     "kind": "foreign",
+     "parents": true,
+     "note": {
+      "en": "Neither you nor your parents may hold Korean citizenship.",
+      "uz": "Sizda ham, ota-onangizda ham Koreya fuqaroligi bo'lmasligi kerak.",
+      "ru": "Ни у вас, ни у родителей не должно быть гражданства Кореи."
+     },
+     "source": "intl",
+     "quote": "본인과 부모 모두 대한민국 국적을 소지하고 있지 않은 순수외국인 [English: foreigners of whom neither they nor their parents have Korean citizenship]"
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "A professor of the department you apply to here recommends you.",
+      "uz": "Siz topshirayotgan kafedraning shu yerdagi professori sizni tavsiya qiladi.",
+      "ru": "Вас рекомендует профессор той кафедры, куда вы поступаете."
+     },
+     "source": "intl",
+     "quote": "지원학과 교수 추천서(attachment4) [English: recommendation of a professor of the department you apply to]"
+    },
+    {
+     "kind": "funds",
+     "amount": 16000000,
+     "currency": "KRW",
+     "note": {
+      "en": "In your account or that of the person who vouches for you.",
+      "uz": "O'zingiz yoki sizga kafil bo'lgan odam hisobida.",
+      "ru": "На вашем счёте или счёте вашего поручителя."
+     },
+     "source": "intl",
+     "quote": "재정증명서 - 본인 또는 재정보증인 은행잔고증명서(16,000,000원 이상) 1부 [English: proof of means: bank balance certificate of you or your guarantor, KRW 16,000,000 or more]"
+    },
+    {
+     "kind": "other",
+     "source": "intl",
+     "said": false,
+     "note": {
+      "en": "The subjects taught in English. The page does not name them: ask the office whether yours is one before you prepare the papers.",
+      "uz": "Ingliz tilida o'qitiladigan mutaxassisliklar. Sahifada ular yozilmagan: hujjat tayyorlashdan oldin sizniki bormi, idoradan so'rang.",
+      "ru": "Специальности на английском. На странице они не названы: прежде чем готовить документы, спросите в отделе, есть ли среди них ваша."
+     }
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "toefl",
+     "min_total": 59,
+     "note": {
+      "en": "Only for the English track. The new TOEFL scale from 1 to 6 is not named.",
+      "uz": "Faqat ingliz tilidagi yo'nalish uchun. 1 dan 6 gacha yangi TOEFL shkalasi aytilmagan.",
+      "ru": "Только для направления на английском. Новая шкала TOEFL от 1 до 6 не названа."
+     },
+     "source": "intl",
+     "quote": "TOEFL IBT 59, IELTS 5.5, CEFR B2, NEW TEPS 202 이상 성적표 소지자(영어트랙 지원자에 한함) [English: only for applicants to the English track]"
+    },
+    {
+     "kind": "certificate",
+     "test": "ielts",
+     "min_total": 5.5,
+     "note": {
+      "en": "Only for the English track.",
+      "uz": "Faqat ingliz tilidagi yo'nalish uchun.",
+      "ru": "Только для направления на английском."
+     },
+     "source": "intl",
+     "quote": "TOEFL IBT 59, IELTS 5.5, CEFR B2, NEW TEPS 202 이상 성적표 소지자(영어트랙 지원자에 한함) [English: only for applicants to the English track]"
+    },
+    {
+     "kind": "certificate",
+     "test": "cefr_en",
+     "min_total": 4,
+     "note": {
+      "en": "Only for the English track.",
+      "uz": "Faqat ingliz tilidagi yo'nalish uchun.",
+      "ru": "Только для направления на английском."
+     },
+     "source": "intl",
+     "quote": "TOEFL IBT 59, IELTS 5.5, CEFR B2, NEW TEPS 202 이상 성적표 소지자(영어트랙 지원자에 한함) [English: only for applicants to the English track]"
+    },
+    {
+     "kind": "certificate",
+     "test": "teps",
+     "min_total": 202,
+     "note": {
+      "en": "Only for the English track.",
+      "uz": "Faqat ingliz tilidagi yo'nalish uchun.",
+      "ru": "Только для направления на английском."
+     },
+     "source": "intl",
+     "quote": "TOEFL IBT 59, IELTS 5.5, CEFR B2, NEW TEPS 202 이상 성적표 소지자(영어트랙 지원자에 한함) [English: only for applicants to the English track]"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "said": false,
+     "note": {
+      "en": "The prices stand only in files that the site does not give out.",
+      "uz": "Narxlar faqat sayt bermaydigan fayllarda.",
+      "ru": "Цены указаны только в файлах, которые сайт не выдаёт."
+     },
+     "source": "fees"
+    },
+    {
+     "kind": "application",
+     "said": false,
+     "note": {
+      "en": "The page for foreigners names no fee.",
+      "uz": "Xorijiylar sahifasida to'lov yozilmagan.",
+      "ru": "На странице для иностранцев сбор не указан."
+     },
+     "source": "intl"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Research scholarship",
+      "uz": "Tadqiqot stipendiyasi",
+      "ru": "Исследовательская стипендия"
+     },
+     "said": false,
+     "note": {
+      "en": "A scholarship for research students recommended by a professor is mentioned, without its sum.",
+      "uz": "Professor tavsiya qilgan tadqiqotchi talabalar uchun stipendiya aytilgan, miqdori yozilmagan.",
+      "ru": "Упомянута стипендия для студентов-исследователей по рекомендации профессора, сумма не указана."
+     },
+     "source": "intl"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "note": {
+      "en": "On the form of the graduate school.",
+      "uz": "Magistratura maktabi shaklida.",
+      "ru": "На бланке магистратуры."
+     },
+     "source": "intl",
+     "quote": "입학원서(attachment1)"
+    },
+    {
+     "type": "motivation",
+     "note": {
+      "en": "On the form of the graduate school. Personal statement and study plan.",
+      "uz": "Magistratura maktabi shaklida. O'zingiz haqingizda va o'quv reja.",
+      "ru": "На бланке магистратуры. Рассказ о себе и план учёбы."
+     },
+     "source": "intl",
+     "quote": "자기소개서&학업계획서(attachment2)"
+    },
+    {
+     "type": "recommendation",
+     "note": {
+      "en": "Two: one of a professor who taught you, one of a professor of the department here.",
+      "uz": "Ikkita: biri sizga dars bergan professordan, biri shu yerdagi kafedra professoridan.",
+      "ru": "Две: от профессора, у которого вы учились, и от профессора здешней кафедры."
+     },
+     "source": "intl",
+     "quote": "출신대학(원) 교수 추천서(attachment3) … 지원학과 교수 추천서(attachment4) [English: recommendation of a professor of your former university; recommendation of a professor of the department you apply to]"
+    },
+    {
+     "type": "consent_form",
+     "note": {
+      "en": "Two consents: for your data and for the check of your studies.",
+      "uz": "Ikki rozilik: ma'lumotlaringiz va o'qishingizni tekshirish uchun.",
+      "ru": "Два согласия: на обработку данных и на проверку вашей учёбы."
+     },
+     "source": "intl",
+     "quote": "개인정보이용동의서(attachment5) … 학력조회 동의서(attachment6) [English: consent to the use of your data; consent to the check of your education]"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "Written pledge on the form of the graduate school.",
+      "uz": "Magistratura maktabi shaklidagi yozma va'da.",
+      "ru": "Письменное обязательство на бланке магистратуры."
+     },
+     "source": "intl",
+     "quote": "서약서(attachment7) [English: written pledge]"
+    },
+    {
+     "type": "sponsor_letter",
+     "note": {
+      "en": "On the form of the graduate school.",
+      "uz": "Magistratura maktabi shaklida.",
+      "ru": "На бланке магистратуры."
+     },
+     "source": "intl",
+     "quote": "유학경비 부담 서약서(attachment8) [English: pledge to bear the cost of the studies]"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "Confirmation of your ability to study, on the form of the graduate school. The page does not say who signs it.",
+      "uz": "O'qishga qodirligingiz tasdig'i, magistratura maktabi shaklida. Kim imzolashi yozilmagan.",
+      "ru": "Подтверждение способности к учёбе на бланке магистратуры. Кто его подписывает, не сказано."
+     },
+     "source": "intl",
+     "quote": "외국인학생 수학능력확인서(attachment11) [English: confirmation that the foreign student is able to study]"
+    },
+    {
+     "type": "medical",
+     "note": {
+      "en": "A form on your health that you fill in yourself.",
+      "uz": "Sog'lig'ingiz haqida o'zingiz to'ldiradigan shakl.",
+      "ru": "Анкета о здоровье, которую вы заполняете сами."
+     },
+     "source": "intl",
+     "quote": "건강검진 자가진단표(attachment12) [English: self-check of your health]"
+    },
+    {
+     "type": "passport",
+     "source": "intl",
+     "quote": "본인 및 부모 여권 사본 각 1부 [English: copy of the passports of you and your parents]"
+    },
+    {
+     "type": "parents_passport",
+     "source": "intl",
+     "quote": "본인 및 부모 여권 사본 각 1부 [English: copy of the passports of you and your parents]"
+    },
+    {
+     "type": "family_certificate",
+     "translate": [
+      "ko"
+     ],
+     "note": {
+      "en": "A paper that shows who your parents are; its kind is not named. Notarised together with the Korean translation.",
+      "uz": "Ota-onangizni tasdiqlovchi hujjat; turi yozilmagan. Koreyscha tarjimasi bilan birga notariusda tasdiqlanadi.",
+      "ru": "Документ о том, кто ваши родители; какой, не сказано. Заверяется у нотариуса вместе с корейским переводом."
+     },
+     "source": "intl",
+     "quote": "가족관계 입증서류 [English: proof of the family relation]"
+    },
+    {
+     "type": "uni_diploma",
+     "translate": [
+      "ko"
+     ],
+     "note": {
+      "en": "The original and its Korean translation are notarised together. Who studied abroad also hands in a proof of the degree; its kind is not named. Of the bachelor's and of the master's.",
+      "uz": "Asl nusxa va koreyscha tarjimasi birga notariusda tasdiqlanadi. Chet elda o'qiganlar diplom haqiqiyligini tasdiqlovchi hujjat ham beradi; turi yozilmagan. Bakalavr va magistrniki.",
+      "ru": "Оригинал и его корейский перевод заверяются у нотариуса вместе. Учившиеся за рубежом сдают ещё подтверждение диплома; какое, не сказано. Бакалавра и магистра."
+     },
+     "source": "intl",
+     "quote": "학력증명서 … 원본과 한국어 번역본을 같이 공증 받아야함 [English: original and Korean translation notarised together]"
+    },
+    {
+     "type": "bank_statement",
+     "translate": [
+      "ko"
+     ],
+     "source": "intl",
+     "quote": "본인 또는 재정보증인 은행잔고증명서(16,000,000원 이상) 1부 [English: bank balance certificate of you or your guarantor, KRW 16,000,000 or more]"
+    },
+    {
+     "type": "parents_income",
+     "required": false,
+     "translate": [
+      "ko"
+     ],
+     "note": {
+      "en": "Only if your parents vouch for you: income and employment.",
+      "uz": "Faqat ota-onangiz kafil bo'lsa: daromad va ish joyi haqida.",
+      "ru": "Только если за вас ручаются родители: доход и место работы."
+     },
+     "source": "intl",
+     "quote": "부모 수입 및 재직 증명서 1부(부모가 보증인인 경우) [English: proof of income and employment of the parents, if they are the guarantors]"
+    },
+    {
+     "type": "language_cert",
+     "source": "intl",
+     "quote": "공인어학성적표 [English: official language certificate]"
+    }
+   ]
+  }
+ ]
+}

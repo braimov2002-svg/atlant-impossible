@@ -5,11 +5,12 @@ import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { strToU8, zipSync } from 'fflate';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error a script without types
 import { copied, judge as judged, listed, pageOf, rowsOf as rowsIn } from '../scripts/compare-pages.mjs';
 // @ts-expect-error a script without types
-import { allowed, Reader, textOf } from '../scripts/pages.mjs';
+import { allowed, pdfsIn, Reader, textOf } from '../scripts/pages.mjs';
 // @ts-expect-error a script without types
 import { doubts } from '../scripts/proof.mjs';
 import { topicOf, type FactRow, type FactTable } from '../src/shared/facts';
@@ -58,6 +59,15 @@ it.each([[403, false], [401, false], [404, true]])('a host that answers %i to ro
 it('of a page only what it tells its readers is taken', () => {
   const text = textOf('<title>Fees</title><!-- 900 € --><script>if (1 < 2) "800 €"</script><p title="a > b">Geb&uuml;hr:&nbsp;700&#8364; &lt; 1&#x30;00</p><style>p{}</style>');
   expect(pageText(text)).toBe('feesgebühr:700€<1000');
+});
+
+describe('a packed file', () => {
+  it('gives the PDFs that lie in it, and nothing else', () => {
+    const packed = Buffer.from(zipSync({ 'guide (Korean).pdf': strToU8('%PDF-1.7 one'), 'guide (English).PDF': strToU8('%PDF-1.7 two'), 'form.docx': strToU8('PK'), 'no.pdf': strToU8('<html>') }));
+    expect(pdfsIn(packed).map(String).sort()).toEqual(['%PDF-1.7 one', '%PDF-1.7 two']);
+    expect(pdfsIn(packed.subarray(0, 40))).toEqual([]);
+    expect(pdfsIn(Buffer.from('%PDF-1.7'))).toEqual([]);
+  });
 });
 
 describe('a row and its own quote', () => {

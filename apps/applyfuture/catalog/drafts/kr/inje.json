@@ -1,0 +1,432 @@
+{
+ "slug": "inje",
+ "name": "Inje University",
+ "name_local": "인제대학교",
+ "country": "KR",
+ "city": "Gimhae",
+ "kind": "private",
+ "type": "university",
+ "website": "https://www.inje.ac.kr/",
+ "aliases": [
+  "inje",
+  "inge",
+  "indje",
+  "injey",
+  "inje universiteti",
+  "inje university",
+  "индже",
+  "инчже",
+  "индже университет",
+  "университет инджэ",
+  "университет индже",
+  "인제",
+  "인제대"
+ ],
+ "submit": "portal",
+ "about": {
+  "en": "A private university in Gimhae, in the south of Korea. Its Global Language Institute teaches Korean in four terms a year.",
+  "uz": "Koreya janubidagi Gimhae shahridagi xususiy universitet. Uning Global Language Institute markazi yiliga to'rt mavsum koreys tilini o'rgatadi.",
+  "ru": "Частный университет в городе Кимхэ на юге Кореи. Его Global Language Institute преподаёт корейский четыре сезона в год."
+ },
+ "sources": {
+  "register": {
+   "url": "https://www.korea.kr/common/download.do?fileId=198358744&tblKey=GMN",
+   "title": "교육국제화역량 인증대학 및 유학생 유치‧관리 실태조사 결과: list of certified universities, 12 February 2026 (PDF), p. 9",
+   "kind": "register",
+   "language": "ko",
+   "seen_at": "2026-12-28"
+  },
+  "guide": {
+   "url": "https://korean.inje.ac.kr/en/admission/guide",
+   "title": "Inje University Global Language Institute: Admission Guidelines",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-28"
+  },
+  "guide-ko": {
+   "url": "https://korean.inje.ac.kr/ko/admission/guide",
+   "title": "인제대학교 글로벌어학교육원: 모집 요강 (admission guidelines)",
+   "kind": "official",
+   "language": "ko",
+   "seen_at": "2026-12-28"
+  },
+  "tuition": {
+   "url": "https://korean.inje.ac.kr/en/admission/tuition",
+   "title": "Inje University Global Language Institute: Tuition & Payment",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-28"
+  },
+  "tuition-ko": {
+   "url": "https://korean.inje.ac.kr/ko/admission/tuition",
+   "title": "인제대학교 글로벌어학교육원: 학비 및 납부 안내 (tuition and payment)",
+   "kind": "official",
+   "language": "ko",
+   "seen_at": "2026-12-28"
+  },
+  "visa": {
+   "url": "https://korean.inje.ac.kr/en/admission/visa-life",
+   "title": "Inje University Global Language Institute: Visa & Living",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-28"
+  },
+  "course": {
+   "url": "https://korean.inje.ac.kr/en/courses/regular",
+   "title": "Inje University Global Language Institute: Regular Course",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-28"
+  }
+ },
+ "accreditations": [
+  {
+   "body": "Ministry of Education and Ministry of Justice of the Republic of Korea (IEQAS)",
+   "source": "register",
+   "quote": "인증대학 – 학위과정(181교) … 인제대학교",
+   "note": {
+    "en": "Certified by the two ministries to admit and look after international students in degree programmes. It is checked every year and can be withdrawn.",
+    "uz": "Ikki vazirlik xorijiy talabalarni diplom dasturlariga qabul qilish va ular bilan ishlash uchun sertifikat bergan. U har yili tekshiriladi va bekor qilinishi mumkin.",
+    "ru": "Сертифицирован двумя министерствами для приёма и сопровождения иностранных студентов на программах с дипломом. Проверяется ежегодно и может быть отозван."
+   }
+  },
+  {
+   "body": "Ministry of Education and Ministry of Justice of the Republic of Korea (IEQAS), Korean language course",
+   "source": "register",
+   "quote": "인증대학 - 어학연수과정(123교) … 인제대학교",
+   "note": {
+    "en": "Certified by the two ministries for its Korean language course as well. It is checked every year and can be withdrawn.",
+    "uz": "Ikki vazirlik koreys tili kursi uchun ham sertifikat bergan. U har yili tekshiriladi va bekor qilinishi mumkin.",
+    "ru": "Два министерства сертифицировали и курс корейского языка. Сертификат проверяется ежегодно и может быть отозван."
+   }
+  }
+ ],
+ "programs": [
+  {
+   "code": "language",
+   "level": "language",
+   "name": {
+    "en": "Korean language course",
+    "uz": "Koreys tili kursi",
+    "ru": "Курс корейского языка"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "languages"
+   ],
+   "method": "portal",
+   "apply_url": "https://korean.inje.ac.kr/en/admission/guide",
+   "note": {
+    "en": "Nine weeks a term, 180 hours, four terms a year, six levels; classes from Monday to Friday, four hours a day. You apply on the institute's site or by post. The visa is D-4.",
+    "uz": "Har mavsum to'qqiz hafta, 180 soat, yiliga to'rt mavsum, olti daraja; darslar dushanbadan jumagacha, kuniga to'rt soat. Ariza markaz saytida yoki pochta orqali beriladi. Viza turi D-4.",
+    "ru": "Девять недель в сезоне, 180 часов, четыре сезона в год, шесть уровней; занятия с понедельника по пятницу, четыре часа в день. Подают на сайте центра или по почте. Виза D-4."
+   },
+   "source": "course",
+   "quote": "The curriculum consists of four semesters per year- spring / summer / fall / winter semester- and each semester is 9 weeks (180 hours).",
+   "intakes": [
+    {
+     "term": "2027-03",
+     "closes": "2027-01-01",
+     "starts_on": "2027-03-01",
+     "note": {
+      "en": "The page gives no hour. 1 January is a holiday in Korea, so do not wait for the last day. The institute says the days may change and depend on citizenship and visa: write to injekorean@inje.ac.kr before you apply. Another page of the institute gives 2 March as the first day.",
+      "uz": "Sahifada soat aytilmagan. 1-yanvar Koreyada bayram, oxirgi kunni kutmang. Markaz kunlar o'zgarishi, fuqarolik va vizaga bog'liqligini aytadi: ariza berishdan oldin injekorean@inje.ac.kr ga yozing. Markazning boshqa sahifasida birinchi kun 2-mart deb yozilgan.",
+      "ru": "Час на странице не указан. 1 января в Корее праздник, не ждите последнего дня. Центр предупреждает, что дни могут меняться и зависят от гражданства и визы: до подачи напишите на injekorean@inje.ac.kr. На другой странице центра указано начало 2 марта."
+     },
+     "source": "guide",
+     "quote": "2027 | Spring | 2027.03.01.(Mon) ~ 2027.04.30.(Fri) | 2027.01.01.(Fri)"
+    },
+    {
+     "term": "2027-06",
+     "closes": "2027-04-02",
+     "starts_on": "2027-05-31",
+     "note": {
+      "en": "The page gives no hour. The institute says the days may change and depend on citizenship and visa: write to injekorean@inje.ac.kr before you apply. Another page of the institute gives 1 June as the first day.",
+      "uz": "Sahifada soat aytilmagan. Markaz kunlar o'zgarishi, fuqarolik va vizaga bog'liqligini aytadi: ariza berishdan oldin injekorean@inje.ac.kr ga yozing. Markazning boshqa sahifasida birinchi kun 1-iyun deb yozilgan.",
+      "ru": "Час на странице не указан. Центр предупреждает, что дни могут меняться и зависят от гражданства и визы: до подачи напишите на injekorean@inje.ac.kr. На другой странице центра указано начало 1 июня."
+     },
+     "source": "guide",
+     "quote": "2027 | Summer | 2027.05.31.(Mon) ~ 2027.07.30.(Fri) | 2027.04.02.(Fri)"
+    },
+    {
+     "term": "2027-09",
+     "closes": "2027-07-02",
+     "starts_on": "2027-08-30",
+     "note": {
+      "en": "The page gives no hour. The institute says the days may change and depend on citizenship and visa: write to injekorean@inje.ac.kr before you apply. Another page of the institute gives 31 August as the first day.",
+      "uz": "Sahifada soat aytilmagan. Markaz kunlar o'zgarishi, fuqarolik va vizaga bog'liqligini aytadi: ariza berishdan oldin injekorean@inje.ac.kr ga yozing. Markazning boshqa sahifasida birinchi kun 31-avgust deb yozilgan.",
+      "ru": "Час на странице не указан. Центр предупреждает, что дни могут меняться и зависят от гражданства и визы: до подачи напишите на injekorean@inje.ac.kr. На другой странице центра указано начало 31 августа."
+     },
+     "source": "guide",
+     "quote": "2027 | Fall | 2027.08.30.(Mon) ~ 2027.11.05.(Fri) | 2027.07.02.(Fri)"
+    },
+    {
+     "term": "2027-12",
+     "closes": "2027-10-01",
+     "starts_on": "2027-11-29",
+     "note": {
+      "en": "The page gives no hour. The institute says the days may change and depend on citizenship and visa: write to injekorean@inje.ac.kr before you apply. Another page of the institute gives 30 November as the first day.",
+      "uz": "Sahifada soat aytilmagan. Markaz kunlar o'zgarishi, fuqarolik va vizaga bog'liqligini aytadi: ariza berishdan oldin injekorean@inje.ac.kr ga yozing. Markazning boshqa sahifasida birinchi kun 30-noyabr deb yozilgan.",
+      "ru": "Час на странице не указан. Центр предупреждает, что дни могут меняться и зависят от гражданства и визы: до подачи напишите на injekorean@inje.ac.kr. На другой странице центра указано начало 30 ноября."
+     },
+     "source": "guide",
+     "quote": "2027 | Winter | 2027.11.29.(Mon) ~ 2028.02.04.(Fri) | 2027.10.01.(Fri)"
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "note": {
+      "en": "The page does not say whether pupils of the last class may apply.",
+      "uz": "Oxirgi sinf o'quvchilari ariza bera olishi sahifada aytilmagan.",
+      "ru": "Могут ли подавать ученики последнего класса, на странице не сказано."
+     },
+     "source": "guide",
+     "quote": "Applicants should hold a high school diploma or equivalent."
+    },
+    {
+     "kind": "interview",
+     "note": {
+      "en": "After the check of the papers. The page does not say where and in which language.",
+      "uz": "Hujjatlar tekshirilgandan keyin. Qayerda va qaysi tilda ekani sahifada aytilmagan.",
+      "ru": "После проверки документов. Где и на каком языке, на странице не сказано."
+     },
+     "source": "guide",
+     "quote": "Your application materials will be reviewed by the Center. Qualified candidates will be interviewed."
+    },
+    {
+     "kind": "funds",
+     "amount": 10000,
+     "currency": "USD",
+     "note": {
+      "en": "On your own account: the Korean page asks for the original in your name, issued within the last month.",
+      "uz": "O'z hisobingizda: koreyscha sahifa sizning nomingizga, oxirgi bir oy ichida berilgan asl nusxani so'raydi.",
+      "ru": "На вашем собственном счёте: корейская страница просит оригинал на ваше имя, выданный в течение последнего месяца."
+     },
+     "source": "guide",
+     "quote": "Bank statement : USD 10000 or above."
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "You can pay for four terms at once. The Korean page asks this of those who need a D-4 visa; the English one speaks of two terms, so ask the institute which holds. If you need no D-4 visa, answer yes.",
+      "uz": "Siz birdaniga to'rt mavsum uchun to'lay olasiz. Koreyscha sahifa buni D-4 viza kerak bo'lganlardan so'raydi; inglizchasida ikki mavsum deyilgan, qaysi biri to'g'riligini markazdan so'rang. D-4 viza kerak bo'lmasa, «ha» deb javob bering.",
+      "ru": "Вы можете оплатить сразу четыре сезона. Корейская страница требует этого от тех, кому нужна виза D-4; на английской сказано о двух, спросите центр, что верно. Если виза D-4 вам не нужна, ответьте «да»."
+     },
+     "source": "tuition-ko",
+     "quote": "D-4비자 신청자는 4학기의 교육비를 납입해야 함 [English: applicants for the D-4 visa must pay the tuition of 4 terms]"
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "You have asked the institute which days and papers hold for your citizenship and visa. The page tells everybody to do this before applying: injekorean@inje.ac.kr. It names no special rule for Uzbekistan.",
+      "uz": "Siz fuqaroligingiz va vizangiz uchun qaysi kunlar va hujjatlar amal qilishini markazdan so'ragansiz. Sahifa buni ariza berishdan oldin hammaga aytadi: injekorean@inje.ac.kr. O'zbekiston uchun alohida qoida ko'rsatilmagan.",
+      "ru": "Вы спросили центр, какие дни и документы действуют для вашего гражданства и визы. Страница просит об этом всех до подачи: injekorean@inje.ac.kr. Особого правила для Узбекистана не названо."
+     },
+     "source": "guide",
+     "quote": "Application period and required documents can vary based on the applicant's nation and visa status. Please contact the office before applying."
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "none",
+     "note": {
+      "en": "Beginners start at level 1.",
+      "uz": "Yangi boshlovchilar 1-darajadan boshlaydi.",
+      "ru": "Начинающие идут на уровень 1."
+     },
+     "source": "course",
+     "quote": "Students with no prior knowledge of Korean will be automatically placed in level 1."
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "amount_min": 1400000,
+     "currency": "KRW",
+     "per": "term",
+     "note": {
+      "en": "For nine weeks, books included. The page gives no year for this price. You can put the start off once; if you miss that term too, the money is not given back.",
+      "uz": "To'qqiz hafta uchun, kitoblar bilan. Narx qaysi yilniki ekani sahifada yo'q. O'qishni bir marta keyinga surish mumkin; o'sha mavsumga ham kelmasangiz, pul qaytarilmaydi.",
+      "ru": "За девять недель, с учебниками. Какого года цена, на странице не сказано. Начало можно перенести один раз; если пропустить и тот сезон, деньги не вернут."
+     },
+     "source": "tuition",
+     "quote": "Tuition: 1,400,000 Korean Won (textbooks included) for a 9-week program (Total 180 hours). … you can postpone it only limited to one time … If you fail to attend the course in the semester you are not eligible for the refund."
+    },
+    {
+     "kind": "application",
+     "amount_min": 50000,
+     "currency": "KRW",
+     "per": "once",
+     "note": {
+      "en": "Or 50 US dollars, by bank transfer. It is never given back; the bank's fee is yours too.",
+      "uz": "Yoki 50 AQSH dollari, bank orqali. U hech qachon qaytarilmaydi; bank xizmati haqi ham sizdan.",
+      "ru": "Или 50 долларов США, банковским переводом. Не возвращается никогда; комиссия банка тоже за вами."
+     },
+     "source": "tuition",
+     "quote": "Admission Application Fee: KRW 50,000 or USD 50 … The admission application fee is non-refundable under any circumstances."
+    },
+    {
+     "kind": "dormitory",
+     "amount_min": 720000,
+     "currency": "KRW",
+     "per": "term",
+     "note": {
+      "en": "For three months in a room for two, without meals.",
+      "uz": "Ikki kishilik xonada uch oy uchun, ovqatsiz.",
+      "ru": "За три месяца в комнате на двоих, без питания."
+     },
+     "source": "tuition",
+     "quote": "Dormitory Fee: KRW 720,000 (double occupancy, meals not included, for 3 months)"
+    },
+    {
+     "kind": "insurance",
+     "amount_min": 100000,
+     "currency": "KRW",
+     "per": "semester",
+     "note": {
+      "en": "For six months, compulsory; the sum may change. A policy from home for students abroad can take its place.",
+      "uz": "Olti oy uchun, majburiy; summa o'zgarishi mumkin. O'rniga vatanda olingan xorijdagi talabalar sug'urtasi ham bo'ladi.",
+      "ru": "За шесть месяцев, обязательна; сумма может измениться. Её может заменить полис для студентов за рубежом, оформленный на родине."
+     },
+     "source": "visa",
+     "quote": "Joining the insurance policy is mandatory … 6 months : 100,000 won"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Scholarships",
+      "uz": "Stipendiyalar",
+      "ru": "Стипендии"
+     },
+     "said": false,
+     "source": "tuition",
+     "note": {
+      "en": "The pages of the institute name none for the course.",
+      "uz": "Markaz sahifalarida kurs uchun stipendiya ko'rsatilmagan.",
+      "ru": "На страницах центра стипендий для курса не названо."
+     }
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "original": "yes",
+     "source": "guide",
+     "quote": "Completed application form : Can be downloaded from website(korean.inje.ac.kr)"
+    },
+    {
+     "type": "school_diploma",
+     "apostille": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "note": {
+      "en": "Of the last school or university you finished. The Korean page asks whoever is still studying for a certificate of enrolment.",
+      "uz": "Oxirgi tugatgan maktab yoki universitetingizniki. Hali o'qiyotganlardan koreyscha sahifa o'qish joyidan ma'lumotnoma so'raydi.",
+      "ru": "Последней оконченной школы или вуза. С тех, кто ещё учится, корейская страница просит справку с места учёбы."
+     },
+     "source": "guide",
+     "quote": "Credentials report of Graduation from the highest degree attained(English or Korean) … Apostille countries : Credentials report of education(graduation) confirmed by Apostille"
+    },
+    {
+     "type": "school_transcript",
+     "apostille": "yes",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "original": "yes",
+     "source": "guide",
+     "quote": "Credentials report of Transcript from the highest degree attained(English or Korean) … Apostille countries : Credentials report of education(transcript) confirmed by Apostille"
+    },
+    {
+     "type": "passport",
+     "note": {
+      "en": "With a copy of your identity card.",
+      "uz": "Shaxsiy guvohnomangiz (ID karta) nusxasi bilan.",
+      "ru": "Вместе с копией удостоверения личности."
+     },
+     "source": "guide",
+     "quote": "A copy of proof or citizenship, a copy of passport"
+    },
+    {
+     "type": "bank_statement",
+     "original": "yes",
+     "note": {
+      "en": "The original in your own name, for 10,000 US dollars or more, not older than one month.",
+      "uz": "O'z nomingizga, 10 000 AQSH dollari yoki undan ko'p summaga, bir oydan eski bo'lmagan asl nusxa.",
+      "ru": "Оригинал на ваше имя, на 10 000 долларов США или больше, не старше одного месяца."
+     },
+     "source": "guide-ko",
+     "quote": "본인 명의 은행잔고증명서 원본 1부(10,000$ 이상) : 신청 1개월 이내 발급 [English: 1 original bank balance certificate in your own name (10,000 US dollars or more), issued within 1 month of applying]"
+    },
+    {
+     "type": "birth_certificate",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "Or a certificate of family relations.",
+      "uz": "Yoki oila tarkibi haqida ma'lumotnoma.",
+      "ru": "Или справка о составе семьи."
+     },
+     "source": "guide",
+     "quote": "Birth cerfiticate/Certificate of family relations"
+    },
+    {
+     "type": "parents_income",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "Both the proof of work and the statement of the year's income.",
+      "uz": "Ish joyi haqida ham, yillik daromad haqida ham ma'lumotnoma.",
+      "ru": "И справка с работы, и справка о годовом доходе."
+     },
+     "source": "guide",
+     "quote": "Proof of employment of parents', annual income statement"
+    },
+    {
+     "type": "parents_passport",
+     "note": {
+      "en": "Copies of the parents' identity cards.",
+      "uz": "Ota-onaning shaxsiy guvohnomalari (ID karta) nusxasi.",
+      "ru": "Копии удостоверений личности родителей."
+     },
+     "source": "guide",
+     "quote": "Copy of parent's citizenship"
+    },
+    {
+     "type": "photo",
+     "note": {
+      "en": "The English page asks for three of 3.5 x 4.5 cm, the Korean one for four of 3 x 4 cm; on a white background.",
+      "uz": "Inglizcha sahifa 3,5 x 4,5 sm li uchta, koreyschasi 3 x 4 sm li to'rtta rasm so'raydi; oq fonda.",
+      "ru": "Английская страница просит три 3,5 x 4,5 см, корейская – четыре 3 x 4 см; на белом фоне."
+     },
+     "source": "guide",
+     "quote": "3 Passport size photos : 3.5X4.5(white background)"
+    },
+    {
+     "type": "other",
+     "required": false,
+     "note": {
+      "en": "Papers for a change from another Korean course. Only if you learn Korean at a university in Korea now: a copy of the residence card, proof of attendance and the marks.",
+      "uz": "Koreyadagi boshqa kursdan o'tish hujjatlari. Faqat hozir Koreya universitetida koreys tilini o'qiyotganlar uchun: yashash kartasi nusxasi, davomat ma'lumotnomasi va baholar.",
+      "ru": "Документы для перехода с другого курса в Корее. Только если вы сейчас учите корейский в вузе Кореи: копия карты иностранца, справка о посещаемости и оценки."
+     },
+     "source": "guide",
+     "quote": "Copy of Alien Registration Card … Certificate of Attendance and Transcript: Issued by the University (Korean Center) currently attended by the applicant."
+    }
+   ]
+  }
+ ]
+}

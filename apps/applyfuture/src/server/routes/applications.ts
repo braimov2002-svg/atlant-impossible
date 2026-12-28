@@ -86,10 +86,10 @@ app.patch('/:id', studentOnly, async (c) => {
   if (b.term !== undefined && b.term !== a.term) {
     // The university has it already, for the start it was sent for.
     if (a.sent_at) bad('changed', 409);
-    const { detail, starts } = await appDetail(c.env, c.get('user'), a.id);
+    const { detail, starts, there } = await appDetail(c.env, c.get('user'), a.id);
     const term = text(b.term, 7);
     if (!detail.intakes.some((i) => i.term === term)) bad('invalid:term');
-    const d = datesOf(starts, term, (await getSettings(db)).rules);
+    const d = datesOf(starts, term, (await getSettings(db)).rules, there);
     Object.assign(set, { term, moved_from: null, close_on: d.close_on, close_sure: d.close_sure ? 1 : 0, send_by: d.send_by, expected_on: d.expected_on });
   }
   if (Object.keys(set).length) {

@@ -3,7 +3,7 @@ import { appRows, docRejected, docReplaced, refreshDrafts } from '../src/server/
 import { saveFile } from '../src/server/files';
 import { addLetter } from '../src/server/letters';
 import { profileStmt } from '../src/server/profiles';
-import { addDays, addWorkDays, tashkentToday } from '../src/shared/dates';
+import { addDays, addWorkDays, tashkentToday, todayIn } from '../src/shared/dates';
 import type { DocType } from '../src/shared/names';
 import { noticeText } from '../src/shared/notify';
 import type { AppDetail, Needed } from '../src/shared/types';
@@ -330,11 +330,14 @@ describe('sending', () => {
 
   it('cannot send after the closing day', async () => {
     const s = await ready();
-    const u = await uni({ programs: [live({ intakes: [{ term: month(200), close: today, sure: true }, { term: month(400), close: addDays(today, 200), sure: false }] })] });
+    // It ends with the day there: late in the evening in Tashkent it is tomorrow in Seoul already.
+    const last = todayIn('Asia/Seoul');
+    const u = await uni({ programs: [live({ intakes: [{ term: month(200), close: last, sure: true }, { term: month(400), close: addDays(today, 200), sure: false }] })] });
     const id = await apply(s.c, u);
     // The closing day itself still counts, although our own last day has passed.
     expect((await get(s.c, id)).blocks).toEqual([]);
-    vi.useFakeTimers({ now: Date.now() + 86400_000, toFake: ['Date'] });
+    // Nine in the evening in Tashkent, still the same day here; there the next one has begun.
+    vi.useFakeTimers({ now: Date.parse(`${last}T16:00:00Z`), toFake: ['Date'] });
     try {
       const a = await get(s.c, id);
       expect(a.blocks).toEqual(['closed']);

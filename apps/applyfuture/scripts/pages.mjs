@@ -5,6 +5,7 @@ import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
+import { unzipSync } from 'fflate';
 
 const AGENT = 'Mozilla/5.0 (compatible; page-check/1.0)';
 const PAUSE = 2500;
@@ -62,6 +63,18 @@ const why = (e) => {
   return /tunnel|Proxy response|ERR_PROXY/i.test(all) ? `the network refuses this host (${all})` : all;
 };
 const get = (url) => fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(LIMIT), headers: { 'user-agent': AGENT, accept: 'text/html,application/pdf,*/*;q=0.8', 'accept-language': 'en,ko;q=0.8,de;q=0.8,it;q=0.8' } });
+
+/** The PDFs of a packed file: some offices put one guide in four languages into it. Of anything else, and of what would be too large unpacked, none. */
+export function pdfsIn(body) {
+  if (body.subarray(0, 4).toString('latin1') !== 'PK\x03\x04') return [];
+  let room = LARGEST;
+  try {
+    const files = unzipSync(body, { filter: (f) => /\.pdf$/i.test(f.name) && (room -= f.originalSize) >= 0 });
+    return Object.values(files).map((x) => Buffer.from(x)).filter((x) => x.subarray(0, 1024).includes('%PDF-'));
+  } catch {
+    return [];
+  }
+}
 
 export class Refused extends Error {}
 /** Reads the pages of one host after the other. `visit(url)`: { url, status, kind, text, html? } or an error that says why not. */
@@ -129,6 +142,14 @@ export class Reader {
         const text = await pictureText(body);
         if (text.replace(/\s/g, '').length < 200) throw new Refused('its words are drawn as pictures, and could not be recognised');
         return { url, kind: 'picture', body, text, ocr: true };
+      }
+      const packed = pdfsIn(body);
+      if (packed.length) {
+        const all = [];
+        for (const one of packed) all.push(await pdfText(one));
+        const text = all.map((x) => x.text).join('\n\n');
+        if (text.replace(/\s/g, '').length < 200) throw new Refused('its words are drawn as pictures, and could not be recognised');
+        return { url, kind: 'pdf', body, text, ocr: all.some((x) => x.ocr) };
       }
       if (body[0] === 0xd0 && body[1] === 0xcf || body.subarray(0, 2).toString() === 'PK') throw new Refused(`a file of a kind that is not read here (${body[0] === 0xd0 ? 'an old office or HWP file' : 'a packed or new office file'})`);
       const head = body.subarray(0, 4096).toString('latin1');

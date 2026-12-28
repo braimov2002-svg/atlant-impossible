@@ -1,0 +1,456 @@
+{
+ "slug": "changwon",
+ "name": "Changwon National University",
+ "name_local": "국립창원대학교",
+ "country": "KR",
+ "city": "Changwon",
+ "kind": "public",
+ "type": "university",
+ "website": "https://www.changwon.ac.kr/",
+ "aliases": [
+  "changwon",
+  "changvon",
+  "cwnu",
+  "changwon national university",
+  "changwon universiteti",
+  "changvon universiteti",
+  "changwon milliy universiteti",
+  "чанвон",
+  "чханвон",
+  "чангвон",
+  "национальный университет чханвон",
+  "чангвон миллий университети",
+  "창원대",
+  "창원대학교",
+  "국립창원대학교"
+ ],
+ "submit": "portal",
+ "about": {
+  "en": "A state university in Changwon in the south-east of Korea, with humanities, social sciences, business, natural sciences, engineering and arts.",
+  "uz": "Koreyaning janubi-sharqidagi Changwon shahridagi davlat universiteti: gumanitar va ijtimoiy fanlar, biznes, tabiiy fanlar, muhandislik va san'at.",
+  "ru": "Государственный университет в Чханвоне на юго-востоке Кореи: гуманитарные и социальные науки, бизнес, естественные науки, инженерия и искусство."
+ },
+ "sources": {
+  "register": {
+   "url": "https://www.korea.kr/common/download.do?fileId=198358744&tblKey=GMN",
+   "title": "교육국제화역량 인증대학 및 유학생 유치‧관리 실태조사 결과: list of certified universities, 12 February 2026 (PDF), p. 9",
+   "kind": "register",
+   "language": "ko",
+   "seen_at": "2026-12-28"
+  },
+  "korean-page": {
+   "url": "https://www.changwon.ac.kr/international/cm/cntnts/cntntsView.do?mi=18689&cntntsId=6832",
+   "title": "Korean Language Center: Admissions Guide, schedule of 2027",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-28"
+  },
+  "korean-steps": {
+   "url": "https://www.changwon.ac.kr/international/cm/cntnts/cntntsView.do?mi=18548&cntntsId=6833",
+   "title": "한국어학당 입학 절차: Application Procedure of the Korean Language Center (a picture)",
+   "kind": "official",
+   "language": "ko",
+   "seen_at": "2026-12-28"
+  },
+  "topik-award": {
+   "url": "https://www.changwon.ac.kr/international/na/ntt/selectNttInfo.do?mi=18552&nttSn=1405019",
+   "title": "2026-가을학기 토픽 취득 장려 장학금 신청 안내: TOPIK award of the Korean Language Center, autumn term 2026",
+   "kind": "official",
+   "language": "ko",
+   "seen_at": "2026-12-28"
+  }
+ },
+ "accreditations": [
+  {
+   "body": "Ministry of Education and Ministry of Justice of the Republic of Korea (IEQAS)",
+   "source": "register",
+   "quote": "인증대학 – 학위과정(181교) … 국립창원대학교",
+   "note": {
+    "en": "Certified by the two ministries to admit and look after international students in degree programmes. It is checked every year and can be withdrawn.",
+    "uz": "Ikki vazirlik xorijiy talabalarni diplom dasturlariga qabul qilish va ular bilan ishlash uchun sertifikat bergan. U har yili tekshiriladi va bekor qilinishi mumkin.",
+    "ru": "Сертифицирован двумя министерствами для приёма и сопровождения иностранных студентов на программах с дипломом. Проверяется ежегодно и может быть отозван."
+   }
+  },
+  {
+   "body": "Ministry of Education and Ministry of Justice of the Republic of Korea (IEQAS), Korean language course",
+   "source": "register",
+   "quote": "인증대학 - 어학연수과정(123교) … 국립창원대학교",
+   "note": {
+    "en": "Certified by the two ministries for its Korean language course as well. It is checked every year and can be withdrawn.",
+    "uz": "Ikki vazirlik koreys tili kursi uchun ham sertifikat bergan. U har yili tekshiriladi va bekor qilinishi mumkin.",
+    "ru": "Два министерства сертифицировали и курс корейского языка. Сертификат проверяется ежегодно и может быть отозван."
+   }
+  }
+ ],
+ "programs": [
+  {
+   "code": "language",
+   "level": "language",
+   "name": {
+    "en": "Korean language course",
+    "uz": "Koreys tili kursi",
+    "ru": "Курс корейского языка"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "languages"
+   ],
+   "method": "post",
+   "apply_url": "https://www.changwon.ac.kr/international/cm/cntnts/cntntsView.do?mi=18689&cntntsId=6832",
+   "source": "korean-page",
+   "quote": "Korean Language Center … Education Schedule (Scheduled for 2027 Academic Year) … Document Submission(by mail(postal) or in person) -> DocumentReview -> Notification of Results->Tuition Payment->Issuance of the Certificate of Admission",
+   "note": {
+    "en": "Four terms a year, 10 weeks and 200 hours each. The papers go by post or by hand to the Korean Language Center, Office of International Affairs, Room 313, Building 3 (BAC). You pay before the visa papers are made. The page asks you to contact the centre first: language@changwon.ac.kr, +82 55 213 2641. These are the papers for a new D-4 visa; whoever already has a long-term visa in Korea needs others.",
+    "uz": "Yilda to'rt mavsum, har biri 10 hafta va 200 soat. Hujjatlar pochta orqali yoki qo'lda Koreys tili markaziga beriladi: Office of International Affairs, Room 313, Building 3 (BAC). To'lov viza hujjatlaridan oldin qilinadi. Sahifa avval markaz bilan bog'lanishni so'raydi: language@changwon.ac.kr, +82 55 213 2641. Bu yangi D-4 vizasi uchun hujjatlar; Koreyada uzoq muddatli vizasi borlarga boshqalari kerak.",
+    "ru": "Четыре сезона в год, по 10 недель и 200 часов. Документы отправляют почтой или приносят в Центр корейского языка: Office of International Affairs, Room 313, Building 3 (BAC). Оплата – до оформления визовых бумаг. Страница просит сначала связаться с центром: language@changwon.ac.kr, +82 55 213 2641. Это документы для новой визы D-4; тем, у кого уже есть долгосрочная виза в Корее, нужны другие."
+   },
+   "intakes": [
+    {
+     "term": "2027-03",
+     "closes": "2026-12-31",
+     "docs_by": "2026-12-31",
+     "starts_on": "2027-03-02",
+     "source": "korean-page",
+     "quote": "Spring term | Mar 2, 2027 (Tue) – May 12, 2027 (Wed) … Tentative Document Submission Deadlines for the Spring 2027 Term … Applicants residing overseas : December 31, 2026",
+     "note": {
+      "en": "The day is for those who live outside Korea; those who live in Korea have until 6 February 2027. The university calls both days tentative and gives no hour, nor whether the postmark counts. Lessons end on 12 May. The schedule can change.",
+      "uz": "Bu kun Koreyadan tashqarida yashaydiganlar uchun; Koreyada yashaydiganlarga 2027-yil 6-fevralgacha. Universitet ikkala kunni ham taxminiy deb ataydi, soatni va pochta muhri hisobga olinishini yozmagan. Darslar 12-mayda tugaydi. Jadval o'zgarishi mumkin.",
+      "ru": "Этот день – для живущих вне Кореи; живущим в Корее – до 6 февраля 2027 года. Вуз называет оба дня предварительными, не пишет часа и того, считается ли почтовый штемпель. Занятия до 12 мая. Расписание может измениться."
+     }
+    },
+    {
+     "term": "2027-06",
+     "said": false,
+     "source": "korean-page",
+     "note": {
+      "en": "Lessons from 1 June to 10 August 2027. The page names the last day for papers only for spring; ask language@changwon.ac.kr about this term.",
+      "uz": "Darslar 2027-yil 1-iyundan 10-avgustgacha. Hujjatlar uchun oxirgi kun sahifada faqat bahor uchun yozilgan; bu mavsum haqida language@changwon.ac.kr dan so'rang.",
+      "ru": "Занятия с 1 июня до 10 августа 2027 года. Последний день для документов на странице назван только для весны; об этом сезоне спросите language@changwon.ac.kr."
+     }
+    },
+    {
+     "term": "2027-09",
+     "said": false,
+     "source": "korean-page",
+     "note": {
+      "en": "Lessons from 1 September to 16 November 2027. The page names the last day for papers only for spring; ask language@changwon.ac.kr about this term.",
+      "uz": "Darslar 2027-yil 1-sentabrdan 16-noyabrgacha. Hujjatlar uchun oxirgi kun sahifada faqat bahor uchun yozilgan; bu mavsum haqida language@changwon.ac.kr dan so'rang.",
+      "ru": "Занятия с 1 сентября до 16 ноября 2027 года. Последний день для документов на странице назван только для весны; об этом сезоне спросите language@changwon.ac.kr."
+     }
+    },
+    {
+     "term": "2027-12",
+     "said": false,
+     "source": "korean-page",
+     "note": {
+      "en": "Lessons from 1 December 2027 to 11 February 2028. The page names the last day for papers only for spring; ask language@changwon.ac.kr about this term.",
+      "uz": "Darslar 2027-yil 1-dekabrdan 2028-yil 11-fevralgacha. Hujjatlar uchun oxirgi kun sahifada faqat bahor uchun yozilgan; bu mavsum haqida language@changwon.ac.kr dan so'rang.",
+      "ru": "Занятия с 1 декабря 2027 года до 11 февраля 2028 года. Последний день для документов на странице назван только для весны; об этом сезоне спросите language@changwon.ac.kr."
+     }
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "said": false,
+     "source": "korean-page",
+     "note": {
+      "en": "The page does not say which education you must have finished. It asks for the certificate and marks of your last school, or a certificate of enrolment.",
+      "uz": "Qaysi ma'lumotni tugatgan bo'lish kerakligi sahifada aytilmagan. Oxirgi o'qish joyining bitiruv hujjati va baholari yoki o'qish joyidan ma'lumotnoma so'raladi.",
+      "ru": "Какое образование нужно иметь, на странице не сказано. Она просит документ об окончании и оценки последнего места учёбы или справку с места учёбы."
+     }
+    },
+    {
+     "kind": "funds",
+     "amount": 8000000,
+     "currency": "KRW",
+     "source": "korean-page",
+     "quote": "⑧ One original Bank Balance Certificate showing a minimum balance of KRW 8,000,000, issued in the name of theapplicant, parent, or financial sponsor.",
+     "note": {
+      "en": "In your name, a parent's or a sponsor's. The page asks only China and Vietnam to have kept it for six months.",
+      "uz": "Sizning, ota-onangizning yoki homiyning nomida. Pul olti oy turgan bo'lishini sahifa faqat Xitoy va Vyetnamdan so'raydi.",
+      "ru": "На ваше имя, на имя родителя или спонсора. Чтобы деньги лежали шесть месяцев, страница требует только от Китая и Вьетнама."
+     }
+    },
+    {
+     "kind": "interview",
+     "form": "interview",
+     "place": "online",
+     "source": "korean-steps",
+     "quote": "입학 서류 제출 … 서류 심사 … 면접 심사(화상) … 합격자 통지 및 등록금 안내 [English: papers handed in, papers checked, interview by video, notice of the result and of the fee]",
+     "note": {
+      "en": "By video, after the papers are checked. The page gives no day and no language.",
+      "uz": "Video orqali, hujjatlar tekshirilgandan keyin. Kuni va tili sahifada aytilmagan.",
+      "ru": "По видеосвязи, после проверки документов. День и язык на странице не названы."
+     }
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "said": false,
+     "source": "korean-page",
+     "note": {
+      "en": "The pages name no certificate of Korean and do not say that none is needed. A level test follows after you arrive.",
+      "uz": "Sahifalarda koreys tili sertifikati aytilmagan, u kerak emasligi ham yozilmagan. Kelganingizdan keyin daraja sinovi bo'ladi.",
+      "ru": "Сертификат корейского на страницах не назван, но и не сказано, что он не нужен. После приезда будет тест на уровень."
+     }
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "amount_min": 1300000,
+     "currency": "KRW",
+     "per": "term",
+     "source": "korean-page",
+     "quote": "Tuition | KRW 1,300,000 per semester … 2. Tuition must be transferred under the applicant's own name. … 3. Payment by check or credit card is not accepted.",
+     "note": {
+      "en": "The page writes \"per semester\", and its schedule has four terms of ten weeks a year: we read it as the price of one such term. Ask the centre to confirm it. The price can change. It goes by bank transfer in your own name, not by card.",
+      "uz": "Sahifada \"per semester\" deb yozilgan, jadvalda esa yiliga o'n haftalik to'rt mavsum bor: biz buni bitta shunday mavsum narxi deb tushunamiz. Markazdan tasdiqlashini so'rang. Narx o'zgarishi mumkin. Bank orqali, o'z nomingizdan o'tkaziladi, karta qabul qilinmaydi.",
+      "ru": "На странице написано \"per semester\", а в расписании четыре сезона по десять недель в год: мы понимаем это как цену одного такого сезона. Попросите центр подтвердить. Цена может измениться. Платят банковским переводом от вашего имени, карты не принимают."
+     }
+    },
+    {
+     "kind": "insurance",
+     "amount_min": 100000,
+     "currency": "KRW",
+     "per": "semester",
+     "source": "korean-page",
+     "quote": "Insurance | Approximately KRW 100,000 per six months",
+     "note": {
+      "en": "About this much for six months. An equal insurance from abroad or the Korean national health insurance may be taken instead.",
+      "uz": "Olti oy uchun taxminan shuncha. O'rniga chet eldagi teng sug'urta yoki Koreya milliy tibbiy sug'urtasi ham qabul qilinishi mumkin.",
+      "ru": "Примерно столько за шесть месяцев. Вместо неё могут принять равноценную зарубежную страховку или корейскую национальную медицинскую."
+     }
+    },
+    {
+     "kind": "other",
+     "amount_min": 70000,
+     "currency": "KRW",
+     "per": "term",
+     "source": "korean-page",
+     "quote": "Textbooks | Approximately KRW 70,000 per semester(purchased separately by the student)",
+     "note": {
+      "en": "Textbooks: about this much; you buy them yourself. As with the tuition, the page writes \"per semester\".",
+      "uz": "Darsliklar: taxminan shuncha, o'zingiz sotib olasiz. O'qish to'lovidagidek, sahifada \"per semester\" deb yozilgan.",
+      "ru": "Учебники: примерно столько, покупаете сами. Как и у платы за учёбу, на странице написано \"per semester\"."
+     }
+    },
+    {
+     "kind": "application",
+     "said": false,
+     "source": "korean-page"
+    },
+    {
+     "kind": "dormitory",
+     "said": false,
+     "source": "korean-page",
+     "note": {
+      "en": "The page only says that the current price list of the residence hall applies.",
+      "uz": "Sahifada faqat yotoqxonaning amaldagi narxlari qo'llanishi aytilgan.",
+      "ru": "Страница говорит лишь, что действует текущий прейскурант общежития."
+     }
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Award for passing TOPIK",
+      "uz": "TOPIK uchun rag'batlantirish puli",
+      "ru": "Поощрение за сдачу TOPIK"
+     },
+     "source": "topik-award",
+     "quote": "장학 대상: 2026-가을학기 수료생 중 TOPIK 3급 이상 취득자 (108회, 109회 한정) … 장학금: 금55,000원 [English: for those who finished the autumn term 2026 and reached TOPIK level 3 or higher in test 108 or 109; award of 55,000 won]",
+     "note": {
+      "en": "55,000 won once, for students who finished the autumn term of 2026 and reached TOPIK 3 or higher in test 108 or 109. Nothing is said yet about the terms of 2027.",
+      "uz": "2026-yil kuzgi mavsumini tugatgan va 108- yoki 109-TOPIK sinovida 3 yoki undan yuqori daraja olganlarga bir marta 55 000 von. 2027-yil mavsumlari haqida hali hech narsa aytilmagan.",
+      "ru": "55 000 вон один раз – тем, кто окончил осенний сезон 2026 года и получил TOPIK 3 или выше на 108-м или 109-м экзамене. О сезонах 2027 года пока ничего не сказано."
+     }
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "quote": "1. Application Form (including a passport-sized photograph)",
+     "note": {
+      "en": "The centre's own form, filled in in Korean or English.",
+      "uz": "Markazning o'z shakli, koreys yoki ingliz tilida to'ldiriladi.",
+      "ru": "Бланк центра, заполняется на корейском или английском."
+     },
+     "source": "korean-page"
+    },
+    {
+     "type": "photo",
+     "quote": "1. Application Form (including a passport-sized photograph)",
+     "note": {
+      "en": "Passport size, for the application form.",
+      "uz": "Pasport o'lchamida, ariza shakli uchun.",
+      "ru": "Паспортного размера, для бланка заявления."
+     },
+     "source": "korean-page"
+    },
+    {
+     "type": "motivation",
+     "quote": "official forms provided in the Admission Guidelines): … 2. Personal Statement",
+     "note": {
+      "en": "On the centre's form, in Korean or English.",
+      "uz": "Markaz shaklida, koreys yoki ingliz tilida.",
+      "ru": "На бланке центра, на корейском или английском."
+     },
+     "source": "korean-page"
+    },
+    {
+     "type": "cv",
+     "quote": "official forms provided in the Admission Guidelines): … 3. Curriculum Vitae(CV)",
+     "note": {
+      "en": "On the centre's form, in Korean or English.",
+      "uz": "Markaz shaklida, koreys yoki ingliz tilida.",
+      "ru": "На бланке центра, на корейском или английском."
+     },
+     "source": "korean-page"
+    },
+    {
+     "type": "consent_form",
+     "quote": "② One copy of the Consent Form for the Collection, Use, and Disclosure of Personal Information",
+     "note": {
+      "en": "Consent to the use of your personal data, on the centre's form.",
+      "uz": "Shaxsiy ma'lumotlardan foydalanishga rozilik, markaz shaklida.",
+      "ru": "Согласие на использование личных данных, на бланке центра."
+     },
+     "source": "korean-page"
+    },
+    {
+     "type": "passport",
+     "quote": "③ One copy each of: … 1. Passport",
+     "source": "korean-page"
+    },
+    {
+     "type": "other",
+     "quote": "2. Government-issued identification card (including those of both parents) … Documents issued in languages other than Korean or English must be accompaniedby an officially notarized Korean or English translation.",
+     "note": {
+      "en": "Copies of identity cards: yours and those of both parents. If it is not in Korean or English, add a notarized translation into one of them.",
+      "uz": "Shaxsni tasdiqlovchi guvohnoma (ID karta) nusxalari: sizniki va ota-onangizning ikkalasiniki. Koreys yoki ingliz tilida bo'lmasa, shu tillardan biriga notarial tasdiqlangan tarjima qo'shiladi.",
+      "ru": "Копии удостоверений личности (ID-карт): вашего и обоих родителей. Если документ не на корейском и не на английском, нужен нотариально заверенный перевод на один из них."
+     },
+     "source": "korean-page",
+     "translate": [
+      "ko",
+      "en"
+     ]
+    },
+    {
+     "type": "school_diploma",
+     "original": "yes",
+     "apostille": "yes",
+     "translate": [
+      "en"
+     ],
+     "quote": "④ One original notarized English copy each of: … 1. Graduation Certificate (or Certificate of Enrollment) … ⑤ One original document verifying the applicant's highest level of education, issued in one of the followingforms: … 1. Academic credentials bearing an Apostille",
+     "note": {
+      "en": "Two papers: a notarized English copy, and the original paper on your last education with an apostille. Instead of the apostille a certification by the Korean embassy, or by Uzbekistan's embassy in Korea, is taken. The page also names a certificate of enrolment in place of the graduation certificate.",
+      "uz": "Ikkita hujjat: notarial tasdiqlangan inglizcha nusxa va oxirgi ma'lumotingiz haqidagi apostilli asl hujjat. Apostil o'rniga Koreya elchixonasi yoki O'zbekistonning Koreyadagi elchixonasi tasdig'i ham qabul qilinadi. Sahifada bitiruv hujjati o'rniga o'qish joyidan ma'lumotnoma ham aytilgan.",
+      "ru": "Два документа: нотариально заверенная английская копия и оригинал о последнем образовании с апостилем. Вместо апостиля принимают заверение посольства Кореи или посольства Узбекистана в Корее. Вместо документа об окончании страница называет и справку с места учёбы."
+     },
+     "source": "korean-page"
+    },
+    {
+     "type": "school_transcript",
+     "original": "yes",
+     "translate": [
+      "en"
+     ],
+     "quote": "④ One original notarized English copy each of: … 2. Official Academic Transcript",
+     "note": {
+      "en": "A notarized English copy.",
+      "uz": "Notarial tasdiqlangan inglizcha nusxa.",
+      "ru": "Нотариально заверенная английская копия."
+     },
+     "source": "korean-page"
+    },
+    {
+     "type": "birth_certificate",
+     "original": "yes",
+     "translate": [
+      "en"
+     ],
+     "quote": "⑥ One original notarized English copy of a Family Relationship Certificate or Birth Certificate.",
+     "note": {
+      "en": "A notarized English copy. A certificate of family relationship is taken instead.",
+      "uz": "Notarial tasdiqlangan inglizcha nusxa. O'rniga oila tarkibi haqida ma'lumotnoma ham qabul qilinadi.",
+      "ru": "Нотариально заверенная английская копия. Вместо него принимают и справку о составе семьи."
+     },
+     "source": "korean-page"
+    },
+    {
+     "type": "parents_income",
+     "quote": "⑦ One copy of the parent's (or financial sponsor's) Certificate of Employment, including proof of income. … Documents issued in languages other than Korean or English must be accompaniedby an officially notarized Korean or English translation.",
+     "note": {
+      "en": "Of the parent or sponsor who pays: a certificate from work with proof of income. If it is not in Korean or English, add a notarized translation into one of them.",
+      "uz": "To'lovchi ota-ona yoki homiyniki: ish joyidan ma'lumotnoma va daromad tasdig'i. Koreys yoki ingliz tilida bo'lmasa, shu tillardan biriga notarial tasdiqlangan tarjima qo'shiladi.",
+      "ru": "Того родителя или спонсора, который платит: справка с работы с подтверждением дохода. Если документ не на корейском и не на английском, нужен нотариально заверенный перевод на один из них."
+     },
+     "source": "korean-page",
+     "translate": [
+      "ko",
+      "en"
+     ]
+    },
+    {
+     "type": "bank_statement",
+     "original": "yes",
+     "quote": "⑧ One original Bank Balance Certificate showing a minimum balance of KRW 8,000,000 … The certificate must have been issued within one month of the applicationdate. … Documents issued in languages other than Korean or English must be accompaniedby an officially notarized Korean or English translation.",
+     "note": {
+      "en": "In your name, a parent's or a sponsor's, issued within one month of the day you apply. If it is not in Korean or English, add a notarized translation into one of them.",
+      "uz": "Sizning, ota-onangizning yoki homiyning nomida, ariza kunidan ko'pi bilan bir oy oldin berilgan. Koreys yoki ingliz tilida bo'lmasa, shu tillardan biriga notarial tasdiqlangan tarjima qo'shiladi.",
+      "ru": "На ваше имя, на имя родителя или спонсора, выдана не раньше чем за месяц до подачи. Если документ не на корейском и не на английском, нужен нотариально заверенный перевод на один из них."
+     },
+     "source": "korean-page",
+     "translate": [
+      "ko",
+      "en"
+     ]
+    },
+    {
+     "type": "sponsor_letter",
+     "required": false,
+     "quote": "3. If the bank certificate is issued under the name of a financial sponsor,a Letter of Financial Guarantee must also be submitted. … Documents issued in languages other than Korean or English must be accompaniedby an officially notarized Korean or English translation.",
+     "note": {
+      "en": "Only if the bank certificate is in the name of a sponsor. If it is not in Korean or English, add a notarized translation into one of them.",
+      "uz": "Faqat bank ma'lumotnomasi homiy nomida bo'lsa. Koreys yoki ingliz tilida bo'lmasa, shu tillardan biriga notarial tasdiqlangan tarjima qo'shiladi.",
+      "ru": "Только если банковская справка на имя спонсора. Если документ не на корейском и не на английском, нужен нотариально заверенный перевод на один из них."
+     },
+     "source": "korean-page",
+     "translate": [
+      "ko",
+      "en"
+     ]
+    },
+    {
+     "type": "other",
+     "said": false,
+     "source": "korean-page",
+     "note": {
+      "en": "The complete list of papers. The page sends you to the Admissions Guidelines for it, a file we could not read, and says that the papers differ by citizenship and visa. The papers named here are those on the page itself: ask language@changwon.ac.kr for the rest before you prepare them.",
+      "uz": "Hujjatlarning to'liq ro'yxati. Sahifa buning uchun Admissions Guidelines fayliga yo'naltiradi, uni biz o'qiy olmadik; hujjatlar fuqarolik va vizaga qarab farq qilishi ham yozilgan. Bu yerda faqat sahifaning o'zida aytilgan hujjatlar bor: tayyorlashdan oldin qolganini language@changwon.ac.kr dan so'rang.",
+      "ru": "Полный список документов. За ним страница отсылает к файлу Admissions Guidelines, который мы не смогли прочитать, и пишет, что документы зависят от гражданства и визы. Здесь только те документы, что названы на самой странице: об остальных спросите language@changwon.ac.kr до того, как начнёте их готовить."
+     }
+    },
+    {
+     "type": "other",
+     "required": false,
+     "citizenship": "UZ",
+     "source": "korean-steps",
+     "quote": "중국, 베트남, 몽골, 우즈베키스탄: 동일하게 기본 절차로 진행되나, 비자 발급 및 서류 준비 과정에서 현지 국가별 특성에 따른 추가 증빙이 요구될 수 있습니다. [English: China, Vietnam, Mongolia, Uzbekistan: the same basic steps, but further proof may be asked for while the visa and the papers are prepared, depending on the country]",
+     "note": {
+      "en": "Further proof for citizens of Uzbekistan. It may be asked for while the visa and the papers are prepared; the page does not say what it is, so ask language@changwon.ac.kr before you post anything.",
+      "uz": "O'zbekiston fuqarolari uchun qo'shimcha tasdiqlovchi hujjatlar. Viza va hujjatlar tayyorlanayotganda so'ralishi mumkin; aynan nima ekani sahifada aytilmagan, shuning uchun biror narsa yuborishdan oldin language@changwon.ac.kr dan so'rang.",
+      "ru": "Дополнительные подтверждения для граждан Узбекистана. Их могут попросить при оформлении визы и документов; какие именно, на странице не сказано, поэтому до отправки спросите language@changwon.ac.kr."
+     }
+    }
+   ]
+  }
+ ]
+}

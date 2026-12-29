@@ -1,0 +1,339 @@
+{
+  "slug": "konkuk-glocal",
+  "name": "Konkuk University GLOCAL Campus",
+  "name_local": "건국대학교(글로컬)",
+  "country": "KR",
+  "city": "Chungju",
+  "kind": "private",
+  "type": "university",
+  "website": "https://www.kku.ac.kr/",
+  "aliases": [
+    "kku",
+    "konkuk glocal",
+    "konkuk university glocal",
+    "konkuk global campus",
+    "konkuk chungju",
+    "konkuk universiteti chungju",
+    "konkuk glokal",
+    "chungju konkuk",
+    "конкук глокал",
+    "конкук чхунджу",
+    "университет конкук чхунджу",
+    "кампус глокал конкук",
+    "건국대 글로컬",
+    "건국대학교 글로컬",
+    "건국대 충주"
+  ],
+  "submit": "portal",
+  "about": {
+    "en": "The second campus of Konkuk University, in the city of Chungju. It has its own admission, separate from the campus in Seoul.",
+    "uz": "Konkuk universitetining Chungju shahridagi ikkinchi kampusi. Uning qabuli Seuldagi kampusdan alohida.",
+    "ru": "Второй кампус университета Конкук, в городе Чхунджу. Приём здесь свой, отдельно от кампуса в Сеуле."
+  },
+  "sources": {
+    "register": {
+      "url": "https://www.korea.kr/common/download.do?fileId=198358744&tblKey=GMN",
+      "title": "교육국제화역량 인증대학 및 유학생 유치‧관리 실태조사 결과: list of certified universities, 12 February 2026 (PDF), p. 9",
+      "kind": "register",
+      "language": "ko",
+      "seen_at": "2026-12-29"
+    },
+    "plan-2027": {
+      "url": "https://enter.kku.ac.kr/upload_data/mojib/20260918113309_13.pdf",
+      "title": "2027 대학입학전형 시행계획 (admission plan for 2027, PDF), pp. 43-45: 외국인 특별전형",
+      "kind": "official",
+      "language": "ko",
+      "seen_at": "2026-12-29"
+    },
+    "plan-2028": {
+      "url": "https://enter.kku.ac.kr/upload_data/mojib/20260918113210_0.pdf",
+      "title": "2028 대학입학전형 시행계획 (admission plan for 2028, PDF), pp. 43-45: 외국인 특별전형",
+      "kind": "official",
+      "language": "ko",
+      "seen_at": "2026-12-29"
+    }
+  },
+  "accreditations": [
+    {
+      "body": "Ministry of Education and Ministry of Justice of the Republic of Korea (IEQAS)",
+      "source": "register",
+      "quote": "인증대학 – 학위과정(181교) … 건국대학교(글로컬)",
+      "note": {
+        "en": "Certified by the two ministries to admit and look after international students in degree programmes. It is checked every year and can be withdrawn.",
+        "uz": "Ikki vazirlik xorijiy talabalarni diplom dasturlariga qabul qilish va ular bilan ishlash uchun sertifikat bergan. U har yili tekshiriladi va bekor qilinishi mumkin.",
+        "ru": "Сертифицирован двумя министерствами для приёма и сопровождения иностранных студентов на программах с дипломом. Проверяется ежегодно и может быть отозван."
+      }
+    }
+  ],
+  "programs": [
+    {
+      "code": "bachelor-ko",
+      "level": "bachelor",
+      "name": {
+        "en": "Bachelor's, admission of international students",
+        "uz": "Bakalavr, xorijiy talabalar qabuli",
+        "ru": "Бакалавриат, приём иностранных студентов"
+      },
+      "teach": [
+        "ko"
+      ],
+      "fields": [
+        "design",
+        "media",
+        "business",
+        "it",
+        "engineering",
+        "science",
+        "health",
+        "humanities",
+        "languages",
+        "social",
+        "law",
+        "sport",
+        "beauty",
+        "hospitality"
+      ],
+      "majors": [
+        "Industrial Design",
+        "Interior Design",
+        "Fashion Design",
+        "Visual and Moving Image Design",
+        "Media Contents",
+        "Fine Arts",
+        "Business Administration",
+        "Economics and Trade",
+        "Police Studies",
+        "Fire and Disaster Prevention",
+        "Library and Information Science",
+        "Social Welfare",
+        "Journalism and Broadcasting",
+        "Children's Literature and Korean Language & Culture",
+        "English Language & Culture",
+        "Mechatronics Engineering",
+        "Computer Engineering",
+        "Biomedical Engineering",
+        "Green Technology",
+        "Energy and Advanced Materials Engineering",
+        "Biopharmaceutical Science",
+        "Biotechnology",
+        "Food and Nutrition",
+        "Beauty and Cosmetics",
+        "Sports and Health",
+        "Golf Industry"
+      ],
+      "method": "",
+      "note": {
+        "en": "The international centre of the campus chooses the students, and the plan does not say where one applies: the university's site sends international students to int.kku.ac.kr, the admission office is at +82 43 840 3000. Departments may still be merged or renamed, and new students follow the new list. The plan does not say in which language the classes are; it has a Korean test for these students. The names of the departments are our translation. International Business and Media & Film (KU Glocal Innovation College) are in the list too, but the plan leaves that college out of the interview and does not say how it chooses; ask. Early Childhood Education, Nursing and Medicine take nobody this way.",
+        "uz": "Talabalarni kampusning xalqaro markazi tanlaydi, qayerda ariza berilishi rejada aytilmagan: universitet sayti xorijiy talabalarni int.kku.ac.kr ga yo'naltiradi, qabul bo'limi telefoni +82 43 840 3000. Yo'nalishlar hali birlashtirilishi yoki nomi o'zgarishi mumkin, yangi talabalar yangi ro'yxat bo'yicha o'qiydi. Darslar qaysi tilda o'tishi ham aytilmagan; bu talabalar uchun koreys tili sinovi bor. Yo'nalish nomlari bizning tarjimamiz. International Business va Media & Film (KU Glocal Innovation College) ham ro'yxatda bor, lekin reja bu kollejni suhbatdan chiqargan va qanday tanlashini aytmagan; so'rang. Maktabgacha ta'lim, hamshiralik va tibbiyotga bu yo'l bilan hech kim olinmaydi.",
+        "ru": "Студентов отбирает международный центр кампуса, а где подают заявку, в плане не сказано: сайт университета направляет иностранных студентов на int.kku.ac.kr, телефон приёмной комиссии +82 43 840 3000. Направления ещё могут объединить или переименовать, и новые студенты учатся по новому списку. На каком языке занятия, тоже не сказано; для этих студентов есть экзамен по корейскому. Названия направлений в нашем переводе. International Business и Media & Film (KU Glocal Innovation College) тоже есть в списке, но собеседование на этот колледж не распространяется, а как туда отбирают, не сказано; спросите. На дошкольное образование, сестринское дело и медицину этим путём не берут."
+      },
+      "source": "plan-2027",
+      "quote": "외국인 특별전형 모집단위 … 산업디자인학과 … 컴퓨터공학과 … 제한 없음 [English: departments of the special admission of foreigners: Industrial Design, Computer Engineering and others; number of places not limited]",
+      "intakes": [
+        {
+          "term": "2027-09",
+          "opens": "2027-04-05",
+          "closes": "2027-04-23",
+          "docs_by": "2027-04-23",
+          "result_on": "2027-05-28",
+          "note": {
+            "en": "First round. Interview between 10 and 12 May, the university's Korean test on one day between 19 and 21 May, payment 31 May to 4 June. No closing hour is named. The plan may still change: look at the guide when it comes out.",
+            "uz": "Birinchi qabul. Suhbat 10–12-may oralig'ida, universitetning koreys tili sinovi 19–21-may kunlaridan birida, to'lov 31-maydan 4-iyungacha. Qabul soat nechada tugashi aytilmagan. Reja hali o'zgarishi mumkin: qo'llanma chiqqach, uni ko'ring.",
+            "ru": "Первый приём. Собеседование 10–12 мая, экзамен вуза по корейскому в один из дней 19–21 мая, оплата с 31 мая по 4 июня. Час закрытия не назван. План ещё может измениться: сверьтесь с правилами, когда они выйдут."
+          },
+          "source": "plan-2027",
+          "quote": "2027학년도 후기 외국인 특별전형 입시 일정 … 원서 및 서류접수 2027. 04. 05.(월) ~ 04. 23.(금) … 합격자 발표 2027. 05. 28.(금) [English: schedule for autumn 2027; application and papers 5 to 23 April 2027; results 28 May 2027]"
+        },
+        {
+          "term": "2027-09",
+          "opens": "2027-05-31",
+          "closes": "2027-06-04",
+          "docs_by": "2027-06-04",
+          "result_on": "2027-07-09",
+          "note": {
+            "en": "Second round, open for five days only. Interview between 21 and 23 June, the university's Korean test on one day between 30 June and 2 July, payment 12 to 16 July. No closing hour is named. The plan may still change: look at the guide when it comes out.",
+            "uz": "Ikkinchi qabul, faqat besh kun ochiq. Suhbat 21–23-iyun oralig'ida, universitetning koreys tili sinovi 30-iyun – 2-iyul kunlaridan birida, to'lov 12–16-iyulda. Qabul soat nechada tugashi aytilmagan. Reja hali o'zgarishi mumkin: qo'llanma chiqqach, uni ko'ring.",
+            "ru": "Второй приём, открыт всего пять дней. Собеседование 21–23 июня, экзамен вуза по корейскому в один из дней с 30 июня по 2 июля, оплата 12–16 июля. Час закрытия не назван. План ещё может измениться: сверьтесь с правилами, когда они выйдут."
+          },
+          "source": "plan-2027",
+          "quote": "2027학년도 후기 외국인 특별전형 입시 일정 … 원서 및 서류접수 2027. 05. 31.(월) ~ 06. 04.(금) … 합격자 발표 2027. 07. 09.(금) [English: schedule for autumn 2027; application and papers 31 May to 4 June 2027; results 9 July 2027]"
+        },
+        {
+          "term": "2028-03",
+          "opens": "2027-10-18",
+          "closes": "2027-10-29",
+          "docs_by": "2027-10-29",
+          "result_on": "2027-11-23",
+          "note": {
+            "en": "First round. Interview on one day between 10 and 12 November, the university's Korean test on one day between 15 and 17 November, payment 23 to 25 November, from the day of the results. No closing hour is named. The plan may still change: look at the guide when it comes out.",
+            "uz": "Birinchi qabul. Suhbat 10–12-noyabr kunlaridan birida, universitetning koreys tili sinovi 15–17-noyabr kunlaridan birida, to'lov natija chiqqan kundan boshlab, 23–25-noyabrda. Qabul soat nechada tugashi aytilmagan. Reja hali o'zgarishi mumkin: qo'llanma chiqqach, uni ko'ring.",
+            "ru": "Первый приём. Собеседование в один из дней 10–12 ноября, экзамен вуза по корейскому в один из дней 15–17 ноября, оплата с дня результатов, 23–25 ноября. Час закрытия не назван. План ещё может измениться: сверьтесь с правилами, когда они выйдут."
+          },
+          "source": "plan-2028",
+          "quote": "2028학년도 전기 외국인 특별전형 입시 일정 … 원서 및 서류접수 2027. 10. 18.(월) ~ 10. 29.(금) … 합격자 발표 2027. 11. 23.(화) [English: schedule for spring 2028; application and papers 18 to 29 October 2027; results 23 November 2027]"
+        },
+        {
+          "term": "2028-03",
+          "opens": "2027-11-24",
+          "closes": "2027-12-06",
+          "docs_by": "2027-12-06",
+          "result_on": "2027-12-23",
+          "note": {
+            "en": "Second round. Interview on one day between 13 and 15 December, the university's Korean test on 16 or 17 December, payment 23 to 28 December, from the day of the results. No closing hour is named. The plan may still change: look at the guide when it comes out.",
+            "uz": "Ikkinchi qabul. Suhbat 13–15-dekabr kunlaridan birida, universitetning koreys tili sinovi 16 yoki 17-dekabrda, to'lov natija chiqqan kundan boshlab, 23–28-dekabrda. Qabul soat nechada tugashi aytilmagan. Reja hali o'zgarishi mumkin: qo'llanma chiqqach, uni ko'ring.",
+            "ru": "Второй приём. Собеседование в один из дней 13–15 декабря, экзамен вуза по корейскому 16 или 17 декабря, оплата с дня результатов, 23–28 декабря. Час закрытия не назван. План ещё может измениться: сверьтесь с правилами, когда они выйдут."
+          },
+          "source": "plan-2028",
+          "quote": "2028학년도 전기 외국인 특별전형 입시 일정 … 원서 및 서류접수 2027. 11. 24.(수) ~ 12. 06.(월) … 합격자 발표 2027. 12. 23.(목) [English: schedule for spring 2028; application and papers 24 November to 6 December 2027; results 23 December 2027]"
+        },
+        {
+          "term": "2028-09",
+          "opens": "2028-04-24",
+          "closes": "2028-05-05",
+          "docs_by": "2028-05-05",
+          "result_on": "2028-06-01",
+          "note": {
+            "en": "First round. Interview on one day between 15 and 17 May, the university's Korean test on one day between 22 and 24 May, payment 1 to 9 June. No closing hour is named. The plan may still change: look at the guide when it comes out.",
+            "uz": "Birinchi qabul. Suhbat 15–17-may kunlaridan birida, universitetning koreys tili sinovi 22–24-may kunlaridan birida, to'lov 1–9-iyunda. Qabul soat nechada tugashi aytilmagan. Reja hali o'zgarishi mumkin: qo'llanma chiqqach, uni ko'ring.",
+            "ru": "Первый приём. Собеседование в один из дней 15–17 мая, экзамен вуза по корейскому в один из дней 22–24 мая, оплата 1–9 июня. Час закрытия не назван. План ещё может измениться: сверьтесь с правилами, когда они выйдут."
+          },
+          "source": "plan-2028",
+          "quote": "2028학년도 후기 외국인 특별전형 입시 일정 … 원서 및 서류접수 2028. 04. 24(월) ~ 05. 05.(금) … 합격자 발표 2028. 06. 01.(목) [English: schedule for autumn 2028; application and papers 24 April to 5 May 2028; results 1 June 2028]"
+        },
+        {
+          "term": "2028-09",
+          "opens": "2028-06-26",
+          "closes": "2028-07-05",
+          "docs_by": "2028-07-05",
+          "result_on": "2028-07-20",
+          "note": {
+            "en": "Second round. Interview on one day between 10 and 12 July, the university's Korean test on 13 or 14 July, payment 20 to 25 July. No closing hour is named. The plan may still change: look at the guide when it comes out.",
+            "uz": "Ikkinchi qabul. Suhbat 10–12-iyul kunlaridan birida, universitetning koreys tili sinovi 13 yoki 14-iyulda, to'lov 20–25-iyulda. Qabul soat nechada tugashi aytilmagan. Reja hali o'zgarishi mumkin: qo'llanma chiqqach, uni ko'ring.",
+            "ru": "Второй приём. Собеседование в один из дней 10–12 июля, экзамен вуза по корейскому 13 или 14 июля, оплата 20–25 июля. Час закрытия не назван. План ещё может измениться: сверьтесь с правилами, когда они выйдут."
+          },
+          "source": "plan-2028",
+          "quote": "2028학년도 후기 외국인 특별전형 입시 일정 … 원서 및 서류접수 2028. 06. 26.(월) ~ 07. 05.(수) … 합격자 발표 2028. 07. 20.(목) [English: schedule for autumn 2028; application and papers 26 June to 5 July 2028; results 20 July 2028]"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "need": "school",
+          "expected": true,
+          "note": {
+            "en": "The whole of school that matches primary and secondary school in Korea has to be finished. The plan names no number of years: after 11 classes ask first.",
+            "uz": "Koreyadagi boshlang'ich va o'rta ta'limga mos to'liq maktab tugatilgan bo'lishi kerak. Rejada yillar soni aytilmagan: 11 sinfdan keyin avval so'rang.",
+            "ru": "Нужна полная школа, равная начальной и средней школе Кореи. Число лет в плане не названо: после 11 классов сначала спросите."
+          },
+          "source": "plan-2027",
+          "quote": "대한민국 초·중등 교육에 상응하는 정규 교육과정을 이수한 고등학교 졸업(예정)자 또는 법령에 의하여 이와 동등 이상의 학력이 있다고 [English: graduates of a high school, or those about to graduate, who finished a regular course of schooling that matches primary and secondary education in Korea, or people whom the law treats as equal]"
+        },
+        {
+          "kind": "years",
+          "note": {
+            "en": "How 11 years of school are counted is not said.",
+            "uz": "11 yillik maktab qanday hisoblanishi aytilmagan.",
+            "ru": "Как считают 11 лет школы, не сказано."
+          },
+          "source": "plan-2027",
+          "said": false
+        },
+        {
+          "kind": "foreign",
+          "parents": true,
+          "source": "plan-2027",
+          "quote": "외국인(부모와 본인 모두 외국인) [English: foreigners, both the parents and the applicant]"
+        },
+        {
+          "kind": "interview",
+          "form": "interview",
+          "note": {
+            "en": "The interview alone decides: it is 100% of the result. Whether it is online or at the campus in Chungju is not said.",
+            "uz": "Hammasini suhbat hal qiladi: natijaning 100 foizi. Onlaynmi yoki Chungjudagi kampusdami, aytilmagan.",
+            "ru": "Всё решает собеседование: это 100% оценки. Онлайн оно или в кампусе в Чхунджу, не сказано."
+          },
+          "source": "plan-2027",
+          "quote": "외국인 특별전형 면접 100% … 면접심사 2027. 05. 10.(월) ~ 05. 12.(수) [English: admission of foreigners: interview 100%; interview 10 to 12 May 2027]"
+        },
+        {
+          "kind": "funds",
+          "note": {
+            "en": "The plan does not name a sum of money to prove.",
+            "uz": "Rejada ko'rsatilishi kerak bo'lgan pul miqdori aytilmagan.",
+            "ru": "Сумма, которую нужно подтвердить, в плане не названа."
+          },
+          "source": "plan-2027",
+          "said": false
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "own_exam",
+          "language": "ko",
+          "note": {
+            "en": "The university's own Korean test, some days after the interview. The plan does not name the mark you need, nor whether it is online or in Chungju, nor whether people with TOPIK are let off.",
+            "uz": "Universitetning o'z koreys tili sinovi, suhbatdan bir necha kun keyin. Kerakli ball, sinov onlaynmi yoki Chungjudami, TOPIK borlar ozod qilinadimi – rejada aytilmagan.",
+            "ru": "Собственный экзамен вуза по корейскому, через несколько дней после собеседования. Какой нужен балл, онлайн он или в Чхунджу и освобождают ли от него с TOPIK, в плане не сказано."
+          },
+          "source": "plan-2027",
+          "quote": "자체한국어평가 2027. 05. 19.(수) ~ 05. 21.(금) 중 1일 [English: own Korean test, one day between 19 and 21 May 2027]"
+        },
+        {
+          "kind": "certificate",
+          "note": {
+            "en": "The plan does not say whether TOPIK or another certificate is needed, or which level.",
+            "uz": "TOPIK yoki boshqa sertifikat kerakmi va qaysi daraja, rejada aytilmagan.",
+            "ru": "Нужен ли TOPIK или другой сертификат и какого уровня, в плане не сказано."
+          },
+          "source": "plan-2027",
+          "said": false
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "source": "plan-2027",
+          "said": false
+        },
+        {
+          "kind": "application",
+          "source": "plan-2027",
+          "said": false
+        },
+        {
+          "kind": "dormitory",
+          "source": "plan-2027",
+          "said": false
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "Scholarships",
+            "uz": "Stipendiyalar",
+            "ru": "Стипендии"
+          },
+          "note": {
+            "en": "The plan names no scholarship for international students.",
+            "uz": "Rejada xorijiy talabalar uchun stipendiya aytilmagan.",
+            "ru": "Стипендий для иностранных студентов в плане нет."
+          },
+          "source": "plan-2027",
+          "said": false
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "school_diploma",
+          "note": {
+            "en": "The plan does not list the papers. They have to be handed in on the same days as the application, so ask for the list early.",
+            "uz": "Rejada hujjatlar ro'yxati yo'q. Ular ariza bilan bir xil kunlarda topshiriladi, shuning uchun ro'yxatni oldindan so'rang.",
+            "ru": "Списка документов в плане нет. Их сдают в те же дни, что и заявку, поэтому спросите список заранее."
+          },
+          "source": "plan-2027",
+          "said": false
+        }
+      ]
+    }
+  ]
+}

@@ -13,7 +13,7 @@ import { address, copied, judge as judged, listed, pageOf, rowsOf as rowsIn } fr
 // @ts-expect-error a script without types
 import { hwpText } from '../scripts/hwp.mjs';
 // @ts-expect-error a script without types
-import { allowed, pdfsIn, Reader, textOf } from '../scripts/pages.mjs';
+import { allowed, pdfsIn, Reader, textOf, shownIn } from '../scripts/pages.mjs';
 // @ts-expect-error a script without types
 import { doubts } from '../scripts/proof.mjs';
 import { topicOf, type FactRow, type FactTable } from '../src/shared/facts';
@@ -71,6 +71,13 @@ describe('a packed file', () => {
     expect(pdfsIn(packed.subarray(0, 40))).toEqual([]);
     expect(pdfsIn(Buffer.from('%PDF-1.7'))).toEqual([]);
   });
+});
+
+it('the guide that a page shows inside itself is read with it, one from elsewhere is not', () => {
+  const page = (at: string) => `<input type="hidden" id="pdfFilePath" value="${at}"/><div id="pdf"></div>`;
+  expect(shownIn(page('/sites/a/47/guide.tmp'), 'https://x.ac.kr/a/5442/subview.do')).toBe('https://x.ac.kr/sites/a/47/guide.tmp');
+  expect(shownIn(page('https://other.kr/guide.pdf'), 'https://x.ac.kr/a')).toBeNull();
+  expect(shownIn('<p>no guide</p>', 'https://x.ac.kr/a')).toBeFalsy();
 });
 
 it('a place on a page is that page; a page that a site puts together in the browser is one of its own', () => {
@@ -150,6 +157,9 @@ describe('a row and its own quote', () => {
     expect(cert('cefr_en', 4, 'IELTS5.5, CEFRB2, NEWTEP202')).toEqual([]);
     expect(cert('cefr_en', 4, 'IELTS5.5, CEFRB1, NEWTEP202')).not.toEqual([]);
     expect(cert('topik', 3, 'TOPIK 3급 이상')).toEqual([]);
+    const since = (from: string) => doubts('language_routes', { kind: 'certificate', test: 'topik', min_total: 3, issued_from: from, said: true, quote: 'TOPIK 3급 이상 입학 예정일(2027.3.1.) 기준 2년 이내' } as unknown as FactRow, { country: 'KR', names: [], page: '' });
+    expect(since('2025-03-01')).toEqual([]);
+    expect(since('2024-03-01')).not.toEqual([]);
     expect(cert('topik', 4, 'TOPIK Level 3')).not.toEqual([]);
     expect(cert('sejong', 4, 'King Sejong Institute Korean Intermediate Level 2')).toEqual([]);
     expect(cert('sejong', 4, 'King Sejong Institute, 4B or higher')).not.toEqual([]);

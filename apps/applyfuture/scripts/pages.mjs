@@ -63,7 +63,7 @@ const why = (e) => {
   const all = list.join(': ').replace(/\s+/g, ' ').slice(0, 200);
   return /tunnel|Proxy response|ERR_PROXY/i.test(all) ? `the network refuses this host (${all})` : all;
 };
-const get = (url) => fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(LIMIT), headers: { 'user-agent': AGENT, accept: 'text/html,application/pdf,*/*;q=0.8', 'accept-language': 'en,ko;q=0.8,de;q=0.8,it;q=0.8' } });
+const get = (url, from) => fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(LIMIT), headers: { ...(from && { referer: from }), 'user-agent': AGENT, accept: 'text/html,application/pdf,*/*;q=0.8', 'accept-language': 'en,ko;q=0.8,de;q=0.8,it;q=0.8' } });
 
 /** The PDFs of a packed file: some offices put one guide in four languages into it. Of anything else, and of what would be too large unpacked, none. */
 export function pdfsIn(body) {
@@ -76,6 +76,14 @@ export function pdfsIn(body) {
     return [];
   }
 }
+
+/** The guide that a page shows inside itself: the university builder "K2Web" names its file in a hidden field. */
+export const shownIn = (html, url) => {
+  const [field] = /<input[^>]*\bid=["']pdfFilePath["'][^>]*>/i.exec(html) ?? [];
+  const at = /\bvalue=["']([^"']+)["']/i.exec(field ?? '')?.[1];
+  const to = at && new URL(at.replace(/&amp;/g, '&'), url);
+  return to && to.origin === new URL(url).origin ? to.href : null;
+};
 
 export class Refused extends Error {}
 /** Reads the pages of one host after the other. `visit(url)`: { url, status, kind, text, html? } or an error that says why not. */
@@ -115,14 +123,14 @@ export class Reader {
     return a;
   }
 
-  async visit(start) {
+  async visit(start, from) {
     let url = start;
     for (let hop = 0; hop < 6; hop++) {
       const { delay } = await this.may(url);
       await this.#turn(new URL(url).host, delay);
       let r, body;
       try {
-        r = await get(url);
+        r = await get(url, from);
         const to = r.status >= 300 && r.status < 400 && r.headers.get('location');
         if (to) { await r.body?.cancel(); url = new URL(to, url).href; continue; }
         if (Number(r.headers.get('content-length')) > LARGEST) throw new Refused('the file is too large');
@@ -159,7 +167,9 @@ export class Reader {
       const set = /charset=["']?([\w-]+)/i.exec(r.headers.get('content-type') ?? '')?.[1] ?? /<meta[^>]+charset=["']?([\w-]+)/i.exec(head)?.[1] ?? 'utf-8';
       let html;
       try { html = new TextDecoder(set).decode(body); } catch { html = body.toString('utf8'); }
-      return { url, kind: 'html', body, html, text: textOf(html) };
+      const guide = !from && shownIn(html, url);
+      const inside = guide && (await this.visit(guide, url));
+      return { url, kind: 'html', body, html, text: `${textOf(html)}${inside && inside.kind !== 'html' ? `\n\n${inside.text}` : ''}`, ...(inside?.ocr && { ocr: true }) };
     }
     throw new Error('it leads from one address to the next');
   }

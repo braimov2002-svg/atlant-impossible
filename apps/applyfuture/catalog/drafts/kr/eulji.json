@@ -1,0 +1,1749 @@
+{
+ "slug": "eulji",
+ "name": "Eulji University",
+ "name_local": "을지대학교",
+ "country": "KR",
+ "city": "Seongnam",
+ "kind": "private",
+ "type": "university",
+ "website": "https://www.eulji.ac.kr/",
+ "aliases": [
+  "eulji",
+  "eulji university",
+  "ulji",
+  "eulji universiteti",
+  "ulji universiteti",
+  "эульджи",
+  "ыльджи",
+  "ыльчи",
+  "университет ыльджи",
+  "эулжи университети",
+  "을지대",
+  "을지대학교"
+ ],
+ "submit": "portal",
+ "about": {
+  "en": "A private university for health care with campuses in Seongnam, Uijeongbu and Daejeon. It teaches medicine, nursing, laboratory science, radiology and physical therapy, and big data and AI in English for international students.",
+  "uz": "Sog'liqni saqlash sohasidagi xususiy universitet, kampuslari Seongnam, Uijeongbu va Daejeonda. Tibbiyot, hamshiralik, laboratoriya tashxisi, radiologiya va fizioterapiya, xorijiy talabalar uchun ingliz tilida big data va AI o'qitiladi.",
+  "ru": "Частный вуз медицинского профиля с кампусами в Соннаме, Ыйджонбу и Тэджоне. Учат медицине, сестринскому делу, лабораторной диагностике, радиологии и физиотерапии, а иностранных студентов на английском – big data и ИИ."
+ },
+ "sources": {
+  "register": {
+   "url": "https://www.korea.kr/common/download.do?fileId=198358744&tblKey=GMN",
+   "title": "교육국제화역량 인증대학 및 유학생 유치‧관리 실태조사 결과: list of certified universities, 12 February 2026 (PDF), p. 9",
+   "kind": "register",
+   "language": "ko",
+   "seen_at": "2026-12-24"
+  },
+  "guide": {
+   "url": "https://admission.eulji.ac.kr/webshr/univ/download/ipsi/2027/2027sy_eu_foreign_guide.pdf",
+   "title": "2027학년도 전기(3월 입학) 외국인 특별전형 신입학 모집요강(1차): guide for international freshmen, March 2027, first round (PDF)",
+   "kind": "official",
+   "language": "ko",
+   "seen_at": "2026-12-29"
+  },
+  "notices": {
+   "url": "https://admission.eulji.ac.kr/?menuno=7191",
+   "title": "재외국민/외국인 공지사항: list of notices for international applicants",
+   "kind": "official",
+   "language": "ko",
+   "seen_at": "2026-12-29"
+  },
+  "notices-all": {
+   "url": "https://admission.eulji.ac.kr/?menuno=2750",
+   "title": "전체 공지사항: list of all notices of the admission office",
+   "kind": "official",
+   "language": "ko",
+   "seen_at": "2026-12-29"
+  }
+ },
+ "accreditations": [
+  {
+   "body": "Ministry of Education and Ministry of Justice of the Republic of Korea (IEQAS)",
+   "note": {
+    "en": "Certified by the two ministries to admit and look after international students in degree programmes. It is checked every year and can be withdrawn.",
+    "uz": "Ikki vazirlik xorijiy talabalarni diplom dasturlariga qabul qilish va ular bilan ishlash uchun sertifikat bergan. U har yili tekshiriladi va bekor qilinishi mumkin.",
+    "ru": "Сертифицирован двумя министерствами для приёма и сопровождения иностранных студентов на программах с дипломом. Проверяется ежегодно и может быть отозван."
+   },
+   "source": "register",
+   "quote": "인증대학 – 학위과정(181교) … 을지대학교"
+  }
+ ],
+ "programs": [
+  {
+   "code": "bachelor",
+   "level": "bachelor",
+   "name": {
+    "en": "Bachelor's in Korean",
+    "uz": "Koreys tilidagi bakalavr",
+    "ru": "Бакалавриат на корейском"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "health",
+    "it",
+    "engineering",
+    "science",
+    "social",
+    "design",
+    "beauty",
+    "sport"
+   ],
+   "majors": [
+    "Biomedical Laboratory Science",
+    "Optometry",
+    "Emergency Medical Services",
+    "Radiological Science",
+    "Dental Hygiene",
+    "Physical Therapy",
+    "Healthcare Management",
+    "Big Data and Artificial Intelligence",
+    "Food and Nutrition",
+    "Food Biotechnology",
+    "Safety Engineering",
+    "Cosmetic Science",
+    "Medical Engineering",
+    "Leisure Industry",
+    "Beauty Art",
+    "Visual Design",
+    "Social Welfare",
+    "Child and Youth Counselling",
+    "Addiction Counselling",
+    "Funeral Industry",
+    "Open Major"
+   ],
+   "method": "portal",
+   "apply_url": "https://admission.eulji.ac.kr/",
+   "note": {
+    "en": "The conditions are those of the first round for March 2027. You apply on the admission site or on JinhakApply, and upload the papers there as PDF files in one ZIP; by post they go to Seongnam. Before you graduate you need TOPIK 4. Most departments are in Seongnam; laboratory science is there and in Uijeongbu, the open major in Uijeongbu.",
+    "uz": "Shartlar 2027-yil mart uchun birinchi qabuldan. Ariza qabul saytida yoki JinhakApply'da topshiriladi, hujjatlar PDF fayllar qilib bitta ZIP'da yuklanadi; pochta orqali bo'lsa, Seongnamga. Bitirishdan oldin TOPIK 4 kerak. Ko'p yo'nalishlar Seongnamda; laboratoriya tashxisi u yerda ham, Uijeongbuda ham, erkin yo'nalish Uijeongbuda.",
+    "ru": "Условия первого набора на март 2027 года. Заявку подают на сайте приёма или на JinhakApply, документы загружают в PDF одним ZIP; почтой – в Соннам. До выпуска нужен TOPIK 4. Большинство кафедр в Соннаме; лабораторная диагностика – там и в Ыйджонбу, открытая специальность – в Ыйджонбу."
+   },
+   "source": "guide",
+   "quote": "졸업 전까지 국립국제교육원 시행 … 한국어능력시험(TOPIK) 4급 이상을 필수 취득해야 합니다 [English: TOPIK 4 or higher is a must before graduation]",
+   "intakes": [
+    {
+     "term": "2027-09",
+     "note": {
+      "en": "No days for September are published, and the office's lists show rounds for March only. The first round for March 2027 closed on 11 September 2026; the second was announced on 24 November, and on 16 December the list of people called to its interview came out. Last year a third round was announced on 16 December; on 29 December 2026 there was none yet. Ask 031-740-7106 if one is coming.",
+      "uz": "Sentabr uchun sanalar e'lon qilinmagan, bo'lim ro'yxatlarida faqat mart qabullari bor. 2027-yil mart uchun birinchi qabul 2026-yil 11-sentabrda yopilgan; ikkinchisi 24-noyabrda e'lon qilingan, 16-dekabrda esa suhbatga chaqirilganlar ro'yxati chiqqan. O'tgan yili uchinchi qabul 16-dekabrda e'lon qilingan edi; 2026-yil 29-dekabrda u hali yo'q edi. Bo'lish-bo'lmasligini 031-740-7106 dan so'rang.",
+      "ru": "Дат на сентябрь нет, в списках отдела есть только наборы на март. Первый набор на март 2027 года закрылся 11 сентября 2026 года; второй объявили 24 ноября, а 16 декабря вышел список вызванных на собеседование. В прошлом году третий набор объявили 16 декабря; на 29 декабря 2026 года его ещё не было. Спросите по 031-740-7106, будет ли он."
+     },
+     "source": "notices-all",
+     "said": false
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "expected": true,
+     "note": {
+      "en": "All classes from the first to the last. Eleven years are enough if you did all of them in one country.",
+      "uz": "Birinchi sinfdan oxirgisigacha hammasi. Hammasini bitta davlatda o'qigan bo'lsangiz, 11 yil yetadi.",
+      "ru": "Все классы с первого до последнего. Одиннадцати лет достаточно, если все они прошли в одной стране."
+     },
+     "source": "guide",
+     "quote": "초·중·고등학교 전 교육과정을 이수하고 고등학교를 … 졸업(예정)한 자 … 해외의 한 국가에서 전 교육과정을 이수한 경우, 이수 연한이 12년이 되지 않아도 지원 가능 [English: whoever went through all of primary, middle and high school and finished, or is about to finish, high school … if all of it was in one country abroad, one may apply even with fewer than 12 years]"
+    },
+    {
+     "kind": "other",
+     "source": "guide",
+     "quote": "초·중·고등학교 전 교육과정을 이수하고 고등학교를 … 졸업(예정)한 자 … 초·중·고등학교 전 과정 재학증명서 [English: whoever went through all of primary, middle and high school and finished, or is about to finish, high school … proof of attendance for all of primary, middle and high school]",
+     "note": {
+      "en": "You went through all classes of school, or will have by the start, and did not replace any by an exam. The guide names no exam for externs and no schooling at home for these departments: ask first if that is your case.",
+      "uz": "Siz maktabning barcha sinflarini o'qigansiz yoki o'qish boshlanguncha o'qib bo'lasiz, hech birini imtihon bilan almashtirmagansiz. Qo'llanmada bu yo'nalishlar uchun eksternat ham, uyda o'qish ham yozilmagan: sizda shunday bo'lsa, avval so'rang.",
+      "ru": "Вы прошли все классы школы или пройдёте к началу учёбы и ни один не заменили экзаменом. Экстернат и домашнее обучение для этих кафедр в правилах не названы: если это ваш случай, сначала спросите."
+     }
+    },
+    {
+     "kind": "years",
+     "min": 11,
+     "foundation": true,
+     "note": {
+      "en": "Eleven years count if the last three were in that country. If you went to schools in two countries with different systems, 11 or 12 years are counted together: ask the office. Years at a university of that country can make up for a missing school year.",
+      "uz": "11 yil, oxirgi uch yili o'sha davlatda o'qilgan bo'lsa, hisoblanadi. Tizimi har xil ikki davlatda o'qigan bo'lsangiz, 11 yoki 12 yil birga sanaladi: idoradan so'rang. O'sha davlat universitetidagi yillar yetishmagan maktab yilini to'ldirishi mumkin.",
+      "ru": "Одиннадцать лет засчитывают, если последние три прошли в той же стране. Если вы учились в двух странах с разными системами, 11 или 12 лет считают вместе: спросите в отделе. Годы в университете той же страны могут восполнить недостающий школьный год."
+     },
+     "source": "guide",
+     "quote": "10학년 이하 … 미인정 … 교육과정*의 기간만큼은 해당국 대학에서 … 11학년제 … 이수한 경우 고등학교 과정으로 인정 … 이수한 기간을 고등학교 과정 이수로 인정 [English: systems of 10 years or fewer are not accepted … for the missing years, time studied at a university of that country … an 11-year system is accepted as high school if … is accepted as completed high school]"
+    },
+    {
+     "kind": "foreign",
+     "source": "guide",
+     "quote": "대한민국 국적을 가지지 아니한 자 [English: whoever does not hold Korean citizenship]"
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "Both your parents were foreign citizens before you began high school, or you did all your school years outside Korea. One of the two is enough.",
+      "uz": "Siz yuqori maktabni boshlashingizdan oldin ota-onangizning ikkalasi ham xorijiy fuqaro bo'lgan yoki siz hamma maktab yillarini Koreyadan tashqarida o'qigansiz. Ikkitasidan biri yetadi.",
+      "ru": "Оба ваших родителя были иностранными гражданами до того, как вы пошли в старшую школу, или вы проучились все школьные годы вне Кореи. Достаточно одного из двух."
+     },
+     "source": "guide",
+     "quote": "외국에서 우리나라 … 초·중등교육에 상응하는 … 교육 과정을 전부 이수한 … 재외국민, 외국인 … 고교과정과 상응하는 … 교육 과정을 시작하기 … 전에 부모와 학생 모두가 … 외국 국적을 취득한 자 [English: foreigners who did all primary and secondary schooling abroad … or whose parents are both foreigners, also if parents and student took a foreign citizenship before the student began high school]"
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "You hold exactly one citizenship: not two, and not none.",
+      "uz": "Sizda aynan bitta fuqarolik bor: ikkita ham emas, fuqaroliksiz ham emas.",
+      "ru": "У вас ровно одно гражданство: не два и не ноль."
+     },
+     "source": "guide",
+     "quote": "복수국적자·무국적자는 외국인에서 제외 [English: people with several citizenships or with none do not count as foreigners]"
+    },
+    {
+     "kind": "funds",
+     "amount": 20000000,
+     "currency": "KRW",
+     "note": {
+      "en": "In your name or a parent's, in any currency. The guide asks this of applicants whose parents are both foreigners; whoever applies as having done all school years abroad does not find it in their list. A scholarship letter can take its place.",
+      "uz": "O'zingiz yoki ota-onangiz nomida, istalgan valyutada. Qo'llanma buni ota-onasi xorijiy bo'lib topshirganlardan so'raydi; hamma maktab yillarini chet elda o'qigan sifatida topshirganlar ro'yxatida bu yo'q. O'rniga stipendiya xati ham bo'ladi.",
+      "ru": "На ваше имя или имя родителя, в любой валюте. Это требуют от поступающих, у которых оба родителя иностранцы; в списке для тех, кто идёт как окончивший всю школу за рубежом, этого нет. Вместо неё подойдёт письмо о стипендии."
+     },
+     "source": "guide",
+     "quote": "최소 원화 20,000,000원에 해당하는 금액 … 원서접수 시작일자 기준 30일 이내 발급된 서류 [English: at least the equal of 20,000,000 won … issued within 30 days of the first day of applications]"
+    },
+    {
+     "kind": "interview",
+     "form": "interview",
+     "note": {
+      "en": "It is the whole mark: character, fit with the subject, attitude. The guide sets one day for all, and the place is told on the site shortly before. It says nothing about doing it online: ask before you pay.",
+      "uz": "Butun baho shu: xarakter, yo'nalishga moslik, munosabat. Qo'llanmada hamma uchun bitta kun belgilangan, joyi oldinroq saytda e'lon qilinadi. Onlayn bo'lishi haqida yozilmagan: to'lashdan oldin so'rang.",
+      "ru": "Это вся оценка: характер, соответствие специальности, отношение. День один для всех, место объявляют на сайте незадолго. Про онлайн ничего не сказано: спросите до оплаты."
+     },
+     "source": "guide",
+     "quote": "지원자는 반드시 면접고사에 응시하여야 하며, … 불참자는 불합격으로 판정 [English: applicants must take the interview; whoever is absent has failed]"
+    },
+    {
+     "kind": "other",
+     "mandatory": false,
+     "note": {
+      "en": "Colour blindness or a disability: you may apply, but lab classes, the licence and work can be limited. The guide asks you to think it over.",
+      "uz": "Ranglarni ajrata olmaslik yoki nogironlik: topshirish mumkin, lekin laboratoriya darslari, litsenziya va ish cheklanishi mumkin. Qo'llanma buni o'ylab ko'rishni so'raydi.",
+      "ru": "Дальтонизм или инвалидность: подавать можно, но лабораторные занятия, лицензия и работа могут быть ограничены. Правила просят это обдумать."
+     },
+     "source": "guide",
+     "quote": "색각 이상자(색맹/색약)와 정신·지체부자유자 … 자격증(면허증) 취득과 취업 등에 제한이 있을 수 있으니 [English: people with colour blindness or a disability can meet limits with licences and jobs]"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "topik",
+     "min_total": 3,
+     "note": {
+      "en": "It has to be there before studies begin.",
+      "uz": "O'qish boshlangunga qadar bo'lishi kerak.",
+      "ru": "Он должен быть до начала учёбы."
+     },
+     "source": "guide",
+     "quote": "한국어능력시험(TOPIK) 3급 이상 합격자 [English: whoever has TOPIK 3 or higher]"
+    },
+    {
+     "kind": "own_exam",
+     "language": "ko",
+     "note": {
+      "en": "Level 3 or higher. You then have to take the Korean programme the university sets. Days and place are given by the international office: 031-740-7517.",
+      "uz": "3-daraja yoki yuqori. Keyin universitet belgilagan koreys tili dasturi majburiy. Kuni va joyini xalqaro bo'lim aytadi: 031-740-7517.",
+      "ru": "Уровень 3 или выше. Затем обязательна программа корейского, назначенная вузом. Дни и место сообщает международный отдел: 031-740-7517."
+     },
+     "source": "guide",
+     "quote": "본교 자체 한국어능력시험 3급 이상 합격자 … 입학 후 본교에서 지정한 한국어 프로그램 연수 필수 [English: whoever passes the university's own Korean test at level 3 or higher … then the Korean programme set by the university is a must after admission]"
+    },
+    {
+     "kind": "conditional",
+     "language": "ko",
+     "test": "topik",
+     "min_total": 2,
+     "note": {
+      "en": "You are admitted with TOPIK 2 if you take 300 hours of Korean here in the first year. If you reach TOPIK 3 in the first semester, 120 hours are enough.",
+      "uz": "TOPIK 2 bilan, birinchi yili shu yerda 300 soat koreys tili o'qisangiz, qabul qilinasiz. Birinchi semestrda TOPIK 3 olsangiz, 120 soat yetadi.",
+      "ru": "С TOPIK 2 вас примут, если в первый год вы пройдёте здесь 300 часов корейского. Если в первом семестре получите TOPIK 3, хватит 120 часов."
+     },
+     "source": "guide",
+     "quote": "국어능력시험(TOPIK) 2급 합격 및 … 입학 후 1년 간 본교에서 지정한 300시간의 한국어 … 입학 첫 학기 중 TOPIK 3급을 취득할 경우 … 연수시간은 120시간으로 충족 가능 [English: TOPIK 2 and 300 hours of Korean set by the university within a year after admission … 120 hours are enough if you get TOPIK 3 in the first semester]"
+    },
+    {
+     "kind": "certificate",
+     "test": "kiip",
+     "min_total": 3,
+     "note": {
+      "en": "61 points in the placement test of the programme are enough too.",
+      "uz": "Dasturning dastlabki testidan 61 ball ham yetadi.",
+      "ru": "Достаточно и 61 балла в предварительном тесте программы."
+     },
+     "source": "guide",
+     "quote": "사회통합프로그램 3단계 이상 이수 또는 사전평가 … 61점 이상 취득 [English: stage 3 or higher of the social integration programme finished, or 61 points or more in its placement test]"
+    },
+    {
+     "kind": "certificate",
+     "test": "sejong",
+     "min_total": 3,
+     "only": true,
+     "note": {
+      "en": "Only courses attended in person; online ones do not count.",
+      "uz": "Faqat bevosita qatnashilgan kurslar; onlayn kurslar hisoblanmaydi.",
+      "ru": "Только очные курсы; онлайн не засчитывают."
+     },
+     "source": "guide",
+     "quote": "세종학당 중급1 과정 이상 이수 … 온라인 세종학당 수료는 제외함 [English: Intermediate 1 or higher of a King Sejong Institute … online courses do not count]"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "note": {
+      "en": "The guide names no price. The bill comes with the admission: ask before you pay the fee.",
+      "uz": "Qo'llanmada narx yozilmagan. Hisob qabul bilan birga keladi: yig'imni to'lashdan oldin so'rang.",
+      "ru": "Цена в правилах не названа. Счёт приходит вместе с зачислением: спросите до уплаты сбора."
+     },
+     "source": "guide",
+     "said": false
+    },
+    {
+     "kind": "application",
+     "amount_min": 150000,
+     "currency": "KRW",
+     "per": "once",
+     "year": 2027,
+     "note": {
+      "en": "125,000 for the application and 25,000 for the interview. It is not paid back.",
+      "uz": "Ariza uchun 125 000 va suhbat uchun 25 000. Qaytarilmaydi.",
+      "ru": "125 000 за заявку и 25 000 за собеседование. Не возвращается."
+     },
+     "source": "guide",
+     "quote": "부모 모두 외국인인 외국인 125,000원 25,000원 150,000원 [English: foreigners with both parents foreign: 125,000 + 25,000 = 150,000 won]"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Korean language: TOPIK 3 or higher",
+      "uz": "Koreys tili: TOPIK 3 va yuqori",
+      "ru": "Корейский язык: TOPIK 3 и выше"
+     },
+     "covers": "part",
+     "note": {
+      "en": "Half of the tuition of one semester, for students whose parents are both foreigners.",
+      "uz": "Ota-onasi ham xorijiy talabalarga bir semestr o'qish pulining yarmi.",
+      "ru": "Половина платы за один семестр, для студентов, у которых оба родителя иностранцы."
+     },
+     "source": "guide",
+     "quote": "한국어능력시험(TOPIK) 3급 이상 … 50% 감면 [English: TOPIK 3 or higher: 50% off]"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "note": {
+      "en": "Filled in online.",
+      "uz": "Onlayn to'ldiriladi.",
+      "ru": "Заполняется онлайн."
+     },
+     "source": "guide",
+     "quote": "입학원서 작성 및 … 사진파일 첨부 [English: fill in the application and attach a photo file]"
+    },
+    {
+     "type": "photo",
+     "note": {
+      "en": "A file.",
+      "uz": "Fayl.",
+      "ru": "Файл."
+     },
+     "source": "guide",
+     "quote": "원서 접수 시 사진파일을 첨부해야 하므로 [English: a photo file has to be attached when applying]"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "Record of your school years: every school from the first class on, on the form of the university.",
+      "uz": "Maktab yillari qaydnomasi: birinchi sinfdan barcha maktablar, universitet shaklida.",
+      "ru": "Запись школьных лет: все школы с первого класса, на бланке вуза."
+     },
+     "source": "guide",
+     "quote": "수학기간 기록표 1부 [English: record of the periods of study]"
+    },
+    {
+     "type": "consent_form",
+     "note": {
+      "en": "Addresses, telephones and e-mail of your high school years, so that the university can check your certificate. On its form.",
+      "uz": "Universitet attestatingizni tekshirishi uchun yuqori sinf maktablaringizning manzili, telefoni va e-pochtasi. Uning shaklida.",
+      "ru": "Адреса, телефоны и почта школ, где вы учились в старших классах, чтобы вуз проверил аттестат. На его бланке."
+     },
+     "source": "guide",
+     "quote": "학력조회자료 목록표 1부 [English: list for checking the education]"
+    },
+    {
+     "type": "school_diploma",
+     "apostille": "yes",
+     "original": "after",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "Scans are enough to apply; the original goes there within a month after the result.",
+      "uz": "Topshirish uchun skan yetadi; asli natijadan keyin bir oy ichida yuboriladi.",
+      "ru": "Для подачи хватит скана; оригинал – в течение месяца после результата."
+     },
+     "source": "guide",
+     "quote": "고등학교 졸업(예정)증명서 1부 … 중국을 제외한 국가 : 아포스티유 또는 영사 인증 … 모든 외국어서류(영어 제외)는 번역하여 공증한 서류 [English: high school certificate, or proof that you are about to finish … all countries but China: apostille or consular authentication … papers not in English also translated by a notary]"
+    },
+    {
+     "type": "school_transcript",
+     "apostille": "yes",
+     "original": "after",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "The classes of high school, by year and term. Whoever applies as having done all school years abroad brings the marks and proof of attendance of all classes.",
+      "uz": "Yuqori sinflar baholari, yil va choraklar bo'yicha. Hamma maktab yillarini chet elda o'qigan sifatida topshirganlar barcha sinflar baholari va o'qigani haqida ma'lumotnoma beradi.",
+      "ru": "Оценки старших классов, по годам и четвертям. Кто идёт как окончивший всю школу за рубежом, приносит оценки и справки об учёбе за все классы."
+     },
+     "source": "guide",
+     "quote": "고등학교 성적증명서 1부 … 중국을 제외한 국가 : 아포스티유 또는 영사 인증 [English: high school marks … all countries but China: apostille or consular authentication]"
+    },
+    {
+     "type": "family_certificate",
+     "original": "after",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "The state paper that shows you and your parents, translated by a notary. The guide does not name the one of Uzbekistan.",
+      "uz": "Siz va ota-onangiz ko'rsatilgan davlat hujjati, notarial tarjimasi bilan. O'zbekiston uchun qaysi hujjat ekani yozilmagan.",
+      "ru": "Государственный документ, где указаны вы и родители, с нотариальным переводом. Какой именно для Узбекистана, не сказано."
+     },
+     "source": "guide",
+     "quote": "한국의 가족관계증명서에 해당하는 외국정부가 발급한 증명서(번역공증본) 1부 [English: the paper of your state that shows the family, with a notarised translation]"
+    },
+    {
+     "type": "passport",
+     "source": "guide",
+     "quote": "외국국적증명서(시민권 또는 여권 포함, 번역공증 필요) 각 1부(부, 모, 학생(지원자 본인)) [English: proof of foreign citizenship, for example the passport, of father, mother and applicant]",
+     "note": {
+      "en": "The guide asks for a notarised translation too.",
+      "uz": "Qo'llanma notarial tarjimasini ham so'raydi.",
+      "ru": "Правила требуют и нотариальный перевод."
+     }
+    },
+    {
+     "type": "parents_passport",
+     "note": {
+      "en": "Of both. The guide asks for a notarised translation too.",
+      "uz": "Ikkalasiniki. Qo'llanma notarial tarjimasini ham so'raydi.",
+      "ru": "Обоих. Правила требуют и нотариальный перевод."
+     },
+     "source": "guide",
+     "quote": "외국국적증명서(시민권 또는 여권 포함, 번역공증 필요) 각 1부(부, 모, 학생(지원자 본인)) [English: proof of foreign citizenship, for example the passport, of father, mother and applicant]"
+    },
+    {
+     "type": "bank_statement",
+     "original": "after",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "In your name or a parent's. If the bank paper has its own end date, it counts until then, 6 months at most.",
+      "uz": "O'zingiz yoki ota-onangiz nomida. Bank qog'ozida o'z muddati yozilgan bo'lsa, o'shangacha, ko'pi bilan 6 oy hisoblanadi.",
+      "ru": "На ваше имя или имя родителя. Если в справке указан свой срок, она действует до него, но не дольше 6 месяцев."
+     },
+     "source": "guide",
+     "quote": "계좌 잔고증명서 1부 … 최소 원화 20,000,000원에 해당하는 금액 … 원서접수 시작일자 기준 30일 이내 발급된 서류 [English: at least the equal of 20,000,000 won … issued within 30 days of the first day of applications]"
+    },
+    {
+     "type": "language_cert",
+     "source": "guide",
+     "quote": "한국어 어학요건 충족 여부를 증명할 수 있는 서류 1부 [English: a paper that proves the Korean requirement]"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "List of everything else you enclose, on the form of the university.",
+      "uz": "Qo'shimcha hamma hujjatlar ro'yxati, universitet shaklida.",
+      "ru": "Список всех остальных приложенных бумаг, на бланке вуза."
+     },
+     "source": "guide",
+     "quote": "기타서류 목록표 1부 [English: list of the other papers]"
+    },
+    {
+     "type": "other",
+     "required": false,
+     "note": {
+      "en": "Korean basic certificate, only if you or a parent was once a citizen of Korea.",
+      "uz": "Koreyaning asosiy ma'lumotnomasi, faqat siz yoki ota-onangiz avval Koreya fuqarosi bo'lgan bo'lsa.",
+      "ru": "Корейская основная справка, только если вы или родитель когда-то были гражданами Кореи."
+     },
+     "source": "guide",
+     "quote": "기본증명서 부, 모, 학생(지원자 본인) 각 1부(해당 시) [English: basic certificates of father, mother and applicant, if it concerns you]"
+    }
+   ]
+  },
+  {
+   "code": "bachelor-nursing",
+   "level": "bachelor",
+   "name": {
+    "en": "Bachelor's in Korean: nursing",
+    "uz": "Koreys tilidagi bakalavr: hamshiralik ishi",
+    "ru": "Бакалавриат на корейском: сестринское дело"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "health"
+   ],
+   "majors": [
+    "Nursing (Uijeongbu)",
+    "Nursing (Seongnam)"
+   ],
+   "method": "portal",
+   "apply_url": "https://admission.eulji.ac.kr/",
+   "note": {
+    "en": "The conditions are those of the first round for March 2027. You apply on the admission site or on JinhakApply, and upload the papers there as PDF files in one ZIP; by post they go to Seongnam. Before you graduate you need TOPIK 4. Nursing asks for an English score besides Korean.",
+    "uz": "Shartlar 2027-yil mart uchun birinchi qabuldan. Ariza qabul saytida yoki JinhakApply'da topshiriladi, hujjatlar PDF fayllar qilib bitta ZIP'da yuklanadi; pochta orqali bo'lsa, Seongnamga. Bitirishdan oldin TOPIK 4 kerak. Hamshiralik koreys tilidan tashqari ingliz tili ballini ham so'raydi.",
+    "ru": "Условия первого набора на март 2027 года. Заявку подают на сайте приёма или на JinhakApply, документы загружают в PDF одним ZIP; почтой – в Соннам. До выпуска нужен TOPIK 4. Сестринское дело требует, кроме корейского, балл по английскому."
+   },
+   "source": "guide",
+   "quote": "[간호학과] TOEFL(IBT) 80점 이상(또는 4.5점) 또는 … TOEIC 750점 이상인자 [English: nursing: TOEFL iBT 80 (or 4.5) or TOEIC 750 or higher]",
+   "intakes": [
+    {
+     "term": "2027-09",
+     "note": {
+      "en": "No days for September are published, and the office's lists show rounds for March only. The first round for March 2027 closed on 11 September 2026; the second was announced on 24 November, and on 16 December the list of people called to its interview came out. Last year a third round was announced on 16 December; on 29 December 2026 there was none yet. Ask 031-740-7106 if one is coming.",
+      "uz": "Sentabr uchun sanalar e'lon qilinmagan, bo'lim ro'yxatlarida faqat mart qabullari bor. 2027-yil mart uchun birinchi qabul 2026-yil 11-sentabrda yopilgan; ikkinchisi 24-noyabrda e'lon qilingan, 16-dekabrda esa suhbatga chaqirilganlar ro'yxati chiqqan. O'tgan yili uchinchi qabul 16-dekabrda e'lon qilingan edi; 2026-yil 29-dekabrda u hali yo'q edi. Bo'lish-bo'lmasligini 031-740-7106 dan so'rang.",
+      "ru": "Дат на сентябрь нет, в списках отдела есть только наборы на март. Первый набор на март 2027 года закрылся 11 сентября 2026 года; второй объявили 24 ноября, а 16 декабря вышел список вызванных на собеседование. В прошлом году третий набор объявили 16 декабря; на 29 декабря 2026 года его ещё не было. Спросите по 031-740-7106, будет ли он."
+     },
+     "source": "notices-all",
+     "said": false
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "expected": true,
+     "note": {
+      "en": "All classes from the first to the last. Eleven years are enough if you did all of them in one country.",
+      "uz": "Birinchi sinfdan oxirgisigacha hammasi. Hammasini bitta davlatda o'qigan bo'lsangiz, 11 yil yetadi.",
+      "ru": "Все классы с первого до последнего. Одиннадцати лет достаточно, если все они прошли в одной стране."
+     },
+     "source": "guide",
+     "quote": "초·중·고등학교 전 교육과정을 이수하고 고등학교를 … 졸업(예정)한 자 … 해외의 한 국가에서 전 교육과정을 이수한 경우, 이수 연한이 12년이 되지 않아도 지원 가능 [English: whoever went through all of primary, middle and high school and finished, or is about to finish, high school … if all of it was in one country abroad, one may apply even with fewer than 12 years]"
+    },
+    {
+     "kind": "other",
+     "source": "guide",
+     "quote": "초·중·고등학교 전 교육과정을 이수하고 고등학교를 … 졸업(예정)한 자 … 초·중·고등학교 전 과정 재학증명서 [English: whoever went through all of primary, middle and high school and finished, or is about to finish, high school … proof of attendance for all of primary, middle and high school]",
+     "note": {
+      "en": "You went through all classes of school, or will have by the start, and did not replace any by an exam. The guide names no exam for externs and no schooling at home for these departments: ask first if that is your case.",
+      "uz": "Siz maktabning barcha sinflarini o'qigansiz yoki o'qish boshlanguncha o'qib bo'lasiz, hech birini imtihon bilan almashtirmagansiz. Qo'llanmada bu yo'nalishlar uchun eksternat ham, uyda o'qish ham yozilmagan: sizda shunday bo'lsa, avval so'rang.",
+      "ru": "Вы прошли все классы школы или пройдёте к началу учёбы и ни один не заменили экзаменом. Экстернат и домашнее обучение для этих кафедр в правилах не названы: если это ваш случай, сначала спросите."
+     }
+    },
+    {
+     "kind": "years",
+     "min": 11,
+     "foundation": true,
+     "note": {
+      "en": "Eleven years count if the last three were in that country. If you went to schools in two countries with different systems, 11 or 12 years are counted together: ask the office. Years at a university of that country can make up for a missing school year.",
+      "uz": "11 yil, oxirgi uch yili o'sha davlatda o'qilgan bo'lsa, hisoblanadi. Tizimi har xil ikki davlatda o'qigan bo'lsangiz, 11 yoki 12 yil birga sanaladi: idoradan so'rang. O'sha davlat universitetidagi yillar yetishmagan maktab yilini to'ldirishi mumkin.",
+      "ru": "Одиннадцать лет засчитывают, если последние три прошли в той же стране. Если вы учились в двух странах с разными системами, 11 или 12 лет считают вместе: спросите в отделе. Годы в университете той же страны могут восполнить недостающий школьный год."
+     },
+     "source": "guide",
+     "quote": "10학년 이하 … 미인정 … 교육과정*의 기간만큼은 해당국 대학에서 … 11학년제 … 이수한 경우 고등학교 과정으로 인정 … 이수한 기간을 고등학교 과정 이수로 인정 [English: systems of 10 years or fewer are not accepted … for the missing years, time studied at a university of that country … an 11-year system is accepted as high school if … is accepted as completed high school]"
+    },
+    {
+     "kind": "foreign",
+     "source": "guide",
+     "quote": "대한민국 국적을 가지지 아니한 자 [English: whoever does not hold Korean citizenship]"
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "Both your parents were foreign citizens before you began high school, or you did all your school years outside Korea. One of the two is enough.",
+      "uz": "Siz yuqori maktabni boshlashingizdan oldin ota-onangizning ikkalasi ham xorijiy fuqaro bo'lgan yoki siz hamma maktab yillarini Koreyadan tashqarida o'qigansiz. Ikkitasidan biri yetadi.",
+      "ru": "Оба ваших родителя были иностранными гражданами до того, как вы пошли в старшую школу, или вы проучились все школьные годы вне Кореи. Достаточно одного из двух."
+     },
+     "source": "guide",
+     "quote": "외국에서 우리나라 … 초·중등교육에 상응하는 … 교육 과정을 전부 이수한 … 재외국민, 외국인 … 고교과정과 상응하는 … 교육 과정을 시작하기 … 전에 부모와 학생 모두가 … 외국 국적을 취득한 자 [English: foreigners who did all primary and secondary schooling abroad … or whose parents are both foreigners, also if parents and student took a foreign citizenship before the student began high school]"
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "You hold exactly one citizenship: not two, and not none.",
+      "uz": "Sizda aynan bitta fuqarolik bor: ikkita ham emas, fuqaroliksiz ham emas.",
+      "ru": "У вас ровно одно гражданство: не два и не ноль."
+     },
+     "source": "guide",
+     "quote": "복수국적자·무국적자는 외국인에서 제외 [English: people with several citizenships or with none do not count as foreigners]"
+    },
+    {
+     "kind": "exam",
+     "test": "toefl",
+     "min": 80,
+     "issued_from": "2025-03-01",
+     "group": "english",
+     "note": {
+      "en": "Needed besides the Korean certificate. For March 2027 only tests taken within two years before 1 March 2027 counted; for a later intake the day moves.",
+      "uz": "Koreys tili sertifikatidan tashqari kerak. 2027-yil mart uchun faqat 2027-yil 1-martdan oldingi ikki yil ichida topshirilgan testlar hisoblangan; keyingi qabulda bu kun suriladi.",
+      "ru": "Нужен кроме сертификата по корейскому. Для марта 2027 года засчитывали только тесты за два года до 1 марта 2027 года; для следующего набора день сдвинется."
+     },
+     "source": "guide",
+     "quote": "TOEFL(IBT) 80점 이상(또는 4.5점) 또는 … TOEIC 750점 이상인자 … 입학 예정일(2027.3.1.) 기준 2년 이내 응시한 시험 성적만을 … 인정 [English: TOEFL iBT 80 (or 4.5) or TOEIC 750 or higher … only tests taken within two years before 1 March 2027 count]"
+    },
+    {
+     "kind": "exam",
+     "test": "toefl6",
+     "min": 4.5,
+     "issued_from": "2025-03-01",
+     "group": "english",
+     "note": {
+      "en": "Needed besides the Korean certificate. For March 2027 only tests taken within two years before 1 March 2027 counted; for a later intake the day moves.",
+      "uz": "Koreys tili sertifikatidan tashqari kerak. 2027-yil mart uchun faqat 2027-yil 1-martdan oldingi ikki yil ichida topshirilgan testlar hisoblangan; keyingi qabulda bu kun suriladi.",
+      "ru": "Нужен кроме сертификата по корейскому. Для марта 2027 года засчитывали только тесты за два года до 1 марта 2027 года; для следующего набора день сдвинется."
+     },
+     "source": "guide",
+     "quote": "TOEFL(IBT) 80점 이상(또는 4.5점) 또는 … TOEIC 750점 이상인자 … 입학 예정일(2027.3.1.) 기준 2년 이내 응시한 시험 성적만을 … 인정 [English: TOEFL iBT 80 (or 4.5) or TOEIC 750 or higher … only tests taken within two years before 1 March 2027 count]"
+    },
+    {
+     "kind": "exam",
+     "test": "toeic",
+     "min": 750,
+     "issued_from": "2025-03-01",
+     "group": "english",
+     "note": {
+      "en": "Needed besides the Korean certificate. For March 2027 only tests taken within two years before 1 March 2027 counted; for a later intake the day moves.",
+      "uz": "Koreys tili sertifikatidan tashqari kerak. 2027-yil mart uchun faqat 2027-yil 1-martdan oldingi ikki yil ichida topshirilgan testlar hisoblangan; keyingi qabulda bu kun suriladi.",
+      "ru": "Нужен кроме сертификата по корейскому. Для марта 2027 года засчитывали только тесты за два года до 1 марта 2027 года; для следующего набора день сдвинется."
+     },
+     "source": "guide",
+     "quote": "TOEFL(IBT) 80점 이상(또는 4.5점) 또는 … TOEIC 750점 이상인자 … 입학 예정일(2027.3.1.) 기준 2년 이내 응시한 시험 성적만을 … 인정 [English: TOEFL iBT 80 (or 4.5) or TOEIC 750 or higher … only tests taken within two years before 1 March 2027 count]"
+    },
+    {
+     "kind": "funds",
+     "amount": 20000000,
+     "currency": "KRW",
+     "note": {
+      "en": "In your name or a parent's, in any currency. The guide asks this of applicants whose parents are both foreigners; whoever applies as having done all school years abroad does not find it in their list. A scholarship letter can take its place.",
+      "uz": "O'zingiz yoki ota-onangiz nomida, istalgan valyutada. Qo'llanma buni ota-onasi xorijiy bo'lib topshirganlardan so'raydi; hamma maktab yillarini chet elda o'qigan sifatida topshirganlar ro'yxatida bu yo'q. O'rniga stipendiya xati ham bo'ladi.",
+      "ru": "На ваше имя или имя родителя, в любой валюте. Это требуют от поступающих, у которых оба родителя иностранцы; в списке для тех, кто идёт как окончивший всю школу за рубежом, этого нет. Вместо неё подойдёт письмо о стипендии."
+     },
+     "source": "guide",
+     "quote": "최소 원화 20,000,000원에 해당하는 금액 … 원서접수 시작일자 기준 30일 이내 발급된 서류 [English: at least the equal of 20,000,000 won … issued within 30 days of the first day of applications]"
+    },
+    {
+     "kind": "interview",
+     "form": "interview",
+     "note": {
+      "en": "It is the whole mark: character, fit with the subject, attitude. The guide sets one day for all, and the place is told on the site shortly before. It says nothing about doing it online: ask before you pay.",
+      "uz": "Butun baho shu: xarakter, yo'nalishga moslik, munosabat. Qo'llanmada hamma uchun bitta kun belgilangan, joyi oldinroq saytda e'lon qilinadi. Onlayn bo'lishi haqida yozilmagan: to'lashdan oldin so'rang.",
+      "ru": "Это вся оценка: характер, соответствие специальности, отношение. День один для всех, место объявляют на сайте незадолго. Про онлайн ничего не сказано: спросите до оплаты."
+     },
+     "source": "guide",
+     "quote": "지원자는 반드시 면접고사에 응시하여야 하며, … 불참자는 불합격으로 판정 [English: applicants must take the interview; whoever is absent has failed]"
+    },
+    {
+     "kind": "other",
+     "mandatory": false,
+     "note": {
+      "en": "Colour blindness or a disability: you may apply, but lab classes, the licence and work can be limited. The guide asks you to think it over.",
+      "uz": "Ranglarni ajrata olmaslik yoki nogironlik: topshirish mumkin, lekin laboratoriya darslari, litsenziya va ish cheklanishi mumkin. Qo'llanma buni o'ylab ko'rishni so'raydi.",
+      "ru": "Дальтонизм или инвалидность: подавать можно, но лабораторные занятия, лицензия и работа могут быть ограничены. Правила просят это обдумать."
+     },
+     "source": "guide",
+     "quote": "색각 이상자(색맹/색약)와 정신·지체부자유자 … 자격증(면허증) 취득과 취업 등에 제한이 있을 수 있으니 [English: people with colour blindness or a disability can meet limits with licences and jobs]"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "topik",
+     "min_total": 3,
+     "note": {
+      "en": "It has to be there before studies begin.",
+      "uz": "O'qish boshlangunga qadar bo'lishi kerak.",
+      "ru": "Он должен быть до начала учёбы."
+     },
+     "source": "guide",
+     "quote": "한국어능력시험(TOPIK) 3급 이상 합격자 [English: whoever has TOPIK 3 or higher]"
+    },
+    {
+     "kind": "own_exam",
+     "language": "ko",
+     "note": {
+      "en": "Level 3 or higher. You then have to take the Korean programme the university sets. Days and place are given by the international office: 031-740-7517.",
+      "uz": "3-daraja yoki yuqori. Keyin universitet belgilagan koreys tili dasturi majburiy. Kuni va joyini xalqaro bo'lim aytadi: 031-740-7517.",
+      "ru": "Уровень 3 или выше. Затем обязательна программа корейского, назначенная вузом. Дни и место сообщает международный отдел: 031-740-7517."
+     },
+     "source": "guide",
+     "quote": "본교 자체 한국어능력시험 3급 이상 합격자 … 입학 후 본교에서 지정한 한국어 프로그램 연수 필수 [English: whoever passes the university's own Korean test at level 3 or higher … then the Korean programme set by the university is a must after admission]"
+    },
+    {
+     "kind": "conditional",
+     "language": "ko",
+     "test": "topik",
+     "min_total": 2,
+     "note": {
+      "en": "You are admitted with TOPIK 2 if you take 300 hours of Korean here in the first year. If you reach TOPIK 3 in the first semester, 120 hours are enough.",
+      "uz": "TOPIK 2 bilan, birinchi yili shu yerda 300 soat koreys tili o'qisangiz, qabul qilinasiz. Birinchi semestrda TOPIK 3 olsangiz, 120 soat yetadi.",
+      "ru": "С TOPIK 2 вас примут, если в первый год вы пройдёте здесь 300 часов корейского. Если в первом семестре получите TOPIK 3, хватит 120 часов."
+     },
+     "source": "guide",
+     "quote": "국어능력시험(TOPIK) 2급 합격 및 … 입학 후 1년 간 본교에서 지정한 300시간의 한국어 … 입학 첫 학기 중 TOPIK 3급을 취득할 경우 … 연수시간은 120시간으로 충족 가능 [English: TOPIK 2 and 300 hours of Korean set by the university within a year after admission … 120 hours are enough if you get TOPIK 3 in the first semester]"
+    },
+    {
+     "kind": "certificate",
+     "test": "kiip",
+     "min_total": 3,
+     "note": {
+      "en": "61 points in the placement test of the programme are enough too.",
+      "uz": "Dasturning dastlabki testidan 61 ball ham yetadi.",
+      "ru": "Достаточно и 61 балла в предварительном тесте программы."
+     },
+     "source": "guide",
+     "quote": "사회통합프로그램 3단계 이상 이수 또는 사전평가 … 61점 이상 취득 [English: stage 3 or higher of the social integration programme finished, or 61 points or more in its placement test]"
+    },
+    {
+     "kind": "certificate",
+     "test": "sejong",
+     "min_total": 3,
+     "only": true,
+     "note": {
+      "en": "Only courses attended in person; online ones do not count.",
+      "uz": "Faqat bevosita qatnashilgan kurslar; onlayn kurslar hisoblanmaydi.",
+      "ru": "Только очные курсы; онлайн не засчитывают."
+     },
+     "source": "guide",
+     "quote": "세종학당 중급1 과정 이상 이수 … 온라인 세종학당 수료는 제외함 [English: Intermediate 1 or higher of a King Sejong Institute … online courses do not count]"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "note": {
+      "en": "The guide names no price. The bill comes with the admission: ask before you pay the fee.",
+      "uz": "Qo'llanmada narx yozilmagan. Hisob qabul bilan birga keladi: yig'imni to'lashdan oldin so'rang.",
+      "ru": "Цена в правилах не названа. Счёт приходит вместе с зачислением: спросите до уплаты сбора."
+     },
+     "source": "guide",
+     "said": false
+    },
+    {
+     "kind": "application",
+     "amount_min": 150000,
+     "currency": "KRW",
+     "per": "once",
+     "year": 2027,
+     "note": {
+      "en": "125,000 for the application and 25,000 for the interview. It is not paid back.",
+      "uz": "Ariza uchun 125 000 va suhbat uchun 25 000. Qaytarilmaydi.",
+      "ru": "125 000 за заявку и 25 000 за собеседование. Не возвращается."
+     },
+     "source": "guide",
+     "quote": "부모 모두 외국인인 외국인 125,000원 25,000원 150,000원 [English: foreigners with both parents foreign: 125,000 + 25,000 = 150,000 won]"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Korean language: TOPIK 3 or higher",
+      "uz": "Koreys tili: TOPIK 3 va yuqori",
+      "ru": "Корейский язык: TOPIK 3 и выше"
+     },
+     "covers": "part",
+     "note": {
+      "en": "Half of the tuition of one semester, for students whose parents are both foreigners.",
+      "uz": "Ota-onasi ham xorijiy talabalarga bir semestr o'qish pulining yarmi.",
+      "ru": "Половина платы за один семестр, для студентов, у которых оба родителя иностранцы."
+     },
+     "source": "guide",
+     "quote": "한국어능력시험(TOPIK) 3급 이상 … 50% 감면 [English: TOPIK 3 or higher: 50% off]"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "note": {
+      "en": "Filled in online.",
+      "uz": "Onlayn to'ldiriladi.",
+      "ru": "Заполняется онлайн."
+     },
+     "source": "guide",
+     "quote": "입학원서 작성 및 … 사진파일 첨부 [English: fill in the application and attach a photo file]"
+    },
+    {
+     "type": "photo",
+     "note": {
+      "en": "A file.",
+      "uz": "Fayl.",
+      "ru": "Файл."
+     },
+     "source": "guide",
+     "quote": "원서 접수 시 사진파일을 첨부해야 하므로 [English: a photo file has to be attached when applying]"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "Record of your school years: every school from the first class on, on the form of the university.",
+      "uz": "Maktab yillari qaydnomasi: birinchi sinfdan barcha maktablar, universitet shaklida.",
+      "ru": "Запись школьных лет: все школы с первого класса, на бланке вуза."
+     },
+     "source": "guide",
+     "quote": "수학기간 기록표 1부 [English: record of the periods of study]"
+    },
+    {
+     "type": "consent_form",
+     "note": {
+      "en": "Addresses, telephones and e-mail of your high school years, so that the university can check your certificate. On its form.",
+      "uz": "Universitet attestatingizni tekshirishi uchun yuqori sinf maktablaringizning manzili, telefoni va e-pochtasi. Uning shaklida.",
+      "ru": "Адреса, телефоны и почта школ, где вы учились в старших классах, чтобы вуз проверил аттестат. На его бланке."
+     },
+     "source": "guide",
+     "quote": "학력조회자료 목록표 1부 [English: list for checking the education]"
+    },
+    {
+     "type": "school_diploma",
+     "apostille": "yes",
+     "original": "after",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "Scans are enough to apply; the original goes there within a month after the result.",
+      "uz": "Topshirish uchun skan yetadi; asli natijadan keyin bir oy ichida yuboriladi.",
+      "ru": "Для подачи хватит скана; оригинал – в течение месяца после результата."
+     },
+     "source": "guide",
+     "quote": "고등학교 졸업(예정)증명서 1부 … 중국을 제외한 국가 : 아포스티유 또는 영사 인증 … 모든 외국어서류(영어 제외)는 번역하여 공증한 서류 [English: high school certificate, or proof that you are about to finish … all countries but China: apostille or consular authentication … papers not in English also translated by a notary]"
+    },
+    {
+     "type": "school_transcript",
+     "apostille": "yes",
+     "original": "after",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "The classes of high school, by year and term. Whoever applies as having done all school years abroad brings the marks and proof of attendance of all classes.",
+      "uz": "Yuqori sinflar baholari, yil va choraklar bo'yicha. Hamma maktab yillarini chet elda o'qigan sifatida topshirganlar barcha sinflar baholari va o'qigani haqida ma'lumotnoma beradi.",
+      "ru": "Оценки старших классов, по годам и четвертям. Кто идёт как окончивший всю школу за рубежом, приносит оценки и справки об учёбе за все классы."
+     },
+     "source": "guide",
+     "quote": "고등학교 성적증명서 1부 … 중국을 제외한 국가 : 아포스티유 또는 영사 인증 [English: high school marks … all countries but China: apostille or consular authentication]"
+    },
+    {
+     "type": "family_certificate",
+     "original": "after",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "The state paper that shows you and your parents, translated by a notary. The guide does not name the one of Uzbekistan.",
+      "uz": "Siz va ota-onangiz ko'rsatilgan davlat hujjati, notarial tarjimasi bilan. O'zbekiston uchun qaysi hujjat ekani yozilmagan.",
+      "ru": "Государственный документ, где указаны вы и родители, с нотариальным переводом. Какой именно для Узбекистана, не сказано."
+     },
+     "source": "guide",
+     "quote": "한국의 가족관계증명서에 해당하는 외국정부가 발급한 증명서(번역공증본) 1부 [English: the paper of your state that shows the family, with a notarised translation]"
+    },
+    {
+     "type": "passport",
+     "source": "guide",
+     "quote": "외국국적증명서(시민권 또는 여권 포함, 번역공증 필요) 각 1부(부, 모, 학생(지원자 본인)) [English: proof of foreign citizenship, for example the passport, of father, mother and applicant]",
+     "note": {
+      "en": "The guide asks for a notarised translation too.",
+      "uz": "Qo'llanma notarial tarjimasini ham so'raydi.",
+      "ru": "Правила требуют и нотариальный перевод."
+     }
+    },
+    {
+     "type": "parents_passport",
+     "note": {
+      "en": "Of both. The guide asks for a notarised translation too.",
+      "uz": "Ikkalasiniki. Qo'llanma notarial tarjimasini ham so'raydi.",
+      "ru": "Обоих. Правила требуют и нотариальный перевод."
+     },
+     "source": "guide",
+     "quote": "외국국적증명서(시민권 또는 여권 포함, 번역공증 필요) 각 1부(부, 모, 학생(지원자 본인)) [English: proof of foreign citizenship, for example the passport, of father, mother and applicant]"
+    },
+    {
+     "type": "bank_statement",
+     "original": "after",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "In your name or a parent's. If the bank paper has its own end date, it counts until then, 6 months at most.",
+      "uz": "O'zingiz yoki ota-onangiz nomida. Bank qog'ozida o'z muddati yozilgan bo'lsa, o'shangacha, ko'pi bilan 6 oy hisoblanadi.",
+      "ru": "На ваше имя или имя родителя. Если в справке указан свой срок, она действует до него, но не дольше 6 месяцев."
+     },
+     "source": "guide",
+     "quote": "계좌 잔고증명서 1부 … 최소 원화 20,000,000원에 해당하는 금액 … 원서접수 시작일자 기준 30일 이내 발급된 서류 [English: at least the equal of 20,000,000 won … issued within 30 days of the first day of applications]"
+    },
+    {
+     "type": "language_cert",
+     "source": "guide",
+     "quote": "한국어 어학요건 충족 여부를 증명할 수 있는 서류 1부 [English: a paper that proves the Korean requirement]"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "List of everything else you enclose, on the form of the university.",
+      "uz": "Qo'shimcha hamma hujjatlar ro'yxati, universitet shaklida.",
+      "ru": "Список всех остальных приложенных бумаг, на бланке вуза."
+     },
+     "source": "guide",
+     "quote": "기타서류 목록표 1부 [English: list of the other papers]"
+    },
+    {
+     "type": "other",
+     "required": false,
+     "note": {
+      "en": "Korean basic certificate, only if you or a parent was once a citizen of Korea.",
+      "uz": "Koreyaning asosiy ma'lumotnomasi, faqat siz yoki ota-onangiz avval Koreya fuqarosi bo'lgan bo'lsa.",
+      "ru": "Корейская основная справка, только если вы или родитель когда-то были гражданами Кореи."
+     },
+     "source": "guide",
+     "quote": "기본증명서 부, 모, 학생(지원자 본인) 각 1부(해당 시) [English: basic certificates of father, mother and applicant, if it concerns you]"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "English score: it comes on top of the paper about your Korean.",
+      "uz": "Ingliz tili balli: koreys tili hujjatiga qo'shimcha.",
+      "ru": "Балл по английскому: в дополнение к документу о корейском."
+     },
+     "source": "guide",
+     "quote": "의과대학, 간호대학, 첨단학부 글로벌빅데이터AI학과{외국인 전담학과(영어트랙)} 지원자는 공인어학성적 … 증명서를 필수로 제출 [English: applicants for medicine, nursing and the English track have to hand in an official language score]"
+    }
+   ]
+  },
+  {
+   "code": "bachelor-medicine",
+   "level": "bachelor",
+   "name": {
+    "en": "Medicine in Korean (premed)",
+    "uz": "Koreys tilidagi tibbiyot (premed)",
+    "ru": "Медицина на корейском (premed)"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "health"
+   ],
+   "majors": [
+    "Premedical Course (Daejeon)"
+   ],
+   "method": "portal",
+   "apply_url": "https://admission.eulji.ac.kr/",
+   "note": {
+    "en": "The conditions are those of the first round for March 2027. You apply on the admission site or on JinhakApply, and upload the papers there as PDF files in one ZIP; by post they go to Seongnam. Before you graduate you need TOPIK 4. Medicine is in Daejeon and asks for an English score besides Korean.",
+    "uz": "Shartlar 2027-yil mart uchun birinchi qabuldan. Ariza qabul saytida yoki JinhakApply'da topshiriladi, hujjatlar PDF fayllar qilib bitta ZIP'da yuklanadi; pochta orqali bo'lsa, Seongnamga. Bitirishdan oldin TOPIK 4 kerak. Tibbiyot Daejeonda va koreys tilidan tashqari ingliz tili ballini ham so'raydi.",
+    "ru": "Условия первого набора на март 2027 года. Заявку подают на сайте приёма или на JinhakApply, документы загружают в PDF одним ZIP; почтой – в Соннам. До выпуска нужен TOPIK 4. Медицина – в Тэджоне и требует, кроме корейского, балл по английскому."
+   },
+   "source": "guide",
+   "quote": "[의과대학] TOEFL(IBT) 100점 이상인 자 [English: medicine: TOEFL iBT 100 or higher]",
+   "intakes": [
+    {
+     "term": "2027-09",
+     "note": {
+      "en": "No days for September are published, and the office's lists show rounds for March only. The first round for March 2027 closed on 11 September 2026; the second was announced on 24 November, and on 16 December the list of people called to its interview came out. Last year a third round was announced on 16 December; on 29 December 2026 there was none yet. Ask 031-740-7106 if one is coming.",
+      "uz": "Sentabr uchun sanalar e'lon qilinmagan, bo'lim ro'yxatlarida faqat mart qabullari bor. 2027-yil mart uchun birinchi qabul 2026-yil 11-sentabrda yopilgan; ikkinchisi 24-noyabrda e'lon qilingan, 16-dekabrda esa suhbatga chaqirilganlar ro'yxati chiqqan. O'tgan yili uchinchi qabul 16-dekabrda e'lon qilingan edi; 2026-yil 29-dekabrda u hali yo'q edi. Bo'lish-bo'lmasligini 031-740-7106 dan so'rang.",
+      "ru": "Дат на сентябрь нет, в списках отдела есть только наборы на март. Первый набор на март 2027 года закрылся 11 сентября 2026 года; второй объявили 24 ноября, а 16 декабря вышел список вызванных на собеседование. В прошлом году третий набор объявили 16 декабря; на 29 декабря 2026 года его ещё не было. Спросите по 031-740-7106, будет ли он."
+     },
+     "source": "notices-all",
+     "said": false
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "expected": true,
+     "note": {
+      "en": "All classes from the first to the last. Eleven years are enough if you did all of them in one country.",
+      "uz": "Birinchi sinfdan oxirgisigacha hammasi. Hammasini bitta davlatda o'qigan bo'lsangiz, 11 yil yetadi.",
+      "ru": "Все классы с первого до последнего. Одиннадцати лет достаточно, если все они прошли в одной стране."
+     },
+     "source": "guide",
+     "quote": "초·중·고등학교 전 교육과정을 이수하고 고등학교를 … 졸업(예정)한 자 … 해외의 한 국가에서 전 교육과정을 이수한 경우, 이수 연한이 12년이 되지 않아도 지원 가능 [English: whoever went through all of primary, middle and high school and finished, or is about to finish, high school … if all of it was in one country abroad, one may apply even with fewer than 12 years]"
+    },
+    {
+     "kind": "other",
+     "source": "guide",
+     "quote": "초·중·고등학교 전 교육과정을 이수하고 고등학교를 … 졸업(예정)한 자 … 초·중·고등학교 전 과정 재학증명서 [English: whoever went through all of primary, middle and high school and finished, or is about to finish, high school … proof of attendance for all of primary, middle and high school]",
+     "note": {
+      "en": "You went through all classes of school, or will have by the start, and did not replace any by an exam. The guide names no exam for externs and no schooling at home for these departments: ask first if that is your case.",
+      "uz": "Siz maktabning barcha sinflarini o'qigansiz yoki o'qish boshlanguncha o'qib bo'lasiz, hech birini imtihon bilan almashtirmagansiz. Qo'llanmada bu yo'nalishlar uchun eksternat ham, uyda o'qish ham yozilmagan: sizda shunday bo'lsa, avval so'rang.",
+      "ru": "Вы прошли все классы школы или пройдёте к началу учёбы и ни один не заменили экзаменом. Экстернат и домашнее обучение для этих кафедр в правилах не названы: если это ваш случай, сначала спросите."
+     }
+    },
+    {
+     "kind": "years",
+     "min": 11,
+     "foundation": true,
+     "note": {
+      "en": "Eleven years count if the last three were in that country. If you went to schools in two countries with different systems, 11 or 12 years are counted together: ask the office. Years at a university of that country can make up for a missing school year.",
+      "uz": "11 yil, oxirgi uch yili o'sha davlatda o'qilgan bo'lsa, hisoblanadi. Tizimi har xil ikki davlatda o'qigan bo'lsangiz, 11 yoki 12 yil birga sanaladi: idoradan so'rang. O'sha davlat universitetidagi yillar yetishmagan maktab yilini to'ldirishi mumkin.",
+      "ru": "Одиннадцать лет засчитывают, если последние три прошли в той же стране. Если вы учились в двух странах с разными системами, 11 или 12 лет считают вместе: спросите в отделе. Годы в университете той же страны могут восполнить недостающий школьный год."
+     },
+     "source": "guide",
+     "quote": "10학년 이하 … 미인정 … 교육과정*의 기간만큼은 해당국 대학에서 … 11학년제 … 이수한 경우 고등학교 과정으로 인정 … 이수한 기간을 고등학교 과정 이수로 인정 [English: systems of 10 years or fewer are not accepted … for the missing years, time studied at a university of that country … an 11-year system is accepted as high school if … is accepted as completed high school]"
+    },
+    {
+     "kind": "foreign",
+     "source": "guide",
+     "quote": "대한민국 국적을 가지지 아니한 자 [English: whoever does not hold Korean citizenship]"
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "Both your parents were foreign citizens before you began high school, or you did all your school years outside Korea. One of the two is enough.",
+      "uz": "Siz yuqori maktabni boshlashingizdan oldin ota-onangizning ikkalasi ham xorijiy fuqaro bo'lgan yoki siz hamma maktab yillarini Koreyadan tashqarida o'qigansiz. Ikkitasidan biri yetadi.",
+      "ru": "Оба ваших родителя были иностранными гражданами до того, как вы пошли в старшую школу, или вы проучились все школьные годы вне Кореи. Достаточно одного из двух."
+     },
+     "source": "guide",
+     "quote": "외국에서 우리나라 … 초·중등교육에 상응하는 … 교육 과정을 전부 이수한 … 재외국민, 외국인 … 고교과정과 상응하는 … 교육 과정을 시작하기 … 전에 부모와 학생 모두가 … 외국 국적을 취득한 자 [English: foreigners who did all primary and secondary schooling abroad … or whose parents are both foreigners, also if parents and student took a foreign citizenship before the student began high school]"
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "You hold exactly one citizenship: not two, and not none.",
+      "uz": "Sizda aynan bitta fuqarolik bor: ikkita ham emas, fuqaroliksiz ham emas.",
+      "ru": "У вас ровно одно гражданство: не два и не ноль."
+     },
+     "source": "guide",
+     "quote": "복수국적자·무국적자는 외국인에서 제외 [English: people with several citizenships or with none do not count as foreigners]"
+    },
+    {
+     "kind": "exam",
+     "test": "toefl",
+     "min": 100,
+     "issued_from": "2025-03-01",
+     "note": {
+      "en": "Needed besides the Korean certificate. For March 2027 only tests taken within two years before 1 March 2027 counted; for a later intake the day moves. No score on the new scale from 1 to 6 is given for medicine: ask if you took the test after 20 January 2026.",
+      "uz": "Koreys tili sertifikatidan tashqari kerak. 2027-yil mart uchun faqat 2027-yil 1-martdan oldingi ikki yil ichida topshirilgan testlar hisoblangan; keyingi qabulda bu kun suriladi. Tibbiyot uchun 1 dan 6 gacha yangi shkaladagi ball yozilmagan: testni 2026-yil 20-yanvardan keyin topshirgan bo'lsangiz, so'rang.",
+      "ru": "Нужен кроме сертификата по корейскому. Для марта 2027 года засчитывали только тесты за два года до 1 марта 2027 года; для следующего набора день сдвинется. Для медицины балл по новой шкале от 1 до 6 не указан: если сдавали после 20 января 2026 года, спросите."
+     },
+     "source": "guide",
+     "quote": "[의과대학] TOEFL(IBT) 100점 이상인 자 … 입학 예정일(2027.3.1.) 기준 2년 이내 응시한 시험 성적만을 … 인정 [English: medicine: TOEFL iBT 100 or higher … only tests taken within two years before 1 March 2027 count]"
+    },
+    {
+     "kind": "funds",
+     "amount": 20000000,
+     "currency": "KRW",
+     "note": {
+      "en": "In your name or a parent's, in any currency. The guide asks this of applicants whose parents are both foreigners; whoever applies as having done all school years abroad does not find it in their list. A scholarship letter can take its place.",
+      "uz": "O'zingiz yoki ota-onangiz nomida, istalgan valyutada. Qo'llanma buni ota-onasi xorijiy bo'lib topshirganlardan so'raydi; hamma maktab yillarini chet elda o'qigan sifatida topshirganlar ro'yxatida bu yo'q. O'rniga stipendiya xati ham bo'ladi.",
+      "ru": "На ваше имя или имя родителя, в любой валюте. Это требуют от поступающих, у которых оба родителя иностранцы; в списке для тех, кто идёт как окончивший всю школу за рубежом, этого нет. Вместо неё подойдёт письмо о стипендии."
+     },
+     "source": "guide",
+     "quote": "최소 원화 20,000,000원에 해당하는 금액 … 원서접수 시작일자 기준 30일 이내 발급된 서류 [English: at least the equal of 20,000,000 won … issued within 30 days of the first day of applications]"
+    },
+    {
+     "kind": "interview",
+     "form": "exam",
+     "note": {
+      "en": "An in-depth interview with questions from biology, physics or chemistry; it is 80% of the mark, the papers 20%. Whoever is absent has failed. The place is told on the site shortly before; nothing is said about doing it online. From March 2028 it will be a series of short interviews (MMI).",
+      "uz": "Biologiya, fizika yoki kimyodan savollar bilan chuqur suhbat; bahoning 80 foizi shu, 20 foizi hujjatlar. Kelmagan yiqilgan hisoblanadi. Joyi oldinroq saytda e'lon qilinadi; onlayn bo'lishi haqida yozilmagan. 2028-yil martdan bu bir necha qisqa suhbat (MMI) bo'ladi.",
+      "ru": "Углублённое собеседование с вопросами по биологии, физике или химии; это 80% оценки, документы – 20%. Кто не пришёл, не прошёл. Место объявляют на сайте незадолго; про онлайн ничего не сказано. С марта 2028 года это будет серия коротких собеседований (MMI)."
+     },
+     "source": "guide",
+     "quote": "의과대학 200점(20%) 800점(80%) … 심층면접(인성+적성)으로 진행 … 생명과학Ⅰ/Ⅱ, 물리Ⅰ/Ⅱ [English: medicine: papers 20%, interview 80% … an in-depth interview on character and aptitude … questions from biology and physics, also chemistry]"
+    },
+    {
+     "kind": "other",
+     "mandatory": false,
+     "note": {
+      "en": "Colour blindness or a disability: you may apply, but lab classes, the licence and work can be limited. The guide asks you to think it over.",
+      "uz": "Ranglarni ajrata olmaslik yoki nogironlik: topshirish mumkin, lekin laboratoriya darslari, litsenziya va ish cheklanishi mumkin. Qo'llanma buni o'ylab ko'rishni so'raydi.",
+      "ru": "Дальтонизм или инвалидность: подавать можно, но лабораторные занятия, лицензия и работа могут быть ограничены. Правила просят это обдумать."
+     },
+     "source": "guide",
+     "quote": "색각 이상자(색맹/색약)와 정신·지체부자유자 … 자격증(면허증) 취득과 취업 등에 제한이 있을 수 있으니 [English: people with colour blindness or a disability can meet limits with licences and jobs]"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "topik",
+     "min_total": 3,
+     "note": {
+      "en": "It has to be there before studies begin.",
+      "uz": "O'qish boshlangunga qadar bo'lishi kerak.",
+      "ru": "Он должен быть до начала учёбы."
+     },
+     "source": "guide",
+     "quote": "한국어능력시험(TOPIK) 3급 이상 합격자 [English: whoever has TOPIK 3 or higher]"
+    },
+    {
+     "kind": "own_exam",
+     "language": "ko",
+     "note": {
+      "en": "Level 3 or higher. You then have to take the Korean programme the university sets. Days and place are given by the international office: 031-740-7517.",
+      "uz": "3-daraja yoki yuqori. Keyin universitet belgilagan koreys tili dasturi majburiy. Kuni va joyini xalqaro bo'lim aytadi: 031-740-7517.",
+      "ru": "Уровень 3 или выше. Затем обязательна программа корейского, назначенная вузом. Дни и место сообщает международный отдел: 031-740-7517."
+     },
+     "source": "guide",
+     "quote": "본교 자체 한국어능력시험 3급 이상 합격자 … 입학 후 본교에서 지정한 한국어 프로그램 연수 필수 [English: whoever passes the university's own Korean test at level 3 or higher … then the Korean programme set by the university is a must after admission]"
+    },
+    {
+     "kind": "conditional",
+     "language": "ko",
+     "test": "topik",
+     "min_total": 2,
+     "note": {
+      "en": "You are admitted with TOPIK 2 if you take 300 hours of Korean here in the first year. If you reach TOPIK 3 in the first semester, 120 hours are enough.",
+      "uz": "TOPIK 2 bilan, birinchi yili shu yerda 300 soat koreys tili o'qisangiz, qabul qilinasiz. Birinchi semestrda TOPIK 3 olsangiz, 120 soat yetadi.",
+      "ru": "С TOPIK 2 вас примут, если в первый год вы пройдёте здесь 300 часов корейского. Если в первом семестре получите TOPIK 3, хватит 120 часов."
+     },
+     "source": "guide",
+     "quote": "국어능력시험(TOPIK) 2급 합격 및 … 입학 후 1년 간 본교에서 지정한 300시간의 한국어 … 입학 첫 학기 중 TOPIK 3급을 취득할 경우 … 연수시간은 120시간으로 충족 가능 [English: TOPIK 2 and 300 hours of Korean set by the university within a year after admission … 120 hours are enough if you get TOPIK 3 in the first semester]"
+    },
+    {
+     "kind": "certificate",
+     "test": "kiip",
+     "min_total": 3,
+     "note": {
+      "en": "61 points in the placement test of the programme are enough too.",
+      "uz": "Dasturning dastlabki testidan 61 ball ham yetadi.",
+      "ru": "Достаточно и 61 балла в предварительном тесте программы."
+     },
+     "source": "guide",
+     "quote": "사회통합프로그램 3단계 이상 이수 또는 사전평가 … 61점 이상 취득 [English: stage 3 or higher of the social integration programme finished, or 61 points or more in its placement test]"
+    },
+    {
+     "kind": "certificate",
+     "test": "sejong",
+     "min_total": 3,
+     "only": true,
+     "note": {
+      "en": "Only courses attended in person; online ones do not count.",
+      "uz": "Faqat bevosita qatnashilgan kurslar; onlayn kurslar hisoblanmaydi.",
+      "ru": "Только очные курсы; онлайн не засчитывают."
+     },
+     "source": "guide",
+     "quote": "세종학당 중급1 과정 이상 이수 … 온라인 세종학당 수료는 제외함 [English: Intermediate 1 or higher of a King Sejong Institute … online courses do not count]"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "note": {
+      "en": "The guide names no price. The bill comes with the admission: ask before you pay the fee.",
+      "uz": "Qo'llanmada narx yozilmagan. Hisob qabul bilan birga keladi: yig'imni to'lashdan oldin so'rang.",
+      "ru": "Цена в правилах не названа. Счёт приходит вместе с зачислением: спросите до уплаты сбора."
+     },
+     "source": "guide",
+     "said": false
+    },
+    {
+     "kind": "application",
+     "amount_min": 150000,
+     "currency": "KRW",
+     "per": "once",
+     "year": 2027,
+     "note": {
+      "en": "125,000 for the application and 25,000 for the interview. It is not paid back.",
+      "uz": "Ariza uchun 125 000 va suhbat uchun 25 000. Qaytarilmaydi.",
+      "ru": "125 000 за заявку и 25 000 за собеседование. Не возвращается."
+     },
+     "source": "guide",
+     "quote": "부모 모두 외국인인 외국인 125,000원 25,000원 150,000원 [English: foreigners with both parents foreign: 125,000 + 25,000 = 150,000 won]"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "Korean language: TOPIK 3 or higher",
+      "uz": "Koreys tili: TOPIK 3 va yuqori",
+      "ru": "Корейский язык: TOPIK 3 и выше"
+     },
+     "covers": "part",
+     "note": {
+      "en": "Half of the tuition of one semester, for students whose parents are both foreigners.",
+      "uz": "Ota-onasi ham xorijiy talabalarga bir semestr o'qish pulining yarmi.",
+      "ru": "Половина платы за один семестр, для студентов, у которых оба родителя иностранцы."
+     },
+     "source": "guide",
+     "quote": "한국어능력시험(TOPIK) 3급 이상 … 50% 감면 [English: TOPIK 3 or higher: 50% off]"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "note": {
+      "en": "Filled in online.",
+      "uz": "Onlayn to'ldiriladi.",
+      "ru": "Заполняется онлайн."
+     },
+     "source": "guide",
+     "quote": "입학원서 작성 및 … 사진파일 첨부 [English: fill in the application and attach a photo file]"
+    },
+    {
+     "type": "photo",
+     "note": {
+      "en": "A file.",
+      "uz": "Fayl.",
+      "ru": "Файл."
+     },
+     "source": "guide",
+     "quote": "원서 접수 시 사진파일을 첨부해야 하므로 [English: a photo file has to be attached when applying]"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "Record of your school years: every school from the first class on, on the form of the university.",
+      "uz": "Maktab yillari qaydnomasi: birinchi sinfdan barcha maktablar, universitet shaklida.",
+      "ru": "Запись школьных лет: все школы с первого класса, на бланке вуза."
+     },
+     "source": "guide",
+     "quote": "수학기간 기록표 1부 [English: record of the periods of study]"
+    },
+    {
+     "type": "consent_form",
+     "note": {
+      "en": "Addresses, telephones and e-mail of your high school years, so that the university can check your certificate. On its form.",
+      "uz": "Universitet attestatingizni tekshirishi uchun yuqori sinf maktablaringizning manzili, telefoni va e-pochtasi. Uning shaklida.",
+      "ru": "Адреса, телефоны и почта школ, где вы учились в старших классах, чтобы вуз проверил аттестат. На его бланке."
+     },
+     "source": "guide",
+     "quote": "학력조회자료 목록표 1부 [English: list for checking the education]"
+    },
+    {
+     "type": "school_diploma",
+     "apostille": "yes",
+     "original": "after",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "Scans are enough to apply; the original goes there within a month after the result.",
+      "uz": "Topshirish uchun skan yetadi; asli natijadan keyin bir oy ichida yuboriladi.",
+      "ru": "Для подачи хватит скана; оригинал – в течение месяца после результата."
+     },
+     "source": "guide",
+     "quote": "고등학교 졸업(예정)증명서 1부 … 중국을 제외한 국가 : 아포스티유 또는 영사 인증 … 모든 외국어서류(영어 제외)는 번역하여 공증한 서류 [English: high school certificate, or proof that you are about to finish … all countries but China: apostille or consular authentication … papers not in English also translated by a notary]"
+    },
+    {
+     "type": "school_transcript",
+     "apostille": "yes",
+     "original": "after",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "The classes of high school, by year and term. Whoever applies as having done all school years abroad brings the marks and proof of attendance of all classes.",
+      "uz": "Yuqori sinflar baholari, yil va choraklar bo'yicha. Hamma maktab yillarini chet elda o'qigan sifatida topshirganlar barcha sinflar baholari va o'qigani haqida ma'lumotnoma beradi.",
+      "ru": "Оценки старших классов, по годам и четвертям. Кто идёт как окончивший всю школу за рубежом, приносит оценки и справки об учёбе за все классы."
+     },
+     "source": "guide",
+     "quote": "고등학교 성적증명서 1부 … 중국을 제외한 국가 : 아포스티유 또는 영사 인증 [English: high school marks … all countries but China: apostille or consular authentication]"
+    },
+    {
+     "type": "family_certificate",
+     "original": "after",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "The state paper that shows you and your parents, translated by a notary. The guide does not name the one of Uzbekistan.",
+      "uz": "Siz va ota-onangiz ko'rsatilgan davlat hujjati, notarial tarjimasi bilan. O'zbekiston uchun qaysi hujjat ekani yozilmagan.",
+      "ru": "Государственный документ, где указаны вы и родители, с нотариальным переводом. Какой именно для Узбекистана, не сказано."
+     },
+     "source": "guide",
+     "quote": "한국의 가족관계증명서에 해당하는 외국정부가 발급한 증명서(번역공증본) 1부 [English: the paper of your state that shows the family, with a notarised translation]"
+    },
+    {
+     "type": "passport",
+     "source": "guide",
+     "quote": "외국국적증명서(시민권 또는 여권 포함, 번역공증 필요) 각 1부(부, 모, 학생(지원자 본인)) [English: proof of foreign citizenship, for example the passport, of father, mother and applicant]",
+     "note": {
+      "en": "The guide asks for a notarised translation too.",
+      "uz": "Qo'llanma notarial tarjimasini ham so'raydi.",
+      "ru": "Правила требуют и нотариальный перевод."
+     }
+    },
+    {
+     "type": "parents_passport",
+     "note": {
+      "en": "Of both. The guide asks for a notarised translation too.",
+      "uz": "Ikkalasiniki. Qo'llanma notarial tarjimasini ham so'raydi.",
+      "ru": "Обоих. Правила требуют и нотариальный перевод."
+     },
+     "source": "guide",
+     "quote": "외국국적증명서(시민권 또는 여권 포함, 번역공증 필요) 각 1부(부, 모, 학생(지원자 본인)) [English: proof of foreign citizenship, for example the passport, of father, mother and applicant]"
+    },
+    {
+     "type": "bank_statement",
+     "original": "after",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "In your name or a parent's. If the bank paper has its own end date, it counts until then, 6 months at most.",
+      "uz": "O'zingiz yoki ota-onangiz nomida. Bank qog'ozida o'z muddati yozilgan bo'lsa, o'shangacha, ko'pi bilan 6 oy hisoblanadi.",
+      "ru": "На ваше имя или имя родителя. Если в справке указан свой срок, она действует до него, но не дольше 6 месяцев."
+     },
+     "source": "guide",
+     "quote": "계좌 잔고증명서 1부 … 최소 원화 20,000,000원에 해당하는 금액 … 원서접수 시작일자 기준 30일 이내 발급된 서류 [English: at least the equal of 20,000,000 won … issued within 30 days of the first day of applications]"
+    },
+    {
+     "type": "language_cert",
+     "source": "guide",
+     "quote": "한국어 어학요건 충족 여부를 증명할 수 있는 서류 1부 [English: a paper that proves the Korean requirement]"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "List of everything else you enclose, on the form of the university.",
+      "uz": "Qo'shimcha hamma hujjatlar ro'yxati, universitet shaklida.",
+      "ru": "Список всех остальных приложенных бумаг, на бланке вуза."
+     },
+     "source": "guide",
+     "quote": "기타서류 목록표 1부 [English: list of the other papers]"
+    },
+    {
+     "type": "other",
+     "required": false,
+     "note": {
+      "en": "Korean basic certificate, only if you or a parent was once a citizen of Korea.",
+      "uz": "Koreyaning asosiy ma'lumotnomasi, faqat siz yoki ota-onangiz avval Koreya fuqarosi bo'lgan bo'lsa.",
+      "ru": "Корейская основная справка, только если вы или родитель когда-то были гражданами Кореи."
+     },
+     "source": "guide",
+     "quote": "기본증명서 부, 모, 학생(지원자 본인) 각 1부(해당 시) [English: basic certificates of father, mother and applicant, if it concerns you]"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "English score: it comes on top of the paper about your Korean.",
+      "uz": "Ingliz tili balli: koreys tili hujjatiga qo'shimcha.",
+      "ru": "Балл по английскому: в дополнение к документу о корейском."
+     },
+     "source": "guide",
+     "quote": "의과대학, 간호대학, 첨단학부 글로벌빅데이터AI학과{외국인 전담학과(영어트랙)} 지원자는 공인어학성적 … 증명서를 필수로 제출 [English: applicants for medicine, nursing and the English track have to hand in an official language score]"
+    }
+   ]
+  },
+  {
+   "code": "bachelor-en",
+   "level": "bachelor",
+   "name": {
+    "en": "Bachelor's in English: Global Big Data and AI",
+    "uz": "Ingliz tilidagi bakalavr: Global Big Data va AI",
+    "ru": "Бакалавриат на английском: Global Big Data и AI"
+   },
+   "teach": [
+    "en"
+   ],
+   "fields": [
+    "it"
+   ],
+   "majors": [
+    "Global Big Data and AI"
+   ],
+   "method": "portal",
+   "apply_url": "https://admission.eulji.ac.kr/",
+   "note": {
+    "en": "The conditions are those of the first round for March 2027. A department for international students only, taught in English, in Seongnam. No Korean is asked for, neither to enter nor to graduate. You apply on the admission site or on JinhakApply and upload the papers there as PDF files in one ZIP; by post they go to Seongnam.",
+    "uz": "Shartlar 2027-yil mart uchun birinchi qabuldan. Faqat xorijiy talabalar uchun, ingliz tilida, Seongnamda. Kirish uchun ham, bitirish uchun ham koreys tili so'ralmaydi. Ariza qabul saytida yoki JinhakApply'da topshiriladi, hujjatlar PDF fayllar qilib bitta ZIP'da yuklanadi; pochta orqali bo'lsa, Seongnamga.",
+    "ru": "Условия первого набора на март 2027 года. Кафедра только для иностранных студентов, на английском, в Соннаме. Корейский не требуется ни для поступления, ни для выпуска. Заявку подают на сайте приёма или на JinhakApply, документы загружают в PDF одним ZIP; почтой – в Соннам."
+   },
+   "source": "guide",
+   "quote": "글로벌빅데이터AI학과 : 외국인 전담학과 영어트랙 … 외국인 전담학과(영어트랙) 지원자는 해당없음 [English: Global Big Data and AI: a department for international students, English track … the Korean requirement does not concern it]",
+   "intakes": [
+    {
+     "term": "2027-09",
+     "note": {
+      "en": "No days for September are published, and the office's lists show rounds for March only. The first round for March 2027 closed on 11 September 2026; the second was announced on 24 November, and on 16 December the list of people called to its interview came out. Last year a third round was announced on 16 December; on 29 December 2026 there was none yet. Ask 031-740-7106 if one is coming.",
+      "uz": "Sentabr uchun sanalar e'lon qilinmagan, bo'lim ro'yxatlarida faqat mart qabullari bor. 2027-yil mart uchun birinchi qabul 2026-yil 11-sentabrda yopilgan; ikkinchisi 24-noyabrda e'lon qilingan, 16-dekabrda esa suhbatga chaqirilganlar ro'yxati chiqqan. O'tgan yili uchinchi qabul 16-dekabrda e'lon qilingan edi; 2026-yil 29-dekabrda u hali yo'q edi. Bo'lish-bo'lmasligini 031-740-7106 dan so'rang.",
+      "ru": "Дат на сентябрь нет, в списках отдела есть только наборы на март. Первый набор на март 2027 года закрылся 11 сентября 2026 года; второй объявили 24 ноября, а 16 декабря вышел список вызванных на собеседование. В прошлом году третий набор объявили 16 декабря; на 29 декабря 2026 года его ещё не было. Спросите по 031-740-7106, будет ли он."
+     },
+     "source": "notices-all",
+     "said": false
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "expected": true,
+     "note": {
+      "en": "An equal or higher education is accepted too.",
+      "uz": "Teng yoki undan yuqori ma'lumot ham qabul qilinadi.",
+      "ru": "Принимают и равное или более высокое образование."
+     },
+     "source": "guide",
+     "quote": "초·중·고등학교 전 교육과정을 이수하고 고등학교를 졸업(예정)한 … 자 또는 이와 동등 이상의 학력을 소지한 자 [English: whoever went through all of primary, middle and high school and finished, or is about to finish, high school, or has an equal or higher education]"
+    },
+    {
+     "kind": "years",
+     "min": 11,
+     "foundation": true,
+     "note": {
+      "en": "Eleven years count if the last three were in that country. If you went to schools in two countries with different systems, 11 or 12 years are counted together: ask the office. Years at a university of that country can make up for a missing school year.",
+      "uz": "11 yil, oxirgi uch yili o'sha davlatda o'qilgan bo'lsa, hisoblanadi. Tizimi har xil ikki davlatda o'qigan bo'lsangiz, 11 yoki 12 yil birga sanaladi: idoradan so'rang. O'sha davlat universitetidagi yillar yetishmagan maktab yilini to'ldirishi mumkin.",
+      "ru": "Одиннадцать лет засчитывают, если последние три прошли в той же стране. Если вы учились в двух странах с разными системами, 11 или 12 лет считают вместе: спросите в отделе. Годы в университете той же страны могут восполнить недостающий школьный год."
+     },
+     "source": "guide",
+     "quote": "10학년 이하 … 미인정 … 교육과정*의 기간만큼은 해당국 대학에서 … 11학년제 … 이수한 경우 고등학교 과정으로 인정 … 이수한 기간을 고등학교 과정 이수로 인정 [English: systems of 10 years or fewer are not accepted … for the missing years, time studied at a university of that country … an 11-year system is accepted as high school if … is accepted as completed high school]"
+    },
+    {
+     "kind": "foreign",
+     "parents": true,
+     "source": "guide",
+     "quote": "부모 모두가 외국인인 … 외국인 … 대한민국 국적을 가지지 아니한 자 [English: a foreigner whose parents are both foreigners … who does not hold Korean citizenship]"
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "You hold exactly one citizenship: not two, and not none.",
+      "uz": "Sizda aynan bitta fuqarolik bor: ikkita ham emas, fuqaroliksiz ham emas.",
+      "ru": "У вас ровно одно гражданство: не два и не ноль."
+     },
+     "source": "guide",
+     "quote": "복수국적자·무국적자는 외국인에서 제외 [English: people with several citizenships or with none do not count as foreigners]"
+    },
+    {
+     "kind": "funds",
+     "amount": 20000000,
+     "currency": "KRW",
+     "note": {
+      "en": "In your name or a parent's, in any currency. A scholarship letter can take its place.",
+      "uz": "O'zingiz yoki ota-onangiz nomida, istalgan valyutada. O'rniga stipendiya xati ham bo'ladi.",
+      "ru": "На ваше имя или имя родителя, в любой валюте. Вместо неё подойдёт письмо о стипендии."
+     },
+     "source": "guide",
+     "quote": "최소 원화 20,000,000원에 해당하는 금액 … 원서접수 시작일자 기준 30일 이내 발급된 서류 [English: at least the equal of 20,000,000 won … issued within 30 days of the first day of applications]"
+    },
+    {
+     "kind": "interview",
+     "form": "interview",
+     "note": {
+      "en": "It is the whole mark: character, fit with the subject, attitude. The guide sets one day for all, and the place is told on the site shortly before. It says nothing about doing it online: ask before you pay.",
+      "uz": "Butun baho shu: xarakter, yo'nalishga moslik, munosabat. Qo'llanmada hamma uchun bitta kun belgilangan, joyi oldinroq saytda e'lon qilinadi. Onlayn bo'lishi haqida yozilmagan: to'lashdan oldin so'rang.",
+      "ru": "Это вся оценка: характер, соответствие специальности, отношение. День один для всех, место объявляют на сайте незадолго. Про онлайн ничего не сказано: спросите до оплаты."
+     },
+     "source": "guide",
+     "quote": "지원자는 반드시 면접고사에 응시하여야 하며, … 불참자는 불합격으로 판정 [English: applicants must take the interview; whoever is absent has failed]"
+    },
+    {
+     "kind": "other",
+     "mandatory": false,
+     "note": {
+      "en": "Colour blindness or a disability: you may apply, but lab classes, the licence and work can be limited. The guide asks you to think it over.",
+      "uz": "Ranglarni ajrata olmaslik yoki nogironlik: topshirish mumkin, lekin laboratoriya darslari, litsenziya va ish cheklanishi mumkin. Qo'llanma buni o'ylab ko'rishni so'raydi.",
+      "ru": "Дальтонизм или инвалидность: подавать можно, но лабораторные занятия, лицензия и работа могут быть ограничены. Правила просят это обдумать."
+     },
+     "source": "guide",
+     "quote": "색각 이상자(색맹/색약)와 정신·지체부자유자 … 자격증(면허증) 취득과 취업 등에 제한이 있을 수 있으니 [English: people with colour blindness or a disability can meet limits with licences and jobs]"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "ielts",
+     "min_total": 5.5,
+     "issued_from": "2025-03-01",
+     "note": {
+      "en": "Only tests from the two years before studies begin.",
+      "uz": "Faqat o'qish boshlanishidan oldingi ikki yil ichidagi testlar.",
+      "ru": "Только тесты за два года до начала учёбы."
+     },
+     "source": "guide",
+     "quote": "TOEFL(IBT) 59점 이상(또는 3.5점) 또는 IELTS 5.5 이상 또는 … CEFR B2 이상 또는 New TEPS 202점 이상인 자 … 입학 예정일(2027.3.1.) 기준 2년 이내 응시한 시험 성적만을 [English: TOEFL iBT 59 (or 3.5), IELTS 5.5, CEFR B2 or New TEPS 202 or higher … only tests taken within two years before 1 March 2027]"
+    },
+    {
+     "kind": "certificate",
+     "test": "toefl",
+     "min_total": 59,
+     "issued_from": "2025-03-01",
+     "note": {
+      "en": "The old scale up to 120, for tests taken by 20 January 2026.",
+      "uz": "120 gacha eski shkala, 2026-yil 20-yanvargacha topshirilgan testlar uchun.",
+      "ru": "Старая шкала до 120, для тестов, сданных до 20 января 2026 года."
+     },
+     "source": "guide",
+     "quote": "TOEFL(IBT) 59점 이상(또는 3.5점) 또는 IELTS 5.5 이상 또는 … CEFR B2 이상 또는 New TEPS 202점 이상인 자 … 입학 예정일(2027.3.1.) 기준 2년 이내 응시한 시험 성적만을 [English: TOEFL iBT 59 (or 3.5), IELTS 5.5, CEFR B2 or New TEPS 202 or higher … only tests taken within two years before 1 March 2027]"
+    },
+    {
+     "kind": "certificate",
+     "test": "toefl6",
+     "min_total": 3.5,
+     "issued_from": "2025-03-01",
+     "note": {
+      "en": "The new scale from 1 to 6, for tests taken from 21 January 2026.",
+      "uz": "1 dan 6 gacha yangi shkala, 2026-yil 21-yanvardan topshirilgan testlar uchun.",
+      "ru": "Новая шкала от 1 до 6, для тестов, сданных с 21 января 2026 года."
+     },
+     "source": "guide",
+     "quote": "TOEFL(IBT) 59점 이상(또는 3.5점) 또는 IELTS 5.5 이상 또는 … CEFR B2 이상 또는 New TEPS 202점 이상인 자 … 입학 예정일(2027.3.1.) 기준 2년 이내 응시한 시험 성적만을 [English: TOEFL iBT 59 (or 3.5), IELTS 5.5, CEFR B2 or New TEPS 202 or higher … only tests taken within two years before 1 March 2027]"
+    },
+    {
+     "kind": "certificate",
+     "test": "cefr_en",
+     "min_total": 4,
+     "issued_from": "2025-03-01",
+     "note": {
+      "en": "Only tests from the two years before studies begin.",
+      "uz": "Faqat o'qish boshlanishidan oldingi ikki yil ichidagi testlar.",
+      "ru": "Только тесты за два года до начала учёбы."
+     },
+     "source": "guide",
+     "quote": "TOEFL(IBT) 59점 이상(또는 3.5점) 또는 IELTS 5.5 이상 또는 … CEFR B2 이상 또는 New TEPS 202점 이상인 자 … 입학 예정일(2027.3.1.) 기준 2년 이내 응시한 시험 성적만을 [English: TOEFL iBT 59 (or 3.5), IELTS 5.5, CEFR B2 or New TEPS 202 or higher … only tests taken within two years before 1 March 2027]"
+    },
+    {
+     "kind": "certificate",
+     "test": "teps",
+     "min_total": 202,
+     "issued_from": "2025-03-01",
+     "note": {
+      "en": "Only tests from the two years before studies begin.",
+      "uz": "Faqat o'qish boshlanishidan oldingi ikki yil ichidagi testlar.",
+      "ru": "Только тесты за два года до начала учёбы."
+     },
+     "source": "guide",
+     "quote": "TOEFL(IBT) 59점 이상(또는 3.5점) 또는 IELTS 5.5 이상 또는 … CEFR B2 이상 또는 New TEPS 202점 이상인 자 … 입학 예정일(2027.3.1.) 기준 2년 이내 응시한 시험 성적만을 [English: TOEFL iBT 59 (or 3.5), IELTS 5.5, CEFR B2 or New TEPS 202 or higher … only tests taken within two years before 1 March 2027]"
+    },
+    {
+     "kind": "moi",
+     "language": "en",
+     "only": true,
+     "note": {
+      "en": "Only middle and high school in the USA, the UK, Canada, South Africa, New Zealand, Australia or Ireland, or their citizenship. An English-language school in Uzbekistan does not count.",
+      "uz": "Faqat AQSH, Buyuk Britaniya, Kanada, Janubiy Afrika, Yangi Zelandiya, Avstraliya yoki Irlandiyadagi o'rta va yuqori maktab yoki shu davlatlar fuqaroligi. O'zbekistondagi ingliz tilidagi maktab hisoblanmaydi.",
+      "ru": "Только средняя и старшая школа в США, Великобритании, Канаде, ЮАР, Новой Зеландии, Австралии или Ирландии либо их гражданство. Школа на английском в Узбекистане не засчитывается."
+     },
+     "source": "guide",
+     "quote": "영어를 … 모국어로 사용하는 국가에서 중학교·고등학교에 상응하는 교육을 … 이수한 학생 … 공인영어성적 면제 국가(7개국) : 미국, 영국, 캐나다, 남아프리카공화국, 뉴질랜드, 호주, 아일랜드 [English: students who did middle and high school in a country where English is the mother tongue … the seven countries: USA, UK, Canada, South Africa, New Zealand, Australia, Ireland]"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "note": {
+      "en": "The guide names no price. The bill comes with the admission: ask before you pay the fee.",
+      "uz": "Qo'llanmada narx yozilmagan. Hisob qabul bilan birga keladi: yig'imni to'lashdan oldin so'rang.",
+      "ru": "Цена в правилах не названа. Счёт приходит вместе с зачислением: спросите до уплаты сбора."
+     },
+     "source": "guide",
+     "said": false
+    },
+    {
+     "kind": "application",
+     "amount_min": 150000,
+     "currency": "KRW",
+     "per": "once",
+     "year": 2027,
+     "note": {
+      "en": "125,000 for the application and 25,000 for the interview. It is not paid back.",
+      "uz": "Ariza uchun 125 000 va suhbat uchun 25 000. Qaytarilmaydi.",
+      "ru": "125 000 за заявку и 25 000 за собеседование. Не возвращается."
+     },
+     "source": "guide",
+     "quote": "부모 모두 외국인인 외국인 125,000원 25,000원 150,000원 [English: foreigners with both parents foreign: 125,000 + 25,000 = 150,000 won]"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "International students of the English track",
+      "uz": "Ingliz tilidagi yo'nalishning xorijiy talabalari",
+      "ru": "Иностранные студенты программы на английском"
+     },
+     "covers": "part",
+     "note": {
+      "en": "Half of the tuition of one semester with one of the English certificates this course asks for anyway. Not for people from countries where English is the mother tongue.",
+      "uz": "Bu yo'nalish baribir so'raydigan ingliz tili sertifikatlaridan biri bilan bir semestr o'qish pulining yarmi. Ingliz tili ona tili bo'lgan davlatlardan kelganlarga emas.",
+      "ru": "Половина платы за один семестр с одним из сертификатов по английскому, которые эта программа и так требует. Не для выходцев из стран, где английский – родной язык."
+     },
+     "source": "guide",
+     "quote": "TOEFL(IBT) 59점(또는 3.5점)※) 이상 … IELTS 5.5 이상 … CEFR B2 이상 … NEW TEPS 202점 이상 … 50% 감면 [English: TOEFL iBT 59 (or 3.5), IELTS 5.5, CEFR B2 or New TEPS 202 or higher: 50% off]"
+    },
+    {
+     "name": {
+      "en": "Korean language: TOPIK 3 or higher",
+      "uz": "Koreys tili: TOPIK 3 va yuqori",
+      "ru": "Корейский язык: TOPIK 3 и выше"
+     },
+     "covers": "part",
+     "note": {
+      "en": "Half of the tuition of one semester, for students whose parents are both foreigners.",
+      "uz": "Ota-onasi ham xorijiy talabalarga bir semestr o'qish pulining yarmi.",
+      "ru": "Половина платы за один семестр, для студентов, у которых оба родителя иностранцы."
+     },
+     "source": "guide",
+     "quote": "한국어능력시험(TOPIK) 3급 이상 … 50% 감면 [English: TOPIK 3 or higher: 50% off]"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "note": {
+      "en": "Filled in online.",
+      "uz": "Onlayn to'ldiriladi.",
+      "ru": "Заполняется онлайн."
+     },
+     "source": "guide",
+     "quote": "입학원서 작성 및 … 사진파일 첨부 [English: fill in the application and attach a photo file]"
+    },
+    {
+     "type": "photo",
+     "note": {
+      "en": "A file.",
+      "uz": "Fayl.",
+      "ru": "Файл."
+     },
+     "source": "guide",
+     "quote": "원서 접수 시 사진파일을 첨부해야 하므로 [English: a photo file has to be attached when applying]"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "Record of your school years: every school from the first class on, on the form of the university.",
+      "uz": "Maktab yillari qaydnomasi: birinchi sinfdan barcha maktablar, universitet shaklida.",
+      "ru": "Запись школьных лет: все школы с первого класса, на бланке вуза."
+     },
+     "source": "guide",
+     "quote": "수학기간 기록표 1부 [English: record of the periods of study]"
+    },
+    {
+     "type": "consent_form",
+     "note": {
+      "en": "Addresses, telephones and e-mail of your high school years, so that the university can check your certificate. On its form.",
+      "uz": "Universitet attestatingizni tekshirishi uchun yuqori sinf maktablaringizning manzili, telefoni va e-pochtasi. Uning shaklida.",
+      "ru": "Адреса, телефоны и почта школ, где вы учились в старших классах, чтобы вуз проверил аттестат. На его бланке."
+     },
+     "source": "guide",
+     "quote": "학력조회자료 목록표 1부 [English: list for checking the education]"
+    },
+    {
+     "type": "school_diploma",
+     "apostille": "yes",
+     "original": "after",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "Scans are enough to apply; the original goes there within a month after the result.",
+      "uz": "Topshirish uchun skan yetadi; asli natijadan keyin bir oy ichida yuboriladi.",
+      "ru": "Для подачи хватит скана; оригинал – в течение месяца после результата."
+     },
+     "source": "guide",
+     "quote": "고등학교 졸업(예정)증명서 1부 … 그 외 국가는 아포스티유 또는 영사 인증 … 모든 외국어서류(영어 제외)는 번역하여 공증한 서류 [English: high school certificate, or proof that you are about to finish … other countries: apostille or consular authentication … papers not in English also translated by a notary]"
+    },
+    {
+     "type": "school_transcript",
+     "apostille": "yes",
+     "original": "after",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "The classes of high school, by year and term.",
+      "uz": "Yuqori sinflar baholari, yil va choraklar bo'yicha.",
+      "ru": "Оценки старших классов, по годам и четвертям."
+     },
+     "source": "guide",
+     "quote": "고등학교 성적증명서(학년/학기) … 중국을 제외한 국가 : 아포스티유 또는 영사 인증 [English: high school marks … all countries but China: apostille or consular authentication]"
+    },
+    {
+     "type": "family_certificate",
+     "original": "after",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "The state paper that shows you and your parents, translated by a notary. The guide does not name the one of Uzbekistan.",
+      "uz": "Siz va ota-onangiz ko'rsatilgan davlat hujjati, notarial tarjimasi bilan. O'zbekiston uchun qaysi hujjat ekani yozilmagan.",
+      "ru": "Государственный документ, где указаны вы и родители, с нотариальным переводом. Какой именно для Узбекистана, не сказано."
+     },
+     "source": "guide",
+     "quote": "한국의 가족관계증명서에 해당하는 외국정부가 발급한 증명서(번역공증본) 1부 [English: the paper of your state that shows the family, with a notarised translation]"
+    },
+    {
+     "type": "passport",
+     "source": "guide",
+     "quote": "외국국적증명서(시민권 또는 여권 포함) 각 1부(부, 모, 학생(지원자 본인)) [English: proof of foreign citizenship, for example the passport, of father, mother and applicant]"
+    },
+    {
+     "type": "parents_passport",
+     "note": {
+      "en": "Of both.",
+      "uz": "Ikkalasiniki.",
+      "ru": "Обоих."
+     },
+     "source": "guide",
+     "quote": "외국국적증명서(시민권 또는 여권 포함) 각 1부(부, 모, 학생(지원자 본인)) [English: proof of foreign citizenship, for example the passport, of father, mother and applicant]"
+    },
+    {
+     "type": "bank_statement",
+     "original": "after",
+     "translate": [
+      "ko",
+      "en"
+     ],
+     "note": {
+      "en": "In your name or a parent's. If the bank paper has its own end date, it counts until then, 6 months at most.",
+      "uz": "O'zingiz yoki ota-onangiz nomida. Bank qog'ozida o'z muddati yozilgan bo'lsa, o'shangacha, ko'pi bilan 6 oy hisoblanadi.",
+      "ru": "На ваше имя или имя родителя. Если в справке указан свой срок, она действует до него, но не дольше 6 месяцев."
+     },
+     "source": "guide",
+     "quote": "계좌 잔고증명서 1부 … 최소 원화 20,000,000원에 해당하는 금액 … 원서접수 시작일자 기준 30일 이내 발급된 서류 [English: at least the equal of 20,000,000 won … issued within 30 days of the first day of applications]"
+    },
+    {
+     "type": "language_cert",
+     "note": {
+      "en": "The English score. Not for citizens of the seven English-speaking countries or whoever went to school there.",
+      "uz": "Ingliz tili balli. Yetti ingliz tilli davlat fuqarolari yoki u yerda maktabda o'qiganlarga kerak emas.",
+      "ru": "Балл по английскому. Не нужен гражданам семи англоязычных стран и тем, кто там учился в школе."
+     },
+     "source": "guide",
+     "quote": "공인어학성적 증명서 1부(해당 시) … 필수로 제출해야 하며 [English: official language score … has to be handed in]"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "List of everything else you enclose, on the form of the university.",
+      "uz": "Qo'shimcha hamma hujjatlar ro'yxati, universitet shaklida.",
+      "ru": "Список всех остальных приложенных бумаг, на бланке вуза."
+     },
+     "source": "guide",
+     "quote": "기타서류 목록표 1부 [English: list of the other papers]"
+    },
+    {
+     "type": "other",
+     "required": false,
+     "note": {
+      "en": "Korean basic certificate, only if you or a parent was once a citizen of Korea.",
+      "uz": "Koreyaning asosiy ma'lumotnomasi, faqat siz yoki ota-onangiz avval Koreya fuqarosi bo'lgan bo'lsa.",
+      "ru": "Корейская основная справка, только если вы или родитель когда-то были гражданами Кореи."
+     },
+     "source": "guide",
+     "quote": "기본증명서 부, 모, 학생(지원자 본인) 각 1부(해당 시) [English: basic certificates of father, mother and applicant, if it concerns you]"
+    }
+   ]
+  }
+ ]
+}

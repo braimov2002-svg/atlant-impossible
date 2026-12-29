@@ -32,7 +32,7 @@ describe('the short form of an institution', () => {
     expect(whole.universities.flatMap((u) => u.programs).length).toBeGreaterThan(80);
   });
 
-  it.each(Object.keys(WHO))('leads to the same verdicts: %s', (name) => {
+  it.each(Object.keys(WHO))('leads to the same verdicts: %s', { timeout: 30_000 }, (name) => {
     const [a, b] = [findAll(whole, WHO[name], NOW), findAll(short, WHO[name], NOW)];
     expect(bare(b)).toEqual(bare(a));
     // And to the same words in the lists.

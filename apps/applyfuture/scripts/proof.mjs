@@ -123,6 +123,8 @@ export function doubts(table, row, { country, names, page }) {
   for (const day of DAYS.map((k) => row[k]).filter((x) => typeof x === 'string')) {
     const at = daysIn(day, quote, country !== 'KR');
     const y = day.slice(0, 4);
+    // "Taken within two years before 1 March 2027": the day itself is reckoned from what the quote says.
+    if (row.issued_from === day && [1, 2, 3].some((n) => new RegExp(`(?<!\\d)${n}\\s?년 이내`).test(quote) && daysIn(`${+y + n}${day.slice(4)}`, quote, false).includes(String(+y + n)))) continue;
     if (!at.length) out.push(`${day} is not in the quote`);
     else if (at.every((x) => x && x !== y) || (years.size && !years.has(y) && !at.includes(y) && !(row.opens === day && row.closes > day && years.has(row.closes.slice(0, 4)) && row.closes.slice(5) < day.slice(5)))) out.push(`${day}: the quote is of another year`);
     else if (!years.size) {

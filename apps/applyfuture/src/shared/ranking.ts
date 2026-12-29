@@ -17,6 +17,7 @@ const PLACES: Record<string, readonly [world: number, country: number]> = {
   dankook: [1123, 32], // Dankook University, ror.org/058pdbn81
   donga: [1737, 50], // Dong-a University, ror.org/03qvtpc38
   dongguk: [746, 22], // Dongguk University, ror.org/057q6n778
+  eulji: [2230, 57], // Eulji University, ror.org/005bty106
   ewha: [768, 23], // Ewha Womans University, ror.org/053fp5c05
   gachon: [514, 14], // Gachon University, ror.org/03ryywt80
   gnu: [832, 26], // Gyeongsang National University, ror.org/00saywf64
@@ -43,6 +44,7 @@ const PLACES: Record<string, readonly [world: number, country: number]> = {
   pusan: [470, 10], // Pusan National University, ror.org/01an57a31
   'rwth-aachen': [224, 5], // RWTH Aachen University, ror.org/04xfq0f34
   sapienza: [95, 1], // Sapienza University of Rome, ror.org/02be6w209
+  scnu: [2324, 59], // Sunchon National University, ror.org/043jqrs76
   sejong: [512, 13], // Sejong University, ror.org/00aft1q37
   seoultech: [1242, 34], // Seoul National University of Science and Technology, ror.org/00chfja07
   skku: [176, 3], // Sungkyunkwan University, ror.org/04q78tk20

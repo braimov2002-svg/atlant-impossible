@@ -257,6 +257,8 @@ const covers = (to: Check, x: Check) =>
  * something. One of each exam in turn, and a second one of the same language after the first of every language; what opens next to nothing last.
  */
 const FEW = 2;
+/** The ways through a university's own course that come before those through an exam. */
+const COURSES = 5;
 function inTurn<T extends { check: Check; way: Way }>(list: T[]): T[] {
   const by = new Map<string, T[]>();
   for (const x of [...list].sort((a, b) => a.check.need! - b.check.need! || a.way.programs - b.way.programs)) by.set(x.check.test!, [...(by.get(x.check.test!) ?? []), x]);
@@ -405,7 +407,9 @@ export function waysFor(c: Source, profile: Profile, now = serverNow(), here?: D
   const direct = (level: Level, list: Reading[]) => {
     const by = throughExams(level, list, courses);
     const again = by.filter((w) => w.steps.some((s) => s.kind === 'certificate' && s.check.have !== undefined));
-    return [...again, ...throughOwn(level, list, prepare), ...by.filter((w) => !again.includes(w)), ...(level !== 'bachelor' || profile.uni?.finished ? [] : throughCollege(level, list, indirect))];
+    // Each course is a way of its own, and there are more with every university: an exam opens many programmes at once and may not end up below them all.
+    const own = throughOwn(level, list, prepare);
+    return [...again, ...own.slice(0, COURSES), ...by.filter((w) => !again.includes(w)), ...own.slice(COURSES), ...(level !== 'bachelor' || profile.uni?.finished ? [] : throughCollege(level, list, indirect))];
   };
   /** Closed for want of a degree: the way through that degree, each step with programmes of the catalogue. */
   function throughDegree(level: Level, list: Reading[]): Way[] {

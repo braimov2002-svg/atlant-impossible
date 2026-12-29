@@ -290,6 +290,13 @@ const stops = (people) => async (t) => {
   for (const [who, p] of await people(t)) {
     dead(t);
     await opened(p);
+    // The log grows while others are at work, and pushes away the line the keys are on: here it stands still.
+    const log = new Map();
+    await p.page.route('**/api/admin/log**', async (route) => {
+      const at = route.request().url();
+      if (!log.has(at)) log.set(at, await (await route.fetch()).text());
+      await route.fulfill({ contentType: 'application/json', body: log.get(at) });
+    });
     // What opens the program takes the keys from a browser that has no window.
     await through(t, p, (await pagesOf(t, p, who)).filter((x) => !x.includes('login?')), async () => {
       const found = [];

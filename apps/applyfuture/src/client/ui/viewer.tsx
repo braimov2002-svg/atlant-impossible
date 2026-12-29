@@ -42,6 +42,7 @@ export function FileView({ url, name, mime, size }: { /** '/documents/7/file' */
   const [shown, show] = useState<{ file: string; pages: string[] | null } | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [damaged, setDamaged] = useState(false);
+  const [drawn, setDrawn] = useState(false);
   const [way, setWay] = useState({ part: 0, waits: false });
   const pdf = mime === 'application/pdf';
   // Phones open a PDF in their own reader; there is no room for one inside the page.
@@ -58,6 +59,7 @@ export function FileView({ url, name, mime, size }: { /** '/documents/7/file' */
     show(null);
     setError(null);
     setDamaged(false);
+    setDrawn(false);
     setWay({ part: 0, waits: false });
     (async () => {
       const whole = await download(url, (part, waits) => off.signal.aborted || setWay({ part, waits }), off.signal);
@@ -76,13 +78,14 @@ export function FileView({ url, name, mime, size }: { /** '/documents/7/file' */
     <div className="stack g12">
       {/* Said at every quarter, not at every number. */}
       <p className="sr" role="status">{read && !shown && !error && says(Math.floor(way.part * 4) / 4)}</p>
-      <div className="view">
+      {/* Its place is kept from the start: what stands below does not slip away from under a finger when the picture comes. */}
+      <div className={`view ${read && !error && !damaged && (!shown || (shown.pages && !drawn)) ? 'view-soon' : ''}`}>
         {error ? <ErrorLine error={error} />
           : damaged ? <p className="view-wait" role="alert">{t('damaged')}</p>
           : !read || (shown && !shown.pages && !reader) ? <div className="view-pdf"><Icon name="file-pdf" size={56} /><Btn kind="line" href={address}>{t('open')}</Btn></div>
           : !shown ? <div className="view-wait"><Spinner size={32} />{says(way.part)}</div>
           : !shown.pages ? <iframe src={`${shown.file}#navpanes=0&view=FitH`} title={said} />
-          : <Zoom key={shown.file} name={said}>{shown.pages.map((x) => <img key={x} src={x} alt="" onError={() => setDamaged(true)} />)}</Zoom>}
+          : <Zoom key={shown.file} name={said}>{shown.pages.map((x) => <img key={x} src={x} alt="" onLoad={() => setDrawn(true)} onError={() => setDamaged(true)} />)}</Zoom>}
       </div>
       <div className="split">
         <span className="small muted clip">{said}{size ? `, ${f.size(size)}` : ''}</span>

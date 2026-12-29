@@ -18,6 +18,49 @@ const money = (n: number) => n.toLocaleString('ru-RU', { maximumFractionDigits: 
 const today = () => new Date().toISOString().slice(0, 10);
 
 /** Ижара: техника ва асбоб-анжом алоҳида бўлимларда, ҳар бир қатор объектга боғланади. */
+/** Month closing for the rentals section: a closed month changes only as logged corrections. */
+function RentalMonth() {
+  const { user } = useApp();
+  const [month, setMonth] = useState(new Date().toISOString().slice(0, 7));
+  const act = useAction();
+  const q = useLoad(() => api<{ closed: boolean; rows: Record<string, unknown>[] }>('GET', `/rentals/month-status?month=${month}`), [month]);
+  const setClosed = (close: boolean) => {
+    if (close && !window.confirm(`${month} ойини ёпасизми?`)) return;
+    void act.run(() => api('POST', close ? '/rentals/month-close' : '/rentals/month-open', { month })).then(() => q.reload());
+  };
+  return (
+    <div className="card form">
+      <Field label="Ой">
+        <input type="month" value={month} onChange={(e) => e.target.value && setMonth(e.target.value)} />
+      </Field>
+      <Loaded q={q}>
+        {(data) => (
+          <>
+            <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+              <b>{data.closed ? `${month} ойи ёпилган` : `${month} ойи очиқ`}</b>
+              {!data.closed && <button className="btn" disabled={act.busy} onClick={() => setClosed(true)}>Ойни ёпиш</button>}
+              {data.closed && (user.role === 'boss' || user.role === 'admin') && (
+                <button className="btn" disabled={act.busy} onClick={() => setClosed(false)}>Ойни очиш</button>
+              )}
+            </div>
+            <ErrorLine text={act.error} />
+            {data.rows.length > 0 && (
+              <table className="table" style={{ marginTop: 8 }}>
+                <thead><tr><th>Амал</th><th>Сабаб</th><th>Ким</th><th>Қачон</th></tr></thead>
+                <tbody>
+                  {data.rows.map((r, i) => (
+                    <tr key={i}><td>{String(r.action)}</td><td>{String(r.reason)}</td><td>{String(r.by_user)}</td><td>{String(r.at)}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </>
+        )}
+      </Loaded>
+    </div>
+  );
+}
+
 export function RentalsPage() {
   const [tab, setTab] = useState<Kind>('equipment');
   return (
@@ -28,6 +71,7 @@ export function RentalsPage() {
         <button className={`btn${tab === 'tool' ? ' primary' : ''}`} onClick={() => setTab('tool')}>Асбоб-анжом</button>
         <button className={`btn${tab === 'issue' ? ' primary' : ''}`} onClick={() => setTab('issue')}>Ички ходимлар</button>
       </div>
+      <RentalMonth />
       {tab === 'issue' ? <IssueSection key="issue" /> : <RentalSection key={tab} kind={tab} />}
     </>
   );

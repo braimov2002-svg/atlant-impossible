@@ -5,7 +5,7 @@ export class ApiError extends Error {
 }
 
 /** Calls the server. Throws ApiError with the server's error code. */
-export async function api<T = any>(method: string, path: string, body?: unknown): Promise<T> {
+export async function api<T = any>(method: string, path: string, body?: unknown, retried = false): Promise<T> {
   let res: Response;
   try {
     res = await fetch(`/api${path}`, {
@@ -21,6 +21,13 @@ export async function api<T = any>(method: string, path: string, body?: unknown)
   if (!res.ok) {
     // The session ended (expired, or the account was disabled): back to sign-in.
     if (res.status === 401 && !path.startsWith('/auth/')) window.dispatchEvent(new Event('ombor:signed-out'));
+    // A change to a closed month: ask for the reason once and send it again as a logged correction.
+    if (res.status === 409 && (data as any).error === 'month_closed' && method !== 'GET' && !retried) {
+      const reason = window.prompt('Ой ёпилган. Тузатиш сабабини ёзинг:', '');
+      if (!reason || !reason.trim()) throw new ApiError('month_closed', res.status);
+      const base = body && typeof body === 'object' ? body : {};
+      return api<T>(method, path, { ...(base as object), correction: true, reason: reason.trim() }, true);
+    }
     throw new ApiError((data as any).error ?? 'server_error', res.status);
   }
   return data as T;

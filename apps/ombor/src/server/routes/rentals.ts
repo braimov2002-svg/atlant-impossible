@@ -1,4 +1,4 @@
-import { Hono } from 'hono';
+import { Hono, type Context } from 'hono';
 import { only } from '../auth';
 import { all, bad, first, run, text, type Env } from '../db';
 import { PHOTO_MODEL } from '../photo';
@@ -7,6 +7,35 @@ import { equipmentAmount, isRentalDate, isRentalKind, toolAmount, type RentalKin
 
 const app = new Hono<Env>();
 const writers = only('warehouse', 'foreman', 'master', 'boss');
+const bossOnly = only('boss');
+const isMonthKey = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d{2}$/.test(v);
+
+/** Closed months among the given dates. A closed month refuses the change unless it is a correction with a reason. */
+async function gate(c: Context<Env>, dates: (string | null | undefined)[], b: any) {
+  const months = [...new Set(dates.filter((d): d is string => typeof d === 'string' && d.length >= 7).map((d) => d.slice(0, 7)))];
+  let closedMonth: string | null = null;
+  for (const m of months) {
+    const row = await all<{ month: string }>(c.env.DB, 'SELECT month FROM rental_months WHERE month = ?', m);
+    if (row.length) { closedMonth = m; break; }
+  }
+  if (!closedMonth) return null;
+  if (b?.correction !== true) bad('month_closed', 409);
+  const reason = text(b.reason, 300).trim();
+  if (!reason) bad('reason_required');
+  return { month: closedMonth, reason, by: c.get('user').name };
+}
+
+async function logChange(
+  db: D1Database, g: { month: string; reason: string; by: string }, rentalId: number | null,
+  action: string, oldData: unknown, newData: unknown,
+) {
+  await run(
+    db,
+    'INSERT INTO rental_corrections (month, rental_id, action, old_data, new_data, reason, by_user) VALUES (?, ?, ?, ?, ?, ?, ?)',
+    g.month, rentalId, action, oldData ? JSON.stringify(oldData) : '', newData ? JSON.stringify(newData) : '', g.reason, g.by,
+  );
+}
+
 
 type Row = {
   id: number; kind: RentalKind; name: string; supplier: string; unit: string; quantity: number;
@@ -144,7 +173,9 @@ app.post('/:id/returns', writers, async (c) => {
   const qty = Number(b.quantity);
   if (!Number.isFinite(qty) || qty <= 0) bad('invalid:quantity');
   if (!isRentalDate(b.return_date)) bad('invalid:return_date');
+  const g = await gate(c, [b.return_date], b);
   await run(c.env.DB, 'INSERT INTO rental_returns (rental_id, quantity, return_date) VALUES (?, ?, ?)', id, qty, b.return_date);
+  if (g) await logChange(c.env.DB, g, id, 'return', null, { quantity: qty, return_date: b.return_date });
   return c.json({ ok: true });
 });
 
@@ -276,6 +307,7 @@ app.post('/', writers, async (c) => {
     const obj = await c.env.DB.prepare('SELECT id FROM objects WHERE id = ?').bind(f.object_id).first();
     if (!obj) bad('invalid:object');
   }
+  const g = await gate(c, [f.start_date], b);
   const res = await run(
     c.env.DB,
     `INSERT INTO rentals (kind, name, supplier, unit, quantity, daily_price, days, price, hours, start_date, object_id, brigade, taken_by, created_by)
@@ -283,6 +315,7 @@ app.post('/', writers, async (c) => {
     f.kind, f.name, f.supplier, f.unit, f.quantity, f.daily_price, f.days, f.price, f.hours, f.start_date, f.object_id,
     f.brigade, f.taken_by, c.get('user').id,
   );
+  if (g) await logChange(c.env.DB, g, Number(res.meta.last_row_id), 'create', null, f);
   return c.json({ id: res.meta.last_row_id });
 });
 
@@ -297,6 +330,8 @@ app.put('/:id', writers, async (c) => {
     const obj = await c.env.DB.prepare('SELECT id FROM objects WHERE id = ?').bind(f.object_id).first();
     if (!obj) bad('invalid:object');
   }
+  const before = await first<Record<string, unknown>>(c.env.DB, 'SELECT * FROM rentals WHERE id = ?', id);
+  const g = await gate(c, [String(before?.start_date ?? ''), f.start_date], b);
   await run(
     c.env.DB,
     `UPDATE rentals SET name = ?, supplier = ?, unit = ?, quantity = ?, daily_price = ?, days = ?, price = ?, hours = ?,
@@ -304,13 +339,48 @@ app.put('/:id', writers, async (c) => {
     f.name, f.supplier, f.unit, f.quantity, f.daily_price, f.days, f.price, f.hours,
     f.start_date, f.object_id, f.brigade, f.taken_by, id,
   );
+  if (g) await logChange(c.env.DB, g, id, 'edit', before, f);
   return c.json({ ok: true });
 });
 
 app.delete('/:id', writers, async (c) => {
   const id = Number(c.req.param('id'));
+  const b = await c.req.json().catch(() => ({}));
+  const before = await first<Record<string, unknown>>(c.env.DB, 'SELECT * FROM rentals WHERE id = ?', id);
+  if (!before) bad('not_found', 404);
+  const g = await gate(c, [String(before!.start_date ?? '')], b);
   const res = await run(c.env.DB, 'DELETE FROM rentals WHERE id = ?', id);
   if (!res.meta.changes) bad('not_found', 404);
+  if (g) await logChange(c.env.DB, g, id, 'delete', before, null);
+  return c.json({ ok: true });
+});
+
+/** Month status and its logged corrections. */
+app.get('/month-status', async (c) => {
+  const month = c.req.query('month') ?? '';
+  if (!isMonthKey(month)) bad('invalid:month');
+  const closed = (await all<{ month: string }>(c.env.DB, 'SELECT month FROM rental_months WHERE month = ?', month)).length > 0;
+  const rows = await all<Record<string, unknown>>(
+    c.env.DB,
+    'SELECT id, rental_id, action, old_data, new_data, reason, by_user, at FROM rental_corrections WHERE month = ? ORDER BY id DESC',
+    month,
+  );
+  return c.json({ closed, rows });
+});
+
+/** Closes a rental month: its lines and returns change only as logged corrections. */
+app.post('/month-close', writers, async (c) => {
+  const b = await c.req.json();
+  if (!isMonthKey(b.month)) bad('invalid:month');
+  await run(c.env.DB, 'INSERT OR IGNORE INTO rental_months (month, closed_by) VALUES (?, ?)', b.month, c.get('user').name);
+  return c.json({ ok: true });
+});
+
+/** Reopens a closed rental month (boss only). */
+app.post('/month-open', bossOnly, async (c) => {
+  const b = await c.req.json();
+  if (!isMonthKey(b.month)) bad('invalid:month');
+  await run(c.env.DB, 'DELETE FROM rental_months WHERE month = ?', b.month);
   return c.json({ ok: true });
 });
 

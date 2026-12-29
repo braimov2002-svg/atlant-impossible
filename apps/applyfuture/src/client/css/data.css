@@ -34,7 +34,7 @@ html:has(.da-group) :not(dialog) > .toasts { top: calc(var(--top) + 12px); botto
 /* Whatever the keys come to is not under the bar at the bottom. */
 .da-card, .da-card :is(input, button, a) { scroll-margin: 90px 0 160px; }
 .da-part > .da-card:first-of-type { border-top: 0; padding-top: 8px; }
-.da-card[aria-busy] { opacity: 0.7; }
+.da-card[aria-busy] { opacity: 0.85; }
 /* What stands before a fact says at a glance whether it waits: a box to tick, or the sign of how it stands. */
 .da-sign, .da-tick { grid-column: 1; width: 24px; margin-right: 14px; }
 .da-sign { color: var(--muted); }

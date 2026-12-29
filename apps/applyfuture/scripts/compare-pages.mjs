@@ -56,7 +56,8 @@ export function listed(quote, page) {
   };
   return next(0, 0);
 }
-const address = (url) => url.replace(/#.*$/, '');
+/** "#fees" is a place on a page; "#/fees" is a page of its own, on sites that put their pages together in the browser. */
+export const address = (url) => (/#!?\//.test(url) ? url : url.replace(/#.*$/, ''));
 
 /** Every row of a file, with its page. */
 export function rowsOf(raw) {

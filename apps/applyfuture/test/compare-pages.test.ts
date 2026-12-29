@@ -9,7 +9,7 @@ import { deflateRawSync } from 'node:zlib';
 import { strToU8, zipSync } from 'fflate';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error a script without types
-import { copied, judge as judged, listed, pageOf, rowsOf as rowsIn } from '../scripts/compare-pages.mjs';
+import { address, copied, judge as judged, listed, pageOf, rowsOf as rowsIn } from '../scripts/compare-pages.mjs';
 // @ts-expect-error a script without types
 import { hwpText } from '../scripts/hwp.mjs';
 // @ts-expect-error a script without types
@@ -71,6 +71,11 @@ describe('a packed file', () => {
     expect(pdfsIn(packed.subarray(0, 40))).toEqual([]);
     expect(pdfsIn(Buffer.from('%PDF-1.7'))).toEqual([]);
   });
+});
+
+it('a place on a page is that page; a page that a site puts together in the browser is one of its own', () => {
+  expect(address('https://x.ac.kr/fees#2027')).toBe('https://x.ac.kr/fees');
+  expect(address('https://x.ac.kr/#/fees/bachelor')).toBe('https://x.ac.kr/#/fees/bachelor');
 });
 
 describe('an HWP file', () => {
@@ -142,6 +147,8 @@ describe('a row and its own quote', () => {
     expect(cert('ielts', 6, 'IELTS 6.5')).not.toEqual([]);
     expect(cert('cefr_en', 4, 'English at level B2')).toEqual([]);
     expect(cert('cefr_en', 4, 'English at level B1, 4 terms')).not.toEqual([]);
+    expect(cert('cefr_en', 4, 'IELTS5.5, CEFRB2, NEWTEP202')).toEqual([]);
+    expect(cert('cefr_en', 4, 'IELTS5.5, CEFRB1, NEWTEP202')).not.toEqual([]);
     expect(cert('topik', 3, 'TOPIK 3급 이상')).toEqual([]);
     expect(cert('topik', 4, 'TOPIK Level 3')).not.toEqual([]);
     expect(cert('sejong', 4, 'King Sejong Institute Korean Intermediate Level 2')).toEqual([]);

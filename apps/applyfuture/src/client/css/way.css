@@ -47,8 +47,9 @@ button.wy-fix { cursor: pointer; }
 .wy-options > .btn { max-width: 100%; white-space: normal; text-align: start; }
 
 /* --- the result --- */
-.wy-result { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; transition: opacity 0.15s; }
-.wy-result[aria-busy='true'] { opacity: 0.6; }
+.wy-result { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; position: relative; }
+/* While it is counted anew the old result stays as easy to read as before; a line above it says that it is not the last word. */
+.wy-result[aria-busy='true']::before { content: ''; position: absolute; inset: -10px 0 auto; height: 3px; border-radius: 3px; background: var(--path); animation: breathe 0.6s ease-in-out infinite alternate; }
 .wy-both { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: 8px; }
 .wy-groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; align-content: start; }
 .wy-group { display: grid; gap: 8px; }

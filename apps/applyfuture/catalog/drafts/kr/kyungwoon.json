@@ -1,0 +1,831 @@
+{
+  "slug": "kyungwoon",
+  "name": "Kyungwoon University",
+  "name_local": "경운대학교",
+  "country": "KR",
+  "city": "Gumi",
+  "kind": "private",
+  "type": "university",
+  "website": "https://www.ikw.ac.kr/",
+  "aliases": [
+    "kyungwoon",
+    "kyungwoon university",
+    "kyungun",
+    "gyeongun",
+    "gyeongwoon",
+    "kyongun",
+    "ikw",
+    "kyungwoon universiteti",
+    "kyungun universiteti",
+    "kyonun",
+    "кёнун",
+    "кёнъун",
+    "кенун",
+    "кьюнгвун",
+    "университет кёнун",
+    "университет кёнъун",
+    "경운대",
+    "경운대학교"
+  ],
+  "submit": "portal",
+  "about": {
+    "en": "A private university in Gumi, in the south-east of Korea. Much of it is about aviation: aircraft maintenance, flying, cabin service, air traffic and drones.",
+    "uz": "Koreyaning janubi-sharqidagi Gumi shahrida joylashgan xususiy universitet. Unda aviatsiya bilan bog'liq yo'nalishlar ko'p: samolyotlarga texnik xizmat, uchish, bortda xizmat, havo harakati va dronlar.",
+    "ru": "Частный университет в Куми, на юго-востоке Кореи. Многое здесь связано с авиацией: обслуживание самолётов, лётное дело, работа на борту, управление движением и дроны."
+  },
+  "sources": {
+    "register": {
+      "url": "https://www.korea.kr/common/download.do?fileId=198358744&tblKey=GMN",
+      "title": "교육국제화역량 인증대학 및 유학생 유치‧관리 실태조사 결과: list of certified universities, 12 February 2026 (PDF), p. 9",
+      "kind": "register",
+      "language": "ko",
+      "seen_at": "2026-12-24"
+    },
+    "round-3": {
+      "url": "https://www.ikw.ac.kr/ipsi/board/detail.tc?mn=2440&mngNo=151&pageSeq=2125&boardNo=336586",
+      "title": "Notice of 18 December 2026: third round for foreign freshmen and transfer students, March 2027",
+      "kind": "official",
+      "language": "ko",
+      "seen_at": "2026-12-29"
+    },
+    "guide-page": {
+      "url": "https://www.ikw.ac.kr/ipsi/page/2441/4018.tc",
+      "title": "모집요강: page with the 2027 guides for foreign freshmen and transfer students",
+      "kind": "official",
+      "language": "ko",
+      "seen_at": "2026-12-29"
+    },
+    "ug-money": {
+      "url": "https://www.ikw.ac.kr/worldle/page/3874/2748.tc",
+      "title": "등록금 및 장학금: tuition (2023) and scholarships for international students",
+      "kind": "official",
+      "language": "ko",
+      "seen_at": "2026-12-29"
+    },
+    "lang-course": {
+      "url": "https://www.ikw.ac.kr/worldleeng/page/5357/4282.tc",
+      "title": "Language Study Course: Introduction",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-29"
+    },
+    "lang-apply": {
+      "url": "https://www.ikw.ac.kr/worldleeng/page/5359/4284.tc",
+      "title": "Language Study Course: Qualifications and Required Documents",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-29"
+    },
+    "lang-fees": {
+      "url": "https://www.ikw.ac.kr/worldle/page/3884/2757.tc",
+      "title": "한국어학당 수강료: prices of the Korean language course",
+      "kind": "official",
+      "language": "ko",
+      "seen_at": "2026-12-29"
+    },
+    "lang-grants": {
+      "url": "https://www.ikw.ac.kr/worldleeng/page/5360/4289.tc",
+      "title": "Language Study Course: Tuition & Scholarships",
+      "kind": "official",
+      "language": "en",
+      "seen_at": "2026-12-29"
+    },
+    "lang-guide-page": {
+      "url": "https://www.ikw.ac.kr/worldle/page/5711/4630.tc",
+      "title": "한국어학당 모집요강: page with the guide of the Korean language course",
+      "kind": "official",
+      "language": "ko",
+      "seen_at": "2026-12-29"
+    }
+  },
+  "accreditations": [
+    {
+      "body": "Ministry of Education and Ministry of Justice of the Republic of Korea (IEQAS)",
+      "source": "register",
+      "quote": "인증대학 – 학위과정(181교) … 경운대학교",
+      "note": {
+        "en": "Certified by the two ministries to admit and look after international students in degree programmes. It is checked every year and can be withdrawn.",
+        "uz": "Ikki vazirlik xorijiy talabalarni diplom dasturlariga qabul qilish va ular bilan ishlash uchun sertifikat bergan. U har yili tekshiriladi va bekor qilinishi mumkin.",
+        "ru": "Сертифицирован двумя министерствами для приёма и сопровождения иностранных студентов на программах с дипломом. Проверяется ежегодно и может быть отозван."
+      }
+    },
+    {
+      "body": "Ministry of Education and Ministry of Justice of the Republic of Korea (IEQAS), Korean language course",
+      "source": "register",
+      "quote": "인증대학 - 어학연수과정(123교) … 경운대학교",
+      "note": {
+        "en": "Certified by the two ministries for its Korean language course as well. It is checked every year and can be withdrawn.",
+        "uz": "Ikki vazirlik koreys tili kursi uchun ham sertifikat bergan. U har yili tekshiriladi va bekor qilinishi mumkin.",
+        "ru": "Два министерства сертифицировали и курс корейского языка. Сертификат проверяется ежегодно и может быть отозван."
+      }
+    }
+  ],
+  "programs": [
+    {
+      "code": "bachelor-ko",
+      "level": "bachelor",
+      "name": {
+        "en": "Bachelor's in Korean",
+        "uz": "Koreys tilidagi bakalavr",
+        "ru": "Бакалавриат на корейском"
+      },
+      "teach": [
+        "ko"
+      ],
+      "fields": [
+        "aviation",
+        "engineering",
+        "it",
+        "health",
+        "social",
+        "sport",
+        "design"
+      ],
+      "note": {
+        "en": "The notices and guides for foreigners are on the university's admission site, under 외국인. The site closes the 2027 guide, a PDF, to programs like ours, so the departments, the way to apply and the papers are missing here: read it before you pay for anything. The tuition table for foreigners is of 2023; it has aviation, engineering, software, health, social and police studies, sport and multimedia.",
+        "uz": "Xorijiylar uchun e'lon va yo'riqnomalar universitetning qabul saytida, 외국인 bo'limida. 2027-yil yo'riqnomasini (PDF fayl) sayt biznikiga o'xshash dasturlarga yopib qo'ygan, shuning uchun bu yerda yo'nalishlar, ariza berish tartibi va hujjatlar yo'q: biror narsaga pul to'lashdan oldin uni o'qing. Xorijiylar uchun kontrakt jadvali 2023-yilniki; unda aviatsiya, muhandislik, dasturlash, sog'liq, ijtimoiy fanlar, politsiya ishi, sport va multimedia bor.",
+        "ru": "Объявления и правила для иностранцев – на сайте приёма вуза, в разделе 외국인. Правила 2027 года, файл PDF, сайт закрыл для программ вроде нашей, поэтому отделений, порядка подачи и списка документов здесь нет: прочтите их, прежде чем за что-либо платить. Таблица платы для иностранцев – за 2023 год; в ней авиация, инженерия, программирование, здоровье, социальные науки, полицейское дело, спорт и мультимедиа."
+      },
+      "source": "lang-course",
+      "quote": "New and transfer international students must have at least a Level 3 on the Korean Proficiency Test (TOPIK) for admission, and at least a Level 4 for graduation … so international students can take major and liberal arts courses alongside Korean students",
+      "intakes": [
+        {
+          "term": "2027-03",
+          "opens": "2027-01-04",
+          "closes": "2027-01-22",
+          "source": "round-3",
+          "note": {
+            "en": "The third round. The notice names these days in its title; the rest is in two pictures that the site closes to programs like ours, so look there for the hour of closing and the other days. The last day ends in Korea at 20:00 Tashkent time, but the round may close earlier that day.",
+            "uz": "Uchinchi qabul. E'lon bu kunlarni sarlavhasida aytadi; qolgani dasturimizga yopiq ikkita rasmda, shuning uchun yopilish soati va boshqa kunlarni o'sha yerdan ko'ring. Oxirgi kun Koreyada Toshkent vaqti bilan 20:00 da tugaydi, lekin qabul o'sha kuni ertaroq yopilishi mumkin.",
+            "ru": "Третий набор. Эти дни названы в заголовке объявления; остальное – на двух картинках, которые сайт закрыл для программ вроде нашей, поэтому час закрытия и другие дни посмотрите там. Последний день в Корее заканчивается в 20:00 по Ташкенту, но приём в этот день может закрыться раньше."
+          },
+          "quote": "2027학년도 1학기 외국인 신/편입 3차 모집일정 안내(1. 4.(월) ~ 1. 22.(금)) [English: academic year 2027, first semester: schedule of the third round for foreign freshmen and transfer students, Mon 4 January to Fri 22 January]"
+        },
+        {
+          "term": "2027-09",
+          "said": false,
+          "source": "round-3"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "said": false,
+          "source": "guide-page",
+          "note": {
+            "en": "The page itself names no condition about earlier studies. It leads to the guide, a PDF that the site closes to programs like ours.",
+            "uz": "Sahifaning o'zida oldingi ta'lim haqida shart yo'q. U dasturimizga yopiq yo'riqnomaga, PDF faylga olib boradi.",
+            "ru": "На самой странице условий о прежней учёбе нет. Она ведёт к правилам, файлу PDF, который сайт закрыл для программ вроде нашей."
+          }
+        },
+        {
+          "kind": "foreign",
+          "said": false,
+          "source": "guide-page",
+          "note": {
+            "en": "This way in is for foreigners. The page does not say whether both parents must be foreigners too: look in the guide or ask the university.",
+            "uz": "Bu yo'l xorijiylar uchun. Ota-onaning ikkalasi ham xorijiy bo'lishi shartmi, sahifada yozilmagan: yo'riqnomadan qarang yoki universitetdan so'rang.",
+            "ru": "Этот путь – для иностранцев. Должны ли и оба родителя быть иностранцами, на странице не сказано: посмотрите в правилах или спросите в вузе."
+          }
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "topik",
+          "min_total": 3,
+          "source": "lang-course",
+          "quote": "New and transfer international students must have at least a Level 3 on the Korean Proficiency Test (TOPIK) for admission, and at least a Level 4 for graduation",
+          "note": {
+            "en": "This is from a page without a year; the site closes the 2027 guide to programs like ours, so ask whether level 3 still holds and whether the university's own Korean test is enough. To finish the bachelor's you need TOPIK 4. The scholarship page also names IELTS, but does not say that it can stand in for TOPIK.",
+            "uz": "Bu yili yozilmagan sahifadan olingan; 2027-yil yo'riqnomasini sayt biznikiga o'xshash dasturlarga yopib qo'ygan, shuning uchun 3-daraja hali ham amaldami va universitetning o'z koreys tili testi yetadimi, so'rang. Bakalavrni bitirish uchun TOPIK 4 kerak. Grantlar sahifasida IELTS ham bor, lekin u TOPIK o'rniga o'tishi aytilmagan.",
+            "ru": "Это со страницы, где год не указан; правила 2027 года сайт закрыл для программ вроде нашей, поэтому спросите, действует ли ещё уровень 3 и хватает ли собственного теста вуза по корейскому. Чтобы окончить бакалавриат, нужен TOPIK 4. На странице о стипендиях назван и IELTS, но не сказано, что он заменяет TOPIK."
+          }
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "said": false,
+          "source": "ug-money",
+          "note": {
+            "en": "The page still shows the prices of 2023. Ask the university for those of 2027.",
+            "uz": "Sahifada hali ham 2023-yil narxlari turibdi. 2027-yil narxlarini universitetdan so'rang.",
+            "ru": "На странице всё ещё цены 2023 года. Цены 2027 года спросите в вузе."
+          }
+        },
+        {
+          "kind": "application",
+          "said": false,
+          "source": "guide-page"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "TOPIK 5: first semester without tuition",
+            "uz": "TOPIK 5: birinchi semestr kontraktsiz",
+            "ru": "TOPIK 5: первый семестр без платы за обучение"
+          },
+          "covers": "full",
+          "note": {
+            "en": "Only the first semester. Also for those who finish level 4 of this university's own Korean course and pass its own Korean test. The page gives no year for the scholarships; the prices above them are of 2023. If the head of the international institute recommends you, the sums may differ.",
+            "uz": "Faqat birinchi semestr. Shu universitetning koreys tili kursida 4-darajani tugatib, uning o'z koreys tili testidan o'tganlarga ham. Sahifada grantlar yili yozilmagan; ularning tepasidagi narxlar 2023-yilniki. Xalqaro institut rahbarining tavsiyasi bilan miqdor boshqacha bo'lishi mumkin.",
+            "ru": "Только первый семестр. Также для тех, кто окончил 4-й уровень курса корейского этого вуза и сдал его собственный тест по корейскому. Год для стипендий на странице не указан; цены над ними – за 2023 год. По рекомендации главы международного института суммы могут отличаться."
+          },
+          "quote": "TOPIK 5급 이상 / 경운대 한국어연수과정 4급 이상 수료(예정포함) 및 경운대 한국어능력시험 합격자 | 첫학기 수업료 100% [English: TOPIK level 5 or higher, or level 4 or higher of the Korean course of Kyungwoon finished (or about to be) and its own Korean test passed: 100% of the tuition of the first semester]",
+          "source": "ug-money"
+        },
+        {
+          "name": {
+            "en": "TOPIK 4: 70% off the first semester",
+            "uz": "TOPIK 4: birinchi semestrga 70% chegirma",
+            "ru": "TOPIK 4: скидка 70% на первый семестр"
+          },
+          "covers": "part",
+          "note": {
+            "en": "Only the first semester. The page gives no year for the scholarships; the prices above them are of 2023. If the head of the international institute recommends you, the sums may differ.",
+            "uz": "Faqat birinchi semestr. Sahifada grantlar yili yozilmagan; ularning tepasidagi narxlar 2023-yilniki. Xalqaro institut rahbarining tavsiyasi bilan miqdor boshqacha bo'lishi mumkin.",
+            "ru": "Только первый семестр. Год для стипендий на странице не указан; цены над ними – за 2023 год. По рекомендации главы международного института суммы могут отличаться."
+          },
+          "quote": "TOPIK 4급 이상 | 첫학기 수업료 70% [English: TOPIK level 4 or higher: 70% of the tuition of the first semester]",
+          "source": "ug-money"
+        },
+        {
+          "name": {
+            "en": "TOPIK 3 or IELTS 6.5: 50% off the first semester",
+            "uz": "TOPIK 3 yoki IELTS 6.5: birinchi semestrga 50% chegirma",
+            "ru": "TOPIK 3 или IELTS 6.5: скидка 50% на первый семестр"
+          },
+          "covers": "part",
+          "note": {
+            "en": "Only the first semester. Also for those who finished level 4 of this university's own Korean course. The page gives no year for the scholarships; the prices above them are of 2023. If the head of the international institute recommends you, the sums may differ.",
+            "uz": "Faqat birinchi semestr. Shu universitetning koreys tili kursida 4-darajani tugatganlarga ham. Sahifada grantlar yili yozilmagan; ularning tepasidagi narxlar 2023-yilniki. Xalqaro institut rahbarining tavsiyasi bilan miqdor boshqacha bo'lishi mumkin.",
+            "ru": "Только первый семестр. Также для окончивших 4-й уровень курса корейского этого вуза. Год для стипендий на странице не указан; цены над ними – за 2023 год. По рекомендации главы международного института суммы могут отличаться."
+          },
+          "quote": "TOPIK 3급 이상 / 경운대 한국어연수과정 4급 이상 수료자 / IELTS 6.5 이상 | 첫학기 수업료 50% [English: TOPIK level 3 or higher, or level 4 or higher of the Korean course of Kyungwoon finished, or IELTS 6.5 or higher: 50% of the tuition of the first semester]",
+          "source": "ug-money"
+        },
+        {
+          "name": {
+            "en": "IELTS 5.5: 20% off the first semester",
+            "uz": "IELTS 5.5: birinchi semestrga 20% chegirma",
+            "ru": "IELTS 5.5: скидка 20% на первый семестр"
+          },
+          "covers": "part",
+          "note": {
+            "en": "Only the first semester. Also for others, for example on the recommendation of an outside body. The page gives no year for the scholarships; the prices above them are of 2023. If the head of the international institute recommends you, the sums may differ.",
+            "uz": "Faqat birinchi semestr. Boshqalarga ham, masalan, tashqi tashkilot tavsiyasi bilan. Sahifada grantlar yili yozilmagan; ularning tepasidagi narxlar 2023-yilniki. Xalqaro institut rahbarining tavsiyasi bilan miqdor boshqacha bo'lishi mumkin.",
+            "ru": "Только первый семестр. Также для других, например по рекомендации внешней организации. Год для стипендий на странице не указан; цены над ними – за 2023 год. По рекомендации главы международного института суммы могут отличаться."
+          },
+          "quote": "IELTS 5.5 이상 / 기타(외부 추천등) | 첫학기 수업료 20% [English: IELTS 5.5 or higher, or others (recommended from outside and the like): 20% of the tuition of the first semester]",
+          "source": "ug-money"
+        },
+        {
+          "name": {
+            "en": "For good marks, every later semester: 30% to 100%",
+            "uz": "Yaxshi baholar uchun, keyingi har semestrda: 30–100%",
+            "ru": "За хорошие оценки, каждый следующий семестр: 30–100%"
+          },
+          "note": {
+            "en": "By the average of the semester before, out of 4.5, with at least 15 credits in it: 3.5 with TOPIK 5 brings 100%, 3.5 with TOPIK 4 brings 70%, 3.0 with TOPIK 3 brings 50%, 3.0 without TOPIK brings 30%. The English page asks for 3.5 in all four cases. The page gives no year for the scholarships; the prices above them are of 2023.",
+            "uz": "Oldingi semestrning o'rtachasi bo'yicha, 4,5 ballik tizimda, unda kamida 15 kredit bilan: TOPIK 5 bilan 3,5 – 100%, TOPIK 4 bilan 3,5 – 70%, TOPIK 3 bilan 3,0 – 50%, TOPIKsiz 3,0 – 30%. Inglizcha sahifada to'rt holatda ham 3,5 so'ralgan. Sahifada grantlar yili yozilmagan; ularning tepasidagi narxlar 2023-yilniki.",
+            "ru": "По среднему баллу прошлого семестра по шкале до 4,5 и не меньше 15 кредитов в нём: 3,5 с TOPIK 5 – 100%, 3,5 с TOPIK 4 – 70%, 3,0 с TOPIK 3 – 50%, 3,0 без TOPIK – 30%. Английская страница во всех четырёх случаях просит 3,5. Год для стипендий на странице не указан; цены над ними – за 2023 год."
+          },
+          "quote": "TOPIK 5급 소지한 자로 직전학기 평점 3.5 이상 유지시 매 학기 지급 | 수업료 100% … 직전학기 15학점 이상 이수한자 … TOPIK 4급 소지한 자로 직전학기 평점 3.5 이상 유지시 매 학기 지급 | 수업료 70% … TOPIK 3급 소지한 자로 직전학기 평점 3.0 이상 유지시 매 학기 지급 | 수업료 50% … 직전학기 평점 3.0 이상 유지시 매 학기 지급 | 수업료 30% [English: every semester, with the average of the semester before: TOPIK 5 and 3.5: 100%; TOPIK 4 and 3.5: 70%; TOPIK 3 and 3.0: 50%; 3.0: 30%; at least 15 credits in the semester before]",
+          "source": "ug-money"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "school_diploma",
+          "said": false,
+          "source": "guide-page",
+          "note": {
+            "en": "The page does not list the papers. It leads to the guide, a PDF that the site closes to programs like ours.",
+            "uz": "Sahifada hujjatlar ro'yxati yo'q. U dasturimizga yopiq yo'riqnomaga, PDF faylga olib boradi.",
+            "ru": "Списка документов на странице нет. Она ведёт к правилам, файлу PDF, который сайт закрыл для программ вроде нашей."
+          }
+        }
+      ]
+    },
+    {
+      "code": "bachelor-ko-transfer",
+      "level": "bachelor",
+      "name": {
+        "en": "Transfer into a later year of the bachelor's",
+        "uz": "Bakalavrning keyingi kurslariga ko'chirish",
+        "ru": "Перевод на старший курс бакалавриата"
+      },
+      "teach": [
+        "ko"
+      ],
+      "fields": [
+        "aviation",
+        "engineering",
+        "it",
+        "health",
+        "social",
+        "sport",
+        "design"
+      ],
+      "note": {
+        "en": "The notices and guides for foreigners are on the university's admission site, under 외국인. The site closes the 2027 guide, a PDF, to programs like ours, so the departments, the way to apply and the papers are missing here: read it before you pay for anything. The tuition table for foreigners is of 2023; it has aviation, engineering, software, health, social and police studies, sport and multimedia.",
+        "uz": "Xorijiylar uchun e'lon va yo'riqnomalar universitetning qabul saytida, 외국인 bo'limida. 2027-yil yo'riqnomasini (PDF fayl) sayt biznikiga o'xshash dasturlarga yopib qo'ygan, shuning uchun bu yerda yo'nalishlar, ariza berish tartibi va hujjatlar yo'q: biror narsaga pul to'lashdan oldin uni o'qing. Xorijiylar uchun kontrakt jadvali 2023-yilniki; unda aviatsiya, muhandislik, dasturlash, sog'liq, ijtimoiy fanlar, politsiya ishi, sport va multimedia bor.",
+        "ru": "Объявления и правила для иностранцев – на сайте приёма вуза, в разделе 외국인. Правила 2027 года, файл PDF, сайт закрыл для программ вроде нашей, поэтому отделений, порядка подачи и списка документов здесь нет: прочтите их, прежде чем за что-либо платить. Таблица платы для иностранцев – за 2023 год; в ней авиация, инженерия, программирование, здоровье, социальные науки, полицейское дело, спорт и мультимедиа."
+      },
+      "source": "lang-course",
+      "quote": "New and transfer international students must have at least a Level 3 on the Korean Proficiency Test (TOPIK) for admission, and at least a Level 4 for graduation … so international students can take major and liberal arts courses alongside Korean students",
+      "intakes": [
+        {
+          "term": "2027-03",
+          "opens": "2027-01-04",
+          "closes": "2027-01-22",
+          "source": "round-3",
+          "note": {
+            "en": "The third round. The notice names these days in its title; the rest is in two pictures that the site closes to programs like ours, so look there for the hour of closing and the other days. The last day ends in Korea at 20:00 Tashkent time, but the round may close earlier that day.",
+            "uz": "Uchinchi qabul. E'lon bu kunlarni sarlavhasida aytadi; qolgani dasturimizga yopiq ikkita rasmda, shuning uchun yopilish soati va boshqa kunlarni o'sha yerdan ko'ring. Oxirgi kun Koreyada Toshkent vaqti bilan 20:00 da tugaydi, lekin qabul o'sha kuni ertaroq yopilishi mumkin.",
+            "ru": "Третий набор. Эти дни названы в заголовке объявления; остальное – на двух картинках, которые сайт закрыл для программ вроде нашей, поэтому час закрытия и другие дни посмотрите там. Последний день в Корее заканчивается в 20:00 по Ташкенту, но приём в этот день может закрыться раньше."
+          },
+          "quote": "2027학년도 1학기 외국인 신/편입 3차 모집일정 안내(1. 4.(월) ~ 1. 22.(금)) [English: academic year 2027, first semester: schedule of the third round for foreign freshmen and transfer students, Mon 4 January to Fri 22 January]"
+        },
+        {
+          "term": "2027-09",
+          "said": false,
+          "source": "round-3"
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "other",
+          "group": "transfer",
+          "note": {
+            "en": "You have studied at a university or college after school and want to enter a later year here. The page does not say how many semesters and credits are needed: look in the guide for transfer students. Nor does it say whether a college or technical school of Uzbekistan counts: with only that, say yes once the university has confirmed it.",
+            "uz": "Maktabdan keyin universitet yoki kollejda o'qigansiz va bu yerda yuqori kursga kirmoqchisiz. Nechta semestr va kredit kerakligi sahifada yozilmagan: ko'chirib o'tuvchilar yo'riqnomasidan qarang. O'zbekistondagi kollej yoki texnikum hisobga o'tishi ham yozilmagan: faqat shunday diplomingiz bo'lsa, universitet tasdiqlagandan keyin «ha» deng.",
+            "ru": "После школы вы учились в вузе или колледже и хотите поступить здесь на старший курс. Сколько нужно семестров и кредитов, на странице не сказано: посмотрите в правилах для перевода. Не сказано и то, засчитывают ли колледж или техникум Узбекистана: если у вас только он, отвечайте «да», когда вуз это подтвердит."
+          },
+          "source": "guide-page",
+          "quote": "편입학 모집요강 [English: guide for transfer admission]"
+        },
+        {
+          "kind": "education",
+          "said": false,
+          "source": "guide-page",
+          "note": {
+            "en": "The page itself names no condition about earlier studies. It leads to the guide, a PDF that the site closes to programs like ours.",
+            "uz": "Sahifaning o'zida oldingi ta'lim haqida shart yo'q. U dasturimizga yopiq yo'riqnomaga, PDF faylga olib boradi.",
+            "ru": "На самой странице условий о прежней учёбе нет. Она ведёт к правилам, файлу PDF, который сайт закрыл для программ вроде нашей."
+          }
+        },
+        {
+          "kind": "foreign",
+          "said": false,
+          "source": "guide-page",
+          "note": {
+            "en": "This way in is for foreigners. The page does not say whether both parents must be foreigners too: look in the guide or ask the university.",
+            "uz": "Bu yo'l xorijiylar uchun. Ota-onaning ikkalasi ham xorijiy bo'lishi shartmi, sahifada yozilmagan: yo'riqnomadan qarang yoki universitetdan so'rang.",
+            "ru": "Этот путь – для иностранцев. Должны ли и оба родителя быть иностранцами, на странице не сказано: посмотрите в правилах или спросите в вузе."
+          }
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "test": "topik",
+          "min_total": 3,
+          "source": "lang-course",
+          "quote": "New and transfer international students must have at least a Level 3 on the Korean Proficiency Test (TOPIK) for admission, and at least a Level 4 for graduation",
+          "note": {
+            "en": "This is from a page without a year; the site closes the 2027 guide to programs like ours, so ask whether level 3 still holds and whether the university's own Korean test is enough. To finish the bachelor's you need TOPIK 4. The scholarship page also names IELTS, but does not say that it can stand in for TOPIK.",
+            "uz": "Bu yili yozilmagan sahifadan olingan; 2027-yil yo'riqnomasini sayt biznikiga o'xshash dasturlarga yopib qo'ygan, shuning uchun 3-daraja hali ham amaldami va universitetning o'z koreys tili testi yetadimi, so'rang. Bakalavrni bitirish uchun TOPIK 4 kerak. Grantlar sahifasida IELTS ham bor, lekin u TOPIK o'rniga o'tishi aytilmagan.",
+            "ru": "Это со страницы, где год не указан; правила 2027 года сайт закрыл для программ вроде нашей, поэтому спросите, действует ли ещё уровень 3 и хватает ли собственного теста вуза по корейскому. Чтобы окончить бакалавриат, нужен TOPIK 4. На странице о стипендиях назван и IELTS, но не сказано, что он заменяет TOPIK."
+          }
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "said": false,
+          "source": "ug-money",
+          "note": {
+            "en": "The page still shows the prices of 2023. Ask the university for those of 2027.",
+            "uz": "Sahifada hali ham 2023-yil narxlari turibdi. 2027-yil narxlarini universitetdan so'rang.",
+            "ru": "На странице всё ещё цены 2023 года. Цены 2027 года спросите в вузе."
+          }
+        },
+        {
+          "kind": "application",
+          "said": false,
+          "source": "guide-page"
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "TOPIK 5: first semester without tuition",
+            "uz": "TOPIK 5: birinchi semestr kontraktsiz",
+            "ru": "TOPIK 5: первый семестр без платы за обучение"
+          },
+          "covers": "full",
+          "note": {
+            "en": "Only the first semester. Also for those who finish level 4 of this university's own Korean course and pass its own Korean test. The page gives no year for the scholarships; the prices above them are of 2023. If the head of the international institute recommends you, the sums may differ.",
+            "uz": "Faqat birinchi semestr. Shu universitetning koreys tili kursida 4-darajani tugatib, uning o'z koreys tili testidan o'tganlarga ham. Sahifada grantlar yili yozilmagan; ularning tepasidagi narxlar 2023-yilniki. Xalqaro institut rahbarining tavsiyasi bilan miqdor boshqacha bo'lishi mumkin.",
+            "ru": "Только первый семестр. Также для тех, кто окончил 4-й уровень курса корейского этого вуза и сдал его собственный тест по корейскому. Год для стипендий на странице не указан; цены над ними – за 2023 год. По рекомендации главы международного института суммы могут отличаться."
+          },
+          "quote": "TOPIK 5급 이상 / 경운대 한국어연수과정 4급 이상 수료(예정포함) 및 경운대 한국어능력시험 합격자 | 첫학기 수업료 100% [English: TOPIK level 5 or higher, or level 4 or higher of the Korean course of Kyungwoon finished (or about to be) and its own Korean test passed: 100% of the tuition of the first semester]",
+          "source": "ug-money"
+        },
+        {
+          "name": {
+            "en": "TOPIK 4: 70% off the first semester",
+            "uz": "TOPIK 4: birinchi semestrga 70% chegirma",
+            "ru": "TOPIK 4: скидка 70% на первый семестр"
+          },
+          "covers": "part",
+          "note": {
+            "en": "Only the first semester. The page gives no year for the scholarships; the prices above them are of 2023. If the head of the international institute recommends you, the sums may differ.",
+            "uz": "Faqat birinchi semestr. Sahifada grantlar yili yozilmagan; ularning tepasidagi narxlar 2023-yilniki. Xalqaro institut rahbarining tavsiyasi bilan miqdor boshqacha bo'lishi mumkin.",
+            "ru": "Только первый семестр. Год для стипендий на странице не указан; цены над ними – за 2023 год. По рекомендации главы международного института суммы могут отличаться."
+          },
+          "quote": "TOPIK 4급 이상 | 첫학기 수업료 70% [English: TOPIK level 4 or higher: 70% of the tuition of the first semester]",
+          "source": "ug-money"
+        },
+        {
+          "name": {
+            "en": "TOPIK 3 or IELTS 6.5: 50% off the first semester",
+            "uz": "TOPIK 3 yoki IELTS 6.5: birinchi semestrga 50% chegirma",
+            "ru": "TOPIK 3 или IELTS 6.5: скидка 50% на первый семестр"
+          },
+          "covers": "part",
+          "note": {
+            "en": "Only the first semester. Also for those who finished level 4 of this university's own Korean course. The page gives no year for the scholarships; the prices above them are of 2023. If the head of the international institute recommends you, the sums may differ.",
+            "uz": "Faqat birinchi semestr. Shu universitetning koreys tili kursida 4-darajani tugatganlarga ham. Sahifada grantlar yili yozilmagan; ularning tepasidagi narxlar 2023-yilniki. Xalqaro institut rahbarining tavsiyasi bilan miqdor boshqacha bo'lishi mumkin.",
+            "ru": "Только первый семестр. Также для окончивших 4-й уровень курса корейского этого вуза. Год для стипендий на странице не указан; цены над ними – за 2023 год. По рекомендации главы международного института суммы могут отличаться."
+          },
+          "quote": "TOPIK 3급 이상 / 경운대 한국어연수과정 4급 이상 수료자 / IELTS 6.5 이상 | 첫학기 수업료 50% [English: TOPIK level 3 or higher, or level 4 or higher of the Korean course of Kyungwoon finished, or IELTS 6.5 or higher: 50% of the tuition of the first semester]",
+          "source": "ug-money"
+        },
+        {
+          "name": {
+            "en": "IELTS 5.5: 20% off the first semester",
+            "uz": "IELTS 5.5: birinchi semestrga 20% chegirma",
+            "ru": "IELTS 5.5: скидка 20% на первый семестр"
+          },
+          "covers": "part",
+          "note": {
+            "en": "Only the first semester. Also for others, for example on the recommendation of an outside body. The page gives no year for the scholarships; the prices above them are of 2023. If the head of the international institute recommends you, the sums may differ.",
+            "uz": "Faqat birinchi semestr. Boshqalarga ham, masalan, tashqi tashkilot tavsiyasi bilan. Sahifada grantlar yili yozilmagan; ularning tepasidagi narxlar 2023-yilniki. Xalqaro institut rahbarining tavsiyasi bilan miqdor boshqacha bo'lishi mumkin.",
+            "ru": "Только первый семестр. Также для других, например по рекомендации внешней организации. Год для стипендий на странице не указан; цены над ними – за 2023 год. По рекомендации главы международного института суммы могут отличаться."
+          },
+          "quote": "IELTS 5.5 이상 / 기타(외부 추천등) | 첫학기 수업료 20% [English: IELTS 5.5 or higher, or others (recommended from outside and the like): 20% of the tuition of the first semester]",
+          "source": "ug-money"
+        },
+        {
+          "name": {
+            "en": "For good marks, every later semester: 30% to 100%",
+            "uz": "Yaxshi baholar uchun, keyingi har semestrda: 30–100%",
+            "ru": "За хорошие оценки, каждый следующий семестр: 30–100%"
+          },
+          "note": {
+            "en": "By the average of the semester before, out of 4.5, with at least 15 credits in it: 3.5 with TOPIK 5 brings 100%, 3.5 with TOPIK 4 brings 70%, 3.0 with TOPIK 3 brings 50%, 3.0 without TOPIK brings 30%. The English page asks for 3.5 in all four cases. The page gives no year for the scholarships; the prices above them are of 2023.",
+            "uz": "Oldingi semestrning o'rtachasi bo'yicha, 4,5 ballik tizimda, unda kamida 15 kredit bilan: TOPIK 5 bilan 3,5 – 100%, TOPIK 4 bilan 3,5 – 70%, TOPIK 3 bilan 3,0 – 50%, TOPIKsiz 3,0 – 30%. Inglizcha sahifada to'rt holatda ham 3,5 so'ralgan. Sahifada grantlar yili yozilmagan; ularning tepasidagi narxlar 2023-yilniki.",
+            "ru": "По среднему баллу прошлого семестра по шкале до 4,5 и не меньше 15 кредитов в нём: 3,5 с TOPIK 5 – 100%, 3,5 с TOPIK 4 – 70%, 3,0 с TOPIK 3 – 50%, 3,0 без TOPIK – 30%. Английская страница во всех четырёх случаях просит 3,5. Год для стипендий на странице не указан; цены над ними – за 2023 год."
+          },
+          "quote": "TOPIK 5급 소지한 자로 직전학기 평점 3.5 이상 유지시 매 학기 지급 | 수업료 100% … 직전학기 15학점 이상 이수한자 … TOPIK 4급 소지한 자로 직전학기 평점 3.5 이상 유지시 매 학기 지급 | 수업료 70% … TOPIK 3급 소지한 자로 직전학기 평점 3.0 이상 유지시 매 학기 지급 | 수업료 50% … 직전학기 평점 3.0 이상 유지시 매 학기 지급 | 수업료 30% [English: every semester, with the average of the semester before: TOPIK 5 and 3.5: 100%; TOPIK 4 and 3.5: 70%; TOPIK 3 and 3.0: 50%; 3.0: 30%; at least 15 credits in the semester before]",
+          "source": "ug-money"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "school_diploma",
+          "said": false,
+          "source": "guide-page",
+          "note": {
+            "en": "The page does not list the papers. It leads to the guide, a PDF that the site closes to programs like ours.",
+            "uz": "Sahifada hujjatlar ro'yxati yo'q. U dasturimizga yopiq yo'riqnomaga, PDF faylga olib boradi.",
+            "ru": "Списка документов на странице нет. Она ведёт к правилам, файлу PDF, который сайт закрыл для программ вроде нашей."
+          }
+        }
+      ]
+    },
+    {
+      "code": "language",
+      "level": "language",
+      "name": {
+        "en": "Korean language course",
+        "uz": "Koreys tili kursi",
+        "ru": "Курс корейского языка"
+      },
+      "teach": [
+        "ko"
+      ],
+      "fields": [
+        "languages"
+      ],
+      "note": {
+        "en": "Levels 1 to 6; a semester is 10 weeks with 200 hours, Monday to Friday, about 20 students in a class. A test at the start decides your level. The papers named here are for those who need the D-4 visa. They are not given back.",
+        "uz": "1–6-darajalar; bir semestr 10 hafta, 200 soat, dushanbadan jumagacha, guruhda taxminan 20 kishi. Darajangizni boshidagi test aniqlaydi. Bu yerdagi hujjatlar D-4 vizasi kerak bo'lganlar uchun. Ular qaytarilmaydi.",
+        "ru": "Уровни 1–6; семестр – 10 недель и 200 часов, с понедельника по пятницу, в группе около 20 человек. Уровень определяет тест в начале. Документы здесь указаны для тех, кому нужна виза D-4. Их не возвращают."
+      },
+      "source": "lang-course",
+      "quote": "is divided into <Beginner 1, 2>, <Intermediate 1, 2>, and <Advanced 1, 2> based on the results of the student's Korean proficiency test … A semester consists of 10 weeks, totaling 200 hours of lessons … Each class comprises around 20 students",
+      "intakes": [
+        {
+          "term": "2027-03",
+          "said": false,
+          "source": "lang-guide-page",
+          "note": {
+            "en": "The page names no days. It leads to the guide, a PDF that the site closes to programs like ours: ask intl@ikw.ac.kr.",
+            "uz": "Sahifada kunlar yo'q. U dasturimizga yopiq yo'riqnomaga, PDF faylga olib boradi: intl@ikw.ac.kr dan so'rang.",
+            "ru": "Дней на странице нет. Она ведёт к правилам, файлу PDF, который сайт закрыл для программ вроде нашей: спросите по адресу intl@ikw.ac.kr."
+          }
+        }
+      ],
+      "admission_requirements": [
+        {
+          "kind": "education",
+          "said": false,
+          "source": "lang-apply",
+          "note": {
+            "en": "The page asks for the certificate of your last school or university and does not say which one is enough.",
+            "uz": "Sahifada oxirgi tugatgan maktab yoki universitetingiz hujjati so'raladi, lekin qaysi biri yetishi yozilmagan.",
+            "ru": "Страница просит документ последней школы или вуза и не говорит, какого достаточно."
+          }
+        },
+        {
+          "kind": "foreign",
+          "parents": true,
+          "source": "lang-apply",
+          "quote": "This certificate must be issued by the official institution of the home country proving that both student and parents are foreigners"
+        },
+        {
+          "kind": "funds",
+          "amount": 10000,
+          "currency": "USD",
+          "source": "lang-apply",
+          "note": {
+            "en": "In a bank of your country, or as much in another currency; the money stays there until you are admitted. Whoever already lives in Korea shows more than 10 million won.",
+            "uz": "Mamlakatingizdagi bankda yoki shuncha boshqa valyutada; pul qabul qilinguningizcha hisobda turadi. Koreyada yashayotganlar 10 million vondan ko'p ko'rsatadi.",
+            "ru": "В банке вашей страны или столько же в другой валюте; деньги лежат там до зачисления. Кто уже живёт в Корее, показывает больше 10 миллионов вон."
+          },
+          "quote": "For non-residents: at least 10,000 USD or equivalent in their country's bank (must be kept deposited until admission) … For residents in Korea: a bank deposit certificate of more than 10 million KRW"
+        },
+        {
+          "kind": "other",
+          "source": "lang-apply",
+          "note": {
+            "en": "You are not moving over from another language institute, or you attended more than 80% of the lessons there.",
+            "uz": "Siz boshqa til kursidan ko'chib o'tmayapsiz yoki u yerdagi darslarning 80 foizidan ko'piga qatnashgansiz.",
+            "ru": "Вы не переходите с других языковых курсов, или вы посещали там больше 80% занятий."
+          },
+          "quote": "For students planning to transfer from another training institution … transfer is possible only if attendance is above 80%"
+        }
+      ],
+      "language_routes": [
+        {
+          "kind": "certificate",
+          "said": false,
+          "source": "lang-apply",
+          "note": {
+            "en": "No language certificate is on the list of papers, and the lowest level begins with the letters. The page does not say outright that none is needed: ask intl@ikw.ac.kr.",
+            "uz": "Hujjatlar ro'yxatida til sertifikati yo'q, eng quyi daraja esa harflardan boshlanadi. Sertifikat kerak emasligi ochiq yozilmagan: intl@ikw.ac.kr dan so'rang.",
+            "ru": "Языкового сертификата в списке документов нет, а самый низкий уровень начинается с букв. Прямо не сказано, что он не нужен: спросите по адресу intl@ikw.ac.kr."
+          }
+        }
+      ],
+      "tuition_fees": [
+        {
+          "kind": "tuition",
+          "amount_min": 1200000,
+          "currency": "KRW",
+          "per": "term",
+          "source": "lang-fees",
+          "note": {
+            "en": "For one semester of 10 weeks; the page gives no year. It all comes back if you withdraw before the lessons begin; 70% in the first weeks, later 50%, and nothing from the fifth week on.",
+            "uz": "10 haftalik bitta semestr uchun; yili sahifada yozilmagan. Darslar boshlanguncha voz kechsangiz, hammasi qaytadi; birinchi haftalarda 70%, keyinroq 50%, beshinchi haftadan esa qaytarilmaydi.",
+            "ru": "За один семестр в 10 недель; год на странице не указан. Если отказаться до начала занятий, вернут всё; в первые недели – 70%, потом 50%, а с пятой недели – ничего."
+          },
+          "quote": "1,200,000원 / 학기 (10주) … 개강 전 : 100% 환불 … (1주차 ~ 3주차): 수업료의 70% 환불 … (3주차 ~ 4주차): 수업료의 50% 환불 … (5주차 ~ ): 환불 불가 [English: KRW 1,200,000 a semester of 10 weeks; refund 100% before the start, 70% in weeks 1 to 3, 50% in weeks 3 to 4, none from week 5]"
+        },
+        {
+          "kind": "application",
+          "said": false,
+          "source": "lang-fees",
+          "note": {
+            "en": "The university's pages disagree: the Korean one says that applying is free, the English one names 70,000 won, not given back. Ask intl@ikw.ac.kr before you pay.",
+            "uz": "Universitet sahifalari bir-biriga to'g'ri kelmaydi: koreyschasida ariza bepul, inglizchasida 70 000 von va u qaytarilmaydi deyilgan. To'lashdan oldin intl@ikw.ac.kr dan so'rang.",
+            "ru": "Страницы вуза расходятся: на корейской подача бесплатна, на английской – 70 000 вон без возврата. Прежде чем платить, спросите по адресу intl@ikw.ac.kr."
+          }
+        }
+      ],
+      "scholarships": [
+        {
+          "name": {
+            "en": "For TOPIK 3 or higher: 30% off",
+            "uz": "TOPIK 3 va undan yuqori uchun: 30% chegirma",
+            "ru": "За TOPIK 3 и выше: скидка 30%"
+          },
+          "covers": "part",
+          "source": "lang-grants",
+          "note": {
+            "en": "Off the price of the course; the page gives no year.",
+            "uz": "Kurs narxidan; yili sahifada yozilmagan.",
+            "ru": "От цены курса; год на странице не указан."
+          },
+          "quote": "Acquire TOPIK Level 3 or higher | 30% tuition fee reduction"
+        },
+        {
+          "name": {
+            "en": "For the best of each level: 100,000 to 500,000 won",
+            "uz": "Har darajaning eng yaxshilariga: 100 000–500 000 von",
+            "ru": "Лучшим на каждом уровне: 100 000–500 000 вон"
+          },
+          "source": "lang-grants",
+          "note": {
+            "en": "Every semester: 500,000 won for the first place, 300,000 for the second, 100,000 for the third. The page gives no year.",
+            "uz": "Har semestrda: birinchi o'ringa 500 000 von, ikkinchisiga 300 000, uchinchisiga 100 000. Yili sahifada yozilmagan.",
+            "ru": "Каждый семестр: 500 000 вон за первое место, 300 000 за второе, 100 000 за третье. Год на странице не указан."
+          },
+          "quote": "Top performers for each level every semester … 1st Place: 500,000 KRW, 2nd Place: 300,000 KRW, 3rd Place: 100,000 KRW"
+        }
+      ],
+      "required_documents": [
+        {
+          "type": "application_form",
+          "quote": "Admission application and self-introduction (university format)",
+          "source": "lang-apply"
+        },
+        {
+          "type": "motivation",
+          "note": {
+            "en": "The self-introduction, on the university's form.",
+            "uz": "O'zingiz haqingizda xat, universitet shaklida.",
+            "ru": "Рассказ о себе на бланке вуза."
+          },
+          "quote": "Admission application and self-introduction (university format)",
+          "source": "lang-apply"
+        },
+        {
+          "type": "other",
+          "note": {
+            "en": "Pledge to take out insurance, on the university's form.",
+            "uz": "Sug'urta olish haqida va'da, universitet shaklida.",
+            "ru": "Обязательство оформить страховку, на бланке вуза."
+          },
+          "quote": "Pledge of insurance enrollment for international students (university format)",
+          "source": "lang-apply"
+        },
+        {
+          "type": "consent_form",
+          "note": {
+            "en": "Consent to the handing over and use of your personal data.",
+            "uz": "Shaxsiy ma'lumotlaringizni berish va ishlatishga rozilik.",
+            "ru": "Согласие на передачу и использование личных данных."
+          },
+          "quote": "Consent form for personal information provision and use (university format)",
+          "source": "lang-apply"
+        },
+        {
+          "type": "other",
+          "note": {
+            "en": "Admission pledge, on the university's form.",
+            "uz": "Qabul bo'yicha va'da xati, universitet shaklida.",
+            "ru": "Обязательство поступающего, на бланке вуза."
+          },
+          "quote": "Admission pledge (university format)",
+          "source": "lang-apply"
+        },
+        {
+          "type": "sponsor_letter",
+          "note": {
+            "en": "Guarantee for your money and your person, on the university's form, with a copy of the guarantor's identity card.",
+            "uz": "Moliyaviy va shaxsiy kafolat, universitet shaklida, kafilning shaxsiy guvohnomasi nusxasi bilan.",
+            "ru": "Финансовое и личное поручительство на бланке вуза, с копией удостоверения поручителя."
+          },
+          "quote": "Financial and identity guarantee (university format)▶Attached documents: 1.ID copy of financial guarantor",
+          "source": "lang-apply"
+        },
+        {
+          "type": "parents_income",
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "note": {
+            "en": "Of whoever guarantees for your money: a certificate of employment, or the registration of the business.",
+            "uz": "Moliyaviy kafilingizniki: ish joyidan ma'lumotnoma yoki biznes guvohnomasi.",
+            "ru": "Того, кто за вас финансово поручается: справка с работы или регистрация бизнеса."
+          },
+          "quote": "Employment certificate or business registration certificate of the financial guarantor … All documents, except those in Korean, English, or Chinese, must be translated and certified in Korean or English from the respective country",
+          "source": "lang-apply"
+        },
+        {
+          "type": "photo",
+          "note": {
+            "en": "Two colour photos, 3.5 x 4.5 cm, on a white background.",
+            "uz": "Ikkita rangli foto, 3,5 x 4,5 sm, oq fonda.",
+            "ru": "Две цветные фотографии 3,5 x 4,5 см на белом фоне."
+          },
+          "quote": "2 Photos (3.5 X 4.5cm, white background, color photo)",
+          "source": "lang-apply"
+        },
+        {
+          "type": "passport",
+          "quote": "Passport copy of the applicant",
+          "source": "lang-apply"
+        },
+        {
+          "type": "parents_passport",
+          "note": {
+            "en": "Copies of the identity cards of you and your parents; passports will do.",
+            "uz": "O'zingiz va ota-onangizning shaxsiy guvohnomalari nusxasi; pasport ham bo'ladi.",
+            "ru": "Копии удостоверений личности ваших и родителей; подойдут и паспорта."
+          },
+          "quote": "ID copy (applicant and parents) | A passport copy is acceptable",
+          "source": "lang-apply"
+        },
+        {
+          "type": "family_certificate",
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "note": {
+            "en": "This or the birth certificate, with a certified translation. If the parents are divorced, or one has died, the certificate of that as well, also translated.",
+            "uz": "Shu yoki tug'ilganlik guvohnomasi, tasdiqlangan tarjimasi bilan. Ota-ona ajrashgan yoki biri vafot etgan bo'lsa, buning guvohnomasi ham, tarjimasi bilan.",
+            "ru": "Эта справка или свидетельство о рождении, с заверенным переводом. Если родители в разводе или один из них умер – ещё и свидетельство об этом, тоже с переводом."
+          },
+          "quote": "Certified translation of family relationship certificate or birth certificate … If parents are divorced, a certified translation of the divorce certificate is required … If a parent has died, a certified translation of the death certificate is required … All documents, except those in Korean, English, or Chinese, must be translated and certified in Korean or English from the respective country",
+          "source": "lang-apply"
+        },
+        {
+          "type": "bank_statement",
+          "note": {
+            "en": "The original; if it is in another language than Korean, English or Chinese, with a certified translation.",
+            "uz": "Asl nusxasi; koreys, ingliz yoki xitoy tilida bo'lmasa, tasdiqlangan tarjimasi bilan.",
+            "ru": "Оригинал; если он не на корейском, английском или китайском – с заверенным переводом."
+          },
+          "quote": "Original bank balance certificate … All documents, except those in Korean, English, or Chinese, must be translated and certified in Korean or English from the respective country",
+          "source": "lang-apply",
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "original": "yes"
+        },
+        {
+          "type": "school_diploma",
+          "apostille": "yes",
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "note": {
+            "en": "A copy of the certificate of your last school or university, with the confirmation of it in the original. The Korean consulate can confirm it in place of the apostille.",
+            "uz": "Oxirgi tugatgan maktab yoki universitetingiz hujjati nusxasi, uning tasdig'i esa asl nusxada. Apostil o'rniga Koreya konsulligi tasdiqlashi ham mumkin.",
+            "ru": "Копия документа об окончании последней школы или вуза, а его подтверждение – в оригинале. Вместо апостиля подойдёт заверение консульства Кореи."
+          },
+          "quote": "Copies of final educational graduation certificate, transcript, and original educational certification ▶Submit an Apostille or verification from the Korean consulate in the respective country … All documents, except those in Korean, English, or Chinese, must be translated and certified in Korean or English from the respective country",
+          "source": "lang-apply"
+        },
+        {
+          "type": "school_transcript",
+          "apostille": "yes",
+          "translate": [
+            "ko",
+            "en"
+          ],
+          "note": {
+            "en": "Of your last school or university. The Korean consulate can confirm it in place of the apostille.",
+            "uz": "Oxirgi tugatgan maktab yoki universitetingizniki. Apostil o'rniga Koreya konsulligi tasdiqlashi ham mumkin.",
+            "ru": "Из последней школы или вуза. Вместо апостиля подойдёт заверение консульства Кореи."
+          },
+          "quote": "Copies of final educational graduation certificate, transcript, and original educational certification ▶Submit an Apostille or verification from the Korean consulate in the respective country … All documents, except those in Korean, English, or Chinese, must be translated and certified in Korean or English from the respective country",
+          "source": "lang-apply"
+        },
+        {
+          "type": "other",
+          "required": false,
+          "note": {
+            "en": "Proof of what you did since your last studies: only if more than 2 years have passed since you finished; a certificate of work or a study plan.",
+            "uz": "Oxirgi o'qishingizdan keyin nima qilganingizni ko'rsatuvchi hujjat: faqat tugatganingizga 2 yildan ko'p vaqt o'tgan bo'lsa; ish joyidan ma'lumotnoma yoki o'quv reja.",
+            "ru": "Подтверждение, чем вы занимались после последней учёбы: только если после выпуска прошло больше 2 лет; справка о работе или план учёбы."
+          },
+          "quote": "Activity certificate during a gap period (If more than 2 years since graduation, attach a career certificate or study plan)",
+          "source": "lang-apply"
+        },
+        {
+          "type": "other",
+          "required": false,
+          "note": {
+            "en": "Attendance certificate and marks of your last language institute: only if you are moving over from another one.",
+            "uz": "Oxirgi til kursingizdagi davomat ma'lumotnomasi va baholar: faqat boshqa kursdan ko'chib o'tayotgan bo'lsangiz.",
+            "ru": "Справка о посещаемости и оценки с последних языковых курсов: только если вы переходите с других курсов."
+          },
+          "quote": "For students planning to transfer from another training institution … Submit the most recent language institute attendance certificate and transcript",
+          "source": "lang-apply"
+        }
+      ]
+    }
+  ]
+}

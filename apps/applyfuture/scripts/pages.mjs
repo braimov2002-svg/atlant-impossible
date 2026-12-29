@@ -169,7 +169,8 @@ export class Reader {
     const { delay } = await this.may(url);
     await this.#turn(new URL(url).host, delay);
     const own = new URL(url).hostname.replace(/^www\./, '');
-    const context = await browser.newContext({ locale: 'en-US' });
+    // All of the page in one tall window and nothing that moves: some numbers stand at half of what they say until somebody scrolls to them.
+    const context = await browser.newContext({ locale: 'en-US', reducedMotion: 'reduce', viewport: { width: 1280, height: 12_000 } });
     try {
       const page = await context.newPage();
       await page.route('**/*', async (route) => {
@@ -181,7 +182,15 @@ export class Reader {
       const r = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: LIMIT });
       if (!r?.ok()) throw new Error(`the site answers ${r?.status()} to a browser`);
       await page.waitForLoadState('networkidle', { timeout: 12_000 }).catch(() => {});
-      return { url: page.url(), text: textOf(await page.content()) };
+      // Numbers may count up before the eye ("1 %" on the way to "10 %"): the page is read when it says the same twice, or not at all.
+      let was = textOf(await page.content());
+      for (let n = 0; ; n++) {
+        await page.waitForTimeout(500);
+        const now = textOf(await page.content());
+        if (now === was) return { url: page.url(), text: now };
+        if (n === 20) throw new Error('the page does not come to rest');
+        was = now;
+      }
     } finally {
       await context.close();
     }

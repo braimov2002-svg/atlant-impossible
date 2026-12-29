@@ -1,0 +1,2505 @@
+{
+ "slug": "kyungdong",
+ "name": "Kyungdong University",
+ "name_local": "경동대학교",
+ "country": "KR",
+ "city": "Goseong",
+ "kind": "private",
+ "type": "university",
+ "website": "https://global.kduniv.ac.kr/",
+ "aliases": [
+  "kyungdong",
+  "kyungdong university",
+  "kyungdong university global",
+  "kdu",
+  "kdu global",
+  "kyondon universiteti",
+  "kyongdong universiteti",
+  "кёндон",
+  "кёнгдон",
+  "университет кёндон",
+  "кёндон университети",
+  "경동대",
+  "경동대학교"
+ ],
+ "submit": "portal",
+ "about": {
+  "en": "A private university with campuses in Goseong, Wonju and Yangju. The Global Campus in Goseong teaches AI, computing, business and hospitality in English.",
+  "uz": "Goseong, Wonju va Yangjuda kampuslari bor xususiy universitet. Goseongdagi Global kampusda AI, dasturlash, biznes va mehmonxona ishi ingliz tilida o'qitiladi.",
+  "ru": "Частный вуз с кампусами в Косоне, Вонджу и Янджу. В Global Campus в Косоне на английском преподают ИИ, программирование, бизнес и гостиничное дело."
+ },
+ "sources": {
+  "register": {
+   "url": "https://www.korea.kr/common/download.do?fileId=198358744&tblKey=GMN",
+   "title": "교육국제화역량 인증대학 및 유학생 유치‧관리 실태조사 결과: list of certified universities, 12 February 2026 (PDF), p. 9",
+   "kind": "register",
+   "language": "ko",
+   "seen_at": "2026-12-24"
+  },
+  "general": {
+   "url": "https://www.kduniv.ac.kr/global/CMS/Contents/Contents.do?mCode=MN094",
+   "title": "General Guidelines | KDU Global (Kyungdong University)",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-29"
+  },
+  "process": {
+   "url": "https://www.kduniv.ac.kr/global/CMS/Contents/Contents.do?mCode=MN029",
+   "title": "Application Process | KDU Global (Kyungdong University)",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-29"
+  },
+  "documents": {
+   "url": "https://www.kduniv.ac.kr/global/CMS/Contents/Contents.do?mCode=MN030",
+   "title": "Required Documents | KDU Global (Kyungdong University)",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-29"
+  },
+  "scholarships": {
+   "url": "https://www.kduniv.ac.kr/global/CMS/Contents/Contents.do?mCode=MN095",
+   "title": "Scholarships and Financial Support | KDU Global (Kyungdong University)",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-29"
+  },
+  "fees": {
+   "url": "https://www.kduniv.ac.kr/global/CMS/Contents/Contents.do?mCode=MN170",
+   "title": "Fees and Cost of Living, 2027-2028 | KDU Global (Kyungdong University)",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-29"
+  },
+  "language-courses": {
+   "url": "https://www.kduniv.ac.kr/global/CMS/Contents/Contents.do?mCode=MN102",
+   "title": "Language Training Courses | KDU Global (Kyungdong University)",
+   "kind": "official",
+   "language": "en",
+   "seen_at": "2026-12-29"
+  }
+ },
+ "accreditations": [
+  {
+   "body": "Ministry of Education and Ministry of Justice of the Republic of Korea (IEQAS)",
+   "note": {
+    "en": "Certified by the two ministries to admit and look after international students in degree programmes. It is checked every year and can be withdrawn.",
+    "uz": "Ikki vazirlik xorijiy talabalarni diplom dasturlariga qabul qilish va ular bilan ishlash uchun sertifikat bergan. U har yili tekshiriladi va bekor qilinishi mumkin.",
+    "ru": "Сертифицирован двумя министерствами для приёма и сопровождения иностранных студентов на программах с дипломом. Проверяется ежегодно и может быть отозван."
+   },
+   "source": "register",
+   "quote": "인증대학 – 학위과정(181교) … 경동대학교"
+  },
+  {
+   "body": "Ministry of Education and Ministry of Justice of the Republic of Korea (IEQAS), Korean language course",
+   "note": {
+    "en": "Certified by the two ministries for its Korean language course as well. It is checked every year and can be withdrawn.",
+    "uz": "Ikki vazirlik koreys tili kursi uchun ham sertifikat bergan. U har yili tekshiriladi va bekor qilinishi mumkin.",
+    "ru": "Два министерства сертифицировали и курс корейского языка. Сертификат проверяется ежегодно и может быть отозван."
+   },
+   "source": "register",
+   "quote": "인증대학 - 어학연수과정(123교) … 경동대학교"
+  }
+ ],
+ "programs": [
+  {
+   "code": "bachelor-en",
+   "level": "bachelor",
+   "name": {
+    "en": "Bachelor's in English",
+    "uz": "Ingliz tilidagi bakalavr",
+    "ru": "Бакалавриат на английском"
+   },
+   "teach": [
+    "en"
+   ],
+   "fields": [
+    "it",
+    "business",
+    "hospitality"
+   ],
+   "majors": [
+    "Artificial Intelligence",
+    "International Business Administration",
+    "Hospitality and AI Innovation",
+    "Smart Computing",
+    "AI Integration and Digital Technology"
+   ],
+   "months": 48,
+   "method": "email",
+   "apply_url": "https://www.kduniv.ac.kr/global/CMS/Contents/Contents.do?mCode=MN094",
+   "note": {
+    "en": "You apply by e-mail to info@kduniv.ac.kr. The teaching is at the Global Campus in Goseong, by the sea in the north-east. If your English is too low, there is an English course here first.",
+    "uz": "Ariza info@kduniv.ac.kr ga elektron pochta orqali yuboriladi. O'qish Goseongdagi Global kampusda, shimoli-sharqda, dengiz bo'yida. Ingliz tilingiz yetmasa, avval shu yerdagi ingliz tili kursi bor.",
+    "ru": "Заявку отправляют по почте на info@kduniv.ac.kr. Учёба – в Global Campus в Косоне, на северо-востоке у моря. Если английского не хватает, здесь есть подготовительный курс английского."
+   },
+   "source": "general",
+   "quote": "Bachelor's Degree Courses … 100% English medium (Artificial Intelligence, International Business Administration, Hospitality and AI Innovation, Smart Computing, AI Integration and Digital Technology) … Period of Study: 4 years (8 semesters)",
+   "intakes": [
+    {
+     "term": "2027-03",
+     "said": false,
+     "source": "general",
+     "note": {
+      "en": "No days for March are on the pages we could read, which speak of a spring and a fall intake and name no months. Ask info@kduniv.ac.kr.",
+      "uz": "Biz o'qiy olgan sahifalarda mart uchun kunlar yo'q, ularda bahorgi va kuzgi qabul tilga olinadi, oylari aytilmagan. info@kduniv.ac.kr dan so'rang.",
+      "ru": "На страницах, которые мы смогли прочитать, дней для марта нет, там говорится о весеннем и осеннем наборе, но месяцы не названы. Спросите info@kduniv.ac.kr."
+     }
+    },
+    {
+     "term": "2027-09",
+     "said": false,
+     "source": "general",
+     "note": {
+      "en": "No days for September are on the pages we could read, which speak of a spring and a fall intake and name no months. Ask info@kduniv.ac.kr.",
+      "uz": "Biz o'qiy olgan sahifalarda sentabr uchun kunlar yo'q, ularda bahorgi va kuzgi qabul tilga olinadi, oylari aytilmagan. info@kduniv.ac.kr dan so'rang.",
+      "ru": "На страницах, которые мы смогли прочитать, дней для сентября нет, там говорится о весеннем и осеннем наборе, но месяцы не названы. Спросите info@kduniv.ac.kr."
+     }
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "note": {
+      "en": "Whether you may apply before you finish school is not said.",
+      "uz": "Maktabni tugatmasdan topshirish mumkinligi aytilmagan.",
+      "ru": "Можно ли подавать до окончания школы, не сказано."
+     },
+     "source": "general",
+     "quote": "Completion of high school or equivalent level of education."
+    },
+    {
+     "kind": "gap",
+     "max": 3,
+     "note": {
+      "en": "Counted from your last school, college or university.",
+      "uz": "Oxirgi maktab, kollej yoki universitetingizdan boshlab hisoblanadi.",
+      "ru": "Считают от последней школы, колледжа или вуза."
+     },
+     "source": "general",
+     "quote": "No longer than three years of gap after graduating from the most recent formal educational institution."
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "Your marks at your last school or university are excellent. The university asks for this and names no lowest average.",
+      "uz": "Oxirgi maktab yoki universitetdagi baholaringiz a'lo. Universitet shuni talab qiladi, eng past o'rtacha ball yozilmagan.",
+      "ru": "Ваши оценки в последней школе или вузе отличные. Вуз этого требует, минимальный средний балл не назван."
+     },
+     "source": "general",
+     "quote": "Minimum of IELTS 5.5 … Excellent academic performance record."
+    },
+    {
+     "kind": "other",
+     "mandatory": false,
+     "note": {
+      "en": "The lowest language score can differ by country. The page does not say what holds for Uzbekistan, or who needs no certificate at all: ask info@kduniv.ac.kr.",
+      "uz": "Eng past til bali davlatga qarab boshqacha bo'lishi mumkin. O'zbekiston uchun qaysi ball ekani va kimga sertifikat umuman kerak emasligi yozilmagan: info@kduniv.ac.kr dan so'rang.",
+      "ru": "Минимальный балл по языку может отличаться по странам. Какой действует для Узбекистана и кому сертификат не нужен вовсе, не сказано: спросите info@kduniv.ac.kr."
+     },
+     "source": "general",
+     "quote": "The minimum language proficiency requirements may vary for applicants depending on specific countries."
+    },
+    {
+     "kind": "funds",
+     "said": false,
+     "source": "documents",
+     "note": {
+      "en": "A bank certificate is asked for, but the page does not say how much money it has to show: ask info@kduniv.ac.kr.",
+      "uz": "Bank ma'lumotnomasi so'raladi, lekin unda qancha pul bo'lishi kerakligi yozilmagan: info@kduniv.ac.kr dan so'rang.",
+      "ru": "Банковскую справку требуют, но сколько денег в ней должно быть, не сказано: спросите info@kduniv.ac.kr."
+     }
+    },
+    {
+     "kind": "interview",
+     "form": "interview",
+     "note": {
+      "en": "A step for all applicants, online or in person. It comes after the check of your papers and before the offer.",
+      "uz": "Hamma uchun bosqich, onlayn yoki yuzma-yuz. Hujjatlar tekshirilgandan keyin, taklif xatidan oldin bo'ladi.",
+      "ru": "Этап для всех, онлайн или очно. Он идёт после проверки документов и до письма о зачислении."
+     },
+     "source": "process",
+     "quote": "Interview(Online/Offline)"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "ielts",
+     "min_total": 5.5,
+     "source": "general",
+     "quote": "Minimum of IELTS 5.5, TOEFL 530 (CBT 197, iBT 71, iBT New 3.5), CEFR B2, TEPS 601 (New TEPS 327) of English proficiency"
+    },
+    {
+     "kind": "certificate",
+     "test": "toefl",
+     "min_total": 71,
+     "note": {
+      "en": "Or 530 in the paper test, 197 in the old computer test.",
+      "uz": "Yoki qog'oz testida 530, eski kompyuter testida 197.",
+      "ru": "Или 530 в бумажном тесте, 197 в старом компьютерном."
+     },
+     "source": "general",
+     "quote": "Minimum of IELTS 5.5, TOEFL 530 (CBT 197, iBT 71, iBT New 3.5), CEFR B2, TEPS 601 (New TEPS 327) of English proficiency"
+    },
+    {
+     "kind": "certificate",
+     "test": "toefl6",
+     "min_total": 3.5,
+     "source": "general",
+     "quote": "Minimum of IELTS 5.5, TOEFL 530 (CBT 197, iBT 71, iBT New 3.5), CEFR B2, TEPS 601 (New TEPS 327) of English proficiency"
+    },
+    {
+     "kind": "certificate",
+     "test": "cefr_en",
+     "min_total": 4,
+     "note": {
+      "en": "For admission the page does not name whose certificates count. For the scholarship only those of Cambridge English do.",
+      "uz": "Qabul uchun kimning sertifikatlari hisoblanishi yozilmagan. Stipendiya uchun faqat Cambridge English sertifikati bo'ladi.",
+      "ru": "Чьи сертификаты годятся для поступления, не указано. Для стипендии – только Cambridge English."
+     },
+     "source": "general",
+     "quote": "Minimum of IELTS 5.5, TOEFL 530 (CBT 197, iBT 71, iBT New 3.5), CEFR B2, TEPS 601 (New TEPS 327) of English proficiency"
+    },
+    {
+     "kind": "certificate",
+     "test": "teps",
+     "min_total": 327,
+     "note": {
+      "en": "Or 601 in the old TEPS.",
+      "uz": "Yoki eski TEPSda 601.",
+      "ru": "Или 601 в старом TEPS."
+     },
+     "source": "general",
+     "quote": "Minimum of IELTS 5.5, TOEFL 530 (CBT 197, iBT 71, iBT New 3.5), CEFR B2, TEPS 601 (New TEPS 327) of English proficiency"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "amount_min": 4000,
+     "currency": "USD",
+     "per": "semester",
+     "year": 2027,
+     "note": {
+      "en": "Before any scholarship. The page writes $ and we read it as US dollars; prices can change.",
+      "uz": "Stipendiyasiz narx. Sahifada $ deb yozilgan, biz AQSH dollari deb o'qiymiz; narx o'zgarishi mumkin.",
+      "ru": "Без учёта стипендии. На странице стоит $, мы читаем это как доллары США; цены могут измениться."
+     },
+     "source": "fees",
+     "quote": "Tuition Fees for International Students for 2027-2028 … Undergraduate School of International Studies … Bachelor’s Degree Courses … $4,000* | Per semester (Six months) … The amount indicated is without scholarships."
+    },
+    {
+     "kind": "application",
+     "said": false,
+     "source": "fees",
+     "note": {
+      "en": "The pages do not mention a fee for the application; ask info@kduniv.ac.kr.",
+      "uz": "Ariza uchun to'lov haqida sahifalarda aytilmagan; info@kduniv.ac.kr dan so'rang.",
+      "ru": "О сборе за заявку на страницах не сказано; спросите info@kduniv.ac.kr."
+     }
+    },
+    {
+     "kind": "dormitory",
+     "amount_min": 1100,
+     "currency": "USD",
+     "per": "semester",
+     "note": {
+      "en": "A bed in a room for two at the Global Campus in Goseong. The meal plan below comes on top.",
+      "uz": "Goseongdagi Global kampusda ikki kishilik xonadagi joy. Ustiga quyidagi ovqat puli qo'shiladi.",
+      "ru": "Место в комнате на двоих в Global Campus в Косоне. Сверх этого – питание, см. ниже."
+     },
+     "source": "fees",
+     "quote": "On-campus student dormitory … (2 students/room) | $1,100* | Per semester"
+    },
+    {
+     "kind": "other",
+     "amount_min": 500,
+     "currency": "USD",
+     "per": "once",
+     "note": {
+      "en": "Lunch and dinner on weekdays for the first two months. A must for everybody who lives in the dormitory; after that you can renew it.",
+      "uz": "Birinchi ikki oy ish kunlari tushlik va kechki ovqat. Yotoqxonada yashaydigan hamma uchun majburiy; keyin uzaytirish mumkin.",
+      "ru": "Обед и ужин по будням за первые два месяца. Обязательно для всех, кто живёт в общежитии; потом можно продлить."
+     },
+     "source": "fees",
+     "quote": "On-campus Cafeteria Meal Subscription Plan (Monday to Friday, 2 meals/day – lunch and dinner) | $500* | For the first two months … (Mandatory for all dormitory residents.) … Renewable."
+    },
+    {
+     "kind": "insurance",
+     "amount_min": 355,
+     "currency": "USD",
+     "per": "semester",
+     "note": {
+      "en": "The university's estimate for the state insurance, which is a must.",
+      "uz": "Majburiy davlat sug'urtasi uchun universitetning taxminiy hisobi.",
+      "ru": "Оценка вуза для обязательной государственной страховки."
+     },
+     "source": "fees",
+     "quote": "Mandatory National Health Insurance Subscription | $355** | Per semester"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "For your English",
+      "uz": "Ingliz tili uchun",
+      "ru": "За английский"
+     },
+     "covers": "part",
+     "note": {
+      "en": "Off the tuition of the first semester only: IELTS 5.5–6.0 30%, 6.5 50%, 7.0 70%, 7.5 or higher 100%. TOEFL iBT, Cambridge and New TEPS have steps of their own.",
+      "uz": "Faqat birinchi semestr o'qish pulidan: IELTS 5.5–6.0 30%, 6.5 50%, 7.0 70%, 7.5 va yuqori 100%. TOEFL iBT, Cambridge va New TEPS uchun alohida pog'onalar bor.",
+      "ru": "Только с платы за первый семестр: IELTS 5.5–6.0 – 30%, 6.5 – 50%, 7.0 – 70%, 7.5 и выше – 100%. Для TOEFL iBT, Cambridge и New TEPS свои ступени."
+     },
+     "source": "scholarships",
+     "quote": "[Tier 1] IELTS 5.5~6.0: 30% scholarship … [Tier 2] IELTS 6.5: 50% scholarship … [Tier 3] IELTS 7.0: 70% scholarship … [Tier 4] IELTS 7.5 or higher: 100% scholarship … Applicable to the first semester of enrollment."
+    },
+    {
+     "name": {
+      "en": "English and TOPIK 3",
+      "uz": "Ingliz tili va TOPIK 3",
+      "ru": "Английский и TOPIK 3"
+     },
+     "covers": "part",
+     "note": {
+      "en": "The whole tuition of the first semester, if you have the English score asked for and a valid TOPIK 3 or higher as well.",
+      "uz": "So'ralgan ingliz tili bali va ustiga amaldagi TOPIK 3 yoki yuqori bo'lsa, birinchi semestr o'qish pulining hammasi.",
+      "ru": "Вся плата за первый семестр, если есть нужный балл по английскому и ещё действующий TOPIK 3 или выше."
+     },
+     "source": "scholarships",
+     "quote": "The applicants who meet the minimum English proficiency requirement for English-medium courses are granted 100% scholarship at admission if they hold valid TOPIK Level 3 or higher in Korean. … Applicable to the first semester of enrollment."
+    },
+    {
+     "name": {
+      "en": "By earlier marks",
+      "uz": "Oldingi baholar bo'yicha",
+      "ru": "По прежним оценкам"
+     },
+     "covers": "part",
+     "note": {
+      "en": "Only for those who are freed from the English certificate, and for the first semester: average 80% 30% off, 85% 50%, 90% 70%, 95% 100%. It does not add up with the one for English.",
+      "uz": "Faqat ingliz tili sertifikatidan ozod qilinganlar uchun va birinchi semestrga: o'rtacha 80% bo'lsa 30%, 85% – 50%, 90% – 70%, 95% – 100% chegirma. Ingliz tili stipendiyasi bilan qo'shilmaydi.",
+      "ru": "Только для освобождённых от сертификата по английскому и на первый семестр: средний балл 80% – скидка 30%, 85% – 50%, 90% – 70%, 95% – 100%. Со стипендией за английский не складывается."
+     },
+     "source": "scholarships",
+     "quote": "[Tier 1] Average grade of 80%: 30% scholarship. … [Tier 2] Average grade of 85%: 50% scholarship. … [Tier 3] Average grade of 90%: 70% scholarship. … [Tier 4] Average grade of 95%: 100% scholarship. … Where English proficiency requirements are exempted, the scholarships are granted according to Category II"
+    },
+    {
+     "name": {
+      "en": "For good marks here",
+      "uz": "Bu yerdagi yaxshi baholar uchun",
+      "ru": "За хорошие оценки здесь"
+     },
+     "covers": "part",
+     "note": {
+      "en": "From the second semester on, by your average of the semester before: 75% 30% off, 80% 50%, 90% 70%, 95% or higher 100%.",
+      "uz": "Ikkinchi semestrdan boshlab, oldingi semestr o'rtachasiga qarab: 75% bo'lsa 30%, 80% – 50%, 90% – 70%, 95% va yuqori – 100% chegirma.",
+      "ru": "Со второго семестра, по среднему баллу за предыдущий: 75% – скидка 30%, 80% – 50%, 90% – 70%, 95% и выше – 100%."
+     },
+     "source": "scholarships",
+     "quote": "Average grade of 75%: 30% scholarship. … Average grade of 80%: 50% scholarship. … Average grade of 90%: 70% scholarship. … Average grade of 95% or above: 100% scholarship. … Scholarships are renewed every semester"
+    },
+    {
+     "name": {
+      "en": "Global Citizen",
+      "uz": "Global Citizen",
+      "ru": "Global Citizen"
+     },
+     "covers": "part",
+     "note": {
+      "en": "30% off the tuition for students already here, on a recommendation of the dean and with almost no missed classes.",
+      "uz": "Shu yerda o'qiyotganlarga, dekan tavsiyasi bilan va deyarli dars qoldirmasa, o'qish pulidan 30% chegirma.",
+      "ru": "Скидка 30% с платы за обучение тем, кто уже учится здесь, по рекомендации декана и почти без пропусков."
+     },
+     "source": "scholarships",
+     "quote": "KDU Global Citizen Scholarship … Range: 30% of tuition fee. … Not more than three hours of unexcused absence in each subject enrolled."
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "note": {
+      "en": "Goes with the first e-mail, all papers in one PDF file.",
+      "uz": "Birinchi xat bilan yuboriladi, hamma hujjat bitta PDF faylda.",
+      "ru": "Отправляют с первым письмом, все документы в одном PDF."
+     },
+     "source": "documents",
+     "quote": "1 | Application Form | ○ | ○ | ○ | ○ | ○ | Download … Undergraduate Degree Course: Items (1), (2), (5), (6)"
+    },
+    {
+     "type": "school_diploma",
+     "translate": [
+      "en"
+     ],
+     "note": {
+      "en": "Goes with the first e-mail, all papers in one PDF file. With an official translation into English.",
+      "uz": "Birinchi xat bilan yuboriladi, hamma hujjat bitta PDF faylda. Ingliz tiliga rasmiy tarjimasi bilan.",
+      "ru": "Отправляют с первым письмом, все документы в одном PDF. С официальным переводом на английский."
+     },
+     "source": "documents",
+     "quote": "2 | High School (Secondary Education) Diploma and Transcripts | ○ | | | | ○ | … Undergraduate Degree Course: Items (1), (2), (5), (6) … All documents must be officially translated into English if originally issued in another language."
+    },
+    {
+     "type": "school_transcript",
+     "translate": [
+      "en"
+     ],
+     "note": {
+      "en": "Goes with the first e-mail, all papers in one PDF file. With an official translation into English.",
+      "uz": "Birinchi xat bilan yuboriladi, hamma hujjat bitta PDF faylda. Ingliz tiliga rasmiy tarjimasi bilan.",
+      "ru": "Отправляют с первым письмом, все документы в одном PDF. С официальным переводом на английский."
+     },
+     "source": "documents",
+     "quote": "2 | High School (Secondary Education) Diploma and Transcripts | ○ | | | | ○ | … Undergraduate Degree Course: Items (1), (2), (5), (6) … All documents must be officially translated into English if originally issued in another language."
+    },
+    {
+     "type": "language_cert",
+     "note": {
+      "en": "Goes with the first e-mail, all papers in one PDF file.",
+      "uz": "Birinchi xat bilan yuboriladi, hamma hujjat bitta PDF faylda.",
+      "ru": "Отправляют с первым письмом, все документы в одном PDF."
+     },
+     "source": "documents",
+     "quote": "5 | Certificate of Language Proficiency | ○ | ○ | ○ | ○ | | … Undergraduate Degree Course: Items (1), (2), (5), (6)"
+    },
+    {
+     "type": "passport",
+     "note": {
+      "en": "Goes with the first e-mail, all papers in one PDF file.",
+      "uz": "Birinchi xat bilan yuboriladi, hamma hujjat bitta PDF faylda.",
+      "ru": "Отправляют с первым письмом, все документы в одном PDF."
+     },
+     "source": "documents",
+     "quote": "6 | Passport Copy | ○ | ○ | ○ | ○ | ○ | … Undergraduate Degree Course: Items (1), (2), (5), (6)"
+    },
+    {
+     "type": "photo",
+     "note": {
+      "en": "Not part of the first e-mail; needed before the final admission.",
+      "uz": "Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "7 | Passport Size Photo (3.5 x 4.5 cm) | ○ | ○ | ○ | ○ | ○ |"
+    },
+    {
+     "type": "bank_statement",
+     "note": {
+      "en": "Not part of the first e-mail; needed before the final admission.",
+      "uz": "Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "8 | Certificate of Financial Capability / Bank Balance Statement | ○ | ○ | ○ | ○ | ○ |"
+    },
+    {
+     "type": "medical",
+     "note": {
+      "en": "Not part of the first e-mail; needed before the final admission.",
+      "uz": "Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "9 | Medical Check-up Report | ○ | ○ | ○ | ○ | ○ |"
+    },
+    {
+     "type": "consent_form",
+     "note": {
+      "en": "Not part of the first e-mail; needed before the final admission.",
+      "uz": "Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "15 | Consent Form for Verification of Educational Background | ○ | ○ | ○ | ○ | ○ | Download"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "Student Code of Conduct, signed. Not part of the first e-mail; needed before the final admission.",
+      "uz": "Talaba odob-axloq qoidalari, imzolangan. Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "Правила поведения студента, подписанные. В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "10 | Student Code of Conduct | ○ | ○ | ○ | ○ | ○ | Download"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "Consent to the use of your personal data, on the university's form. Not part of the first e-mail; needed before the final admission.",
+      "uz": "Shaxsiy ma'lumotlardan foydalanishga rozilik, universitet shaklida. Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "Согласие на использование личных данных, на бланке вуза. В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "16 | Agreement Form for Collection and Use of Personal Information | ○ | ○ | ○ | ○ | ○ | Download"
+    }
+   ]
+  },
+  {
+   "code": "master-en",
+   "level": "master",
+   "name": {
+    "en": "Master's in English",
+    "uz": "Ingliz tilidagi magistratura",
+    "ru": "Магистратура на английском"
+   },
+   "teach": [
+    "en"
+   ],
+   "fields": [
+    "it",
+    "business",
+    "hospitality"
+   ],
+   "majors": [
+    "Artificial Intelligence and Data Science",
+    "International Business Administration",
+    "International Hospitality and Tourism Management"
+   ],
+   "method": "email",
+   "apply_url": "https://www.kduniv.ac.kr/global/CMS/Contents/Contents.do?mCode=MN094",
+   "note": {
+    "en": "You apply by e-mail to info@kduniv.ac.kr. The teaching is at the Global Campus in Goseong, by the sea in the north-east. There are two schools with the same conditions and price. The Graduate School of Business and Technology Convergence has all three subjects, two years with research or two and a half with coursework. The K-Global Graduate School is two years, research only; whether it has hospitality too, the pages contradict each other.",
+    "uz": "Ariza info@kduniv.ac.kr ga elektron pochta orqali yuboriladi. O'qish Goseongdagi Global kampusda, shimoli-sharqda, dengiz bo'yida. Shartlari va narxi bir xil ikki maktab bor. Graduate School of Business and Technology Convergence'da uchala yo'nalish bor, tadqiqot bilan ikki yil yoki darslar bilan ikki yarim yil. K-Global Graduate School ikki yil, faqat tadqiqot; unda mehmonxona yo'nalishi borligi haqida sahifalar bir-biriga zid.",
+    "ru": "Заявку отправляют по почте на info@kduniv.ac.kr. Учёба – в Global Campus в Косоне, на северо-востоке у моря. Есть две школы с одинаковыми условиями и ценой. В Graduate School of Business and Technology Convergence все три направления, два года с исследованием или два с половиной с курсами. K-Global Graduate School – два года, только исследование; есть ли там гостиничное дело, страницы противоречат друг другу."
+   },
+   "source": "general",
+   "quote": "Master’s Degree Courses … 100% English medium (Artificial Intelligence and Data Science, International Business Administration, International Hospitality and Tourism Management)",
+   "intakes": [
+    {
+     "term": "2027-03",
+     "said": false,
+     "source": "general",
+     "note": {
+      "en": "No days for March are on the pages we could read, which speak of a spring and a fall intake and name no months. Ask info@kduniv.ac.kr.",
+      "uz": "Biz o'qiy olgan sahifalarda mart uchun kunlar yo'q, ularda bahorgi va kuzgi qabul tilga olinadi, oylari aytilmagan. info@kduniv.ac.kr dan so'rang.",
+      "ru": "На страницах, которые мы смогли прочитать, дней для марта нет, там говорится о весеннем и осеннем наборе, но месяцы не названы. Спросите info@kduniv.ac.kr."
+     }
+    },
+    {
+     "term": "2027-09",
+     "said": false,
+     "source": "general",
+     "note": {
+      "en": "No days for September are on the pages we could read, which speak of a spring and a fall intake and name no months. Ask info@kduniv.ac.kr.",
+      "uz": "Biz o'qiy olgan sahifalarda sentabr uchun kunlar yo'q, ularda bahorgi va kuzgi qabul tilga olinadi, oylari aytilmagan. info@kduniv.ac.kr dan so'rang.",
+      "ru": "На страницах, которые мы смогли прочитать, дней для сентября нет, там говорится о весеннем и осеннем наборе, но месяцы не названы. Спросите info@kduniv.ac.kr."
+     }
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "bachelor",
+     "note": {
+      "en": "No subject is named. Whether you may apply before you have the degree is not said.",
+      "uz": "Yo'nalish ko'rsatilmagan. Diplom olmasdan topshirish mumkinligi aytilmagan.",
+      "ru": "Специальность не указана. Можно ли подавать до получения диплома, не сказано."
+     },
+     "source": "general",
+     "quote": "Completion of undergraduate or equivalent level of education."
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "Your marks at your last school or university are excellent. The university asks for this and names no lowest average.",
+      "uz": "Oxirgi maktab yoki universitetdagi baholaringiz a'lo. Universitet shuni talab qiladi, eng past o'rtacha ball yozilmagan.",
+      "ru": "Ваши оценки в последней школе или вузе отличные. Вуз этого требует, минимальный средний балл не назван."
+     },
+     "source": "general",
+     "quote": "Minimum of IELTS 5.5 … Excellent academic performance record."
+    },
+    {
+     "kind": "other",
+     "mandatory": false,
+     "note": {
+      "en": "The lowest language score can differ by country. The page does not say what holds for Uzbekistan, or who needs no certificate at all: ask info@kduniv.ac.kr.",
+      "uz": "Eng past til bali davlatga qarab boshqacha bo'lishi mumkin. O'zbekiston uchun qaysi ball ekani va kimga sertifikat umuman kerak emasligi yozilmagan: info@kduniv.ac.kr dan so'rang.",
+      "ru": "Минимальный балл по языку может отличаться по странам. Какой действует для Узбекистана и кому сертификат не нужен вовсе, не сказано: спросите info@kduniv.ac.kr."
+     },
+     "source": "general",
+     "quote": "The minimum language proficiency requirements may vary for applicants depending on specific countries."
+    },
+    {
+     "kind": "funds",
+     "said": false,
+     "source": "documents",
+     "note": {
+      "en": "A bank certificate is asked for, but the page does not say how much money it has to show: ask info@kduniv.ac.kr.",
+      "uz": "Bank ma'lumotnomasi so'raladi, lekin unda qancha pul bo'lishi kerakligi yozilmagan: info@kduniv.ac.kr dan so'rang.",
+      "ru": "Банковскую справку требуют, но сколько денег в ней должно быть, не сказано: спросите info@kduniv.ac.kr."
+     }
+    },
+    {
+     "kind": "interview",
+     "form": "interview",
+     "note": {
+      "en": "A step for all applicants, online or in person. It comes after the check of your papers and before the offer.",
+      "uz": "Hamma uchun bosqich, onlayn yoki yuzma-yuz. Hujjatlar tekshirilgandan keyin, taklif xatidan oldin bo'ladi.",
+      "ru": "Этап для всех, онлайн или очно. Он идёт после проверки документов и до письма о зачислении."
+     },
+     "source": "process",
+     "quote": "Interview(Online/Offline)"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "ielts",
+     "min_total": 5.5,
+     "source": "general",
+     "quote": "Minimum of IELTS 5.5, TOEFL 530 (CBT 197, iBT 71, iBT New 3.5), CEFR B2, TEPS 601 (New TEPS 327) of English proficiency"
+    },
+    {
+     "kind": "certificate",
+     "test": "toefl",
+     "min_total": 71,
+     "note": {
+      "en": "Or 530 in the paper test, 197 in the old computer test.",
+      "uz": "Yoki qog'oz testida 530, eski kompyuter testida 197.",
+      "ru": "Или 530 в бумажном тесте, 197 в старом компьютерном."
+     },
+     "source": "general",
+     "quote": "Minimum of IELTS 5.5, TOEFL 530 (CBT 197, iBT 71, iBT New 3.5), CEFR B2, TEPS 601 (New TEPS 327) of English proficiency"
+    },
+    {
+     "kind": "certificate",
+     "test": "toefl6",
+     "min_total": 3.5,
+     "source": "general",
+     "quote": "Minimum of IELTS 5.5, TOEFL 530 (CBT 197, iBT 71, iBT New 3.5), CEFR B2, TEPS 601 (New TEPS 327) of English proficiency"
+    },
+    {
+     "kind": "certificate",
+     "test": "cefr_en",
+     "min_total": 4,
+     "note": {
+      "en": "For admission the page does not name whose certificates count. For the scholarship only those of Cambridge English do.",
+      "uz": "Qabul uchun kimning sertifikatlari hisoblanishi yozilmagan. Stipendiya uchun faqat Cambridge English sertifikati bo'ladi.",
+      "ru": "Чьи сертификаты годятся для поступления, не указано. Для стипендии – только Cambridge English."
+     },
+     "source": "general",
+     "quote": "Minimum of IELTS 5.5, TOEFL 530 (CBT 197, iBT 71, iBT New 3.5), CEFR B2, TEPS 601 (New TEPS 327) of English proficiency"
+    },
+    {
+     "kind": "certificate",
+     "test": "teps",
+     "min_total": 327,
+     "note": {
+      "en": "Or 601 in the old TEPS.",
+      "uz": "Yoki eski TEPSda 601.",
+      "ru": "Или 601 в старом TEPS."
+     },
+     "source": "general",
+     "quote": "Minimum of IELTS 5.5, TOEFL 530 (CBT 197, iBT 71, iBT New 3.5), CEFR B2, TEPS 601 (New TEPS 327) of English proficiency"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "amount_min": 5000,
+     "currency": "USD",
+     "per": "semester",
+     "year": 2027,
+     "note": {
+      "en": "Before any scholarship. The page writes $ and we read it as US dollars; prices can change.",
+      "uz": "Stipendiyasiz narx. Sahifada $ deb yozilgan, biz AQSH dollari deb o'qiymiz; narx o'zgarishi mumkin.",
+      "ru": "Без учёта стипендии. На странице стоит $, мы читаем это как доллары США; цены могут измениться."
+     },
+     "source": "fees",
+     "quote": "Tuition Fees for International Students for 2027-2028 … Master’s Degree Courses … $5,000* | Per semester (Six months) … The amount indicated is without scholarships."
+    },
+    {
+     "kind": "application",
+     "said": false,
+     "source": "fees",
+     "note": {
+      "en": "The pages do not mention a fee for the application; ask info@kduniv.ac.kr.",
+      "uz": "Ariza uchun to'lov haqida sahifalarda aytilmagan; info@kduniv.ac.kr dan so'rang.",
+      "ru": "О сборе за заявку на страницах не сказано; спросите info@kduniv.ac.kr."
+     }
+    },
+    {
+     "kind": "dormitory",
+     "amount_min": 1100,
+     "currency": "USD",
+     "per": "semester",
+     "note": {
+      "en": "A bed in a room for two at the Global Campus in Goseong. The meal plan below comes on top.",
+      "uz": "Goseongdagi Global kampusda ikki kishilik xonadagi joy. Ustiga quyidagi ovqat puli qo'shiladi.",
+      "ru": "Место в комнате на двоих в Global Campus в Косоне. Сверх этого – питание, см. ниже."
+     },
+     "source": "fees",
+     "quote": "On-campus student dormitory … (2 students/room) | $1,100* | Per semester"
+    },
+    {
+     "kind": "other",
+     "amount_min": 500,
+     "currency": "USD",
+     "per": "once",
+     "note": {
+      "en": "Lunch and dinner on weekdays for the first two months. A must for everybody who lives in the dormitory; after that you can renew it.",
+      "uz": "Birinchi ikki oy ish kunlari tushlik va kechki ovqat. Yotoqxonada yashaydigan hamma uchun majburiy; keyin uzaytirish mumkin.",
+      "ru": "Обед и ужин по будням за первые два месяца. Обязательно для всех, кто живёт в общежитии; потом можно продлить."
+     },
+     "source": "fees",
+     "quote": "On-campus Cafeteria Meal Subscription Plan (Monday to Friday, 2 meals/day – lunch and dinner) | $500* | For the first two months … (Mandatory for all dormitory residents.) … Renewable."
+    },
+    {
+     "kind": "insurance",
+     "amount_min": 355,
+     "currency": "USD",
+     "per": "semester",
+     "note": {
+      "en": "The university's estimate for the state insurance, which is a must.",
+      "uz": "Majburiy davlat sug'urtasi uchun universitetning taxminiy hisobi.",
+      "ru": "Оценка вуза для обязательной государственной страховки."
+     },
+     "source": "fees",
+     "quote": "Mandatory National Health Insurance Subscription | $355** | Per semester"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "For your English",
+      "uz": "Ingliz tili uchun",
+      "ru": "За английский"
+     },
+     "covers": "part",
+     "note": {
+      "en": "Off the tuition of the first semester only: IELTS 5.5–6.0 30%, 6.5 50%, 7.0 70%, 7.5 or higher 100%. TOEFL iBT, Cambridge and New TEPS have steps of their own.",
+      "uz": "Faqat birinchi semestr o'qish pulidan: IELTS 5.5–6.0 30%, 6.5 50%, 7.0 70%, 7.5 va yuqori 100%. TOEFL iBT, Cambridge va New TEPS uchun alohida pog'onalar bor.",
+      "ru": "Только с платы за первый семестр: IELTS 5.5–6.0 – 30%, 6.5 – 50%, 7.0 – 70%, 7.5 и выше – 100%. Для TOEFL iBT, Cambridge и New TEPS свои ступени."
+     },
+     "source": "scholarships",
+     "quote": "[Tier 1] IELTS 5.5~6.0: 30% scholarship … [Tier 2] IELTS 6.5: 50% scholarship … [Tier 3] IELTS 7.0: 70% scholarship … [Tier 4] IELTS 7.5 or higher: 100% scholarship … Applicable to the first semester of enrollment."
+    },
+    {
+     "name": {
+      "en": "English and TOPIK 3",
+      "uz": "Ingliz tili va TOPIK 3",
+      "ru": "Английский и TOPIK 3"
+     },
+     "covers": "part",
+     "note": {
+      "en": "The whole tuition of the first semester, if you have the English score asked for and a valid TOPIK 3 or higher as well.",
+      "uz": "So'ralgan ingliz tili bali va ustiga amaldagi TOPIK 3 yoki yuqori bo'lsa, birinchi semestr o'qish pulining hammasi.",
+      "ru": "Вся плата за первый семестр, если есть нужный балл по английскому и ещё действующий TOPIK 3 или выше."
+     },
+     "source": "scholarships",
+     "quote": "The applicants who meet the minimum English proficiency requirement for English-medium courses are granted 100% scholarship at admission if they hold valid TOPIK Level 3 or higher in Korean. … Applicable to the first semester of enrollment."
+    },
+    {
+     "name": {
+      "en": "By earlier marks",
+      "uz": "Oldingi baholar bo'yicha",
+      "ru": "По прежним оценкам"
+     },
+     "covers": "part",
+     "note": {
+      "en": "Only for those who are freed from the English certificate, and for the first semester: average 80% 30% off, 85% 50%, 90% 70%, 95% 100%. It does not add up with the one for English.",
+      "uz": "Faqat ingliz tili sertifikatidan ozod qilinganlar uchun va birinchi semestrga: o'rtacha 80% bo'lsa 30%, 85% – 50%, 90% – 70%, 95% – 100% chegirma. Ingliz tili stipendiyasi bilan qo'shilmaydi.",
+      "ru": "Только для освобождённых от сертификата по английскому и на первый семестр: средний балл 80% – скидка 30%, 85% – 50%, 90% – 70%, 95% – 100%. Со стипендией за английский не складывается."
+     },
+     "source": "scholarships",
+     "quote": "[Tier 1] Average grade of 80%: 30% scholarship. … [Tier 2] Average grade of 85%: 50% scholarship. … [Tier 3] Average grade of 90%: 70% scholarship. … [Tier 4] Average grade of 95%: 100% scholarship. … Where English proficiency requirements are exempted, the scholarships are granted according to Category II"
+    },
+    {
+     "name": {
+      "en": "For good marks here",
+      "uz": "Bu yerdagi yaxshi baholar uchun",
+      "ru": "За хорошие оценки здесь"
+     },
+     "covers": "part",
+     "note": {
+      "en": "From the second semester on, by your average of the semester before: 80% 50% off, 90% or higher 70%.",
+      "uz": "Ikkinchi semestrdan boshlab, oldingi semestr o'rtachasiga qarab: 80% bo'lsa 50%, 90% va yuqori – 70% chegirma.",
+      "ru": "Со второго семестра, по среднему баллу за предыдущий: 80% – скидка 50%, 90% и выше – 70%."
+     },
+     "source": "scholarships",
+     "quote": "Graduate courses: … Average grade of 80%: 50% scholarship. … Average grade of 90% or above: 70% scholarship. … Scholarships are renewed every semester"
+    },
+    {
+     "name": {
+      "en": "Teaching assistant",
+      "uz": "O'qituvchi yordamchisi",
+      "ru": "Ассистент преподавателя"
+     },
+     "note": {
+      "en": "A monthly allowance for a few, after the first semester, with A0 or better in every course and a recommendation of the dean. You apply in the last week of January or July. The sum is not named.",
+      "uz": "Birinchi semestrdan keyin, har bir fandan A0 yoki yuqori va dekan tavsiyasi bilan, oz sonli talabaga oylik to'lov. Ariza yanvar yoki iyulning oxirgi haftasida beriladi. Summasi yozilmagan.",
+      "ru": "Ежемесячная выплата немногим, после первого семестра, при A0 и выше по каждому предмету и с рекомендацией декана. Заявку подают в последнюю неделю января или июля. Сумма не названа."
+     },
+     "source": "scholarships",
+     "quote": "granted Teaching Assistant (TA) Scholarships. … Form: Monthly allowance. … Completed at least one semester in a graduate course at KDU Global. … Obtained A0 or above in each course … Limited number of TA scholarships are granted on a merit basis. … Scholarship applications are accepted in the last week of January (for Spring semester) and in the last week of July (for Fall semester)."
+    },
+    {
+     "name": {
+      "en": "Global Citizen",
+      "uz": "Global Citizen",
+      "ru": "Global Citizen"
+     },
+     "covers": "part",
+     "note": {
+      "en": "30% off the tuition for students already here, on a recommendation of the dean and with almost no missed classes.",
+      "uz": "Shu yerda o'qiyotganlarga, dekan tavsiyasi bilan va deyarli dars qoldirmasa, o'qish pulidan 30% chegirma.",
+      "ru": "Скидка 30% с платы за обучение тем, кто уже учится здесь, по рекомендации декана и почти без пропусков."
+     },
+     "source": "scholarships",
+     "quote": "KDU Global Citizen Scholarship … Range: 30% of tuition fee. … Not more than three hours of unexcused absence in each subject enrolled."
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "note": {
+      "en": "Goes with the first e-mail, all papers in one PDF file.",
+      "uz": "Birinchi xat bilan yuboriladi, hamma hujjat bitta PDF faylda.",
+      "ru": "Отправляют с первым письмом, все документы в одном PDF."
+     },
+     "source": "documents",
+     "quote": "1 | Application Form | ○ | ○ | ○ | ○ | ○ | Download … Master’s / Integrated Doctoral Degree Course: Items (1), (3), (5), (6)"
+    },
+    {
+     "type": "uni_diploma",
+     "translate": [
+      "en"
+     ],
+     "note": {
+      "en": "Of your bachelor's. Goes with the first e-mail, all papers in one PDF file. With an official translation into English.",
+      "uz": "Bakalavriatniki. Birinchi xat bilan yuboriladi, hamma hujjat bitta PDF faylda. Ingliz tiliga rasmiy tarjimasi bilan.",
+      "ru": "Бакалавриата. Отправляют с первым письмом, все документы в одном PDF. С официальным переводом на английский."
+     },
+     "source": "documents",
+     "quote": "3 | Undergraduate Degree Diploma and Transcripts | | ○ | | ○ | | … Master’s / Integrated Doctoral Degree Course: Items (1), (3), (5), (6) … All documents must be officially translated into English if originally issued in another language."
+    },
+    {
+     "type": "uni_transcript",
+     "translate": [
+      "en"
+     ],
+     "note": {
+      "en": "Of your bachelor's. Goes with the first e-mail, all papers in one PDF file. With an official translation into English.",
+      "uz": "Bakalavriatniki. Birinchi xat bilan yuboriladi, hamma hujjat bitta PDF faylda. Ingliz tiliga rasmiy tarjimasi bilan.",
+      "ru": "Бакалавриата. Отправляют с первым письмом, все документы в одном PDF. С официальным переводом на английский."
+     },
+     "source": "documents",
+     "quote": "3 | Undergraduate Degree Diploma and Transcripts | | ○ | | ○ | | … Master’s / Integrated Doctoral Degree Course: Items (1), (3), (5), (6) … All documents must be officially translated into English if originally issued in another language."
+    },
+    {
+     "type": "language_cert",
+     "note": {
+      "en": "Goes with the first e-mail, all papers in one PDF file.",
+      "uz": "Birinchi xat bilan yuboriladi, hamma hujjat bitta PDF faylda.",
+      "ru": "Отправляют с первым письмом, все документы в одном PDF."
+     },
+     "source": "documents",
+     "quote": "5 | Certificate of Language Proficiency | ○ | ○ | ○ | ○ | | … Master’s / Integrated Doctoral Degree Course: Items (1), (3), (5), (6)"
+    },
+    {
+     "type": "passport",
+     "note": {
+      "en": "Goes with the first e-mail, all papers in one PDF file.",
+      "uz": "Birinchi xat bilan yuboriladi, hamma hujjat bitta PDF faylda.",
+      "ru": "Отправляют с первым письмом, все документы в одном PDF."
+     },
+     "source": "documents",
+     "quote": "6 | Passport Copy | ○ | ○ | ○ | ○ | ○ | … Master’s / Integrated Doctoral Degree Course: Items (1), (3), (5), (6)"
+    },
+    {
+     "type": "photo",
+     "note": {
+      "en": "Not part of the first e-mail; needed before the final admission.",
+      "uz": "Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "7 | Passport Size Photo (3.5 x 4.5 cm) | ○ | ○ | ○ | ○ | ○ |"
+    },
+    {
+     "type": "bank_statement",
+     "note": {
+      "en": "Not part of the first e-mail; needed before the final admission.",
+      "uz": "Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "8 | Certificate of Financial Capability / Bank Balance Statement | ○ | ○ | ○ | ○ | ○ |"
+    },
+    {
+     "type": "medical",
+     "note": {
+      "en": "Not part of the first e-mail; needed before the final admission.",
+      "uz": "Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "9 | Medical Check-up Report | ○ | ○ | ○ | ○ | ○ |"
+    },
+    {
+     "type": "consent_form",
+     "note": {
+      "en": "Not part of the first e-mail; needed before the final admission.",
+      "uz": "Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "15 | Consent Form for Verification of Educational Background | ○ | ○ | ○ | ○ | ○ | Download"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "Student Code of Conduct, signed. Not part of the first e-mail; needed before the final admission.",
+      "uz": "Talaba odob-axloq qoidalari, imzolangan. Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "Правила поведения студента, подписанные. В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "10 | Student Code of Conduct | ○ | ○ | ○ | ○ | ○ | Download"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "Consent to the use of your personal data, on the university's form. Not part of the first e-mail; needed before the final admission.",
+      "uz": "Shaxsiy ma'lumotlardan foydalanishga rozilik, universitet shaklida. Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "Согласие на использование личных данных, на бланке вуза. В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "16 | Agreement Form for Collection and Use of Personal Information | ○ | ○ | ○ | ○ | ○ | Download"
+    },
+    {
+     "type": "motivation",
+     "note": {
+      "en": "Not part of the first e-mail; needed before the final admission.",
+      "uz": "Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "11 | General Study Plan | | ○ | ○ | ○ | | Download"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "Research proposal, on the university's form. Not part of the first e-mail; needed before the final admission.",
+      "uz": "Tadqiqot taklifi, universitet shaklida. Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "План исследования, на бланке вуза. В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "12 | Research Proposal | | ○ | ○ | ○ | | Download"
+    },
+    {
+     "type": "recommendation",
+     "note": {
+      "en": "One, on the university's form. Not part of the first e-mail; needed before the final admission.",
+      "uz": "Bitta, universitet shaklida. Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "Одно, на бланке вуза. В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "13 | Letter of Recommendation | | ○ | ○ | ○ | | Download"
+    }
+   ]
+  },
+  {
+   "code": "phd-en",
+   "level": "phd",
+   "name": {
+    "en": "PhD in English",
+    "uz": "Ingliz tilidagi doktorantura (PhD)",
+    "ru": "Докторантура (PhD) на английском"
+   },
+   "teach": [
+    "en"
+   ],
+   "fields": [
+    "it",
+    "business"
+   ],
+   "majors": [
+    "Artificial Intelligence and Data Science",
+    "International Business Administration"
+   ],
+   "months": 36,
+   "method": "email",
+   "apply_url": "https://www.kduniv.ac.kr/global/CMS/Contents/Contents.do?mCode=MN094",
+   "note": {
+    "en": "You apply by e-mail to info@kduniv.ac.kr. The teaching is at the Global Campus in Goseong, by the sea in the north-east.",
+    "uz": "Ariza info@kduniv.ac.kr ga elektron pochta orqali yuboriladi. O'qish Goseongdagi Global kampusda, shimoli-sharqda, dengiz bo'yida.",
+    "ru": "Заявку отправляют по почте на info@kduniv.ac.kr. Учёба – в Global Campus в Косоне, на северо-востоке у моря."
+   },
+   "source": "general",
+   "quote": "PhD Degree Courses … 100% English medium (Artificial Intelligence and Data Science, International Business Administration) … Period of Study: 3 years (6 semesters)",
+   "intakes": [
+    {
+     "term": "2027-03",
+     "said": false,
+     "source": "general",
+     "note": {
+      "en": "No days for March are on the pages we could read, which speak of a spring and a fall intake and name no months. Ask info@kduniv.ac.kr.",
+      "uz": "Biz o'qiy olgan sahifalarda mart uchun kunlar yo'q, ularda bahorgi va kuzgi qabul tilga olinadi, oylari aytilmagan. info@kduniv.ac.kr dan so'rang.",
+      "ru": "На страницах, которые мы смогли прочитать, дней для марта нет, там говорится о весеннем и осеннем наборе, но месяцы не названы. Спросите info@kduniv.ac.kr."
+     }
+    },
+    {
+     "term": "2027-09",
+     "said": false,
+     "source": "general",
+     "note": {
+      "en": "No days for September are on the pages we could read, which speak of a spring and a fall intake and name no months. Ask info@kduniv.ac.kr.",
+      "uz": "Biz o'qiy olgan sahifalarda sentabr uchun kunlar yo'q, ularda bahorgi va kuzgi qabul tilga olinadi, oylari aytilmagan. info@kduniv.ac.kr dan so'rang.",
+      "ru": "На страницах, которые мы смогли прочитать, дней для сентября нет, там говорится о весеннем и осеннем наборе, но месяцы не названы. Спросите info@kduniv.ac.kr."
+     }
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "master",
+     "note": {
+      "en": "No subject is named. Whether you may apply before you have the degree is not said.",
+      "uz": "Yo'nalish ko'rsatilmagan. Diplom olmasdan topshirish mumkinligi aytilmagan.",
+      "ru": "Специальность не указана. Можно ли подавать до получения диплома, не сказано."
+     },
+     "source": "general",
+     "quote": "Completion of master’s degree or equivalent level of education."
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "Your marks at your last school or university are excellent. The university asks for this and names no lowest average.",
+      "uz": "Oxirgi maktab yoki universitetdagi baholaringiz a'lo. Universitet shuni talab qiladi, eng past o'rtacha ball yozilmagan.",
+      "ru": "Ваши оценки в последней школе или вузе отличные. Вуз этого требует, минимальный средний балл не назван."
+     },
+     "source": "general",
+     "quote": "Minimum of IELTS 6.0 … Excellent academic performance record."
+    },
+    {
+     "kind": "other",
+     "mandatory": false,
+     "note": {
+      "en": "The lowest language score can differ by country. The page does not say what holds for Uzbekistan, or who needs no certificate at all: ask info@kduniv.ac.kr.",
+      "uz": "Eng past til bali davlatga qarab boshqacha bo'lishi mumkin. O'zbekiston uchun qaysi ball ekani va kimga sertifikat umuman kerak emasligi yozilmagan: info@kduniv.ac.kr dan so'rang.",
+      "ru": "Минимальный балл по языку может отличаться по странам. Какой действует для Узбекистана и кому сертификат не нужен вовсе, не сказано: спросите info@kduniv.ac.kr."
+     },
+     "source": "general",
+     "quote": "The minimum language proficiency requirements may vary for applicants depending on specific countries."
+    },
+    {
+     "kind": "funds",
+     "said": false,
+     "source": "documents",
+     "note": {
+      "en": "A bank certificate is asked for, but the page does not say how much money it has to show: ask info@kduniv.ac.kr.",
+      "uz": "Bank ma'lumotnomasi so'raladi, lekin unda qancha pul bo'lishi kerakligi yozilmagan: info@kduniv.ac.kr dan so'rang.",
+      "ru": "Банковскую справку требуют, но сколько денег в ней должно быть, не сказано: спросите info@kduniv.ac.kr."
+     }
+    },
+    {
+     "kind": "interview",
+     "form": "interview",
+     "note": {
+      "en": "A step for all applicants, online or in person. It comes after the check of your papers and before the offer.",
+      "uz": "Hamma uchun bosqich, onlayn yoki yuzma-yuz. Hujjatlar tekshirilgandan keyin, taklif xatidan oldin bo'ladi.",
+      "ru": "Этап для всех, онлайн или очно. Он идёт после проверки документов и до письма о зачислении."
+     },
+     "source": "process",
+     "quote": "Interview(Online/Offline)"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "ielts",
+     "min_total": 6,
+     "note": {
+      "en": "An equal result of another English exam is accepted too; the page does not name exams or scores.",
+      "uz": "Boshqa ingliz tili imtihonining teng natijasi ham qabul qilinadi; imtihon va ballar yozilmagan.",
+      "ru": "Принимают и равный результат другого экзамена по английскому; какие экзамены и баллы, не сказано."
+     },
+     "source": "general",
+     "quote": "Minimum of IELTS 6.0, iBT New 4.0 or equivalent level of English proficiency"
+    },
+    {
+     "kind": "certificate",
+     "test": "toefl6",
+     "min_total": 4,
+     "source": "general",
+     "quote": "Minimum of IELTS 6.0, iBT New 4.0 or equivalent level of English proficiency"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "amount_min": 5000,
+     "currency": "USD",
+     "per": "semester",
+     "year": 2027,
+     "note": {
+      "en": "Before any scholarship. The page writes $ and we read it as US dollars; prices can change.",
+      "uz": "Stipendiyasiz narx. Sahifada $ deb yozilgan, biz AQSH dollari deb o'qiymiz; narx o'zgarishi mumkin.",
+      "ru": "Без учёта стипендии. На странице стоит $, мы читаем это как доллары США; цены могут измениться."
+     },
+     "source": "fees",
+     "quote": "Tuition Fees for International Students for 2027-2028 … K-Global Graduate School … $5,000* | Per semester (Six months) … PhD Degree Courses … Integrated Doctoral Degree Courses"
+    },
+    {
+     "kind": "application",
+     "said": false,
+     "source": "fees",
+     "note": {
+      "en": "The pages do not mention a fee for the application; ask info@kduniv.ac.kr.",
+      "uz": "Ariza uchun to'lov haqida sahifalarda aytilmagan; info@kduniv.ac.kr dan so'rang.",
+      "ru": "О сборе за заявку на страницах не сказано; спросите info@kduniv.ac.kr."
+     }
+    },
+    {
+     "kind": "dormitory",
+     "amount_min": 1100,
+     "currency": "USD",
+     "per": "semester",
+     "note": {
+      "en": "A bed in a room for two at the Global Campus in Goseong. The meal plan below comes on top.",
+      "uz": "Goseongdagi Global kampusda ikki kishilik xonadagi joy. Ustiga quyidagi ovqat puli qo'shiladi.",
+      "ru": "Место в комнате на двоих в Global Campus в Косоне. Сверх этого – питание, см. ниже."
+     },
+     "source": "fees",
+     "quote": "On-campus student dormitory … (2 students/room) | $1,100* | Per semester"
+    },
+    {
+     "kind": "other",
+     "amount_min": 500,
+     "currency": "USD",
+     "per": "once",
+     "note": {
+      "en": "Lunch and dinner on weekdays for the first two months. A must for everybody who lives in the dormitory; after that you can renew it.",
+      "uz": "Birinchi ikki oy ish kunlari tushlik va kechki ovqat. Yotoqxonada yashaydigan hamma uchun majburiy; keyin uzaytirish mumkin.",
+      "ru": "Обед и ужин по будням за первые два месяца. Обязательно для всех, кто живёт в общежитии; потом можно продлить."
+     },
+     "source": "fees",
+     "quote": "On-campus Cafeteria Meal Subscription Plan (Monday to Friday, 2 meals/day – lunch and dinner) | $500* | For the first two months … (Mandatory for all dormitory residents.) … Renewable."
+    },
+    {
+     "kind": "insurance",
+     "amount_min": 355,
+     "currency": "USD",
+     "per": "semester",
+     "note": {
+      "en": "The university's estimate for the state insurance, which is a must.",
+      "uz": "Majburiy davlat sug'urtasi uchun universitetning taxminiy hisobi.",
+      "ru": "Оценка вуза для обязательной государственной страховки."
+     },
+     "source": "fees",
+     "quote": "Mandatory National Health Insurance Subscription | $355** | Per semester"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "For your English",
+      "uz": "Ingliz tili uchun",
+      "ru": "За английский"
+     },
+     "covers": "part",
+     "note": {
+      "en": "Off the tuition of the first semester only: IELTS 5.5–6.0 30%, 6.5 50%, 7.0 70%, 7.5 or higher 100%. TOEFL iBT, Cambridge and New TEPS have steps of their own.",
+      "uz": "Faqat birinchi semestr o'qish pulidan: IELTS 5.5–6.0 30%, 6.5 50%, 7.0 70%, 7.5 va yuqori 100%. TOEFL iBT, Cambridge va New TEPS uchun alohida pog'onalar bor.",
+      "ru": "Только с платы за первый семестр: IELTS 5.5–6.0 – 30%, 6.5 – 50%, 7.0 – 70%, 7.5 и выше – 100%. Для TOEFL iBT, Cambridge и New TEPS свои ступени."
+     },
+     "source": "scholarships",
+     "quote": "[Tier 1] IELTS 5.5~6.0: 30% scholarship … [Tier 2] IELTS 6.5: 50% scholarship … [Tier 3] IELTS 7.0: 70% scholarship … [Tier 4] IELTS 7.5 or higher: 100% scholarship … Applicable to the first semester of enrollment."
+    },
+    {
+     "name": {
+      "en": "English and TOPIK 3",
+      "uz": "Ingliz tili va TOPIK 3",
+      "ru": "Английский и TOPIK 3"
+     },
+     "covers": "part",
+     "note": {
+      "en": "The whole tuition of the first semester, if you have the English score asked for and a valid TOPIK 3 or higher as well.",
+      "uz": "So'ralgan ingliz tili bali va ustiga amaldagi TOPIK 3 yoki yuqori bo'lsa, birinchi semestr o'qish pulining hammasi.",
+      "ru": "Вся плата за первый семестр, если есть нужный балл по английскому и ещё действующий TOPIK 3 или выше."
+     },
+     "source": "scholarships",
+     "quote": "The applicants who meet the minimum English proficiency requirement for English-medium courses are granted 100% scholarship at admission if they hold valid TOPIK Level 3 or higher in Korean. … Applicable to the first semester of enrollment."
+    },
+    {
+     "name": {
+      "en": "By earlier marks",
+      "uz": "Oldingi baholar bo'yicha",
+      "ru": "По прежним оценкам"
+     },
+     "covers": "part",
+     "note": {
+      "en": "Only for those who are freed from the English certificate, and for the first semester: average 80% 30% off, 85% 50%, 90% 70%, 95% 100%. It does not add up with the one for English.",
+      "uz": "Faqat ingliz tili sertifikatidan ozod qilinganlar uchun va birinchi semestrga: o'rtacha 80% bo'lsa 30%, 85% – 50%, 90% – 70%, 95% – 100% chegirma. Ingliz tili stipendiyasi bilan qo'shilmaydi.",
+      "ru": "Только для освобождённых от сертификата по английскому и на первый семестр: средний балл 80% – скидка 30%, 85% – 50%, 90% – 70%, 95% – 100%. Со стипендией за английский не складывается."
+     },
+     "source": "scholarships",
+     "quote": "[Tier 1] Average grade of 80%: 30% scholarship. … [Tier 2] Average grade of 85%: 50% scholarship. … [Tier 3] Average grade of 90%: 70% scholarship. … [Tier 4] Average grade of 95%: 100% scholarship. … Where English proficiency requirements are exempted, the scholarships are granted according to Category II"
+    },
+    {
+     "name": {
+      "en": "For good marks here",
+      "uz": "Bu yerdagi yaxshi baholar uchun",
+      "ru": "За хорошие оценки здесь"
+     },
+     "covers": "part",
+     "note": {
+      "en": "From the second semester on, by your average of the semester before: 80% 50% off, 90% or higher 70%.",
+      "uz": "Ikkinchi semestrdan boshlab, oldingi semestr o'rtachasiga qarab: 80% bo'lsa 50%, 90% va yuqori – 70% chegirma.",
+      "ru": "Со второго семестра, по среднему баллу за предыдущий: 80% – скидка 50%, 90% и выше – 70%."
+     },
+     "source": "scholarships",
+     "quote": "Graduate courses: … Average grade of 80%: 50% scholarship. … Average grade of 90% or above: 70% scholarship. … Scholarships are renewed every semester"
+    },
+    {
+     "name": {
+      "en": "Teaching assistant",
+      "uz": "O'qituvchi yordamchisi",
+      "ru": "Ассистент преподавателя"
+     },
+     "note": {
+      "en": "A monthly allowance for a few, after the first semester, with A0 or better in every course and a recommendation of the dean. You apply in the last week of January or July. The sum is not named.",
+      "uz": "Birinchi semestrdan keyin, har bir fandan A0 yoki yuqori va dekan tavsiyasi bilan, oz sonli talabaga oylik to'lov. Ariza yanvar yoki iyulning oxirgi haftasida beriladi. Summasi yozilmagan.",
+      "ru": "Ежемесячная выплата немногим, после первого семестра, при A0 и выше по каждому предмету и с рекомендацией декана. Заявку подают в последнюю неделю января или июля. Сумма не названа."
+     },
+     "source": "scholarships",
+     "quote": "granted Teaching Assistant (TA) Scholarships. … Form: Monthly allowance. … Completed at least one semester in a graduate course at KDU Global. … Obtained A0 or above in each course … Limited number of TA scholarships are granted on a merit basis. … Scholarship applications are accepted in the last week of January (for Spring semester) and in the last week of July (for Fall semester)."
+    },
+    {
+     "name": {
+      "en": "Global Citizen",
+      "uz": "Global Citizen",
+      "ru": "Global Citizen"
+     },
+     "covers": "part",
+     "note": {
+      "en": "30% off the tuition for students already here, on a recommendation of the dean and with almost no missed classes.",
+      "uz": "Shu yerda o'qiyotganlarga, dekan tavsiyasi bilan va deyarli dars qoldirmasa, o'qish pulidan 30% chegirma.",
+      "ru": "Скидка 30% с платы за обучение тем, кто уже учится здесь, по рекомендации декана и почти без пропусков."
+     },
+     "source": "scholarships",
+     "quote": "KDU Global Citizen Scholarship … Range: 30% of tuition fee. … Not more than three hours of unexcused absence in each subject enrolled."
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "note": {
+      "en": "Goes with the first e-mail, all papers in one PDF file.",
+      "uz": "Birinchi xat bilan yuboriladi, hamma hujjat bitta PDF faylda.",
+      "ru": "Отправляют с первым письмом, все документы в одном PDF."
+     },
+     "source": "documents",
+     "quote": "1 | Application Form | ○ | ○ | ○ | ○ | ○ | Download … PhD Degree Course: Items (1), (4), (5), (6)"
+    },
+    {
+     "type": "uni_diploma",
+     "translate": [
+      "en"
+     ],
+     "note": {
+      "en": "Of your master's. Goes with the first e-mail, all papers in one PDF file. With an official translation into English.",
+      "uz": "Magistraturaniki. Birinchi xat bilan yuboriladi, hamma hujjat bitta PDF faylda. Ingliz tiliga rasmiy tarjimasi bilan.",
+      "ru": "Магистратуры. Отправляют с первым письмом, все документы в одном PDF. С официальным переводом на английский."
+     },
+     "source": "documents",
+     "quote": "4 | Master’s Degree Diploma and Transcripts | | | ○ | | | … PhD Degree Course: Items (1), (4), (5), (6) … All documents must be officially translated into English if originally issued in another language."
+    },
+    {
+     "type": "uni_transcript",
+     "translate": [
+      "en"
+     ],
+     "note": {
+      "en": "Of your master's. Goes with the first e-mail, all papers in one PDF file. With an official translation into English.",
+      "uz": "Magistraturaniki. Birinchi xat bilan yuboriladi, hamma hujjat bitta PDF faylda. Ingliz tiliga rasmiy tarjimasi bilan.",
+      "ru": "Магистратуры. Отправляют с первым письмом, все документы в одном PDF. С официальным переводом на английский."
+     },
+     "source": "documents",
+     "quote": "4 | Master’s Degree Diploma and Transcripts | | | ○ | | | … PhD Degree Course: Items (1), (4), (5), (6) … All documents must be officially translated into English if originally issued in another language."
+    },
+    {
+     "type": "language_cert",
+     "note": {
+      "en": "Goes with the first e-mail, all papers in one PDF file.",
+      "uz": "Birinchi xat bilan yuboriladi, hamma hujjat bitta PDF faylda.",
+      "ru": "Отправляют с первым письмом, все документы в одном PDF."
+     },
+     "source": "documents",
+     "quote": "5 | Certificate of Language Proficiency | ○ | ○ | ○ | ○ | | … PhD Degree Course: Items (1), (4), (5), (6)"
+    },
+    {
+     "type": "passport",
+     "note": {
+      "en": "Goes with the first e-mail, all papers in one PDF file.",
+      "uz": "Birinchi xat bilan yuboriladi, hamma hujjat bitta PDF faylda.",
+      "ru": "Отправляют с первым письмом, все документы в одном PDF."
+     },
+     "source": "documents",
+     "quote": "6 | Passport Copy | ○ | ○ | ○ | ○ | ○ | … PhD Degree Course: Items (1), (4), (5), (6)"
+    },
+    {
+     "type": "photo",
+     "note": {
+      "en": "Not part of the first e-mail; needed before the final admission.",
+      "uz": "Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "7 | Passport Size Photo (3.5 x 4.5 cm) | ○ | ○ | ○ | ○ | ○ |"
+    },
+    {
+     "type": "bank_statement",
+     "note": {
+      "en": "Not part of the first e-mail; needed before the final admission.",
+      "uz": "Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "8 | Certificate of Financial Capability / Bank Balance Statement | ○ | ○ | ○ | ○ | ○ |"
+    },
+    {
+     "type": "medical",
+     "note": {
+      "en": "Not part of the first e-mail; needed before the final admission.",
+      "uz": "Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "9 | Medical Check-up Report | ○ | ○ | ○ | ○ | ○ |"
+    },
+    {
+     "type": "consent_form",
+     "note": {
+      "en": "Not part of the first e-mail; needed before the final admission.",
+      "uz": "Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "15 | Consent Form for Verification of Educational Background | ○ | ○ | ○ | ○ | ○ | Download"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "Student Code of Conduct, signed. Not part of the first e-mail; needed before the final admission.",
+      "uz": "Talaba odob-axloq qoidalari, imzolangan. Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "Правила поведения студента, подписанные. В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "10 | Student Code of Conduct | ○ | ○ | ○ | ○ | ○ | Download"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "Consent to the use of your personal data, on the university's form. Not part of the first e-mail; needed before the final admission.",
+      "uz": "Shaxsiy ma'lumotlardan foydalanishga rozilik, universitet shaklida. Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "Согласие на использование личных данных, на бланке вуза. В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "16 | Agreement Form for Collection and Use of Personal Information | ○ | ○ | ○ | ○ | ○ | Download"
+    },
+    {
+     "type": "motivation",
+     "note": {
+      "en": "Not part of the first e-mail; needed before the final admission.",
+      "uz": "Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "11 | General Study Plan | | ○ | ○ | ○ | | Download"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "Research proposal, on the university's form. Not part of the first e-mail; needed before the final admission.",
+      "uz": "Tadqiqot taklifi, universitet shaklida. Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "План исследования, на бланке вуза. В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "12 | Research Proposal | | ○ | ○ | ○ | | Download"
+    },
+    {
+     "type": "recommendation",
+     "note": {
+      "en": "Two, on the university's form. Not part of the first e-mail; needed before the final admission.",
+      "uz": "Ikkita, universitet shaklida. Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "Два, на бланке вуза. В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "13 | Letter of Recommendation | | ○ | ○ | ○ | | Download … Applicants for the PhD and Integrated Doctoral Degree courses must submit two letters of recommendation in the designated form."
+    },
+    {
+     "type": "cv",
+     "note": {
+      "en": "Not part of the first e-mail; needed before the final admission.",
+      "uz": "Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "14 | Curriculum Vitae / Resume | | | ○ | | |"
+    }
+   ]
+  },
+  {
+   "code": "integrated-phd-en",
+   "level": "phd",
+   "name": {
+    "en": "Master's and PhD in one, in English",
+    "uz": "Magistratura va PhD birga, ingliz tilida",
+    "ru": "Магистратура и PhD вместе, на английском"
+   },
+   "teach": [
+    "en"
+   ],
+   "fields": [
+    "it",
+    "business"
+   ],
+   "majors": [
+    "Artificial Intelligence and Data Science",
+    "International Business Administration"
+   ],
+   "months": 48,
+   "method": "email",
+   "apply_url": "https://www.kduniv.ac.kr/global/CMS/Contents/Contents.do?mCode=MN094",
+   "note": {
+    "en": "You apply by e-mail to info@kduniv.ac.kr. The teaching is at the Global Campus in Goseong, by the sea in the north-east. You enter after a bachelor's degree.",
+    "uz": "Ariza info@kduniv.ac.kr ga elektron pochta orqali yuboriladi. O'qish Goseongdagi Global kampusda, shimoli-sharqda, dengiz bo'yida. Bakalavrdan keyin kiriladi.",
+    "ru": "Заявку отправляют по почте на info@kduniv.ac.kr. Учёба – в Global Campus в Косоне, на северо-востоке у моря. Поступают после бакалавриата."
+   },
+   "source": "general",
+   "quote": "Integrated Doctoral Degree Courses … 100% English medium (Combination of one Master’s Degree (Course 1) and one PhD Degree (Course 2) within K-Global Graduate School) … Period of Study: 4 years (8 semesters)",
+   "intakes": [
+    {
+     "term": "2027-03",
+     "said": false,
+     "source": "general",
+     "note": {
+      "en": "No days for March are on the pages we could read, which speak of a spring and a fall intake and name no months. Ask info@kduniv.ac.kr.",
+      "uz": "Biz o'qiy olgan sahifalarda mart uchun kunlar yo'q, ularda bahorgi va kuzgi qabul tilga olinadi, oylari aytilmagan. info@kduniv.ac.kr dan so'rang.",
+      "ru": "На страницах, которые мы смогли прочитать, дней для марта нет, там говорится о весеннем и осеннем наборе, но месяцы не названы. Спросите info@kduniv.ac.kr."
+     }
+    },
+    {
+     "term": "2027-09",
+     "said": false,
+     "source": "general",
+     "note": {
+      "en": "No days for September are on the pages we could read, which speak of a spring and a fall intake and name no months. Ask info@kduniv.ac.kr.",
+      "uz": "Biz o'qiy olgan sahifalarda sentabr uchun kunlar yo'q, ularda bahorgi va kuzgi qabul tilga olinadi, oylari aytilmagan. info@kduniv.ac.kr dan so'rang.",
+      "ru": "На страницах, которые мы смогли прочитать, дней для сентября нет, там говорится о весеннем и осеннем наборе, но месяцы не названы. Спросите info@kduniv.ac.kr."
+     }
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "bachelor",
+     "note": {
+      "en": "No subject is named. Whether you may apply before you have the degree is not said.",
+      "uz": "Yo'nalish ko'rsatilmagan. Diplom olmasdan topshirish mumkinligi aytilmagan.",
+      "ru": "Специальность не указана. Можно ли подавать до получения диплома, не сказано."
+     },
+     "source": "general",
+     "quote": "Completion of undergraduate or equivalent level of education."
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "Your marks at your last school or university are excellent. The university asks for this and names no lowest average.",
+      "uz": "Oxirgi maktab yoki universitetdagi baholaringiz a'lo. Universitet shuni talab qiladi, eng past o'rtacha ball yozilmagan.",
+      "ru": "Ваши оценки в последней школе или вузе отличные. Вуз этого требует, минимальный средний балл не назван."
+     },
+     "source": "general",
+     "quote": "Minimum of IELTS 6.0 … Excellent academic performance record."
+    },
+    {
+     "kind": "other",
+     "mandatory": false,
+     "note": {
+      "en": "The lowest language score can differ by country. The page does not say what holds for Uzbekistan, or who needs no certificate at all: ask info@kduniv.ac.kr.",
+      "uz": "Eng past til bali davlatga qarab boshqacha bo'lishi mumkin. O'zbekiston uchun qaysi ball ekani va kimga sertifikat umuman kerak emasligi yozilmagan: info@kduniv.ac.kr dan so'rang.",
+      "ru": "Минимальный балл по языку может отличаться по странам. Какой действует для Узбекистана и кому сертификат не нужен вовсе, не сказано: спросите info@kduniv.ac.kr."
+     },
+     "source": "general",
+     "quote": "The minimum language proficiency requirements may vary for applicants depending on specific countries."
+    },
+    {
+     "kind": "funds",
+     "said": false,
+     "source": "documents",
+     "note": {
+      "en": "A bank certificate is asked for, but the page does not say how much money it has to show: ask info@kduniv.ac.kr.",
+      "uz": "Bank ma'lumotnomasi so'raladi, lekin unda qancha pul bo'lishi kerakligi yozilmagan: info@kduniv.ac.kr dan so'rang.",
+      "ru": "Банковскую справку требуют, но сколько денег в ней должно быть, не сказано: спросите info@kduniv.ac.kr."
+     }
+    },
+    {
+     "kind": "interview",
+     "form": "interview",
+     "note": {
+      "en": "A step for all applicants, online or in person. It comes after the check of your papers and before the offer.",
+      "uz": "Hamma uchun bosqich, onlayn yoki yuzma-yuz. Hujjatlar tekshirilgandan keyin, taklif xatidan oldin bo'ladi.",
+      "ru": "Этап для всех, онлайн или очно. Он идёт после проверки документов и до письма о зачислении."
+     },
+     "source": "process",
+     "quote": "Interview(Online/Offline)"
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "ielts",
+     "min_total": 6,
+     "note": {
+      "en": "An equal result of another English exam is accepted too; the page does not name exams or scores.",
+      "uz": "Boshqa ingliz tili imtihonining teng natijasi ham qabul qilinadi; imtihon va ballar yozilmagan.",
+      "ru": "Принимают и равный результат другого экзамена по английскому; какие экзамены и баллы, не сказано."
+     },
+     "source": "general",
+     "quote": "Minimum of IELTS 6.0, iBT New 4.0 or equivalent level of English proficiency"
+    },
+    {
+     "kind": "certificate",
+     "test": "toefl6",
+     "min_total": 4,
+     "source": "general",
+     "quote": "Minimum of IELTS 6.0, iBT New 4.0 or equivalent level of English proficiency"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "amount_min": 5000,
+     "currency": "USD",
+     "per": "semester",
+     "year": 2027,
+     "note": {
+      "en": "Before any scholarship. The page writes $ and we read it as US dollars; prices can change.",
+      "uz": "Stipendiyasiz narx. Sahifada $ deb yozilgan, biz AQSH dollari deb o'qiymiz; narx o'zgarishi mumkin.",
+      "ru": "Без учёта стипендии. На странице стоит $, мы читаем это как доллары США; цены могут измениться."
+     },
+     "source": "fees",
+     "quote": "Tuition Fees for International Students for 2027-2028 … K-Global Graduate School … $5,000* | Per semester (Six months) … PhD Degree Courses … Integrated Doctoral Degree Courses"
+    },
+    {
+     "kind": "application",
+     "said": false,
+     "source": "fees",
+     "note": {
+      "en": "The pages do not mention a fee for the application; ask info@kduniv.ac.kr.",
+      "uz": "Ariza uchun to'lov haqida sahifalarda aytilmagan; info@kduniv.ac.kr dan so'rang.",
+      "ru": "О сборе за заявку на страницах не сказано; спросите info@kduniv.ac.kr."
+     }
+    },
+    {
+     "kind": "dormitory",
+     "amount_min": 1100,
+     "currency": "USD",
+     "per": "semester",
+     "note": {
+      "en": "A bed in a room for two at the Global Campus in Goseong. The meal plan below comes on top.",
+      "uz": "Goseongdagi Global kampusda ikki kishilik xonadagi joy. Ustiga quyidagi ovqat puli qo'shiladi.",
+      "ru": "Место в комнате на двоих в Global Campus в Косоне. Сверх этого – питание, см. ниже."
+     },
+     "source": "fees",
+     "quote": "On-campus student dormitory … (2 students/room) | $1,100* | Per semester"
+    },
+    {
+     "kind": "other",
+     "amount_min": 500,
+     "currency": "USD",
+     "per": "once",
+     "note": {
+      "en": "Lunch and dinner on weekdays for the first two months. A must for everybody who lives in the dormitory; after that you can renew it.",
+      "uz": "Birinchi ikki oy ish kunlari tushlik va kechki ovqat. Yotoqxonada yashaydigan hamma uchun majburiy; keyin uzaytirish mumkin.",
+      "ru": "Обед и ужин по будням за первые два месяца. Обязательно для всех, кто живёт в общежитии; потом можно продлить."
+     },
+     "source": "fees",
+     "quote": "On-campus Cafeteria Meal Subscription Plan (Monday to Friday, 2 meals/day – lunch and dinner) | $500* | For the first two months … (Mandatory for all dormitory residents.) … Renewable."
+    },
+    {
+     "kind": "insurance",
+     "amount_min": 355,
+     "currency": "USD",
+     "per": "semester",
+     "note": {
+      "en": "The university's estimate for the state insurance, which is a must.",
+      "uz": "Majburiy davlat sug'urtasi uchun universitetning taxminiy hisobi.",
+      "ru": "Оценка вуза для обязательной государственной страховки."
+     },
+     "source": "fees",
+     "quote": "Mandatory National Health Insurance Subscription | $355** | Per semester"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "For your English",
+      "uz": "Ingliz tili uchun",
+      "ru": "За английский"
+     },
+     "covers": "part",
+     "note": {
+      "en": "Off the tuition of the first semester only: IELTS 5.5–6.0 30%, 6.5 50%, 7.0 70%, 7.5 or higher 100%. TOEFL iBT, Cambridge and New TEPS have steps of their own.",
+      "uz": "Faqat birinchi semestr o'qish pulidan: IELTS 5.5–6.0 30%, 6.5 50%, 7.0 70%, 7.5 va yuqori 100%. TOEFL iBT, Cambridge va New TEPS uchun alohida pog'onalar bor.",
+      "ru": "Только с платы за первый семестр: IELTS 5.5–6.0 – 30%, 6.5 – 50%, 7.0 – 70%, 7.5 и выше – 100%. Для TOEFL iBT, Cambridge и New TEPS свои ступени."
+     },
+     "source": "scholarships",
+     "quote": "[Tier 1] IELTS 5.5~6.0: 30% scholarship … [Tier 2] IELTS 6.5: 50% scholarship … [Tier 3] IELTS 7.0: 70% scholarship … [Tier 4] IELTS 7.5 or higher: 100% scholarship … Applicable to the first semester of enrollment."
+    },
+    {
+     "name": {
+      "en": "English and TOPIK 3",
+      "uz": "Ingliz tili va TOPIK 3",
+      "ru": "Английский и TOPIK 3"
+     },
+     "covers": "part",
+     "note": {
+      "en": "The whole tuition of the first semester, if you have the English score asked for and a valid TOPIK 3 or higher as well.",
+      "uz": "So'ralgan ingliz tili bali va ustiga amaldagi TOPIK 3 yoki yuqori bo'lsa, birinchi semestr o'qish pulining hammasi.",
+      "ru": "Вся плата за первый семестр, если есть нужный балл по английскому и ещё действующий TOPIK 3 или выше."
+     },
+     "source": "scholarships",
+     "quote": "The applicants who meet the minimum English proficiency requirement for English-medium courses are granted 100% scholarship at admission if they hold valid TOPIK Level 3 or higher in Korean. … Applicable to the first semester of enrollment."
+    },
+    {
+     "name": {
+      "en": "By earlier marks",
+      "uz": "Oldingi baholar bo'yicha",
+      "ru": "По прежним оценкам"
+     },
+     "covers": "part",
+     "note": {
+      "en": "Only for those who are freed from the English certificate, and for the first semester: average 80% 30% off, 85% 50%, 90% 70%, 95% 100%. It does not add up with the one for English.",
+      "uz": "Faqat ingliz tili sertifikatidan ozod qilinganlar uchun va birinchi semestrga: o'rtacha 80% bo'lsa 30%, 85% – 50%, 90% – 70%, 95% – 100% chegirma. Ingliz tili stipendiyasi bilan qo'shilmaydi.",
+      "ru": "Только для освобождённых от сертификата по английскому и на первый семестр: средний балл 80% – скидка 30%, 85% – 50%, 90% – 70%, 95% – 100%. Со стипендией за английский не складывается."
+     },
+     "source": "scholarships",
+     "quote": "[Tier 1] Average grade of 80%: 30% scholarship. … [Tier 2] Average grade of 85%: 50% scholarship. … [Tier 3] Average grade of 90%: 70% scholarship. … [Tier 4] Average grade of 95%: 100% scholarship. … Where English proficiency requirements are exempted, the scholarships are granted according to Category II"
+    },
+    {
+     "name": {
+      "en": "For good marks here",
+      "uz": "Bu yerdagi yaxshi baholar uchun",
+      "ru": "За хорошие оценки здесь"
+     },
+     "covers": "part",
+     "note": {
+      "en": "From the second semester on, by your average of the semester before: 80% 50% off, 90% or higher 70%.",
+      "uz": "Ikkinchi semestrdan boshlab, oldingi semestr o'rtachasiga qarab: 80% bo'lsa 50%, 90% va yuqori – 70% chegirma.",
+      "ru": "Со второго семестра, по среднему баллу за предыдущий: 80% – скидка 50%, 90% и выше – 70%."
+     },
+     "source": "scholarships",
+     "quote": "Graduate courses: … Average grade of 80%: 50% scholarship. … Average grade of 90% or above: 70% scholarship. … Scholarships are renewed every semester"
+    },
+    {
+     "name": {
+      "en": "Teaching assistant",
+      "uz": "O'qituvchi yordamchisi",
+      "ru": "Ассистент преподавателя"
+     },
+     "note": {
+      "en": "A monthly allowance for a few, after the first semester, with A0 or better in every course and a recommendation of the dean. You apply in the last week of January or July. The sum is not named.",
+      "uz": "Birinchi semestrdan keyin, har bir fandan A0 yoki yuqori va dekan tavsiyasi bilan, oz sonli talabaga oylik to'lov. Ariza yanvar yoki iyulning oxirgi haftasida beriladi. Summasi yozilmagan.",
+      "ru": "Ежемесячная выплата немногим, после первого семестра, при A0 и выше по каждому предмету и с рекомендацией декана. Заявку подают в последнюю неделю января или июля. Сумма не названа."
+     },
+     "source": "scholarships",
+     "quote": "granted Teaching Assistant (TA) Scholarships. … Form: Monthly allowance. … Completed at least one semester in a graduate course at KDU Global. … Obtained A0 or above in each course … Limited number of TA scholarships are granted on a merit basis. … Scholarship applications are accepted in the last week of January (for Spring semester) and in the last week of July (for Fall semester)."
+    },
+    {
+     "name": {
+      "en": "Global Citizen",
+      "uz": "Global Citizen",
+      "ru": "Global Citizen"
+     },
+     "covers": "part",
+     "note": {
+      "en": "30% off the tuition for students already here, on a recommendation of the dean and with almost no missed classes.",
+      "uz": "Shu yerda o'qiyotganlarga, dekan tavsiyasi bilan va deyarli dars qoldirmasa, o'qish pulidan 30% chegirma.",
+      "ru": "Скидка 30% с платы за обучение тем, кто уже учится здесь, по рекомендации декана и почти без пропусков."
+     },
+     "source": "scholarships",
+     "quote": "KDU Global Citizen Scholarship … Range: 30% of tuition fee. … Not more than three hours of unexcused absence in each subject enrolled."
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "note": {
+      "en": "Goes with the first e-mail, all papers in one PDF file.",
+      "uz": "Birinchi xat bilan yuboriladi, hamma hujjat bitta PDF faylda.",
+      "ru": "Отправляют с первым письмом, все документы в одном PDF."
+     },
+     "source": "documents",
+     "quote": "1 | Application Form | ○ | ○ | ○ | ○ | ○ | Download … Master’s / Integrated Doctoral Degree Course: Items (1), (3), (5), (6)"
+    },
+    {
+     "type": "uni_diploma",
+     "translate": [
+      "en"
+     ],
+     "note": {
+      "en": "Of your bachelor's. Goes with the first e-mail, all papers in one PDF file. With an official translation into English.",
+      "uz": "Bakalavriatniki. Birinchi xat bilan yuboriladi, hamma hujjat bitta PDF faylda. Ingliz tiliga rasmiy tarjimasi bilan.",
+      "ru": "Бакалавриата. Отправляют с первым письмом, все документы в одном PDF. С официальным переводом на английский."
+     },
+     "source": "documents",
+     "quote": "3 | Undergraduate Degree Diploma and Transcripts | | ○ | | ○ | | … Master’s / Integrated Doctoral Degree Course: Items (1), (3), (5), (6) … All documents must be officially translated into English if originally issued in another language."
+    },
+    {
+     "type": "uni_transcript",
+     "translate": [
+      "en"
+     ],
+     "note": {
+      "en": "Of your bachelor's. Goes with the first e-mail, all papers in one PDF file. With an official translation into English.",
+      "uz": "Bakalavriatniki. Birinchi xat bilan yuboriladi, hamma hujjat bitta PDF faylda. Ingliz tiliga rasmiy tarjimasi bilan.",
+      "ru": "Бакалавриата. Отправляют с первым письмом, все документы в одном PDF. С официальным переводом на английский."
+     },
+     "source": "documents",
+     "quote": "3 | Undergraduate Degree Diploma and Transcripts | | ○ | | ○ | | … Master’s / Integrated Doctoral Degree Course: Items (1), (3), (5), (6) … All documents must be officially translated into English if originally issued in another language."
+    },
+    {
+     "type": "language_cert",
+     "note": {
+      "en": "Goes with the first e-mail, all papers in one PDF file.",
+      "uz": "Birinchi xat bilan yuboriladi, hamma hujjat bitta PDF faylda.",
+      "ru": "Отправляют с первым письмом, все документы в одном PDF."
+     },
+     "source": "documents",
+     "quote": "5 | Certificate of Language Proficiency | ○ | ○ | ○ | ○ | | … Master’s / Integrated Doctoral Degree Course: Items (1), (3), (5), (6)"
+    },
+    {
+     "type": "passport",
+     "note": {
+      "en": "Goes with the first e-mail, all papers in one PDF file.",
+      "uz": "Birinchi xat bilan yuboriladi, hamma hujjat bitta PDF faylda.",
+      "ru": "Отправляют с первым письмом, все документы в одном PDF."
+     },
+     "source": "documents",
+     "quote": "6 | Passport Copy | ○ | ○ | ○ | ○ | ○ | … Master’s / Integrated Doctoral Degree Course: Items (1), (3), (5), (6)"
+    },
+    {
+     "type": "photo",
+     "note": {
+      "en": "Not part of the first e-mail; needed before the final admission.",
+      "uz": "Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "7 | Passport Size Photo (3.5 x 4.5 cm) | ○ | ○ | ○ | ○ | ○ |"
+    },
+    {
+     "type": "bank_statement",
+     "note": {
+      "en": "Not part of the first e-mail; needed before the final admission.",
+      "uz": "Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "8 | Certificate of Financial Capability / Bank Balance Statement | ○ | ○ | ○ | ○ | ○ |"
+    },
+    {
+     "type": "medical",
+     "note": {
+      "en": "Not part of the first e-mail; needed before the final admission.",
+      "uz": "Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "9 | Medical Check-up Report | ○ | ○ | ○ | ○ | ○ |"
+    },
+    {
+     "type": "consent_form",
+     "note": {
+      "en": "Not part of the first e-mail; needed before the final admission.",
+      "uz": "Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "15 | Consent Form for Verification of Educational Background | ○ | ○ | ○ | ○ | ○ | Download"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "Student Code of Conduct, signed. Not part of the first e-mail; needed before the final admission.",
+      "uz": "Talaba odob-axloq qoidalari, imzolangan. Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "Правила поведения студента, подписанные. В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "10 | Student Code of Conduct | ○ | ○ | ○ | ○ | ○ | Download"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "Consent to the use of your personal data, on the university's form. Not part of the first e-mail; needed before the final admission.",
+      "uz": "Shaxsiy ma'lumotlardan foydalanishga rozilik, universitet shaklida. Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "Согласие на использование личных данных, на бланке вуза. В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "16 | Agreement Form for Collection and Use of Personal Information | ○ | ○ | ○ | ○ | ○ | Download"
+    },
+    {
+     "type": "motivation",
+     "note": {
+      "en": "Not part of the first e-mail; needed before the final admission.",
+      "uz": "Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "11 | General Study Plan | | ○ | ○ | ○ | | Download"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "Research proposal, on the university's form. Not part of the first e-mail; needed before the final admission.",
+      "uz": "Tadqiqot taklifi, universitet shaklida. Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "План исследования, на бланке вуза. В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "12 | Research Proposal | | ○ | ○ | ○ | | Download"
+    },
+    {
+     "type": "recommendation",
+     "note": {
+      "en": "Two, on the university's form. Not part of the first e-mail; needed before the final admission.",
+      "uz": "Ikkita, universitet shaklida. Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "Два, на бланке вуза. В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "13 | Letter of Recommendation | | ○ | ○ | ○ | | Download … Applicants for the PhD and Integrated Doctoral Degree courses must submit two letters of recommendation in the designated form."
+    }
+   ]
+  },
+  {
+   "code": "language-en",
+   "level": "language",
+   "name": {
+    "en": "English course before the degree (EAP)",
+    "uz": "Diplom dasturidan oldin ingliz tili kursi (EAP)",
+    "ru": "Курс английского перед программой (EAP)"
+   },
+   "teach": [
+    "en"
+   ],
+   "fields": [
+    "languages"
+   ],
+   "method": "email",
+   "apply_url": "https://www.kduniv.ac.kr/global/CMS/Contents/Contents.do?mCode=MN094",
+   "note": {
+    "en": "You apply by e-mail to info@kduniv.ac.kr. The teaching is at the Global Campus in Goseong, by the sea in the north-east. It lasts 20 to 40 weeks by your level, with IELTS practice. You go on to a degree here once you reach the level it asks for and meet its other conditions.",
+    "uz": "Ariza info@kduniv.ac.kr ga elektron pochta orqali yuboriladi. O'qish Goseongdagi Global kampusda, shimoli-sharqda, dengiz bo'yida. Darajangizga qarab 20–40 hafta, IELTS tayyorgarligi bilan. So'ralgan darajaga yetsangiz va boshqa shartlarga javob bersangiz, shu yerda diplom dasturiga o'tasiz.",
+    "ru": "Заявку отправляют по почте на info@kduniv.ac.kr. Учёба – в Global Campus в Косоне, на северо-востоке у моря. Длится 20–40 недель по вашему уровню, с подготовкой к IELTS. На программу с дипломом здесь переходят, когда достигнут нужный уровень и выполнены её остальные условия."
+   },
+   "source": "language-courses",
+   "quote": "English Language for Academic Purposes (EAP) … The Programs are offered in 20-to-40-week cycles based on students' language levels.",
+   "intakes": [
+    {
+     "term": "2027-03",
+     "said": false,
+     "source": "language-courses",
+     "note": {
+      "en": "Applications are taken all year for set intakes, but their days are not published. Ask info@kduniv.ac.kr about a start in March.",
+      "uz": "Arizalar yil bo'yi belgilangan qabullarga olinadi, lekin ularning kunlari e'lon qilinmagan. Martda boshlanishi haqida info@kduniv.ac.kr dan so'rang.",
+      "ru": "Заявки принимают весь год на определённые наборы, но их дни не опубликованы. О начале в марте спросите info@kduniv.ac.kr."
+     }
+    },
+    {
+     "term": "2027-09",
+     "said": false,
+     "source": "language-courses",
+     "note": {
+      "en": "Applications are taken all year for set intakes, but their days are not published. Ask info@kduniv.ac.kr about a start in September.",
+      "uz": "Arizalar yil bo'yi belgilangan qabullarga olinadi, lekin ularning kunlari e'lon qilinmagan. Sentabrda boshlanishi haqida info@kduniv.ac.kr dan so'rang.",
+      "ru": "Заявки принимают весь год на определённые наборы, но их дни не опубликованы. О начале в сентябре спросите info@kduniv.ac.kr."
+     }
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "note": {
+      "en": "Whether you may apply before you finish school is not said.",
+      "uz": "Maktabni tugatmasdan topshirish mumkinligi aytilmagan.",
+      "ru": "Можно ли подавать до окончания школы, не сказано."
+     },
+     "source": "general",
+     "quote": "Completion of high school or equivalent level of education."
+    },
+    {
+     "kind": "gap",
+     "max": 3,
+     "note": {
+      "en": "Counted from your last school, college or university.",
+      "uz": "Oxirgi maktab, kollej yoki universitetingizdan boshlab hisoblanadi.",
+      "ru": "Считают от последней школы, колледжа или вуза."
+     },
+     "source": "general",
+     "quote": "No longer than three years of gap after graduating from the most recent formal educational institution."
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "Your marks at your last school or university are excellent. The university asks for this and names no lowest average.",
+      "uz": "Oxirgi maktab yoki universitetdagi baholaringiz a'lo. Universitet shuni talab qiladi, eng past o'rtacha ball yozilmagan.",
+      "ru": "Ваши оценки в последней школе или вузе отличные. Вуз этого требует, минимальный средний балл не назван."
+     },
+     "source": "general",
+     "quote": "English Language for Academic Purposes (EAP) … Excellent academic performance record."
+    },
+    {
+     "kind": "funds",
+     "said": false,
+     "source": "documents",
+     "note": {
+      "en": "A bank certificate is asked for, but the page does not say how much money it has to show: ask info@kduniv.ac.kr.",
+      "uz": "Bank ma'lumotnomasi so'raladi, lekin unda qancha pul bo'lishi kerakligi yozilmagan: info@kduniv.ac.kr dan so'rang.",
+      "ru": "Банковскую справку требуют, но сколько денег в ней должно быть, не сказано: спросите info@kduniv.ac.kr."
+     }
+    },
+    {
+     "kind": "interview",
+     "form": "interview",
+     "note": {
+      "en": "A talk with the university, together with a close check of your papers. Both have to be passed.",
+      "uz": "Universitet bilan og'zaki suhbat va hujjatlaringizni sinchiklab tekshirish. Ikkalasidan ham o'tish kerak.",
+      "ru": "Устное собеседование с вузом и подробная проверка документов. Пройти нужно и то и другое."
+     },
+     "source": "general",
+     "quote": "Passing KDU Global assessment including oral interview and detailed documentation review."
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "test": "ielts",
+     "min_total": 5,
+     "note": {
+      "en": "An equal result of another English exam is accepted too; the page does not name exams or scores.",
+      "uz": "Boshqa ingliz tili imtihonining teng natijasi ham qabul qilinadi; imtihon va ballar yozilmagan.",
+      "ru": "Принимают и равный результат другого экзамена по английскому; какие экзамены и баллы, не сказано."
+     },
+     "source": "general",
+     "quote": "IELTS 5.0 or equivalent level of English language proficiency"
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "amount_min": 2400,
+     "currency": "USD",
+     "per": "semester",
+     "year": 2027,
+     "note": {
+      "en": "The page writes $ and we read it as US dollars; prices can change.",
+      "uz": "Sahifada $ deb yozilgan, biz AQSH dollari deb o'qiymiz; narx o'zgarishi mumkin.",
+      "ru": "На странице стоит $, мы читаем это как доллары США; цены могут измениться."
+     },
+     "source": "fees",
+     "quote": "Tuition Fees for International Students for 2027-2028 … English Language for Academic Purposes (EAP) … $2,400* | Per Semester (Six months)"
+    },
+    {
+     "kind": "application",
+     "said": false,
+     "source": "fees",
+     "note": {
+      "en": "The pages do not mention a fee for the application; ask info@kduniv.ac.kr.",
+      "uz": "Ariza uchun to'lov haqida sahifalarda aytilmagan; info@kduniv.ac.kr dan so'rang.",
+      "ru": "О сборе за заявку на страницах не сказано; спросите info@kduniv.ac.kr."
+     }
+    },
+    {
+     "kind": "dormitory",
+     "amount_min": 1100,
+     "currency": "USD",
+     "per": "semester",
+     "note": {
+      "en": "A bed in a room for two at the Global Campus in Goseong. The meal plan below comes on top.",
+      "uz": "Goseongdagi Global kampusda ikki kishilik xonadagi joy. Ustiga quyidagi ovqat puli qo'shiladi.",
+      "ru": "Место в комнате на двоих в Global Campus в Косоне. Сверх этого – питание, см. ниже."
+     },
+     "source": "fees",
+     "quote": "On-campus student dormitory … (2 students/room) | $1,100* | Per semester"
+    },
+    {
+     "kind": "other",
+     "amount_min": 500,
+     "currency": "USD",
+     "per": "once",
+     "note": {
+      "en": "Lunch and dinner on weekdays for the first two months. A must for everybody who lives in the dormitory; after that you can renew it.",
+      "uz": "Birinchi ikki oy ish kunlari tushlik va kechki ovqat. Yotoqxonada yashaydigan hamma uchun majburiy; keyin uzaytirish mumkin.",
+      "ru": "Обед и ужин по будням за первые два месяца. Обязательно для всех, кто живёт в общежитии; потом можно продлить."
+     },
+     "source": "fees",
+     "quote": "On-campus Cafeteria Meal Subscription Plan (Monday to Friday, 2 meals/day – lunch and dinner) | $500* | For the first two months … (Mandatory for all dormitory residents.) … Renewable."
+    },
+    {
+     "kind": "insurance",
+     "amount_min": 355,
+     "currency": "USD",
+     "per": "semester",
+     "note": {
+      "en": "The university's estimate for the state insurance, which is a must.",
+      "uz": "Majburiy davlat sug'urtasi uchun universitetning taxminiy hisobi.",
+      "ru": "Оценка вуза для обязательной государственной страховки."
+     },
+     "source": "fees",
+     "quote": "Mandatory National Health Insurance Subscription | $355** | Per semester"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "After the language course",
+      "uz": "Til kursidan keyin",
+      "ru": "После языкового курса"
+     },
+     "note": {
+      "en": "For those who go on to a degree here: the language scholarship of the first semester goes up one step if your official score got better during the course and you attended at least 90%.",
+      "uz": "Shu yerda diplom dasturiga o'tganlar uchun: kurs davomida rasmiy balingiz oshgan va darslarga kamida 90% qatnashgan bo'lsangiz, birinchi semestrdagi til stipendiyasi bir pog'ona ko'tariladi.",
+      "ru": "Для тех, кто поступает здесь на программу с дипломом: языковая стипендия первого семестра повышается на ступень, если официальный балл за время курса вырос и посещаемость не ниже 90%."
+     },
+     "source": "scholarships",
+     "quote": "successfully complete the language training programs … and enroll in the undergraduate or graduate degree courses … the scholarship at admission to the degree courses will be upgraded by one tier … at least a 90% attendance rate"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "note": {
+      "en": "Goes with the first e-mail, all papers in one PDF file.",
+      "uz": "Birinchi xat bilan yuboriladi, hamma hujjat bitta PDF faylda.",
+      "ru": "Отправляют с первым письмом, все документы в одном PDF."
+     },
+     "source": "documents",
+     "quote": "1 | Application Form | ○ | ○ | ○ | ○ | ○ | Download … Language Program: Items (1), (2), (5)"
+    },
+    {
+     "type": "school_diploma",
+     "translate": [
+      "en"
+     ],
+     "note": {
+      "en": "Goes with the first e-mail, all papers in one PDF file. With an official translation into English.",
+      "uz": "Birinchi xat bilan yuboriladi, hamma hujjat bitta PDF faylda. Ingliz tiliga rasmiy tarjimasi bilan.",
+      "ru": "Отправляют с первым письмом, все документы в одном PDF. С официальным переводом на английский."
+     },
+     "source": "documents",
+     "quote": "2 | High School (Secondary Education) Diploma and Transcripts | ○ | | | | ○ | … Language Program: Items (1), (2), (5) … All documents must be officially translated into English if originally issued in another language."
+    },
+    {
+     "type": "school_transcript",
+     "translate": [
+      "en"
+     ],
+     "note": {
+      "en": "Goes with the first e-mail, all papers in one PDF file. With an official translation into English.",
+      "uz": "Birinchi xat bilan yuboriladi, hamma hujjat bitta PDF faylda. Ingliz tiliga rasmiy tarjimasi bilan.",
+      "ru": "Отправляют с первым письмом, все документы в одном PDF. С официальным переводом на английский."
+     },
+     "source": "documents",
+     "quote": "2 | High School (Secondary Education) Diploma and Transcripts | ○ | | | | ○ | … Language Program: Items (1), (2), (5) … All documents must be officially translated into English if originally issued in another language."
+    },
+    {
+     "type": "language_cert",
+     "note": {
+      "en": "Goes with the first e-mail, all papers in one PDF file. Your English result; the table leaves it out for language students, the list for the first e-mail asks for it.",
+      "uz": "Birinchi xat bilan yuboriladi, hamma hujjat bitta PDF faylda. Ingliz tili natijangiz; jadvalda til kursi uchun belgilanmagan, birinchi xat ro'yxatida so'raladi.",
+      "ru": "Отправляют с первым письмом, все документы в одном PDF. Ваш результат по английскому; в таблице для языковых курсов он не отмечен, а в списке для первого письма есть."
+     },
+     "source": "documents",
+     "quote": "5 | Certificate of Language Proficiency | ○ | ○ | ○ | ○ | | … Language Program: Items (1), (2), (5)"
+    },
+    {
+     "type": "passport",
+     "note": {
+      "en": "Not part of the first e-mail; needed before the final admission.",
+      "uz": "Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "6 | Passport Copy | ○ | ○ | ○ | ○ | ○ | … Language Program: Items (1), (2), (5)"
+    },
+    {
+     "type": "photo",
+     "note": {
+      "en": "Not part of the first e-mail; needed before the final admission.",
+      "uz": "Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "7 | Passport Size Photo (3.5 x 4.5 cm) | ○ | ○ | ○ | ○ | ○ |"
+    },
+    {
+     "type": "bank_statement",
+     "note": {
+      "en": "Not part of the first e-mail; needed before the final admission.",
+      "uz": "Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "8 | Certificate of Financial Capability / Bank Balance Statement | ○ | ○ | ○ | ○ | ○ |"
+    },
+    {
+     "type": "medical",
+     "note": {
+      "en": "Not part of the first e-mail; needed before the final admission.",
+      "uz": "Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "9 | Medical Check-up Report | ○ | ○ | ○ | ○ | ○ |"
+    },
+    {
+     "type": "consent_form",
+     "note": {
+      "en": "Not part of the first e-mail; needed before the final admission.",
+      "uz": "Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "15 | Consent Form for Verification of Educational Background | ○ | ○ | ○ | ○ | ○ | Download"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "Student Code of Conduct, signed. Not part of the first e-mail; needed before the final admission.",
+      "uz": "Talaba odob-axloq qoidalari, imzolangan. Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "Правила поведения студента, подписанные. В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "10 | Student Code of Conduct | ○ | ○ | ○ | ○ | ○ | Download"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "Consent to the use of your personal data, on the university's form. Not part of the first e-mail; needed before the final admission.",
+      "uz": "Shaxsiy ma'lumotlardan foydalanishga rozilik, universitet shaklida. Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "Согласие на использование личных данных, на бланке вуза. В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "16 | Agreement Form for Collection and Use of Personal Information | ○ | ○ | ○ | ○ | ○ | Download"
+    }
+   ]
+  },
+  {
+   "code": "language-ko",
+   "level": "language",
+   "name": {
+    "en": "Korean course before the degree (KAP)",
+    "uz": "Diplom dasturidan oldin koreys tili kursi (KAP)",
+    "ru": "Курс корейского перед программой (KAP)"
+   },
+   "teach": [
+    "ko"
+   ],
+   "fields": [
+    "languages"
+   ],
+   "method": "email",
+   "apply_url": "https://www.kduniv.ac.kr/global/CMS/Contents/Contents.do?mCode=MN094",
+   "note": {
+    "en": "You apply by e-mail to info@kduniv.ac.kr. The teaching is at the Global Campus in Goseong, by the sea in the north-east. It lasts 20 to 40 weeks by your level, with TOPIK practice. The degrees at this campus are taught in English and ask for an English score; the Korean course does not replace it.",
+    "uz": "Ariza info@kduniv.ac.kr ga elektron pochta orqali yuboriladi. O'qish Goseongdagi Global kampusda, shimoli-sharqda, dengiz bo'yida. Darajangizga qarab 20–40 hafta, TOPIK tayyorgarligi bilan. Bu kampusdagi diplom dasturlari ingliz tilida va ingliz tili balini so'raydi; koreys tili kursi uning o'rnini bosmaydi.",
+    "ru": "Заявку отправляют по почте на info@kduniv.ac.kr. Учёба – в Global Campus в Косоне, на северо-востоке у моря. Длится 20–40 недель по вашему уровню, с подготовкой к TOPIK. Программы с дипломом в этом кампусе идут на английском и требуют балл по английскому; курс корейского его не заменяет."
+   },
+   "source": "language-courses",
+   "quote": "Korean Language for Academic Purposes (KAP) … The Programs are offered in 20-to-40-week cycles based on students' language levels.",
+   "intakes": [
+    {
+     "term": "2027-03",
+     "said": false,
+     "source": "language-courses",
+     "note": {
+      "en": "Applications are taken all year for set intakes, but their days are not published. Ask info@kduniv.ac.kr about a start in March.",
+      "uz": "Arizalar yil bo'yi belgilangan qabullarga olinadi, lekin ularning kunlari e'lon qilinmagan. Martda boshlanishi haqida info@kduniv.ac.kr dan so'rang.",
+      "ru": "Заявки принимают весь год на определённые наборы, но их дни не опубликованы. О начале в марте спросите info@kduniv.ac.kr."
+     }
+    },
+    {
+     "term": "2027-09",
+     "said": false,
+     "source": "language-courses",
+     "note": {
+      "en": "Applications are taken all year for set intakes, but their days are not published. Ask info@kduniv.ac.kr about a start in September.",
+      "uz": "Arizalar yil bo'yi belgilangan qabullarga olinadi, lekin ularning kunlari e'lon qilinmagan. Sentabrda boshlanishi haqida info@kduniv.ac.kr dan so'rang.",
+      "ru": "Заявки принимают весь год на определённые наборы, но их дни не опубликованы. О начале в сентябре спросите info@kduniv.ac.kr."
+     }
+    }
+   ],
+   "admission_requirements": [
+    {
+     "kind": "education",
+     "need": "school",
+     "note": {
+      "en": "Whether you may apply before you finish school is not said.",
+      "uz": "Maktabni tugatmasdan topshirish mumkinligi aytilmagan.",
+      "ru": "Можно ли подавать до окончания школы, не сказано."
+     },
+     "source": "general",
+     "quote": "Completion of high school or equivalent level of education."
+    },
+    {
+     "kind": "gap",
+     "max": 3,
+     "note": {
+      "en": "Counted from your last school, college or university.",
+      "uz": "Oxirgi maktab, kollej yoki universitetingizdan boshlab hisoblanadi.",
+      "ru": "Считают от последней школы, колледжа или вуза."
+     },
+     "source": "general",
+     "quote": "No longer than three years of gap after graduating from the most recent formal educational institution."
+    },
+    {
+     "kind": "other",
+     "note": {
+      "en": "Your marks at your last school or university are excellent. The university asks for this and names no lowest average.",
+      "uz": "Oxirgi maktab yoki universitetdagi baholaringiz a'lo. Universitet shuni talab qiladi, eng past o'rtacha ball yozilmagan.",
+      "ru": "Ваши оценки в последней школе или вузе отличные. Вуз этого требует, минимальный средний балл не назван."
+     },
+     "source": "general",
+     "quote": "Korean Language for Academic Purposes (KAP) … Excellent academic performance record."
+    },
+    {
+     "kind": "funds",
+     "said": false,
+     "source": "documents",
+     "note": {
+      "en": "A bank certificate is asked for, but the page does not say how much money it has to show: ask info@kduniv.ac.kr.",
+      "uz": "Bank ma'lumotnomasi so'raladi, lekin unda qancha pul bo'lishi kerakligi yozilmagan: info@kduniv.ac.kr dan so'rang.",
+      "ru": "Банковскую справку требуют, но сколько денег в ней должно быть, не сказано: спросите info@kduniv.ac.kr."
+     }
+    },
+    {
+     "kind": "interview",
+     "form": "interview",
+     "note": {
+      "en": "A talk with the university, together with a close check of your papers. Both have to be passed.",
+      "uz": "Universitet bilan og'zaki suhbat va hujjatlaringizni sinchiklab tekshirish. Ikkalasidan ham o'tish kerak.",
+      "ru": "Устное собеседование с вузом и подробная проверка документов. Пройти нужно и то и другое."
+     },
+     "source": "general",
+     "quote": "Passing KDU Global assessment including oral interview and detailed documentation review."
+    }
+   ],
+   "language_routes": [
+    {
+     "kind": "certificate",
+     "said": false,
+     "source": "general",
+     "note": {
+      "en": "The page names no level of Korean for this course, but does not say either that none is needed.",
+      "uz": "Bu kurs uchun koreys tili darajasi yozilmagan, lekin kerak emasligi ham aytilmagan.",
+      "ru": "Уровень корейского для этого курса не назван, но и не сказано, что он не нужен."
+     }
+    }
+   ],
+   "tuition_fees": [
+    {
+     "kind": "tuition",
+     "amount_min": 2400,
+     "currency": "USD",
+     "per": "semester",
+     "year": 2027,
+     "note": {
+      "en": "The page writes $ and we read it as US dollars; prices can change.",
+      "uz": "Sahifada $ deb yozilgan, biz AQSH dollari deb o'qiymiz; narx o'zgarishi mumkin.",
+      "ru": "На странице стоит $, мы читаем это как доллары США; цены могут измениться."
+     },
+     "source": "fees",
+     "quote": "Tuition Fees for International Students for 2027-2028 … Per Semester (Six months) … Korean Language for Academic Purposes (KAP) … $2,400*"
+    },
+    {
+     "kind": "application",
+     "said": false,
+     "source": "fees",
+     "note": {
+      "en": "The pages do not mention a fee for the application; ask info@kduniv.ac.kr.",
+      "uz": "Ariza uchun to'lov haqida sahifalarda aytilmagan; info@kduniv.ac.kr dan so'rang.",
+      "ru": "О сборе за заявку на страницах не сказано; спросите info@kduniv.ac.kr."
+     }
+    },
+    {
+     "kind": "dormitory",
+     "amount_min": 1100,
+     "currency": "USD",
+     "per": "semester",
+     "note": {
+      "en": "A bed in a room for two at the Global Campus in Goseong. The meal plan below comes on top.",
+      "uz": "Goseongdagi Global kampusda ikki kishilik xonadagi joy. Ustiga quyidagi ovqat puli qo'shiladi.",
+      "ru": "Место в комнате на двоих в Global Campus в Косоне. Сверх этого – питание, см. ниже."
+     },
+     "source": "fees",
+     "quote": "On-campus student dormitory … (2 students/room) | $1,100* | Per semester"
+    },
+    {
+     "kind": "other",
+     "amount_min": 500,
+     "currency": "USD",
+     "per": "once",
+     "note": {
+      "en": "Lunch and dinner on weekdays for the first two months. A must for everybody who lives in the dormitory; after that you can renew it.",
+      "uz": "Birinchi ikki oy ish kunlari tushlik va kechki ovqat. Yotoqxonada yashaydigan hamma uchun majburiy; keyin uzaytirish mumkin.",
+      "ru": "Обед и ужин по будням за первые два месяца. Обязательно для всех, кто живёт в общежитии; потом можно продлить."
+     },
+     "source": "fees",
+     "quote": "On-campus Cafeteria Meal Subscription Plan (Monday to Friday, 2 meals/day – lunch and dinner) | $500* | For the first two months … (Mandatory for all dormitory residents.) … Renewable."
+    },
+    {
+     "kind": "insurance",
+     "amount_min": 355,
+     "currency": "USD",
+     "per": "semester",
+     "note": {
+      "en": "The university's estimate for the state insurance, which is a must.",
+      "uz": "Majburiy davlat sug'urtasi uchun universitetning taxminiy hisobi.",
+      "ru": "Оценка вуза для обязательной государственной страховки."
+     },
+     "source": "fees",
+     "quote": "Mandatory National Health Insurance Subscription | $355** | Per semester"
+    }
+   ],
+   "scholarships": [
+    {
+     "name": {
+      "en": "After the language course",
+      "uz": "Til kursidan keyin",
+      "ru": "После языкового курса"
+     },
+     "note": {
+      "en": "For those who go on to a degree here: the language scholarship of the first semester goes up one step if your official score got better during the course and you attended at least 90%.",
+      "uz": "Shu yerda diplom dasturiga o'tganlar uchun: kurs davomida rasmiy balingiz oshgan va darslarga kamida 90% qatnashgan bo'lsangiz, birinchi semestrdagi til stipendiyasi bir pog'ona ko'tariladi.",
+      "ru": "Для тех, кто поступает здесь на программу с дипломом: языковая стипендия первого семестра повышается на ступень, если официальный балл за время курса вырос и посещаемость не ниже 90%."
+     },
+     "source": "scholarships",
+     "quote": "successfully complete the language training programs … and enroll in the undergraduate or graduate degree courses … the scholarship at admission to the degree courses will be upgraded by one tier … at least a 90% attendance rate"
+    }
+   ],
+   "required_documents": [
+    {
+     "type": "application_form",
+     "note": {
+      "en": "Goes with the first e-mail, all papers in one PDF file.",
+      "uz": "Birinchi xat bilan yuboriladi, hamma hujjat bitta PDF faylda.",
+      "ru": "Отправляют с первым письмом, все документы в одном PDF."
+     },
+     "source": "documents",
+     "quote": "1 | Application Form | ○ | ○ | ○ | ○ | ○ | Download … Language Program: Items (1), (2), (5)"
+    },
+    {
+     "type": "school_diploma",
+     "translate": [
+      "en"
+     ],
+     "note": {
+      "en": "Goes with the first e-mail, all papers in one PDF file. With an official translation into English.",
+      "uz": "Birinchi xat bilan yuboriladi, hamma hujjat bitta PDF faylda. Ingliz tiliga rasmiy tarjimasi bilan.",
+      "ru": "Отправляют с первым письмом, все документы в одном PDF. С официальным переводом на английский."
+     },
+     "source": "documents",
+     "quote": "2 | High School (Secondary Education) Diploma and Transcripts | ○ | | | | ○ | … Language Program: Items (1), (2), (5) … All documents must be officially translated into English if originally issued in another language."
+    },
+    {
+     "type": "school_transcript",
+     "translate": [
+      "en"
+     ],
+     "note": {
+      "en": "Goes with the first e-mail, all papers in one PDF file. With an official translation into English.",
+      "uz": "Birinchi xat bilan yuboriladi, hamma hujjat bitta PDF faylda. Ingliz tiliga rasmiy tarjimasi bilan.",
+      "ru": "Отправляют с первым письмом, все документы в одном PDF. С официальным переводом на английский."
+     },
+     "source": "documents",
+     "quote": "2 | High School (Secondary Education) Diploma and Transcripts | ○ | | | | ○ | … Language Program: Items (1), (2), (5) … All documents must be officially translated into English if originally issued in another language."
+    },
+    {
+     "type": "language_cert",
+     "required": false,
+     "note": {
+      "en": "The table of papers does not ask it of language students, the list for the first e-mail does. Without one, ask before you send.",
+      "uz": "Hujjatlar jadvalida til kursi uchun so'ralmagan, birinchi xat ro'yxatida bor. Sertifikatingiz bo'lmasa, yuborishdan oldin so'rang.",
+      "ru": "В таблице документов для языковых курсов его нет, а в списке для первого письма есть. Если его нет, спросите до отправки."
+     },
+     "source": "documents",
+     "quote": "5 | Certificate of Language Proficiency | ○ | ○ | ○ | ○ | | … Language Program: Items (1), (2), (5)"
+    },
+    {
+     "type": "passport",
+     "note": {
+      "en": "Not part of the first e-mail; needed before the final admission.",
+      "uz": "Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "6 | Passport Copy | ○ | ○ | ○ | ○ | ○ | … Language Program: Items (1), (2), (5)"
+    },
+    {
+     "type": "photo",
+     "note": {
+      "en": "Not part of the first e-mail; needed before the final admission.",
+      "uz": "Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "7 | Passport Size Photo (3.5 x 4.5 cm) | ○ | ○ | ○ | ○ | ○ |"
+    },
+    {
+     "type": "bank_statement",
+     "note": {
+      "en": "Not part of the first e-mail; needed before the final admission.",
+      "uz": "Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "8 | Certificate of Financial Capability / Bank Balance Statement | ○ | ○ | ○ | ○ | ○ |"
+    },
+    {
+     "type": "medical",
+     "note": {
+      "en": "Not part of the first e-mail; needed before the final admission.",
+      "uz": "Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "9 | Medical Check-up Report | ○ | ○ | ○ | ○ | ○ |"
+    },
+    {
+     "type": "consent_form",
+     "note": {
+      "en": "Not part of the first e-mail; needed before the final admission.",
+      "uz": "Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "15 | Consent Form for Verification of Educational Background | ○ | ○ | ○ | ○ | ○ | Download"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "Student Code of Conduct, signed. Not part of the first e-mail; needed before the final admission.",
+      "uz": "Talaba odob-axloq qoidalari, imzolangan. Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "Правила поведения студента, подписанные. В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "10 | Student Code of Conduct | ○ | ○ | ○ | ○ | ○ | Download"
+    },
+    {
+     "type": "other",
+     "note": {
+      "en": "Consent to the use of your personal data, on the university's form. Not part of the first e-mail; needed before the final admission.",
+      "uz": "Shaxsiy ma'lumotlardan foydalanishga rozilik, universitet shaklida. Birinchi xatga kirmaydi; yakuniy qabuldan oldin kerak.",
+      "ru": "Согласие на использование личных данных, на бланке вуза. В первое письмо не входит; нужно до окончательного зачисления."
+     },
+     "source": "documents",
+     "quote": "16 | Agreement Form for Collection and Use of Personal Information | ○ | ○ | ○ | ○ | ○ | Download"
+    }
+   ]
+  }
+ ]
+}

@@ -643,6 +643,7 @@ export default {
     const p = await member(t, 'staff');
     // Others walk through the catalog too, and take away what they brought while it is read here.
     t.allow(new RegExp(`^404 GET /api/data/institutions/(?!${id}/)\\d+/rows$`));
+    t.allow(/^404 GET \/api\/catalog\/LV$/);
     const writes = [];
     p.page.on('request', (r) => r.method() !== 'GET' && !/\/api\/(auth|notifications)/.test(r.url()) && writes.push(`${r.method()} ${r.url()}`));
     await p.open('/staff/data');

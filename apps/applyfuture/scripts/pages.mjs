@@ -169,7 +169,8 @@ export class Reader {
       try { html = new TextDecoder(set).decode(body); } catch { html = body.toString('utf8'); }
       const guide = !from && shownIn(html, url);
       const inside = guide && (await this.visit(guide, url));
-      return { url, kind: 'html', body, html, text: `${textOf(html)}${inside && inside.kind !== 'html' ? `\n\n${inside.text}` : ''}`, ...(inside?.ocr && { ocr: true }) };
+      // What was copied out of a guide made of pictures counts for that guide: its file is kept, not the page around it.
+      return { url, kind: 'html', body: inside?.ocr ? inside.body : body, html, text: `${textOf(html)}${inside && inside.kind !== 'html' ? `\n\n${inside.text}` : ''}`, ...(inside?.ocr && { ocr: true }) };
     }
     throw new Error('it leads from one address to the next');
   }

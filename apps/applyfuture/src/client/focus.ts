@@ -7,6 +7,9 @@ let last: Element | null = null;
 document.addEventListener('focusin', (e) => void (last = e.target as Element));
 
 new MutationObserver((changes) => {
+  // Not every browser tells of a focus that a script has set while the window was behind another one.
+  const at = document.activeElement;
+  if (at && at !== document.body) last = at;
   if (!last || last.isConnected) return;
   const gone = last;
   last = null;

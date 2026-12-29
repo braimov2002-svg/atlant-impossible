@@ -63,7 +63,8 @@ export function WholeWay({ me, children }: { me: MyWay; /** Stands above the fie
   const field = <TellBox key="field" me={me} onTold={() => setArrive((n) => n + 1)} />;
   const asks = told && <Asks me={me} level={level} />;
   return (
-    <div className={`wy${some ? ' told' : ''}`} ref={box}>
+    // Whoever begins to write is asked something next: the question then comes together with the result, and pushes nothing down.
+    <div className={`wy${some ? ' told' : ''}`} ref={box} onFocus={Ordinary.ready}>
       {!some && children}
       {some && <Known me={me} head={head} onForget={() => requestAnimationFrame(() => box.current?.querySelector('textarea')?.focus())} />}
       {some && level && (

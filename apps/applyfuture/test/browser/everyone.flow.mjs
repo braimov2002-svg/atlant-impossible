@@ -472,7 +472,10 @@ export default {
 
   'the keys go on where the eye is: on a new page, on the way back, and when a line has gone': async (t) => {
     const s = await t.student({ profile: true });
-    const on = (css) => t.until(() => s.page.evaluate((x) => !!document.activeElement?.matches(x), css), `the focus is not on ${css}`);
+    const on = (css) => t.until(() => s.page.evaluate((x) => !!document.activeElement?.matches(x), css), `the focus is not on ${css}`).catch(async (e) => {
+      e.message += `, but on ${await s.page.evaluate(() => document.activeElement?.outerHTML.slice(0, 160))}`;
+      throw e;
+    });
     await s.open('/study');
     const link = s.page.locator('.fr-title').nth(1);
     const to = await link.getAttribute('href');
